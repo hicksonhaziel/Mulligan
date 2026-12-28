@@ -231,6 +231,11 @@ fn guest() {
     assert_eq!(seen, 0);
     book.ready();
     println!("AGENT ready gpa={address:#x} seen={seen}");
+    // Pending tty bytes belong to guest RAM and would be emitted again
+    // on every return. Drain the boot messages before asking for the mark.
+    std::io::stdout().flush().unwrap();
+    // SAFETY: fd 1 is the guest console inherited from PID 1.
+    assert_eq!(unsafe { libc::tcdrain(1) }, 0);
     ring(b'M');
     if let Some(t) = dry {
         book.publish(1, 1, t)
@@ -238,18 +243,22 @@ fn guest() {
     while book.epoch() == seen {
         std::hint::spin_loop();
     }
-    // SAFETY: revoke the port before creating an unprivileged job process.
+    // SAFETY: revoke the port before starting the job process.
     assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 0) }, 0);
     execute(&book, false, |b| {
         // SAFETY: the child has already exited, and the monitor owns this port.
         assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
         ring(b);
     });
-    if dry.is_some() {
+    if dry == Some(Task::Stop) {
+        println!("DRY stopped");
+        hang();
+    }
+    if let Some(task) = dry {
         let record = book.read(1, 1).unwrap();
         assert_eq!(record.status, 0);
         assert_eq!(record.output, b"result for job 00000001\n");
-        println!("DRY record=ok task={:?}", dry.unwrap());
+        println!("DRY record=ok task={task:?}");
     }
     hang()
 }

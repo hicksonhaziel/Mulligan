@@ -27,7 +27,7 @@ fn verdict(book: &Book, seq: u64, event: u8) -> Verdict {
             {
                 Verdict::Passed
             }
-            _ => Verdict::Invalid,
+            _ => Verdict::Crashed,
         },
         _ => Verdict::Invalid,
     }
@@ -209,13 +209,13 @@ mod tests {
     fn old_sequence() {
         let (f, b, _) = fixture();
         f.write_all_at(&0u64.to_le_bytes(), 192).unwrap();
-        assert_eq!(verdict(&b, 1, b'B'), Verdict::Invalid);
+        assert_eq!(verdict(&b, 1, b'B'), Verdict::Crashed);
     }
     #[test]
     fn bad_checksum() {
         let (f, b, _) = fixture();
         f.write_all_at(&u64::MAX.to_le_bytes(), 208).unwrap();
-        assert_eq!(verdict(&b, 1, b'B'), Verdict::Invalid);
+        assert_eq!(verdict(&b, 1, b'B'), Verdict::Crashed);
     }
     #[test]
     fn epoch_not_raised() {

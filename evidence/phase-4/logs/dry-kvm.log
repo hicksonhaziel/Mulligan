@@ -1,0 +1,9 @@
+Mon Dec 28 21:42:59 UTC 2026
+6.18.0-boxd6
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+9a5c0e13c67b16696cc5ea36173ea79a9ff62892b50389090c9081a14e615d6e  dry.py
+f32e59a3c45c2f2f1b689c097b8655d5b0d609bc555e2a5d4ea0ab11ba078220  notebook.ext4
+DRY task=1 ok=False
+Could not access KVM kernel module: Permission denied
+qemu-system-x86_64: -accel kvm: failed to initialize kvm: Permission denied
+

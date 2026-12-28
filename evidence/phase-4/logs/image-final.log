@@ -1,0 +1,13 @@
+Creating regular file notebook.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 17/98304 files (0.0% non-contiguous), 10497/98304 blocks
+b4e707958ed1189005df2e45d2a02fdfea0abff76defd267fc828f8e228576b7  mulligan-host
+3c73687a6e90cb31265e28811cc4b48d027f2164926839490a3bcd799b1163c8  mulligan-agent
+1aa78b1149a79060f7c5965109aada4fa5aba52767ca0b33480207dd7b9d77b4  notebook.ext4
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  vmlinuz
+Mon Dec 28 21:44:34 UTC 2026
+e2fsck 1.47.0 (5-Feb-2023)

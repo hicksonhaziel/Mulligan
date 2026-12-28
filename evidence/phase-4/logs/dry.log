@@ -1,0 +1,23 @@
+Mon Dec 28 21:43:12 UTC 2026
+6.18.0-boxd6
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+0d2c37e61c6f567aad6a81416320ebc90a86c38e56b0b33b1435041ab9eb2cb5  dry.py
+f32e59a3c45c2f2f1b689c097b8655d5b0d609bc555e2a5d4ea0ab11ba078220  notebook.ext4
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Echo
+DRY task=3 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+AGENT exit=signal: 9 (SIGKILL) signal=Some(9)
+DRY task=4 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Silent
+DRY task=2 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+[    2.987254] Kernel panic - not syncing: sysrq triggered crash
+f32e59a3c45c2f2f1b689c097b8655d5b0d609bc555e2a5d4ea0ab11ba078220  notebook.ext4
+Mon Dec 28 21:43:27 UTC 2026

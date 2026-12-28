@@ -1,0 +1,472 @@
+Mon Dec 28 21:51:08 UTC 2026
+7.0.0-56-generic
+29f7f3f269ba20cb1b32629a60a28554456194e3d86eab70c234af590be6032c  rewind_lab
+b4e707958ed1189005df2e45d2a02fdfea0abff76defd267fc828f8e228576b7  mulligan-host
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+1aa78b1149a79060f7c5965109aada4fa5aba52767ca0b33480207dd7b9d77b4  notebook.ext4
+CASE notebook
+
+running 1 test
+test the_same_process_returns_to_its_mark ... KERNEL run=0 [    0.000000] Linux version 6.18.66 (virtax@virtax) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026
+KERNEL run=0 [    0.000000] Command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase4 init=/init panic=-1 reboot=k
+KERNEL run=0 [    0.000000] BIOS-provided physical RAM map:
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001fffffff] usable
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000e00fffff] reserved
+KERNEL run=0 [    0.000000] NX (Execute Disable) protection: active
+KERNEL run=0 [    0.000000] APIC: Static calls initialized
+KERNEL run=0 [    0.000000] DMI not present or invalid.
+KERNEL run=0 [    0.000000] Hypervisor detected: KVM
+KERNEL run=0 [    0.000000] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+KERNEL run=0 [    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+KERNEL run=0 [    0.000001] kvm-clock: using sched offset of 2964364510 cycles
+KERNEL run=0 [    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+KERNEL run=0 [    0.000005] tsc: Detected 3249.998 MHz processor
+KERNEL run=0 [    0.006238] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+KERNEL run=0 [    0.007176] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+KERNEL run=0 [    0.007205] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+KERNEL run=0 [    0.011964] Using GB pages for direct mapping
+KERNEL run=0 [    0.012069] ACPI: Early table checksum verification disabled
+KERNEL run=0 [    0.012072] ACPI: RSDP 0x00000000000E0000 000024 (v02 VIRTAX)
+KERNEL run=0 [    0.012076] ACPI: XSDT 0x00000000000E0FF0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.012081] ACPI: FACP 0x00000000000E0E50 000114 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.012086] ACPI: DSDT 0x00000000000E0100 000D4A (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.012088] ACPI: APIC 0x00000000000E0F70 000040 (v05 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.012089] ACPI: MCFG 0x00000000000E0FB0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.012090] ACPI: Reserving FACP table memory at [mem 0xe0e50-0xe0f63]
+KERNEL run=0 [    0.012091] ACPI: Reserving DSDT table memory at [mem 0xe0100-0xe0e49]
+KERNEL run=0 [    0.012092] ACPI: Reserving APIC table memory at [mem 0xe0f70-0xe0faf]
+KERNEL run=0 [    0.012092] ACPI: Reserving MCFG table memory at [mem 0xe0fb0-0xe0feb]
+KERNEL run=0 [    0.015720] No NUMA configuration found
+KERNEL run=0 [    0.015722] Faking a node at [mem 0x0000000000000000-0x000000001fffffff]
+KERNEL run=0 [    0.015724] NODE_DATA(0) allocated [mem 0x1fffb740-0x1fffffff]
+KERNEL run=0 [    0.051679] Zone ranges:
+KERNEL run=0 [    0.051681]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+KERNEL run=0 [    0.051697]   DMA32    [mem 0x0000000001000000-0x000000001fffffff]
+KERNEL run=0 [    0.051698]   Normal   empty
+KERNEL run=0 [    0.051699]   Device   empty
+KERNEL run=0 [    0.051699] Movable zone start for each node
+KERNEL run=0 [    0.051700] Early memory node ranges
+KERNEL run=0 [    0.051700]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+KERNEL run=0 [    0.051702]   node   0: [mem 0x0000000000100000-0x000000001fffffff]
+KERNEL run=0 [    0.051703] Initmem setup node 0 [mem 0x0000000000001000-0x000000001fffffff]
+KERNEL run=0 [    0.052082] On node 0, zone DMA: 1 pages in unavailable ranges
+KERNEL run=0 [    0.059388] On node 0, zone DMA: 97 pages in unavailable ranges
+KERNEL run=0 [    0.367213] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+KERNEL run=0 [    0.367219] ACPI: Using ACPI (MADT) for SMP configuration information
+KERNEL run=0 [    0.367221] TSC deadline timer available
+KERNEL run=0 [    0.367225] CPU topo: Max. logical packages:   1
+KERNEL run=0 [    0.367226] CPU topo: Max. logical dies:       1
+KERNEL run=0 [    0.367226] CPU topo: Max. dies per package:   1
+KERNEL run=0 [    0.367230] CPU topo: Max. threads per core:   1
+KERNEL run=0 [    0.367230] CPU topo: Num. cores per package:     1
+KERNEL run=0 [    0.367230] CPU topo: Num. threads per package:   1
+KERNEL run=0 [    0.367231] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+KERNEL run=0 [    0.367356] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+KERNEL run=0 [    0.367566] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+KERNEL run=0 [    0.367567] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+KERNEL run=0 [    0.367568] [mem 0x20000000-0xdfffffff] available for PCI devices
+KERNEL run=0 [    0.367570] Booting paravirtualized kernel on KVM
+KERNEL run=0 [    0.367572] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+KERNEL run=0 [    0.373760] setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+KERNEL run=0 [    0.450276] percpu: Embedded 54 pages/cpu s182616 r8192 d30376 u2097152
+KERNEL run=0 [    0.450867] Kernel command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase4 init=/init panic=-1 reboot=k
+KERNEL run=0 [    0.450912] random: crng init done
+KERNEL run=0 [    0.450912] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+KERNEL run=0 [    0.471247] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+KERNEL run=0 [    0.482243] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+KERNEL run=0 [    0.482665] Fallback order for Node 0: 0 
+KERNEL run=0 [    0.482668] Built 1 zonelists, mobility grouping on.  Total pages: 130974
+KERNEL run=0 [    0.482669] Policy zone: DMA32
+KERNEL run=0 [    0.482671] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+KERNEL run=0 [    0.483079] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+KERNEL run=0 [    0.484605] Dynamic Preempt: voluntary
+KERNEL run=0 [    0.484875] rcu: Preemptible hierarchical RCU implementation.
+KERNEL run=0 [    0.484875] rcu: 	RCU event tracing is enabled.
+KERNEL run=0 [    0.484876] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+KERNEL run=0 [    0.484877] 	Trampoline variant of Tasks RCU enabled.
+KERNEL run=0 [    0.484878] 	Tracing variant of Tasks RCU enabled.
+KERNEL run=0 [    0.484879] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+KERNEL run=0 [    0.484879] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+KERNEL run=0 [    0.484884] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+KERNEL run=0 [    0.484885] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+KERNEL run=0 [    0.488175] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+KERNEL run=0 [    0.489202] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+KERNEL run=0 [    0.489264] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+KERNEL run=0 [    0.491034] Console: colour dummy device 80x25
+KERNEL run=0 [    0.491519] printk: legacy console [ttyS0] enabled
+KERNEL run=0 [    1.178008] ACPI: Core revision 20250807
+KERNEL run=0 [    1.183543] APIC: Switch to symmetric I/O mode setup
+KERNEL run=0 [    1.192734] x2apic enabled
+KERNEL run=0 [    1.199121] APIC: Switched APIC routing to: physical x2apic
+KERNEL run=0 [    1.206728] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+KERNEL run=0 [    1.219406] Calibrating delay loop (skipped) preset value.. 6499.99 BogoMIPS (lpj=3249998)
+KERNEL run=0 [    1.220401] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+KERNEL run=0 [    1.220401] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+KERNEL run=0 [    1.220401] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+KERNEL run=0 [    1.220401] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+KERNEL run=0 [    1.220401] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+KERNEL run=0 [    1.220401] Transient Scheduler Attacks: Vulnerable: No microcode
+KERNEL run=0 [    1.220401] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+KERNEL run=0 [    1.220401] Speculative Return Stack Overflow: Mitigation: Safe RET
+KERNEL run=0 [    1.220401] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+KERNEL run=0 [    1.220401] Spectre V2 : Enabling IBPB for BPF
+KERNEL run=0 [    1.220401] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+KERNEL run=0 [    1.220401] active return thunk: srso_alias_return_thunk
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+KERNEL run=0 [    1.220401] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+KERNEL run=0 [    1.220401] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+KERNEL run=0 [    1.220401] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+KERNEL run=0 [    1.220401] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+KERNEL run=0 [    1.220401] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+KERNEL run=0 [    1.220401] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+KERNEL run=0 [    1.220401] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+KERNEL run=0 [    1.220401] Freeing SMP alternatives memory: 64K
+KERNEL run=0 [    1.220401] pid_max: default: 32768 minimum: 301
+KERNEL run=0 [    1.220401] LSM: initializing lsm=capability,selinux
+KERNEL run=0 [    1.220401] SELinux:  Initializing.
+KERNEL run=0 [    1.220401] VFS: Disk quotas dquot_6.6.0
+KERNEL run=0 [    1.220401] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+KERNEL run=0 [    1.220401] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+KERNEL run=0 [    1.220401] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+KERNEL run=0 [    1.220401] smpboot: CPU0: AMD 19/11 (family: 0x19, model: 0x11, stepping: 0x1)
+KERNEL run=0 [    1.234915] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+KERNEL run=0 [    1.235454] ... version:                   0
+KERNEL run=0 [    1.236431] ... bit width:                 48
+KERNEL run=0 [    1.237427] ... generic counters:          6
+KERNEL run=0 [    1.238425] ... generic bitmap:            000000000000003f
+KERNEL run=0 [    1.239429] ... fixed-purpose counters:    0
+KERNEL run=0 [    1.240429] ... fixed-purpose bitmap:      0000000000000000
+KERNEL run=0 [    1.241426] ... value mask:                0000ffffffffffff
+KERNEL run=0 [    1.242425] ... max period:                00007fffffffffff
+KERNEL run=0 [    1.243425] ... global_ctrl mask:          000000000000003f
+KERNEL run=0 [    1.245608] signal: max sigframe size: 3376
+KERNEL run=0 [    1.248515] rcu: Hierarchical SRCU implementation.
+KERNEL run=0 [    1.249425] rcu: 	Max phase no-delay instances is 400.
+KERNEL run=0 [    1.263958] smp: Bringing up secondary CPUs ...
+KERNEL run=0 [    1.264433] smp: Brought up 1 node, 1 CPU
+KERNEL run=0 [    1.265430] smpboot: Total of 1 processors activated (6499.99 BogoMIPS)
+KERNEL run=0 [    1.267787] Memory: 462908K/523896K available (22187K kernel code, 3220K rwdata, 8548K rodata, 3180K init, 1044K bss, 57992K reserved, 0K cma-reserved)
+KERNEL run=0 [    1.272002] devtmpfs: initialized
+KERNEL run=0 [    1.272831] x86/mm: Memory block size: 128MB
+KERNEL run=0 [    1.277786] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+KERNEL run=0 [    1.279756] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+KERNEL run=0 [    1.282424] PM: RTC time: 21:51:14, date: 2026-12-28
+KERNEL run=0 [    1.365095] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+KERNEL run=0 [    1.365612] audit: initializing netlink subsys (disabled)
+KERNEL run=0 [    1.367366] audit: type=2000 audit(1798494673.045:1): state=initialized audit_enabled=0 res=1
+KERNEL run=0 [    1.368487] thermal_sys: Registered thermal governor 'step_wise'
+KERNEL run=0 [    1.368504] cpuidle: using governor menu
+KERNEL run=0 [    1.378654] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+KERNEL run=0 [    1.380675] PCI: ECAM [mem 0xe0000000-0xe00fffff] (base 0xe0000000) for domain 0000 [bus 00-00]
+KERNEL run=0 [    1.382724] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+KERNEL run=0 [    1.391516] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+KERNEL run=0 [    1.392426] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+KERNEL run=0 [    1.393431] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+KERNEL run=0 [    1.394428] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+KERNEL run=0 [    1.405359] ACPI: Added _OSI(Module Device)
+KERNEL run=0 [    1.405430] ACPI: Added _OSI(Processor Device)
+KERNEL run=0 [    1.407431] ACPI: Added _OSI(Processor Aggregator Device)
+KERNEL run=0 [    1.413155] ACPI: 1 ACPI AML tables successfully acquired and loaded
+KERNEL run=0 [    1.415146] ACPI: Interpreter enabled
+KERNEL run=0 [    1.415440] ACPI: PM: (supports S0 S5)
+KERNEL run=0 [    1.417567] ACPI: Using IOAPIC for interrupt routing
+KERNEL run=0 [    1.419544] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+KERNEL run=0 [    1.420427] PCI: Using E820 reservations for host bridge windows
+KERNEL run=0 [    1.441640] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+KERNEL run=0 [    1.443754] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+KERNEL run=0 [    1.444439] acpi PNP0A08:00: _OSC: OS requested [PME PCIeCapability LTR]
+KERNEL run=0 [    1.445428] acpi PNP0A08:00: _OSC: platform willing to grant [PME PCIeCapability LTR]
+KERNEL run=0 [    1.446427] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+KERNEL run=0 [    1.452593] acpiphp: Slot [1] registered
+KERNEL run=0 [    1.455026] acpiphp: Slot [2] registered
+KERNEL run=0 [    1.457685] acpiphp: Slot [3] registered
+KERNEL run=0 [    1.458542] acpiphp: Slot [4] registered
+KERNEL run=0 [    1.461264] acpiphp: Slot [5] registered
+KERNEL run=0 [    1.461522] acpiphp: Slot [6] registered
+KERNEL run=0 [    1.462686] acpiphp: Slot [7] registered
+KERNEL run=0 [    1.465076] acpiphp: Slot [8] registered
+KERNEL run=0 [    1.465681] acpiphp: Slot [9] registered
+KERNEL run=0 [    1.468135] acpiphp: Slot [10] registered
+KERNEL run=0 [    1.468668] acpiphp: Slot [11] registered
+KERNEL run=0 [    1.471241] acpiphp: Slot [12] registered
+KERNEL run=0 [    1.471506] acpiphp: Slot [13] registered
+KERNEL run=0 [    1.473827] acpiphp: Slot [14] registered
+KERNEL run=0 [    1.474510] acpiphp: Slot [15] registered
+KERNEL run=0 [    1.477056] acpiphp: Slot [16] registered
+KERNEL run=0 [    1.477504] acpiphp: Slot [17] registered
+KERNEL run=0 [    1.479656] acpiphp: Slot [18] registered
+KERNEL run=0 [    1.482018] acpiphp: Slot [19] registered
+KERNEL run=0 [    1.482503] acpiphp: Slot [20] registered
+KERNEL run=0 [    1.485585] acpiphp: Slot [21] registered
+KERNEL run=0 [    1.486723] acpiphp: Slot [22] registered
+KERNEL run=0 [    1.488613] acpiphp: Slot [23] registered
+KERNEL run=0 [    1.490756] acpiphp: Slot [24] registered
+KERNEL run=0 [    1.493289] acpiphp: Slot [25] registered
+KERNEL run=0 [    1.493674] acpiphp: Slot [26] registered
+KERNEL run=0 [    1.494509] acpiphp: Slot [27] registered
+KERNEL run=0 [    1.497283] acpiphp: Slot [28] registered
+KERNEL run=0 [    1.497681] acpiphp: Slot [29] registered
+KERNEL run=0 [    1.499452] acpiphp: Slot [30] registered
+KERNEL run=0 [    1.502347] acpiphp: Slot [31] registered
+KERNEL run=0 [    1.502489] PCI host bridge to bus 0000:00
+KERNEL run=0 [    1.503433] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xdfffffff window]
+KERNEL run=0 [    1.506596] pci_bus 0000:00: root bus resource [mem 0x100000000-0x10ffffffff window]
+KERNEL run=0 [    1.507498] pci_bus 0000:00: root bus resource [bus 00]
+KERNEL run=0 [    1.510837] pci 0000:00:01.0: [1af4:1042] type 00 class 0x018000 PCIe Root Complex Integrated Endpoint
+KERNEL run=0 [    1.513478] pci 0000:00:01.0: BAR 0 [mem 0xc0000000-0xc0007fff 64bit]
+KERNEL run=0 [    1.530478] pci 0000:00:02.0: [1af4:1053] type 00 class 0x078000 PCIe Root Complex Integrated Endpoint
+KERNEL run=0 [    1.533650] pci 0000:00:02.0: BAR 0 [mem 0xc0008000-0xc000ffff 64bit]
+KERNEL run=0 [    1.552585] pci 0000:00:03.0: [1af4:1045] type 00 class 0x050000 PCIe Root Complex Integrated Endpoint
+KERNEL run=0 [    1.555424] pci 0000:00:03.0: BAR 0 [mem 0xc0010000-0xc0017fff 64bit]
+KERNEL run=0 [    1.586704] iommu: Default domain type: Translated
+KERNEL run=0 [    1.587425] iommu: DMA domain TLB invalidation policy: lazy mode
+KERNEL run=0 [    1.595480] SCSI subsystem initialized
+KERNEL run=0 [    1.604288] ACPI: bus type USB registered
+KERNEL run=0 [    1.604449] usbcore: registered new interface driver usbfs
+KERNEL run=0 [    1.607470] usbcore: registered new interface driver hub
+KERNEL run=0 [    1.608449] usbcore: registered new device driver usb
+KERNEL run=0 [    1.611042] pps_core: LinuxPPS API ver. 1 registered
+KERNEL run=0 [    1.611425] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+KERNEL run=0 [    1.613448] PTP clock support registered
+KERNEL run=0 [    1.617253] Advanced Linux Sound Architecture Driver Initialized.
+KERNEL run=0 [    1.623126] NetLabel: Initializing
+KERNEL run=0 [    1.623430] NetLabel:  domain hash size = 128
+KERNEL run=0 [    1.624425] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+KERNEL run=0 [    1.629005] NetLabel:  unlabeled traffic allowed by default
+KERNEL run=0 [    1.629821] PCI: Using ACPI for IRQ routing
+KERNEL run=0 [    1.631833] vgaarb: loaded
+KERNEL run=0 [    1.635645] clocksource: Switched to clocksource kvm-clock
+KERNEL run=0 [    1.687445] pnp: PnP ACPI init
+KERNEL run=0 [    1.696563] system 00:01: [mem 0xe0000000-0xe00fffff] has been reserved
+KERNEL run=0 [    1.714424] system 00:01: [mem 0xe0100000-0xe010000f] has been reserved
+KERNEL run=0 [    1.731395] system 00:01: [mem 0xe0101000-0xe01013ff] has been reserved
+KERNEL run=0 [    1.741236] pnp: PnP ACPI: found 2 devices
+KERNEL run=0 [    1.763694] NET: Registered PF_INET protocol family
+KERNEL run=0 [    1.772113] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+KERNEL run=0 [    1.784955] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+KERNEL run=0 [    1.795380] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+KERNEL run=0 [    1.805823] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+KERNEL run=0 [    1.817416] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+KERNEL run=0 [    1.831719] TCP: Hash tables configured (established 4096 bind 4096)
+KERNEL run=0 [    1.842001] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+KERNEL run=0 [    1.850923] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+KERNEL run=0 [    1.860645] NET: Registered PF_UNIX/PF_LOCAL protocol family
+KERNEL run=0 [    1.871819] RPC: Registered named UNIX socket transport module.
+KERNEL run=0 [    1.879279] RPC: Registered udp transport module.
+KERNEL run=0 [    1.885215] RPC: Registered tcp transport module.
+KERNEL run=0 [    1.890969] RPC: Registered tcp-with-tls transport module.
+KERNEL run=0 [    1.897694] RPC: Registered tcp NFSv4.1 backchannel transport module.
+KERNEL run=0 [    1.906986] NET: Registered PF_XDP protocol family
+KERNEL run=0 [    1.912955] pci_bus 0000:00: resource 4 [mem 0xc0000000-0xdfffffff window]
+KERNEL run=0 [    1.921552] pci_bus 0000:00: resource 5 [mem 0x100000000-0x10ffffffff window]
+KERNEL run=0 [    1.930536] PCI: CLS 0 bytes, default 64
+KERNEL run=0 [    1.936321] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+KERNEL run=0 [    1.948670] platform rtc_cmos: registered platform RTC device (no PNP device found)
+KERNEL run=0 [    1.961850] Initialise system trusted keyrings
+KERNEL run=0 [    1.968410] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+KERNEL run=0 [    1.980241] NFS: Registering the id_resolver key type
+KERNEL run=0 [    1.986559] Key type id_resolver registered
+KERNEL run=0 [    1.991771] Key type id_legacy registered
+KERNEL run=0 [    1.996768] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+KERNEL run=0 [    2.005217] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+KERNEL run=0 [    2.014630] fuse: init (API version 7.45)
+KERNEL run=0 [    2.019952] 9p: Installing v9fs 9p2000 file system support
+KERNEL run=0 [    2.043311] NET: Registered PF_ALG protocol family
+KERNEL run=0 [    2.049333] Key type asymmetric registered
+KERNEL run=0 [    2.054348] Asymmetric key parser 'x509' registered
+KERNEL run=0 [    2.060683] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+KERNEL run=0 [    2.071507] io scheduler mq-deadline registered
+KERNEL run=0 [    2.077100] io scheduler kyber registered
+KERNEL run=0 [    2.084401] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+KERNEL run=0 [    2.093535] ACPI: button: Power Button [PWRB]
+KERNEL run=0 [    2.100477] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+KERNEL run=0 [    2.113595] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+KERNEL run=0 [    2.125884] virtio-pci 0000:00:03.0: enabling device (0000 -> 0002)
+KERNEL run=0 [    2.150950] Free page reporting enabled
+KERNEL run=0 [    2.158271] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+KERNEL run=0 [    2.168309] 00:00: ttyS0 at I/O 0x3f8 (irq = 25, base_baud = 115200) is a 16550A
+KERNEL run=0 [    2.182275] Non-volatile memory driver v1.3
+KERNEL run=0 [    2.187414] Linux agpgart interface v0.103
+KERNEL run=0 [    2.192617] ACPI: bus type drm_connector registered
+KERNEL run=0 [    2.236019] loop: module loaded
+KERNEL run=0 [    2.241667] virtio_blk virtio0: 1/0/0 default/read/poll queues
+KERNEL run=0 [    2.260556] virtio_blk virtio0: [vda] 786432 512-byte logical blocks (403 MB/384 MiB)
+KERNEL run=0 [    2.469959] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+KERNEL run=0 [    2.479439] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+KERNEL run=0 [    2.496252] tun: Universal TUN/TAP device driver, 1.6
+KERNEL run=0 [    2.503600] e100: Intel(R) PRO/100 Network Driver
+KERNEL run=0 [    2.509579] e100: Copyright(c) 1999-2006 Intel Corporation
+KERNEL run=0 [    2.516595] e1000: Intel(R) PRO/1000 Network Driver
+KERNEL run=0 [    2.522751] e1000: Copyright (c) 1999-2006 Intel Corporation.
+KERNEL run=0 [    2.529938] e1000e: Intel(R) PRO/1000 Network Driver
+KERNEL run=0 [    2.536187] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+KERNEL run=0 [    2.543686] sky2: driver version 1.30
+KERNEL run=0 [    2.549770] usbcore: registered new interface driver usblp
+KERNEL run=0 [    2.556829] usbcore: registered new interface driver usb-storage
+KERNEL run=0 [    2.564561] i8042: PNP: No PS/2 controller found.
+KERNEL run=0 [    2.572845] rtc_cmos rtc_cmos: probe with driver rtc_cmos failed with error -22
+KERNEL run=0 [    2.582857] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+KERNEL run=0 [    2.594916] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+KERNEL run=0 [    2.594916] Please enable it if your BIOS has the CPPC option.
+KERNEL run=0 [    2.612251] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+KERNEL run=0 [    2.621222] hid: raw HID events driver (C) Jiri Kosina
+KERNEL run=0 [    2.629364] usbcore: registered new interface driver usbhid
+KERNEL run=0 [    2.636184] usbhid: USB HID core driver
+KERNEL run=0 [    2.642833] GACT probability NOT on
+KERNEL run=0 [    2.647376] Mirror/redirect action on
+KERNEL run=0 [    2.652185] netem: version 1.3
+KERNEL run=0 [    2.656129] u32 classifier
+KERNEL run=0 [    2.659627]     input device check on
+KERNEL run=0 [    2.664368]     Actions configured
+KERNEL run=0 [    2.672917] xt_time: kernel timezone is -0000
+KERNEL run=0 [    2.678468] IPVS: Registered protocols (TCP, UDP, SCTP)
+KERNEL run=0 [    2.684985] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+KERNEL run=0 [    2.695366] IPVS: ipvs loaded.
+KERNEL run=0 [    2.699381] IPVS: [rr] scheduler registered.
+KERNEL run=0 [    2.704748] IPVS: [wrr] scheduler registered.
+KERNEL run=0 [    2.710577] IPVS: [lc] scheduler registered.
+KERNEL run=0 [    2.716828] IPVS: [wlc] scheduler registered.
+KERNEL run=0 [    2.722934] IPVS: [sh] scheduler registered.
+KERNEL run=0 [    2.728462] IPVS: [mh] scheduler registered.
+KERNEL run=0 [    2.733959] IPVS: [sed] scheduler registered.
+KERNEL run=0 [    2.739615] IPVS: [nq] scheduler registered.
+KERNEL run=0 [    2.746415] ipip: IPv4 and MPLS over IPv4 tunneling driver
+KERNEL run=0 [    2.755933] Initializing XFRM netlink socket
+KERNEL run=0 [    2.761349] IPsec XFRM device driver
+KERNEL run=0 [    2.766107] NET: Registered PF_INET6 protocol family
+KERNEL run=0 [    2.782725] Segment Routing with IPv6
+KERNEL run=0 [    2.787324] In-situ OAM (IOAM) with IPv6
+KERNEL run=0 [    2.792964] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+KERNEL run=0 [    2.802084] NET: Registered PF_PACKET protocol family
+KERNEL run=0 [    2.808195] NET: Registered PF_KEY protocol family
+KERNEL run=0 [    2.814251] Bridge firewalling registered
+KERNEL run=0 [    2.819540] 8021q: 802.1Q VLAN Support v1.8
+KERNEL run=0 [    2.824762] 9pnet: Installing 9P2000 support
+KERNEL run=0 [    2.830274] Key type dns_resolver registered
+KERNEL run=0 [    2.835851] NET: Registered PF_VSOCK protocol family
+KERNEL run=0 [    2.905345] IPI shorthand broadcast: enabled
+KERNEL run=0 [    2.930634] sched_clock: Marking stable (2200065928, 730137789)->(3987327154, -1057123437)
+KERNEL run=0 [    2.941782] registered taskstats version 1
+KERNEL run=0 [    2.947257] Loading compiled-in X.509 certificates
+KERNEL run=0 [    2.984602] Demotion targets for Node 0: null
+KERNEL run=0 [    2.990947] PM:   Magic number: 6:710:905
+KERNEL run=0 [    2.995875] netconsole: network logging started
+KERNEL run=0 [    3.001461] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+KERNEL run=0 [    3.011698] kworker/u4:1 (48) used greatest stack depth: 15008 bytes left
+KERNEL run=0 [    3.021278] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+KERNEL run=0 [    3.028317] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+KERNEL run=0 [    3.036933] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+KERNEL run=0 [    3.047279] ALSA device list:
+KERNEL run=0 [    3.050941]   No soundcards found.
+KERNEL run=0 [    3.056388] cfg80211: failed to load regulatory.db
+KERNEL run=0 [    3.064825] check access for rdinit=/init failed: -2, ignoring
+KERNEL run=0 [    3.068781] md: Waiting for all devices to be available before autodetect
+KERNEL run=0 [    3.073335] md: If you don't use raid, use raid=noautodetect
+KERNEL run=0 [    3.077202] md: Autodetecting RAID arrays.
+KERNEL run=0 [    3.080241] md: autorun ...
+KERNEL run=0 [    3.082327] md: ... autorun DONE.
+KERNEL run=0 [    3.426493] EXT4-fs (vda): mounted filesystem ab9579ca-bcd1-4e45-9947-8cbfea61fa41 r/w with ordered data mode. Quota mode: none.
+KERNEL run=0 [    3.434432] VFS: Mounted root (ext4 filesystem) on device 253:0.
+KERNEL run=0 [    3.439371] devtmpfs: mounted
+KERNEL run=0 [    3.442101] Freeing unused kernel image (initmem) memory: 3180K
+KERNEL run=0 [    3.446267] Write protecting the kernel read-only data: 32768k
+KERNEL run=0 [    3.450762] Freeing unused kernel image (text/rodata gap) memory: 340K
+KERNEL run=0 [    3.455764] Freeing unused kernel image (rodata/data gap) memory: 1692K
+KERNEL run=0 [    3.507301] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+KERNEL run=0 [    3.511792] Run /init as init process
+NOTEBOOK mark=4d0a9f6a4e01bb6068a04edbb509d1c272e5fff4781b0df789cea26071fbd72e ms=30000
+LAYER name=lab-base-2054 runs=28 size=536870912 notebook=0xe0200000 outside=true
+LAYER name=rewind-2054-0 runs=13 size=536870912 notebook=0xe0200000 outside=true
+KERNEL run=1 SETTLED dirty_kib=0 running=1
+KERNEL run=1 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=1 [    3.743826] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=1 epoch=1 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=1 event=B full=true released=252 next_ms=30000
+KERNEL run=2 SETTLED dirty_kib=0 running=1
+KERNEL run=2 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=2 [    3.623092] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=2 epoch=2 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=2 event=B full=false released=235 next_ms=30000
+KERNEL run=3 SETTLED dirty_kib=0 running=1
+KERNEL run=3 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=3 [    3.618787] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=3 epoch=3 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=3 event=B full=true released=233 next_ms=30000
+KERNEL run=4 SETTLED dirty_kib=0 running=1
+KERNEL run=4 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=4 [    3.629420] sysrq: Trigger a crash
+KERNEL run=4 [    3.635648] Kernel panic - not syncing: sysrq triggered crash
+KERNEL run=4 [    3.641203] CPU: 0 UID: 0 PID: 55 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary) 
+KERNEL run=4 [    3.646741] Call Trace:
+KERNEL run=4 [    3.650350]  <TASK>
+KERNEL run=4 [    3.652680]  vpanic+0x30b/0x360
+KERNEL run=4 [    3.658234]  panic+0x5e/0x60
+KERNEL run=4 [    3.660414]  sysrq_handle_crash+0x15/0x20
+KERNEL run=4 [    3.664768]  __handle_sysrq+0xba/0x170
+KERNEL run=4 [    3.667486]  write_sysrq_trigger+0x54/0x70
+KERNEL run=4 [    3.670347]  proc_reg_write+0x54/0xa0
+KERNEL run=4 [    3.674178]  vfs_write+0xf6/0x450
+KERNEL run=4 [    3.677723]  ? srso_alias_return_thunk+0x5/0xfbef5
+KERNEL run=4 [    3.681650]  ? do_fcntl+0x3e3/0x6c0
+KERNEL run=4 [    3.684297]  ksys_write+0x68/0xe0
+KERNEL run=4 [    3.686654]  do_syscall_64+0xa4/0x300
+KERNEL run=4 [    3.690901]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+KERNEL run=4 [    3.694983] RIP: 0033:0x7fd0c2e50bdd
+KERNEL run=4 [    3.697845] Code: 0f 05 48 83 f8 da 75 08 4c 89 c0 48 89 d6 0f 05 c3 48 89 f8 4d 89 c2 48 89 f7 4d 89 c8 48 89 d6 4c 8b 4c 24 08 48 89 ca 0f 05 <c3> e9 e1 ff ff ff 64 48 8b 04 25 00 00 00 00 48 8b 0f 48 8b 50 08
+KERNEL run=4 [    3.710000] RSP: 002b:00007ffe8d475238 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+KERNEL run=4 [    3.715268] RAX: ffffffffffffffda RBX: 0000000000000001 RCX: 00007fd0c2e50bdd
+KERNEL run=4 [    3.720149] RDX: 0000000000000001 RSI: 00007fd0c2de292c RDI: 0000000000000003
+KERNEL run=4 [    3.724873] RBP: 00007ffe8d475440 R08: 0000000000000000 R09: 0000000000000000
+KERNEL run=4 [    3.729734] R10: 0000000000000000 R11: 0000000000000246 R12: 00007fd0c2e517d6
+KERNEL run=4 [    3.734581] R13: 7fffffffffffffff R14: 00007fd0c2de292c R15: 0000000000000003
+KERNEL run=4 [    3.739681]  </TASK>
+KERNEL run=4 [    3.744042] Kernel Offset: 0x3ae00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+RESULT seq=4 epoch=4 task=Panic event=F state=2 verdict=Crashed
+BOUNDARY job=4 event=F full=true released=246 next_ms=30000
+KERNEL run=5 SETTLED dirty_kib=0 running=1
+KERNEL run=5 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=5 [    3.622228] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=5 epoch=5 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=5 event=B full=true released=235 next_ms=3000
+KERNEL run=6 SETTLED dirty_kib=0 running=1
+KERNEL run=6 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=6 [    3.654095] init (55) used greatest stack depth: 13248 bytes left
+KERNEL run=6 [    3.670846] init (54) used greatest stack depth: 13128 bytes left
+KERNEL run=6 AGENT exit=signal: 9 (SIGKILL) signal=Some(9)
+RESULT seq=6 epoch=6 task=Kill event=T state=4 verdict=Timeout
+BOUNDARY job=6 event=T full=true released=467 next_ms=30000
+KERNEL run=7 SETTLED dirty_kib=0 running=1
+KERNEL run=7 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=7 [    3.627306] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=7 epoch=7 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=7 event=B full=true released=236 next_ms=3000
+KERNEL run=8 SETTLED dirty_kib=0 running=1
+KERNEL run=8 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=8 [    3.633428] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=8 epoch=8 task=Silent event=T state=3 verdict=Timeout
+BOUNDARY job=8 event=T full=true released=471 next_ms=30000
+KERNEL run=9 SETTLED dirty_kib=0 running=1
+KERNEL run=9 AGENT ready gpa=0xe0200000 seen=0
+KERNEL run=9 [    3.620556] init (55) used greatest stack depth: 13248 bytes left
+RESULT seq=9 epoch=9 task=Echo event=B state=3 verdict=Passed
+JOBS ordinary=3 records=9 offline=false
+BOUNDARY job=9 event=B full=true released=237 next_ms=0
+LAYER name=lab-base-2054 runs=28 size=536870912 notebook=0xe0200000 outside=true
+LAYER name=rewind-2054-0 runs=11 size=536870912 notebook=0xe0200000 outside=true
+NOTEBOOK done jobs=9 panics=1
+CONSOLE kernel=429 cuts=0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 22.04s
+
+782425cc544eb7d9a78dcfeced3a1df0838bfea5f2d1ac0fc58add83377a8192  volume.tfCd2Zzm/root.ext4
+Mon Dec 28 21:51:31 UTC 2026
+Clock source after=tsc
+Host warning/error lines before=9 after=9

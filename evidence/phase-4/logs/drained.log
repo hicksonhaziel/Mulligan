@@ -1,0 +1,44 @@
+Creating regular file notebook.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 17/98304 files (0.0% non-contiguous), 10497/98304 blocks
+ef69ca28199365afb6d6e80d84390bf0d8da321193bc0011df4f4ea46f3ad12f  mulligan-host
+1c3075d41f5c09fa29502760a0a5616b88331a712d4c00dca1fa0c291911cb21  mulligan-agent
+e2fsck 1.47.0 (5-Feb-2023)
+fa448d33206ad8938c88c02c3b0ff347a76105a65da79a1e3032d1b4d348d33a  notebook.ext4
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  vmlinuz
+Mon Dec 28 21:52:00 UTC 2026
+Mon Dec 28 21:52:00 UTC 2026
+6.18.0-boxd6
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+3bd3ca0aaa31c47c7420316c7a82dee774d28f71bea06c91991dde64bad8ef18  dry.py
+fa448d33206ad8938c88c02c3b0ff347a76105a65da79a1e3032d1b4d348d33a  notebook.ext4
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Echo
+DRY task=3 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+AGENT exit=signal: 9 (SIGKILL) signal=Some(9)
+DRY task=4 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Silent
+DRY task=5 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Double
+DRY task=6 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+DRY stopped
+DRY task=2 ok=True
+SETTLED dirty_kib=0 running=1
+AGENT ready gpa=0xfe400000 seen=0
+[    2.936792] Kernel panic - not syncing: sysrq triggered crash
+fa448d33206ad8938c88c02c3b0ff347a76105a65da79a1e3032d1b4d348d33a  notebook.ext4
+Mon Dec 28 21:52:22 UTC 2026

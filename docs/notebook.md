@@ -40,3 +40,31 @@ shows a half-written record at SIGKILL, a missing bell with a valid record,
 and two bells. The [unit tests](../evidence/phase-4/logs/unit.log) also
 check stale records, invalid checksums and publication order. These
 processes exercise the protocol independently of KVM.
+
+## Return inside a VM
+
+The opt-in [VMM](https://github.com/hicksonhaziel/virtax/blob/905561ee5198e39ef3c5203dcbb73272a33a2c48/worker/vmm/src/vm/notebook.rs)
+maps the file in its own KVM slot, after the reserved assets slot. Its
+guest address is 0xe0200000. The range sits above the low PCI window,
+ECAM and hotplug registers and below the IOAPIC. Both low and high RAM
+exclude that hole. The mapping stays outside the memory regions given
+to the storage server and to the host module.
+
+A job runs in a subprocess of the agent. A separate supervisor holds PID 1.
+The agent drains the console before marking. Otherwise bytes queued in the
+guest terminal can return repeatedly, as in the [initial smoke run](../evidence/phase-4/logs/notebook-smoke.log).
+A host-side console cut can only separate bytes already received.
+
+Writing a byte to port 0x5100 signals the coordinator. The processor
+never waits for itself to park. A separate fall signal wakes the same
+coordinator on reset or shutdown. The VMM latches the fall and checks
+it again when the processors park. It drains any duplicate bell, cuts
+the console, and exchanges a message with the host before restarting
+the processors. A stale or damaged record counts as a crash. The
+[offline replay](../evidence/phase-4/logs/offline-drained.log) and
+[tests](../evidence/phase-4/logs/unit-drained.log) use the same agent
+and host binaries as the [plain QEMU checks](../evidence/phase-4/logs/drained.log).
+
+The local socket belongs to the experimental driver. No public orders API,
+network transport or external vsock stream is involved. The guest has
+no job isolation beyond the disposable VM and runs trusted commands.
