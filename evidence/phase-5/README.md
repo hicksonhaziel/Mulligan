@@ -41,6 +41,49 @@ the VMM in isolation. After one guest entry the count rises by one.
 With the forced flush omitted it stays flat and the test fails. Guest
 answers alone cannot establish that this instruction ran.
 
+## Database and eviction
+
+The [second preflight](logs/preflight2.log) uses the same kernel,
+binaries and module. Both PostgreSQL guests start from the same template
+with one processor and 512 MiB. Each round inserts its own number,
+checkpoints, rewinds, then checks the table is empty and runs
+`pg_amcheck`. The backing writes and flushes stay at zero after the
+mark. Each frozen backing file matches its **own** marked digest and
+passes a read-only filesystem check.
+
+| 47 timed returns of 50 | Rewind p50 / p99, ms | Through verification p50 / p99, ms |
+|---|---:|---:|
+| [Release all](logs/disk-all.log) | 26.264 / 31.406 | 905.843 / 1,006.034 |
+| [Retain](logs/disk-hot.log) | 9.910 / 12.726 | 93.931 / 922.976 |
+
+Full proofs run on 1, 25 and 50. The samples of private
+pages [taken before the timer](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/tests/support/disk.rs#L294-L321)
+share 2,315 pages across all 50 full releases. These pages are held
+at sampling time. A later guest write can add more before parking.
+Retention changes the meaning of that count. The new policy keeps up
+to 2,588 pages here under a 4,096-page cap. Its slowest timed database
+check is round 2, before any page qualifies.
+
+[Forced eviction](logs/pressure.log) uses the real VMM copy routine on
+a 64 MiB mapping in an empty stock module. The host puts all 1,024
+private pages away twice, including 1,008 retained pages. On the first
+eviction the verifier reads a retained page before its copy and detects
+the old last byte. The next eviction runs without that read. All five
+restores match every byte and the exact set of private pages.
+The [test](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind/hot/pressure.rs)
+runs alone. The VMM still refuses a live mark with global put-away
+enabled.
+
+## Ten thousand jobs
+
+The [long transcript](logs/soak.log) stays intact despite its size
+so that each result can be matched to a single return. In one boot
+all 10,000 ordinary jobs and all ten special cases have their expected
+outcomes. Full RAM verification runs 111 times. Among 9,899 ordinary
+returns without full hashes, rewind takes 3.242 ms at the median and
+5.461 ms at p99. After the first two jobs, 272 to 291 private pages
+stay hot. No return drops the entire set to retrain it.
+
 ## Reproduce
 
 The [process loop](logs/offline.log) and [format tests](logs/unit.log)
@@ -69,6 +112,12 @@ bash run.sh fall
 bash run.sh flush
 bash run.sh wide
 bash run.sh notebook hot 1000
+
+# Repeat the clock and module preflight in a fresh boot.
+bash run.sh disk-all
+bash run.sh disk-hot
+bash run.sh pressure
+bash run.sh notebook hot 10000
 ```
 
 From the record directory, replay with Python 3.10 or newer.
@@ -78,6 +127,7 @@ python3 scripts/test_check.py
 python3 scripts/check.py | diff - data/summary.txt
 ```
 
-The capture filter masks machine addresses. The kernel build identity
+The capture filter masks machine addresses and also matches the dotted
+Ubuntu package suffix in the PostgreSQL banner. The kernel build identity
 is part of the public guest image. Each guest boots once per case.
 The host checks for new kernel diagnostics across the entire case.

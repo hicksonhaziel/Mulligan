@@ -6,3 +6,9 @@ flush after entry +1, omitted flush +0 detected
 wide completed forks beyond mark in 985/1000 returns
 wide n=1000 fast=959 retained_max=299 release=0.525/1.113 rewind=3.001/5.224 post=4.942/7.130 cycle=8.073/11.504
 hot ordinary=1000 total=1010 full=21 retained_max=279 fast=989 rewind_ms=3.162/5.898
+hot after training min=269 max=279
+disk-all n=50 fast=47 common=2315 retained_max=0 rewind=26.264/31.406 verified=905.843/1006.034
+disk-hot n=50 fast=47 common=2241 retained_max=2588 rewind=9.910/12.726 verified=93.931/922.976
+pressure 1024 pages evicted twice, skipped page detected, 5 full checks
+soak ordinary=10000 total=10010 full=111 retained_max=291 fast=9899 rewind_ms=3.242/5.461
+soak after training min=272 max=291

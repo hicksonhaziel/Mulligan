@@ -157,13 +157,23 @@ def book(name, policy, n, curve=False):
     print(
         f"{name} ordinary={n} total={len(expected)} full={full_count} retained_max={max(retained)} fast={len(fast)} rewind_ms={measured(fast)}"
     )
+    if policy == "hot" and not curve:
+        require(min(retained[2:]) > 0, "hot set dropped")
+        print(f"{name} after training min={min(retained[2:])} max={max(retained[2:])}")
     return text
 
 
 def load_case(name, count, cpus=1):
     import ast
 
-    text = host(name, name, cpus)
+    case = name.removesuffix("-repeat")
+    text = host(name, case, cpus)
+    if case.startswith("speed-"):
+        require(
+            digest(text, "../phase2/load.ext4")
+            == digest(read("two"), "../phase2/load.ext4"),
+            "load image",
+        )
     seed = 1374496523
     one(text, f"LOAD seed={seed} rounds={count} full_every=25")
     one(text, "MARK hash=[0-9a-f]{64}")
@@ -206,7 +216,7 @@ def load_case(name, count, cpus=1):
             label,
         )
         run, kept, calls, rewind, answered = map(int, speed[:5])
-        require(calls == 1 if name == "speed-all" else calls <= int(check[3]), label)
+        require(calls == 1 if case == "speed-all" else calls <= int(check[3]), label)
         steps = ast.literal_eval(speed[5])
         require(
             [k for k, _ in steps]
@@ -246,9 +256,19 @@ def load_case(name, count, cpus=1):
         )
         print(f"wide completed forks beyond mark in {crossed}/{count} returns")
     rewind, answer, after, keep, release = zip(*fast, strict=True)
-    require((max(keep) > 0) == (name not in ("speed-runs", "speed-all")), name)
+    require((max(keep) > 0) == (case not in ("speed-runs", "speed-all")), name)
     print(
         f"{name} n={count} fast={len(fast)} retained_max={max(keep)} release={measured(release)} rewind={measured(rewind)} post={measured(after)} cycle={measured(answer)}"
+    )
+    return after
+
+
+def compare_delay(suffix=""):
+    all_pages = load_case("speed-all" + suffix, 120)
+    runs = load_case("speed-runs" + suffix, 120)
+    delta = [b - a for a, b in zip(all_pages, runs, strict=True)]
+    print(
+        f"same delays, post runs minus all ms={measured(delta)} runs slower={sum(t > 0 for t in delta)}/{len(delta)}"
     )
 
 
@@ -361,5 +381,102 @@ def correctness():
     book("hot", "hot", 1000)
 
 
+def pressure():
+    text = host("pressure", "pressure")
+    one(text, "caught 7 skipped evicted page: .*offset 0xfff .*")
+    require(
+        rows(text, r"PRESSURE round=(\d+) away=1024 hot_before=1008") == ["4", "5"],
+        "eviction",
+    )
+    restored = rows(
+        text, r"RESTORED round=(\d+) released=(\d+) kept=(\d+) bytes=ok ownership=ok"
+    )
+    require(len(restored) == 5, "pressure count")
+    for i, values in enumerate(restored, 1):
+        require(
+            tuple(map(int, values)) == (i, 1024 if i < 3 else 16, 0 if i < 3 else 1008),
+            "pressure",
+        )
+    print("pressure 1024 pages evicted twice, skipped page detected, 5 full checks")
+
+
+def disk(name):
+    text = host(name, name, 1)
+    base = one(
+        text,
+        r"BASE writes=\d+ flushes=\d+ mark_flush=1 sha256=([a-f0-9]{64}) ram=[a-f0-9]{64}",
+    )
+    one(text, f"BACKING writes=0 flushes=0 sha256={base}")
+    one(text, base + r"  volume\.\w+/root.ext4")
+    one(text, "UNMARK scratch retained through attachment")
+    one(text, "root=frozen clean")
+    require(
+        rows(text, r"DISK inserted (\d+) checkpoint") == [str(i) for i in range(1, 51)],
+        "checkpoints",
+    )
+    one(text, "DISK kept 301 direct=written")
+    one(text, "DISK kept 301,302 direct=ok")
+    one(text, "fsck_exit=0")
+    require(
+        digest(text, "../phase3/template.ext4")
+        == digest(read("disk-all"), "../phase3/template.ext4"),
+        "database template",
+    )
+    one(text, r"volume\.\w+/root.ext4: OK")
+    answers = rows(text, "DISK empty amcheck=ok")
+    require(len(answers) == 50, "amcheck")
+    held = rows(text, r"HELD run=(\d+) private=(\d+) common=(\d+)")
+    returns = rows(
+        text,
+        r"RETURN run=(\d+) op=i pages=([1-9]\d*) generation=(\d+) full=(true|false) disk_us=(\d+) writes=0 flushes=0 released=(\d+) kept=(\d+) rewind_us=(\d+) verified_us=(\d+)",
+    )
+    memory = rows(text, r"MEMORY run=(\d+) kept=(\d+) limit=(\d+) calls=(\d+)")
+    require(len(held) == len(returns) == len(memory) == 50, "database count")
+    fast = []
+    common = None
+    for n, (sample, retained, back) in enumerate(
+        zip(held, memory, returns, strict=True), 1
+    ):
+        require(
+            sample[0] == retained[0] == back[0] == str(n) and int(back[2]) == n + 1,
+            "storage generation",
+        )
+        require(
+            retained[1] == back[6] and int(retained[1]) <= int(retained[2]), "retained"
+        )
+        held_count = int(back[5]) + int(back[6])
+        cap = min(1 << (held_count - 1).bit_length(), 8192) if name == "disk-hot" else 0
+        require(
+            int(retained[2]) == cap and 0 <= int(sample[2]) <= int(sample[1]),
+            "private set",
+        )
+        require(
+            int(retained[3]) == 1
+            if name == "disk-all"
+            else int(retained[3]) <= int(back[5]),
+            "release calls",
+        )
+        require(common is None or common >= int(sample[2]), "intersection")
+        common = int(sample[2])
+        full = n in (1, 25, 50)
+        require(
+            back[3] == str(full).lower()
+            and int(back[8]) >= int(back[7]) >= int(back[4]),
+            "database steps",
+        )
+        if not full:
+            fast.append(tuple(map(int, back[6:])))
+    keep, rewind, verified = zip(*fast, strict=True)
+    require((max(keep) > 256) == (name == "disk-hot"), "real working set")
+    print(
+        f"{name} n=50 fast={len(keep)} common={common} retained_max={max(keep)} rewind={measured(rewind)} verified={measured(verified)}"
+    )
+
+
 if __name__ == "__main__":
     correctness()
+    preflight("2")
+    disk("disk-all")
+    disk("disk-hot")
+    pressure()
+    book("soak", "hot", 10000)

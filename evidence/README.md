@@ -80,3 +80,6 @@ machine and commands. Replay from `phase-5/` with `python3 scripts/check.py`.
 | Median rewind falls from 22.539 to 3.162 ms | Two processors, 989 ordinary timings per policy | [Release](phase-5/logs/baseline.log), [hot](phase-5/logs/hot.log) | `bash run.sh notebook all 1000`, then `bash run.sh notebook hot 1000` |
 | 985 runs cross a fork | One processor, 1,000 returns with hot pages | [Progress](phase-5/logs/wide.log) | `bash run.sh wide` |
 | Omitting the flush leaves the counter flat | Live KVM processor | [Both cases](phase-5/logs/flush.log) | `bash run.sh flush` |
+| 50 PostgreSQL checks per policy | One CPU, 2,315 private pages in common on full release | [Release](phase-5/logs/disk-all.log), [hot](phase-5/logs/disk-hot.log) | `bash run.sh disk-all`, `bash run.sh disk-hot` |
+| 1,024 pages put away twice | Isolated mapping, 1,008 retained | [Eviction](phase-5/logs/pressure.log) | `bash run.sh pressure` |
+| 10,000 jobs and ten controls in order | Two processors, 111 full checks | [All boundaries](phase-5/logs/soak.log) | `bash run.sh notebook hot 10000` |

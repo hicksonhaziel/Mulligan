@@ -10,11 +10,9 @@ import check
 
 class Archive(unittest.TestCase):
     def test_baseline(self):
-        text = check.read("baseline")
         with redirect_stdout(StringIO()):
             check.book("baseline", "all", 1000)
-        original = check.read
-        for key, value in [
+        mutations = [
             ("seq=2 epoch=2", "seq=1 epoch=2"),
             ("seq=2 epoch=2", "seq=2 epoch=1"),
             ("job=100 event=B full=true", "job=100 event=B full=false"),
@@ -27,19 +25,51 @@ class Archive(unittest.TestCase):
             ("kept=4096 omitted=6", "kept=4096 omitted=0"),
             ("BadBell event=I", "BadBell event=F"),
             ("Clock source after=tsc", "HOST WARNING: fault\nClock source after=tsc"),
-        ]:
+        ]
+        self.reject("baseline", mutations, check.book, "baseline", "all", 1000)
+
+    def test_storage(self):
+        self.reject(
+            "disk-hot",
+            [
+                ("DISK inserted 2 checkpoint", "DISK inserted 1 checkpoint"),
+                ("empty amcheck=ok", "empty amcheck=failed"),
+                ("generation=4 ", "generation=5 "),
+                ("limit=4096", "limit=8192"),
+                ("BACKING writes=0", "BACKING writes=1"),
+                ("fsck_exit=0", "fsck_exit=4"),
+            ],
+            check.disk,
+            "disk-hot",
+        )
+
+    def test_pressure(self):
+        self.reject(
+            "pressure",
+            [
+                ("away=1024", "away=1008"),
+                ("caught 7", "missed 7"),
+                ("bytes=ok ownership=ok", "bytes=ok ownership=wrong"),
+            ],
+            check.pressure,
+        )
+
+    def reject(self, log, mutations, verify, *args):
+        original = check.read
+        text = original(log)
+        for key, value in mutations:
             self.assertIn(key, text)
             changed = text.replace(key, value, 1)
 
             def load(name, changed=changed):
-                return changed if name == "baseline" else original(name)
+                return changed if name == log else original(name)
 
             with (
                 self.subTest(key=key),
                 patch.object(check, "read", load),
                 self.assertRaises(ValueError),
             ):
-                check.book("baseline", "all", 1000)
+                verify(*args)
 
 
 if __name__ == "__main__":

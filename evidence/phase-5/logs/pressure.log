@@ -1,0 +1,23 @@
+Mon Dec 28 23:06:23 UTC 2026
+7.0.0-56-generic
+59804b90f05cf63e46d60433441c864e4240b7d4259dc137376d4e2f0d5831c5  virtax_vmm
+b0fb20b58d4a45532ce8b8b08580333c159dfa28cecbeec5ce8e1e15d4fc9cf2  rewind_lab
+d1a02e667fabaf6ee01e8c4871abf90d6c251328e0430efa22126302744703f5  mulligan-host
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+CASE pressure
+
+running 1 test
+RESTORED round=1 released=1024 kept=0 bytes=ok ownership=ok
+RESTORED round=2 released=1024 kept=0 bytes=ok ownership=ok
+RESTORED round=3 released=16 kept=1008 bytes=ok ownership=ok
+PRESSURE round=4 away=1024 hot_before=1008
+caught 7 skipped evicted page: restore: retained page 16 offset 0xfff expected 0x0, read 0xfe, allowed {}
+RESTORED round=4 released=16 kept=1008 bytes=ok ownership=ok
+PRESSURE round=5 away=1024 hot_before=1008
+RESTORED round=5 released=16 kept=1008 bytes=ok ownership=ok
+test vm::rewind::hot::pressure::restore_after_evicting_the_hot_set ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 371 filtered out; finished in 1.40s
+
+Clock source after=tsc
+Host warning/error lines before=9 after=9
