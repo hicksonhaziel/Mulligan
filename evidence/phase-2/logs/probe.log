@@ -1,0 +1,54 @@
+7.0.0-56-generic
+4c0996a29578eb659ada48b7c14a5fc95a42c4653363ab8913823ec5d3e55e14  virtax_vmm
+CASE clean
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=0
+tlb_flush before=0 staged=0 after_entry=1
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 362 filtered out; finished in 0.02s
+
+exit 0
+CASE tlb
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=0
+tlb_flush before=0 staged=0 after_entry=0
+
+thread 'vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment' (23582) panicked at worker/vmm/src/vm/arch/x86_64/rewind_tests.rs:116:5:
+no guest TLB flush
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... FAILED
+
+failures:
+
+failures:
+    vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 362 filtered out; finished in 0.03s
+
+exit 101
+CASE adjust
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=7
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... FAILED
+
+failures:
+
+failures:
+    vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 362 filtered out; finished in 0.01s
+
+
+thread 'vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment' (23587) panicked at worker/vmm/src/vm/arch/x86_64/rewind_tests.rs:111:5:
+assertion `left == right` failed: TSC_ADJUST differs
+  left: 0
+ right: 7
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+exit 101

@@ -1,0 +1,19 @@
+7.0.0-56-generic
+8761cbc70f1ed925d1cf59675225167edeb352a30296bf19575f26da19660cfe  rewind_lab
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+226f89d068c239959fa425fe8919808260fd93d9a1a06947f018817c636cd048  load.ext4
+CASE rpc
+Mon Dec 28 19:00:09 UTC 2026
+
+running 1 test
+test the_same_process_returns_to_its_mark ... RPC no_mark busy stale_mark pause_refused mark=161e88aab6dad7db2b4e6bce2d3afa913e64ddbaf860537910ccc36adacd4d36
+RPC rewind=1 pages=6 steps=10 digest=
+RPC rewind=2 pages=17 steps=10 digest=161e88aab6dad7db2b4e6bce2d3afa913e64ddbaf860537910ccc36adacd4d36
+RPC rewind=3 pages=19 steps=10 digest=161e88aab6dad7db2b4e6bce2d3afa913e64ddbaf860537910ccc36adacd4d36
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 8.83s
+
+test_exit=0
+Host warning/error lines before=9 after=9
+Mon Dec 28 19:00:18 UTC 2026

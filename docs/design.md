@@ -91,3 +91,26 @@ port. For [triple fault](../evidence/phase-2/logs/triple.log) the guest uses
 `reboot=t`, the [x86 triple-fault reboot path](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kernel/reboot.c).
 KVM reports shutdown. This last test identifies the path by the boot
 argument and exit source. It has no independent hardware trace.
+
+## Control and verification
+
+[The orders service](https://github.com/hicksonhaziel/virtax/blob/ec9ddf2d33091091e7a2fd5250215bfc45930406/worker/vmm/src/orders/rewind.rs)
+serializes mark, rewind and unmark with the ordinary VM lifecycle. A
+second request can return busy. A missing or mismatched mark returns a
+typed refusal before release. The mark identifier is local to the VMM
+process. Discard it on restart. Unmark preserves the current execution
+and leaves its underlying memory layers in place.
+
+Each rewind checks [ownership and saved state](state.md). With
+`--prove N` the VMM also checks all RAM every Nth successful rewind.
+Bare `--prove` checks RAM every time. A client may request a full check
+on any call. The [socket test](../evidence/phase-2/logs/rpc.log)
+uses a period of two and requests an extra check on the third call.
+The reply includes released pages, step durations in microseconds and
+the digest when computed.
+
+The mark holds a host copy of the original bytes to locate the first
+difference if a digest changes. This costs another guest-sized buffer.
+A capture error before freeze can [return to service](../evidence/phase-2/logs/capture.log).
+If a [release fails partway through](../evidence/phase-2/logs/half.log),
+the processors stay parked. Stop the machine after a failed restore.

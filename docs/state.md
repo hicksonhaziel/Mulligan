@@ -1,39 +1,69 @@
 # State at a mark
 
-The [counter lab](../evidence/phase-1/README.md) rewinds one x86-64
-processor and one memory region. It requires exclusive access to the
-module and a read-only disk. The entry points belong to the VMM's
-`testing` feature. Ordinary workers have no rewind API.
+The [load test](../evidence/phase-2/logs/load.log) runs on x86-64 with
+one fixed memory region and a read-only block export. Rewind needs sole
+control of the memory layers. The VMM accepts one or two fixed processors.
+Build with the `rewind` feature. Other builds return an unimplemented
+status for the three orders.
 
-Paths below are relative to
-[worker/vmm/src/vm at 2072fe583](https://github.com/hicksonhaziel/virtax/tree/2072fe5831fdff80d1d40b5da2e0d74bb1e814ba/worker/vmm/src/vm)
-unless they start with `worker/`.
+Paths below start at
+[worker/vmm/src/vm in ec9ddf2d3](https://github.com/hicksonhaziel/virtax/tree/ec9ddf2d33091091e7a2fd5250215bfc45930406/worker/vmm/src/vm).
+The [lab](lab.md#run-under-load) lists the inputs.
 
-## Live rewind
+## What goes back
 
-| State | Source and operation | Invariant |
+| State | File and function | Restore and check |
 |---|---|---|
-| Unfinished port or memory access | `mod.rs:1869` Vm::pause, `vcpu.rs:471,496` settle | Complete pending access before the thread parks |
-| Memory ownership | `rewind.rs:35,140,194` Module::region, Vm::mark and Vm::rewind_with | Same VM, region, capacity and writable layer. No put-away |
-| RAM | `worker/kernel/src/control.rs:143,448` Control::freeze and holds, `worker/kernel/src/memory.rs:77` Memory::release | Drop the whole writable range, hash every RAM stretch and [check the layer](decisions/0002-check-page-ownership.md) |
-| Topology | `mod.rs:1761,1796,1822,1836,1858` resize, plug and unplug | Refuse changes while marked |
-| General and special registers, MP state, XSAVE, XCRs, debug, events and MSRs | `arch/x86_64/state.rs:127,300` save_processor and restore_registers, `arch/x86_64/rewind.rs:18` processor | Keep CPUID, filter time MSRs, read back general registers, recheck RAM |
-| Address translations | `arch/x86_64/rewind.rs:35` processor and `arch/x86_64/state.rs:303` restore_registers | Toggle CR4.PGE while parked and restore saved CR4. [Omission escapes detection](../evidence/phase-1/logs/tlb.log) |
-| Local APIC and deadline | `arch/x86_64/state.rs:317,448` restore_registers and run_on | Install the TSC deadline after LAPIC state |
-| TSC and KVM clock | `arch/x86_64/rewind.rs:50` clocks, `arch/x86_64/state.rs:424,448` still and run_on | Apply elapsed ticks to the **current** offset and require a stable KVM clock |
-| Pause clock | `rewind.rs:240–248` Vm::rewind_with, `mod.rs:1924,1939` thaw and run | Discard the pause clock and skip the host time notification |
+| Unfinished port and memory accesses | `mod.rs:1877` pause, `vcpu.rs:573` settle | Complete pending accesses before parking. A KVM shutdown parks directly |
+| Ownership and topology | `rewind.rs:115,189,329` lab_memory, capture and rewind_checked | Require fixed RAM and CPUs, no put-away and matching VM, region and layer. Check that the writable layer is empty even on a fast rewind |
+| RAM | `rewind.rs:329` rewind_checked, `rewind/prove.rs:76` ram | Release the full region. On a full check hash all stretches twice, after release and after restoring processors. Locate the first differing byte against the original capture |
+| PCI and virtio | `pci.rs:621` stage, `virtio/mod.rs:1026` restore_transport | Restore PCI address, pending eject bits, device config, transport, MSI-X and [queue positions](decisions/0003-restore-queues-while-parked.md). Read the staged state through the save path before thaw |
+| Serial | `serial.rs:244,263` Port::restore and save | Keep the interrupt and output channel. Rebuild registers and input FIFO. [Skipping restore](../evidence/phase-2/logs/serial.log) leaves an extra byte |
+| ACPI timer and RTC | `arch/x86_64/legacy.rs:136,196` set_count and set_setting | Check timer base and CMOS index. The timer keeps counting. RTC setting is a no-op and the clock still reads host UTC |
+| PICs and IOAPIC | `arch/x86_64/state.rs:531` restore_interrupts, `rewind/prove.rs:105` devices | Set all three controllers, then read each from KVM. [A changed selector](../evidence/phase-2/logs/ioapic.log) differs at byte 0x10 |
+| Registers and events | `vcpu.rs:405` restore, `arch/x86_64/state.rs:300` restore_registers, `rewind/prove.rs:23` processor | Restore on each parked thread. Read back general, special and debug registers, MP state, XSAVE, XCRs, MSRs, LAPIC and pending events from KVM. Check TSC frequency. Keep the original VM's CPUID |
+| Address translations | `arch/x86_64/rewind.rs:18` processor | Toggle CR4.PGE before restoring CR4. The [counter test](../evidence/phase-2/logs/probe.log) checks the flush on the next guest entry |
+| LAPIC and deadline | `arch/x86_64/rewind.rs:18,65` processor and clocks | Install the saved LAPIC before the ordinary register restore sets it again. Compare every byte. Arm the deadline afterwards |
+| TSC and KVM clock | `arch/x86_64/state.rs:424,448` still and run_on, `arch/x86_64/rewind.rs:65` clocks | Use CPU 0's live offset, restore relative offsets and subtract one elapsed tick count. Check equal changes from the mark, deadlines, TSC bounds and KVM stability. Discard the clock of the abandoned pause |
+| Guest shutdown | `vcpu.rs:74,586` fall and run, `arch/x86_64/legacy.rs` Power and Keyboard | Retain a reset or poweroff at the barrier until rewind consumes it. The [ordinary ending path](../evidence/phase-2/logs/end.log) would stop the guest |
 
-## Outside this guarantee
+## What may differ
 
-The [stock transfer](../evidence/phase-0/logs/vmm.log) restores devices in
-a fresh VM. Live rewind keeps the existing devices. It requires an idle
-disk and serial input synchronized with each reply.
+The checker reads every saved MSR. Four have special rules.
 
-| State | Owner | Limit |
-|---|---|---|
-| IOAPIC and PIC | `arch/x86_64/state.rs:505,519` save_chips and restore_chips | Fresh VM only. No x86 PIT save or restore found |
-| Queue indices, vhost-net and vhost-user | `virtio/mod.rs:815,835,1022` quiesce, thaw and restore, `virtio/net.rs:413` and `virtio/vhost_user.rs:1106` quiesce | Thaw continues at the last pause, which can differ from the mark |
-| Serial port, RTC, ACPI timer, PCI address | `mod.rs:1339` Built::set, `serial.rs:244` Port::restore, `arch/x86_64/legacy.rs:105,165,167` set_count, set_setting and set_index | Fresh VM only. The x86 RTC setting method does nothing |
-| Disk and page cache | `worker/vmm/tests/support/guest.rs:85` serve_volume and `worker/vmm/tests/rewind_lab.rs:180` boot | Read-only export and mount, tmpfs for writes |
-| Network, serial input, async page faults | `virtio/vsock/mod.rs:121` activate, `mod.rs:2095` type_in and `arch/x86_64/rewind.rs:18` processor | No network session, input replay or explicit async fault drain |
-| Test coordination | `worker/vmm/tests/rewind_lab.rs:282` rewind | The loop and transcript live outside guest RAM |
+* The TSC (`0x10`) advances during measurement. CPU 0 must fall within
+  the measured host interval. Each processor's offset relative to CPU 0
+  must equal the marked difference. A [stale offset](../evidence/phase-2/logs/t3.log)
+  fails on the second rewind.
+* The TSC deadline (`0x6e0`) must match exactly after arming. The LAPIC
+  write can cancel it, so the earlier register check defers this comparison.
+* [Hyper-V VP runtime](../evidence/phase-2/logs/runtime.log) (`0x40000010`)
+  and [reference time](../evidence/phase-2/logs/initial-nohash.log)
+  (`0x40000020`) can advance while the processor is parked.
+  [KVM derives them from runtime and elapsed time](https://github.com/torvalds/linux/blob/v7.0/arch/x86/kvm/hyperv.c#L1549-L1619).
+  The checker excludes their values from equality.
+
+TSC_ADJUST must match. The VMM skips writes to both wall-clock MSRs
+because [a write changes RAM](../evidence/phase-1/logs/wall.log). Their
+readable values still have to match. The KVM clock is set to the marked
+value and checked for stability. No test requires elapsed wall time to
+stand still.
+
+## Limits
+
+The VMM checks its own view of the transport. A successful
+[guest exchange](../evidence/phase-2/logs/load.log) also exercises the
+backend after thaw. The profile excludes external networking, writable
+disks, hotplug, concurrent layer operations and external input replay.
+Only both ends of connections inside the guest can return together.
+Host console output, the test driver and its timestamps remain outside
+the mark. There is no explicit drain of asynchronous page faults or
+save of an x86 PIT. The guest uses TSC deadlines.
+
+The [second return in an early run](../evidence/phase-2/logs/live-second.log)
+read 0xe0 at LAPIC priority byte 0xa0 where the mark had 0x10.
+[Linux 7.0](https://github.com/torvalds/linux/blob/v7.0/arch/x86/kvm/lapic.c#L3049-L3085)
+updates priority before refreshing its APICv bookkeeping. A cached
+in-service interrupt from the discarded execution could explain the
+difference. The [1,000-return run](../evidence/phase-2/logs/load.log)
+uses two LAPIC installations and checks that byte on every return.
