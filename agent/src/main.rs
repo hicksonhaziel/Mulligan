@@ -1,0 +1,305 @@
+//! The guest supervisor stays PID 1 so the marked agent can be killed.
+use mulligan_notebook::{ADDRESS, BELL, Book, Task};
+use std::fs::{self, File, OpenOptions};
+use std::io::{Read, Write};
+use std::os::fd::FromRawFd;
+use std::os::unix::net::UnixStream;
+use std::os::unix::process::ExitStatusExt;
+use std::process::Command;
+use std::time::{Duration, Instant};
+
+fn hang() -> ! {
+    loop {
+        std::thread::park()
+    }
+}
+fn ring(byte: u8) {
+    // SAFETY: ioperm succeeded for this port on this thread. The compiler
+    // must complete the preceding notebook stores before the I/O exit.
+    unsafe {
+        std::arch::asm!("out dx, al",in("dx") BELL,in("al") byte,options(nostack,preserves_flags));
+    }
+}
+fn child(seq: u64, task: Task) {
+    if task == Task::Panic {
+        // Only the disposable guest supervisor launches this command.
+        let cmd = fs::read_to_string("/proc/cmdline").unwrap();
+        assert!(
+            cmd.split_whitespace()
+                .any(|x| x == "mulligan.disposable=phase4")
+        );
+        assert_eq!(
+            fs::read_to_string("/.mulligan-lab").unwrap(),
+            "notebook-v1\n"
+        );
+        fs::write("/proc/sysrq-trigger", b"c").expect("guest SysRq");
+        panic!("guest panic returned");
+    }
+    println!("result for job {seq:08}");
+}
+
+fn execute(book: &Book, offline: bool, mut notify: impl FnMut(u8)) {
+    let (_, seq, task) = book.begin();
+    if task == Task::Stop {
+        return;
+    }
+    assert!(!offline || task != Task::Panic);
+    let path = if offline {
+        std::env::current_exe().unwrap()
+    } else {
+        "/init".into()
+    };
+    let result = Command::new(path)
+        .arg("child")
+        .arg(seq.to_string())
+        .arg((task as u64).to_string())
+        .output()
+        .expect("start job");
+    let mut bytes = result.stdout;
+    bytes.extend(result.stderr);
+    book.finish(result.status.code().unwrap_or(255) as u64, &bytes, || {
+        if task == Task::Kill {
+            // SAFETY: SIGKILL targets only this disposable agent process.
+            unsafe {
+                libc::raise(libc::SIGKILL);
+            }
+            unreachable!()
+        }
+    });
+    if task != Task::Silent {
+        notify(b'B')
+    }
+    if task == Task::Double {
+        notify(b'B')
+    }
+}
+
+fn offline() {
+    let fd = |k| std::env::var(k).unwrap().parse().unwrap();
+    // SAFETY: the launcher passes two distinct owned descriptors and seals
+    // the memfd size. The channel has one writer on each side.
+    let (file, mut control) = unsafe {
+        (
+            File::from_raw_fd(fd("MULLIGAN_BOOK")),
+            UnixStream::from_raw_fd(fd("MULLIGAN_CONTROL")),
+        )
+    };
+    control
+        .set_read_timeout(Some(Duration::from_secs(60)))
+        .unwrap();
+    // SAFETY: sealed by the parent.
+    let book = unsafe { Book::map(&file, 0).unwrap() };
+    book.ready();
+    let seen = book.epoch();
+    let mut event = b'M';
+    loop {
+        control.write_all(&[event]).unwrap();
+        let mut buf = [0; 4];
+        control.read_exact(&mut buf).unwrap();
+        let ms = u32::from_le_bytes(buf);
+        if ms == 0 {
+            break;
+        }
+        let (mut rx, mut tx) = UnixStream::pair().unwrap();
+        rx.set_read_timeout(Some(Duration::from_millis(ms.into())))
+            .unwrap();
+        // SAFETY: this process is single-threaded. The child exits without
+        // unwinding or returning to the parent's control loop.
+        let pid = unsafe { libc::fork() };
+        assert!(pid >= 0);
+        if pid == 0 {
+            drop(rx);
+            assert_ne!(book.epoch(), seen);
+            execute(&book, true, |byte| tx.write_all(&[byte]).unwrap());
+            // SAFETY: exit just the fork.
+            unsafe { libc::_exit(0) }
+        }
+        let mut bell = [0; 1];
+        // Hold the parent's tx open during this bounded wait so that a
+        // missing bell actually expires, even when SIGKILL closes the child.
+        let got = rx.read(&mut bell);
+        drop(tx);
+        if got.is_err() {
+            // SAFETY: this unreaped pid cannot be reused yet.
+            unsafe {
+                libc::kill(pid, libc::SIGKILL);
+            }
+        }
+        let mut status = 0;
+        // SAFETY: only this process waits on this child.
+        assert_eq!(unsafe { libc::waitpid(pid, &mut status, 0) }, pid);
+        let mut extra = Vec::new();
+        rx.read_to_end(&mut extra).unwrap();
+        event = match got {
+            Ok(1) if !extra.is_empty() => b'D',
+            Ok(1) if status == 0 => bell[0],
+            Err(e)
+                if matches!(
+                    e.kind(),
+                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+                ) =>
+            {
+                b'T'
+            }
+            _ => b'F',
+        };
+        if libc::WIFSIGNALED(status) {
+            println!("AGENT signal={}", libc::WTERMSIG(status));
+        }
+    }
+}
+
+fn settle() {
+    let end = Instant::now() + Duration::from_secs(30);
+    loop {
+        // SAFETY: called inside the private guest before its mark.
+        unsafe {
+            libc::sync();
+        }
+        let dirty = fs::read_to_string("/proc/meminfo")
+            .unwrap()
+            .lines()
+            .filter(|l| l.starts_with("Dirty:") || l.starts_with("Writeback:"))
+            .map(|l| l.split_whitespace().nth(1).unwrap().parse::<u64>().unwrap())
+            .sum::<u64>();
+        let stat = fs::read_to_string("/proc/stat").unwrap();
+        let run = stat
+            .lines()
+            .find_map(|l| l.strip_prefix("procs_running "))
+            .unwrap()
+            .parse::<u32>()
+            .unwrap();
+        if dirty == 0 && run <= 1 {
+            println!("SETTLED dirty_kib={dirty} running={run}");
+            return;
+        }
+        assert!(Instant::now() < end, "guest did not settle");
+        std::thread::sleep(Duration::from_millis(10));
+    }
+}
+
+fn guest() {
+    let cmd = fs::read_to_string("/proc/cmdline").unwrap();
+    assert!(
+        cmd.split_whitespace()
+            .any(|s| s == "mulligan.disposable=phase4")
+    );
+    assert_eq!(
+        fs::read_to_string("/.mulligan-lab").unwrap(),
+        "notebook-v1\n"
+    );
+    let dry = cmd
+        .split_whitespace()
+        .find_map(|s| s.strip_prefix("mulligan.dry="))
+        .map(|v| Task::decode(v.parse().unwrap()).unwrap());
+    let address = if dry.is_some() {
+        // Plain QEMU assigns the shared-memory BAR. Its address is firmware-specific.
+        let pci = fs::read_dir("/sys/bus/pci/devices")
+            .unwrap()
+            .flatten()
+            .map(|e| e.path())
+            .find(|p| fs::read_to_string(p.join("device")).unwrap().trim() == "0x1110")
+            .expect("QEMU shared memory");
+        let resources = fs::read_to_string(pci.join("resource")).unwrap();
+        let bar = resources
+            .lines()
+            .nth(2)
+            .unwrap()
+            .split_whitespace()
+            .next()
+            .unwrap();
+        u64::from_str_radix(bar.trim_start_matches("0x"), 16).unwrap()
+    } else {
+        ADDRESS
+    };
+    assert!(address >= 0xc0000000);
+    let f = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open("/dev/mem")
+        .unwrap();
+    // SAFETY: only the disposable launcher installs the external 4 MiB range.
+    let book = unsafe { Book::map(&f, address).unwrap() };
+    if dry.is_some() {
+        book.init()
+    }
+    assert!(book.valid(), "notebook signature");
+    // SAFETY: enable only the single reserved guest port, never inherited by a job.
+    assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
+    settle();
+    let seen = book.epoch();
+    assert_eq!(seen, 0);
+    book.ready();
+    println!("AGENT ready gpa={address:#x} seen={seen}");
+    ring(b'M');
+    if let Some(t) = dry {
+        book.publish(1, 1, t)
+    }
+    while book.epoch() == seen {
+        std::hint::spin_loop();
+    }
+    // SAFETY: revoke the port before creating an unprivileged job process.
+    assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 0) }, 0);
+    execute(&book, false, |b| {
+        // SAFETY: the child has already exited, and the monitor owns this port.
+        assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
+        ring(b);
+    });
+    if dry.is_some() {
+        let record = book.read(1, 1).unwrap();
+        assert_eq!(record.status, 0);
+        assert_eq!(record.output, b"result for job 00000001\n");
+        println!("DRY record=ok task={:?}", dry.unwrap());
+    }
+    hang()
+}
+
+fn init() -> ! {
+    assert_eq!(std::process::id(), 1);
+    for (kind, at) in [(c"proc", c"/proc"), (c"sysfs", c"/sys")] {
+        // SAFETY: constant C strings and no mount options.
+        assert_eq!(
+            unsafe {
+                libc::mount(
+                    kind.as_ptr(),
+                    at.as_ptr(),
+                    kind.as_ptr(),
+                    0,
+                    std::ptr::null(),
+                )
+            },
+            0
+        );
+    }
+    if !std::path::Path::new("/dev/mem").exists() {
+        // SAFETY: private guest devtmpfs mount with no options.
+        assert_eq!(
+            unsafe {
+                libc::mount(
+                    c"devtmpfs".as_ptr(),
+                    c"/dev".as_ptr(),
+                    c"devtmpfs".as_ptr(),
+                    0,
+                    std::ptr::null(),
+                )
+            },
+            0
+        );
+    }
+    let status = Command::new("/init").arg("guest").status().unwrap();
+    println!("AGENT exit={status} signal={:?}", status.signal());
+    hang()
+}
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+    match a.get(1).map(String::as_str) {
+        Some("offline") => offline(),
+        Some("child") => child(
+            a[2].parse().unwrap(),
+            Task::decode(a[3].parse().unwrap()).unwrap(),
+        ),
+        Some("guest") => guest(),
+        None => init(),
+        _ => panic!("unknown mode"),
+    }
+}
