@@ -11,21 +11,32 @@ use std::time::Duration;
 #[derive(PartialEq, Eq, Debug, Clone, Copy)]
 enum Verdict {
     Passed,
+    Failed,
     Crashed,
     Timeout,
     Invalid,
 }
 
-fn verdict(book: &Book, seq: u64, event: u8) -> Verdict {
+fn verdict(book: &Book, seq: u64, event: u8, task: Task) -> Verdict {
     match event {
         b'F' => Verdict::Crashed,
         b'T' => Verdict::Timeout,
         b'B' => match book.read(seq, seq) {
-            Ok(record)
-                if record.status == 0
-                    && record.output == format!("result for job {seq:08}\n").as_bytes() =>
-            {
-                Verdict::Passed
+            Ok(record) if record.status != 0 => Verdict::Failed,
+            Ok(record) => {
+                let right = match task {
+                    Task::Empty => record.output.is_empty() && record.omitted == 0,
+                    Task::Long => record.output == [b'x'; 4096] && record.omitted == 6,
+                    _ => {
+                        record.output == format!("result for job {seq:08}\n").as_bytes()
+                            && record.omitted == 0
+                    }
+                };
+                if right {
+                    Verdict::Passed
+                } else {
+                    Verdict::Crashed
+                }
             }
             _ => Verdict::Crashed,
         },
@@ -82,6 +93,7 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
     if offline {
         jobs.extend([Task::Double, Task::Echo])
     }
+    jobs.extend([Task::Fail, Task::Empty, Task::Long, Task::BadBell]);
     for task in jobs {
         let seq = queue.publish(book, task);
         queue.resume(book, task).unwrap();
@@ -104,12 +116,13 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
         stream.write_all(&ms.to_le_bytes()).unwrap();
         stream.read_exact(&mut signal).expect("parked boundary");
         queue.park(book, seq).unwrap();
-        let result = verdict(book, seq, signal[0]);
+        let result = verdict(book, seq, signal[0], task);
         let expected = match task {
-            Task::Echo => Verdict::Passed,
+            Task::Echo | Task::Empty | Task::Long => Verdict::Passed,
+            Task::Fail => Verdict::Failed,
             Task::Panic => Verdict::Crashed,
             Task::Kill | Task::Silent => Verdict::Timeout,
-            Task::Double => Verdict::Invalid,
+            Task::Double | Task::BadBell => Verdict::Invalid,
             Task::Stop => unreachable!(),
         };
         println!(
@@ -119,12 +132,32 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
             book.state()
         );
         assert_eq!(result, expected, "job {seq}");
+        // A separate oracle checks the exact data of the lab fixtures.
+        if matches!(result, Verdict::Passed | Verdict::Failed) {
+            let record = book.read(seq, seq).unwrap();
+            assert_eq!(record.status, u64::from(task == Task::Fail));
+            if task == Task::Fail {
+                assert_eq!(
+                    record.output,
+                    format!("result for job {seq:08}\n").as_bytes()
+                );
+            }
+            if task != Task::Echo {
+                println!(
+                    "OUTPUT seq={seq} status={} kept={} omitted={}",
+                    record.status,
+                    record.output.len(),
+                    record.omitted
+                );
+            }
+        }
         match task {
             Task::Kill => assert_eq!(book.state(), WRITING),
             Task::Silent => {
                 assert_eq!(book.state(), DONE);
                 book.read(seq, seq).unwrap();
             }
+            Task::BadBell => assert_eq!(signal[0], b'I'),
             Task::Double => assert_eq!(signal[0], b'D'),
             _ => {}
         }
@@ -202,20 +235,20 @@ mod tests {
         q.resume(&b, Task::Echo).unwrap();
         b.begin();
         b.finish(0, b"result for job 00000001\n", || {});
-        assert_eq!(verdict(&b, 1, b'B'), Verdict::Passed);
+        assert_eq!(verdict(&b, 1, b'B', Task::Echo), Verdict::Passed);
         (f, b, q)
     }
     #[test]
     fn old_sequence() {
         let (f, b, _) = fixture();
         f.write_all_at(&0u64.to_le_bytes(), 192).unwrap();
-        assert_eq!(verdict(&b, 1, b'B'), Verdict::Crashed);
+        assert_eq!(verdict(&b, 1, b'B', Task::Echo), Verdict::Crashed);
     }
     #[test]
     fn bad_checksum() {
         let (f, b, _) = fixture();
         f.write_all_at(&u64::MAX.to_le_bytes(), 208).unwrap();
-        assert_eq!(verdict(&b, 1, b'B'), Verdict::Crashed);
+        assert_eq!(verdict(&b, 1, b'B', Task::Echo), Verdict::Crashed);
     }
     #[test]
     fn epoch_not_raised() {
@@ -241,23 +274,39 @@ mod tests {
     #[test]
     fn lost_bell() {
         let (_, b, _) = fixture();
-        assert_eq!(verdict(&b, 1, b'T'), Verdict::Timeout);
+        assert_eq!(verdict(&b, 1, b'T', Task::Echo), Verdict::Timeout);
     }
     #[test]
     fn duplicate_bell() {
         let (_, b, _) = fixture();
-        assert_eq!(verdict(&b, 1, b'D'), Verdict::Invalid);
+        assert_eq!(verdict(&b, 1, b'D', Task::Echo), Verdict::Invalid);
     }
     #[test]
     fn fall_overrides_valid_record() {
         let (_, b, _) = fixture();
-        assert_eq!(verdict(&b, 1, b'F'), Verdict::Crashed);
+        assert_eq!(verdict(&b, 1, b'F', Task::Echo), Verdict::Crashed);
     }
     #[test]
     #[should_panic(expected = "publication after resume")]
     fn timeout_without_rewind() {
         let (_, b, mut q) = fixture();
-        assert_eq!(verdict(&b, 1, b'T'), Verdict::Timeout);
+        assert_eq!(verdict(&b, 1, b'T', Task::Echo), Verdict::Timeout);
         q.publish(&b, Task::Echo);
+    }
+
+    #[test]
+    fn right_text_with_nonzero_exit_is_failed() {
+        let (_, b, _) = fixture();
+        b.begin();
+        b.finish(1, b"result for job 00000001\n", || {});
+        assert_eq!(verdict(&b, 1, b'B', Task::Echo), Verdict::Failed);
+    }
+
+    #[test]
+    fn wrong_text_never_passes() {
+        let (_, b, _) = fixture();
+        b.begin();
+        b.finish(0, b"wrong", || {});
+        assert_eq!(verdict(&b, 1, b'B', Task::Echo), Verdict::Crashed);
     }
 }

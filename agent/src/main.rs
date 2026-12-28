@@ -35,7 +35,15 @@ fn child(seq: u64, task: Task) {
         fs::write("/proc/sysrq-trigger", b"c").expect("guest SysRq");
         panic!("guest panic returned");
     }
-    println!("result for job {seq:08}");
+    match task {
+        Task::Empty => return,
+        Task::Long => print!("prefix{}", "x".repeat(4096)),
+        _ => println!("result for job {seq:08}"),
+    }
+    if task == Task::Fail {
+        std::io::stdout().flush().unwrap();
+        std::process::exit(1);
+    }
 }
 
 fn execute(book: &Book, offline: bool, mut notify: impl FnMut(u8)) {
@@ -66,7 +74,9 @@ fn execute(book: &Book, offline: bool, mut notify: impl FnMut(u8)) {
             unreachable!()
         }
     });
-    if task != Task::Silent {
+    if task == Task::BadBell {
+        notify(b'F');
+    } else if task != Task::Silent {
         notify(b'B')
     }
     if task == Task::Double {
@@ -132,7 +142,8 @@ fn offline() {
         rx.read_to_end(&mut extra).unwrap();
         event = match got {
             Ok(1) if !extra.is_empty() => b'D',
-            Ok(1) if status == 0 => bell[0],
+            Ok(1) if status == 0 && bell[0] == b'B' => b'B',
+            Ok(1) if status == 0 => b'I',
             Err(e)
                 if matches!(
                     e.kind(),
@@ -256,8 +267,13 @@ fn guest() {
     }
     if let Some(task) = dry {
         let record = book.read(1, 1).unwrap();
-        assert_eq!(record.status, 0);
-        assert_eq!(record.output, b"result for job 00000001\n");
+        assert_eq!(record.status, u64::from(task == Task::Fail));
+        assert_eq!(record.omitted, if task == Task::Long { 6 } else { 0 });
+        match task {
+            Task::Empty => assert!(record.output.is_empty()),
+            Task::Long => assert_eq!(record.output, vec![b'x'; 4096]),
+            _ => assert_eq!(record.output, b"result for job 00000001\n"),
+        }
         println!("DRY record=ok task={task:?}");
     }
     hang()

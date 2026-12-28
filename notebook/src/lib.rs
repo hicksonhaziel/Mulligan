@@ -13,7 +13,7 @@ pub const SIZE: usize = 4 << 20;
 pub const ADDRESS: u64 = 0xe020_0000;
 pub const BELL: u16 = 0x5100;
 const MAGIC: u64 = u64::from_le_bytes(*b"MULLIGAN");
-const VERSION: u64 = 1;
+const VERSION: u64 = 2;
 const EPOCH: usize = 64;
 const STATE: usize = 128;
 const RECORD: usize = 192;
@@ -34,6 +34,10 @@ pub enum Task {
     Silent = 4,
     Double = 5,
     Stop = 6,
+    Fail = 7,
+    Empty = 8,
+    Long = 9,
+    BadBell = 10,
 }
 impl Task {
     pub fn decode(n: u64) -> Option<Self> {
@@ -44,6 +48,10 @@ impl Task {
             Self::Silent,
             Self::Double,
             Self::Stop,
+            Self::Fail,
+            Self::Empty,
+            Self::Long,
+            Self::BadBell,
         ]
         .into_iter()
         .find(|t| *t as u64 == n)
@@ -54,11 +62,12 @@ impl Task {
 pub struct Record {
     pub status: u64,
     pub output: Vec<u8>,
+    pub omitted: u64,
 }
 
-fn checksum(epoch: u64, seq: u64, status: u64, bytes: &[u8]) -> u64 {
+fn checksum(epoch: u64, seq: u64, status: u64, omitted: u64, bytes: &[u8]) -> u64 {
     let mut crc = crc32fast::Hasher::new();
-    for n in [epoch, seq, status, bytes.len() as u64] {
+    for n in [epoch, seq, status, omitted, bytes.len() as u64] {
         crc.update(&n.to_le_bytes());
     }
     crc.update(bytes);
@@ -167,7 +176,9 @@ impl Book {
     }
     pub fn finish(&self, status: u64, output: &[u8], halfway: impl FnOnce()) {
         let (epoch, seq, _) = self.job().expect("current job");
-        assert!(!output.is_empty() && output.len() <= LIMIT);
+        let omitted = output.len().saturating_sub(LIMIT);
+        let output = &output[omitted..];
+        let omitted = omitted as u64;
         self.set(STATE, WRITING);
         let mut mid = Some(halfway);
         for (i, chunk) in output.chunks(8).enumerate() {
@@ -179,9 +190,10 @@ impl Book {
             }
         }
         self.set(RECORD + 8, output.len() as u64);
-        self.set(RECORD + 16, checksum(epoch, seq, status, output));
+        self.set(RECORD + 16, checksum(epoch, seq, status, omitted, output));
         self.set(RECORD + 24, epoch);
         self.set(RECORD + 32, status);
+        self.set(RECORD + 40, omitted);
         self.set(RECORD, seq);
         self.set(STATE, DONE);
     }
@@ -195,7 +207,8 @@ impl Book {
             return Err("stale or incomplete");
         }
         let len = self.get(RECORD + 8) as usize;
-        if !(1..=LIMIT).contains(&len) {
+        let omitted = self.get(RECORD + 40);
+        if len > LIMIT || (omitted != 0 && len != LIMIT) {
             return Err("length");
         }
         let status = self.get(RECORD + 32);
@@ -204,10 +217,14 @@ impl Book {
             output.extend(self.get(Self::slot(seq) + i).to_le_bytes())
         }
         output.truncate(len);
-        if checksum(epoch, seq, status, &output) != self.get(RECORD + 16) {
+        if checksum(epoch, seq, status, omitted, &output) != self.get(RECORD + 16) {
             return Err("checksum");
         }
-        Ok(Record { status, output })
+        Ok(Record {
+            status,
+            output,
+            omitted,
+        })
     }
 }
 impl Drop for Book {
@@ -238,5 +255,34 @@ mod tests {
         }
         guest.set(RECORD + 8, u64::MAX);
         assert_eq!(host.read(2020, 2020), Err("length"));
+    }
+
+    #[test]
+    fn result_sizes_and_metadata_are_checked() {
+        let file = Book::new_file().unwrap();
+        // SAFETY: size-sealed file, mapped for its entire lifetime.
+        let book = unsafe { Book::map(&file, 0).unwrap() };
+        book.init();
+        book.set(8, 1);
+        assert!(!book.valid());
+        book.init();
+        for n in [0, 1, 4096, 4097, 12345] {
+            let bytes: Vec<u8> = (0..n).map(|i| i as u8).collect();
+            book.publish(2, 3, Task::Echo);
+            book.begin();
+            book.finish(0, &bytes, || {});
+            let result = book.read(2, 3).unwrap();
+            assert_eq!(result.omitted, bytes.len().saturating_sub(LIMIT) as u64);
+            assert_eq!(result.output, &bytes[result.omitted as usize..]);
+            for offset in [RECORD + 32, RECORD + 40, RECORD + 24, STATE, EPOCH] {
+                let old = book.get(offset);
+                book.set(offset, old ^ 1);
+                let bad = book.read(2, 3).unwrap_err();
+                if offset == RECORD + 32 || (offset == RECORD + 40 && n >= 4096) {
+                    assert_eq!(bad, "checksum");
+                }
+                book.set(offset, old);
+            }
+        }
     }
 }

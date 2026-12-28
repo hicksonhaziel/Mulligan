@@ -11,7 +11,7 @@ release/acquire publication. This lab accepts only its built-in tasks.
 | 0 | Signature, version and size |
 | 64 | Host epoch, published after the job |
 | 128 | Guest state, with DONE published last |
-| 192 | Result sequence, length, CRC32, epoch and exit status |
+| 192 | Result sequence, length, CRC32, epoch, exit status and omitted length |
 | 4096 | Next sequence, task and epoch |
 | 65536 | Ring of 4096-byte output records |
 
@@ -21,6 +21,20 @@ The host checks the event, expected epoch, sequence, bounded length,
 checksum, child status and expected output. A complete result without a
 bell still times out. A fall takes precedence over a complete result.
 CRC32 detects accidental damage. Both participants trust the lab image.
+
+## Result format version 2
+
+A job can finish successfully with no output. For longer output the
+agent keeps the last 4,096 bytes and writes the number omitted at byte
+232. The checksum covers both counts, the retained bytes, status, epoch
+and sequence. Both parties require version 2. A valid nonzero exit is
+`Failed`. A broken record or a fall is `Crashed`.
+
+Only M and B are valid guest port writes. Fall notifications come
+directly from the processor barrier. The [process cases](../evidence/phase-5/logs/offline.log)
+include an ordinary failure with the correct text, empty output, long
+output and an invalid bell. [Tests](../evidence/phase-5/logs/unit.log)
+also change the status word after the checksum is stored.
 
 ## Run without a VM
 
@@ -35,7 +49,7 @@ timeout 180 "$bin/mulligan-host" offline "$bin/mulligan-agent"
 
 The single-threaded agent forks from a fixed return point. Its child
 starts a job, writes into the shared file and exits. The parent stays
-at that point for the next fork. The [process transcript](../evidence/phase-4/logs/offline.log)
+at that point for the next fork. The original [version 1 process transcript](../evidence/phase-4/logs/offline.log)
 shows a half-written record at SIGKILL, a missing bell with a valid record,
 and two bells. The [unit tests](../evidence/phase-4/logs/unit.log) also
 check stale records, invalid checksums and publication order. These
