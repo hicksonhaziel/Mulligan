@@ -1,0 +1,13 @@
+7.0.0-56-generic
+../phase1/vmlinuz: Linux kernel x86 boot executable bzImage, version 6.18.66 (virtax@virtax) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026, RO-rootFS, swap_dev 0X10, Normal VGA
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+4e09270eff3d19f0d1a4d2a7cdec9a3cc7306cc4917ce47834d3974557d6ef06  kvm-tests
+443ab9b1b699271148d2fe32b7d141c5e5652fc5d4c2759b96d6b617bec9d060  stock/virtax_host.ko
+tsc
+
+running 1 test
+test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 361 filtered out; finished in 0.32s
+virtax_host 294912 0 - Live
+Mon Dec 28 19:25:20 UTC 2026

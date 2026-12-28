@@ -67,7 +67,7 @@ Devices stay stopped while the VMM [replaces their queue positions](decisions/00
 The processor threads execute restore jobs inside the park barrier. The
 coordinator waits for every reply before reading KVM state back. It moves
 all TSC offsets by the same amount relative to the mark and arms deadlines
-last. Only then does it start the backends and let the processors run.
+last. The initial mark uses the same clock path. Only then does it start the backends and let the processors run.
 
 The [load transcript](../evidence/phase-2/logs/load.log) records the seed
 and each requested delay. A fresh number must pass through a Unix stream
@@ -78,9 +78,9 @@ the exact instruction interrupted can vary.
 
 ## When the guest shuts down
 
-The [park barrier](https://github.com/hicksonhaziel/virtax/blob/ec9ddf2d33091091e7a2fd5250215bfc45930406/worker/vmm/src/vm/vcpu.rs#L586-L639)
+The [park barrier](https://github.com/hicksonhaziel/virtax/blob/2dbc5cb547d04d5db928cf9ae48ee569c81d9b80/worker/vmm/src/vm/vcpu.rs#L607-L660)
 retains the first shutdown reason on a marked machine. The keyboard and
-power ports use the same barrier. The processor thread stays available.
+power ports use the same barrier. A shutdown kicks the other processor into the barrier. [Both stay parked](../evidence/phase-2/closing/logs/fall.log) and unmark is refused until recovery.
 The ordinary end handler receives no request to free or replace the VM.
 An explicit host stop still disposes of it.
 
@@ -94,7 +94,7 @@ argument and exit source. It has no independent hardware trace.
 
 ## Control and verification
 
-[The orders service](https://github.com/hicksonhaziel/virtax/blob/ec9ddf2d33091091e7a2fd5250215bfc45930406/worker/vmm/src/orders/rewind.rs)
+[The orders service](https://github.com/hicksonhaziel/virtax/blob/2dbc5cb547d04d5db928cf9ae48ee569c81d9b80/worker/vmm/src/orders/rewind.rs)
 serializes mark, rewind and unmark with the ordinary VM lifecycle. A
 second request can return busy. A missing or mismatched mark returns a
 typed refusal before release. The mark identifier is local to the VMM
