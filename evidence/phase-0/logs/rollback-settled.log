@@ -1,0 +1,6 @@
+30 runs, settled, nearest rank, milliseconds
+stopped p50=10193.296 p99=10232.853
+example_only p50=23.915 p99=35.840
+returned p50=10216.321 p99=10263.424
+running p50=10283.361 p99=10402.172
+checked p50=10800.170 p99=10972.236

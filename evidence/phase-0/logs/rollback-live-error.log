@@ -1,0 +1,4 @@
+VirtaxError: the machine cannot do this in the phase it is in
+  phase: "running",
+  toward: "stopped",
+  code: "wrong-phase",

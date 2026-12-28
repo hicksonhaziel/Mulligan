@@ -1,0 +1,6 @@
+patching file try/phase0-forced.ts (read from try/phase0.ts)
+7abeeedf74e477a9c92bc4a3ac4dad6680635f6bb297de176621bbe0dfb7a857  try/phase0-forced.ts
+643c02a1d4720eb49c85a19f96e4cb876e1ac46101d38d7bd1b16f7debf68d05  try/phase0.ts
+979592cfe790ab8983d0e8aa5269875b3f232bf6eaff65468ad1fe3c20650c8a  examples/rollback.ts
+$ tsc
+check passed

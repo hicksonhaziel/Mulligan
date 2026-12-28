@@ -1,0 +1,121 @@
+70d040f629631a1b9870d91c81db782483adba3ad2fece2418373162e27fa362  ./memory
+31678229764a25d24ec4123eaaaf2dc3f3300d73ed99a68ef9d0b8098fc39afc  ./virtax_host.ko
+mode=hooks
+7.0.0-56-generic
+Mon Dec 28 14:35:30 UTC 2026
+run=hooks-tail timeout=1800 
+fail_writebacks:for tests: the next so many batches' write-backs fail (uint)
+virtax_host 303104 0 - Live
+
+running 34 tests
+test locking::a_layers_runs_are_told_while_the_same_process_faults_on_its_region_and_mprotects_and_no_thread_is_stuck ... virtax-try: holds beside faults and mprotects for 60 s: 3046 asks, 471427 faults, 78881 mprotects, no thread stuck
+ok
+test locking::a_layers_runs_go_out_through_the_storage_device_while_the_same_process_faults_and_mprotects_and_no_thread_is_stuck ... virtax-try: pages beside faults and mprotects for 60 s: 87497 asks, 447953 faults, 74197 mprotects, no thread stuck
+ok
+test locking::a_region_is_read_while_the_same_process_faults_on_it_and_mprotects_and_no_thread_is_stuck ... virtax-try: read beside faults and mprotects for 60 s: 23 asks, 472490 faults, 76606 mprotects, no thread stuck
+ok
+test locking::bytes_are_laid_from_a_faulting_regions_mapping_while_the_region_written_is_frozen_between_writes_and_no_thread_is_stuck ... virtax-try: the region written was frozen 50 times between its writes
+virtax-try: write-from beside faults and mprotects for 60 s: 795 asks, 649260 faults, 69067 mprotects, no thread stuck
+ok
+test locking::the_module_says_it_copies_to_and_from_callers_only_with_no_lock_held ... ok
+test locking::written_pages_are_told_while_the_same_process_faults_on_the_region_and_mprotects_and_no_thread_is_stuck ... virtax-try: written beside faults and mprotects for 60 s: 34405 asks, 476011 faults, 85309 mprotects, no thread stuck
+ok
+test merge::a_merge_names_what_is_wrong_with_it ... ok
+test merge::a_merged_layer_holds_only_the_pages_of_the_region_it_was_merged_in ... ok
+test merge::merged_layers_give_every_byte_they_gave_to_the_machine_and_to_a_new_region ... virtax-try: 3 of 4 layers of 4096 pages merged while mapped: every byte read the same
+ok
+test moving::a_region_is_read_as_its_machine_sees_it_with_zero_runs_only_named ... virtax-try: 4096 pages read as the machine sees them, 820 named as zeros
+ok
+test moving::a_region_is_read_by_name_to_a_socket_fast_while_its_machine_writes ... virtax-try: a 2 GiB region read through a mapping by name while its machine writes: copied at 1.53 GB/s, sent through a local stream socket at 2.09 GB/s
+ok
+test moving::a_region_is_read_through_its_layers_the_newest_page_first ... virtax-try: a region over a frozen layer reads the newer page where it wrote again and the frozen one elsewhere
+ok
+test moving::a_region_is_read_without_its_vmm_at_gigabytes_a_second_while_its_machine_writes ... virtax-try: a 2 GiB region read without its vmm, in pieces of 64 MiB, by 1 thread(s) while its machine writes: 5.21 GB/s
+virtax-try: a 2 GiB region read without its vmm, in pieces of 64 MiB, by 4 thread(s) while its machine writes: 11.53 GB/s
+ok
+test moving::a_zero_run_the_module_names_lands_as_zeros_over_a_layer_below_that_is_not ... virtax-try: 512 pages named as zeros over a layer of 0x77 land as zeros on the destination; the rest as the source had them
+ok
+test moving::rounds_of_written_pages_miss_nothing_a_running_machine_writes ... virtax-try: 2347 rounds of written pages while the machine wrote, and a last one: every page matches
+ok
+test moving::rounds_read_through_the_module_miss_no_page_a_running_machine_writes_during_a_read ... virtax-try: a whole read, 1239 rounds (1147102 pages told) read through the module on 7 threads while the machine wrote, and a last one: every page matches
+ok
+test moving::the_pages_written_since_last_asked_are_told_fast_for_large_regions ... virtax-try: 1 GiB region, 0.1% of it written: told in 428.616µs (262 pages, 1636 ns a page); asking again with nothing new 23.03µs; writing those pages again after being told took 519.996µs (1985 ns a page)
+virtax-try: 1 GiB region, 1% of it written: told in 8.553413ms (2621 pages, 3263 ns a page); asking again with nothing new 36.39µs; writing those pages again after being told took 4.865828ms (1856 ns a page)
+virtax-try: 1 GiB region, 10% of it written: told in 11.012331ms (26214 pages, 420 ns a page); asking again with nothing new 32.491µs; writing those pages again after being told took 45.797948ms (1747 ns a page)
+virtax-try: 4 GiB region, 0.1% of it written: told in 1.530028ms (1048 pages, 1460 ns a page); asking again with nothing new 43.019µs; writing those pages again after being told took 2.277807ms (2173 ns a page)
+virtax-try: 4 GiB region, 1% of it written: told in 29.585903ms (10485 pages, 2822 ns a page); asking again with nothing new 39.791µs; writing those pages again after being told took 18.788685ms (1792 ns a page)
+virtax-try: 4 GiB region, 10% of it written: told in 39.377372ms (104857 pages, 376 ns a page); asking again with nothing new 29.69µs; writing those pages again after being told took 164.966913ms (1573 ns a page)
+virtax-try: 16 GiB region, 0.1% of it written: told in 7.679432ms (4194 pages, 1831 ns a page); asking again with nothing new 116.393µs; writing those pages again after being told took 10.347143ms (2467 ns a page)
+virtax-try: 16 GiB region, 1% of it written: told in 124.471609ms (41943 pages, 2968 ns a page); asking again with nothing new 58.92µs; writing those pages again after being told took 78.830624ms (1879 ns a page)
+virtax-try: 16 GiB region, 10% of it written: told in 160.769728ms (419430 pages, 383 ns a page); asking again with nothing new 68.721µs; writing those pages again after being told took 704.050066ms (1679 ns a page)
+ok
+test moving::written_pages_are_told_in_pieces_no_larger_than_asked ... virtax-try: 1261 written pages told in 181 pieces of at most 7 runs
+ok
+test reading::a_running_machines_memory_is_read_through_the_module_and_through_a_mapping ... virtax-try: no running machine named: VIRTAX_TRY_BENCH_MEMORY and VIRTAX_TRY_BENCH_REGIONS
+ok
+test reading::the_module_reads_a_region_its_machine_writes_as_fast_as_a_mapping_does ... virtax-try: a region its machine writes: 2.00 GiB read through the module in pieces of 16 MiB by 1 thread(s): 6.40 GB/s, 6.40 GB/s a thread (passes: 6.21 5.60 6.40)
+virtax-try: a region its machine writes: 2.00 GiB read through the mapping in pieces of 16 MiB by 1 thread(s): 1.92 GB/s, 1.92 GB/s a thread (passes: 1.92 1.88 1.82)
+virtax-try: a region its machine writes: 2.00 GiB read through the module in pieces of 16 MiB by 8 thread(s): 22.47 GB/s, 2.81 GB/s a thread (passes: 20.59 22.47 21.84)
+virtax-try: a region its machine writes: 2.00 GiB read through the mapping in pieces of 16 MiB by 8 thread(s): 7.40 GB/s, 0.93 GB/s a thread (passes: 7.11 6.86 7.40)
+ok
+test release::a_page_given_back_after_it_was_read_is_told_written_again_and_reads_as_what_the_region_shows ... virtax-try: pages given back after a round read them are told written again and read as the region shows them
+ok
+test release::a_release_is_walked_within_the_memorys_regions_and_one_that_overflows_is_refused ... virtax-try: a release past the memory's regions ended in 1.981µs, one to the end of every page in 63.49µs; one that overflows is refused
+ok
+test release::a_release_of_a_whole_gib_written_is_timed ... virtax-try: a release of 1 GiB written, mapped, took 118.243657ms: 451 ns a page
+ok
+test release::a_released_range_of_a_machine_s_memory_gives_its_own_pages_back ... virtax-try: a range of a machine's memory released gives its own pages back and leaves the layers below as they are
+ok
+test removal::nothing_is_left_once_everything_is_removed ... virtax-try: after round 2 free memory is 22369 MiB
+virtax-try: after round 3 free memory is 22367 MiB
+virtax-try: after round 4 free memory is 22380 MiB
+virtax-try: after round 5 free memory is 22381 MiB
+virtax-try: after round 6 free memory is 22383 MiB
+virtax-try: after round 7 free memory is 22413 MiB
+virtax-try: after round 8 free memory is 22416 MiB
+virtax-try: 9 rounds of 4 regions of 64 MiB written, frozen, read out, received and removed: free memory 22365 MiB after the second, 22416 MiB after the last
+ok
+test removal::remove_and_forget_give_up_only_what_nothing_uses ... virtax-try: a region whose memory a descriptor still has is in use, and so is a layer a region has under it
+virtax-try: removing a region takes its own layer with it, and the memory goes with its last region
+virtax-try: a forgotten layer is gone by name, and lives on for whoever still reads it out
+ok
+test storage_device::a_hand_in_past_keep_and_a_full_file_is_refused_as_no_room ... virtax-try: 64 MiB under a keep of 16 MiB and a file of 16 MiB: Some((8192, Os { code: 28, kind: StorageFull, message: "No space left on device" }))
+ok
+test storage_device::a_layer_comes_in_through_the_storage_device_at_its_pace ... virtax-try: 256 MiB handed in with put_away off: 0.650 s, 100764 pages/s
+virtax-try: 256 MiB handed in with put_away on, keep 1 GiB: 0.715 s, 91665 pages/s
+ok
+test storage_device::a_layer_goes_out_through_the_storage_device_and_back_in ... virtax-try: own-39483-147 went out through the storage device: 6 pages in 3 runs, as they were when frozen
+virtax-try: and came back in as back-39483: a region over it reads what was frozen
+ok
+test storage_device::a_layer_handed_in_takes_bytes_only_inside_itself ... virtax-try: a write at 2^63 - 4096: Err(Some(22)); 8 KiB at the last page: Ok(4096); at the page past the end: Err(Some(27))
+ok
+test storage_device::a_layer_larger_than_keep_comes_in_whole_with_at_most_keep_held ... virtax-try: 128 MiB handed in under a keep of 64 MiB in 0.64 s: at most 68 MiB held, whole
+ok
+test storage_device::a_page_laid_over_one_put_away_gives_its_slot_back ... virtax-try: 64 MiB handed in twice under a keep of 16 MiB: 44 MiB put away after the first, 46 MiB after the second
+ok
+test storage_device::a_received_layer_comes_in_through_the_storage_device ... virtax-try: received-39483 came in through the storage device: its pages read from it, the rest from below
+ok
+test storage_device::two_layers_handed_in_at_once_past_keep_both_come_in_whole ... virtax-try: two layers of 48 MiB at once under a keep of 64 MiB: [(73400320, None), (74448896, None)]
+ok
+
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 89 filtered out; finished in 338.89s
+
+Additional diagnostic on the hooks build with VIRTAX_TRY_THREADS=8
+
+running 1 test
+virtax-try: 8 threads
+virtax-try: 1 memories, read faults from the base: 16384 faults in 21.1 ms, 775174 faults/s
+virtax-try: 1 memories, copy-on-write over a read page: 16384 faults in 118.6 ms, 138100 faults/s
+virtax-try: 4 memories, read faults from the base: 65536 faults in 24.4 ms, 2684487 faults/s
+virtax-try: 4 memories, copy-on-write over a read page: 65536 faults in 440.7 ms, 148712 faults/s
+virtax-try: 1 memories, first touch is a write over the base: 16384 faults in 12.9 ms, 1269045 faults/s
+virtax-try: 4 memories, first touch is a write over the base: 65536 faults in 43.7 ms, 1500066 faults/s
+virtax-try: 1 memories, writes over nothing: 16384 faults in 13.1 ms, 1248055 faults/s
+virtax-try: 4 memories, writes over nothing: 65536 faults in 37.4 ms, 1753237 faults/s
+virtax-try: free memory before 22385 MiB, after everything is removed 22659 MiB
+test faults::faults_scale_across_threads_and_memories ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 122 filtered out; finished in 2.03s
+
+unloaded hooks
+Mon Dec 28 14:41:11 UTC 2026

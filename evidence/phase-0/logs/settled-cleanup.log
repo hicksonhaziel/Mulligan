@@ -1,0 +1,2 @@
+Mon Dec 28 15:03:44 UTC 2026
+30 checked rows. API confirmed stopped. Bun remained open after the last machine stopped at 15:02:44 UTC. Sending TERM to the benchmark client only.

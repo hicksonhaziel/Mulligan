@@ -1,0 +1,35 @@
+--- rollback.ts
++++ rollback-forced.ts
+@@ -4,7 +4,7 @@
+ import { rollback } from "../examples/rollback.js";
+ 
+ const mode = process.argv[2] ?? "live";
+-if (mode !== "live" && mode !== "settled") throw new Error("Expected live or settled");
++if (mode !== "live" && mode !== "forced") throw new Error("Expected live or forced");
+ const client = await connect();
+ const { machine } = client;
+ const now = () => process.hrtime.bigint();
+@@ -16,7 +16,7 @@
+ }
+ 
+ async function stop(vm: OciMachine) {
+-  const result = await machine.stop(vm, { wait: true, signal: AbortSignal.timeout(60_000) });
++  const result = await machine.stop(vm, { force: true, wait: true, signal: AbortSignal.timeout(60_000) });
+   if (!("arrived" in result) || result.arrived.phase !== "stopped") throw new Error("Stop did not settle");
+ }
+ 
+@@ -43,7 +43,7 @@
+     const start = now();
+     // Optional control if remove races stop. Include this time in every end-to-end result.
+     let stopped_us = 0;
+-    if (mode === "settled") {
++    if (mode === "forced") {
+       step = "stop and wait";
+       await stop(current);
+       stopped_us = us(start);
+@@ -69,3 +69,5 @@
+ } finally {
+   await client.close();
+ }
++// Match the SDK smoke runner after a successful close.
++process.exit(0);

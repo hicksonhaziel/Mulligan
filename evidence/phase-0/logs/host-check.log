@@ -1,0 +1,27 @@
+Mon Dec 28 14:11:52 UTC 2026
+6.18.0-boxd6
+crw-rw---- 1 root kvm 10, 232 Dec 24 23:52 /dev/kvm
+8
+               total        used        free      shared  buff/cache   available
+Mem:              31           0          30           0           0          30
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda         98G  7.7G   86G   9% /
+ls: cannot access '/lib/modules/6.18.0-boxd6/build': No such file or directory
+Address sizes:                           52 bits physical, 57 bits virtual
+Model name:                              AMD EPYC
+Virtualization:                          AMD-V
+Virtualization type:                     full
+modprobe: FATAL: Module loop not found in directory /lib/modules/6.18.0-boxd6
+0
+grep: /boot/config-6.18.0-boxd6: No such file or directory
+gzip: /proc/config.gz: No such file or directory
+ls: cannot access '/dev/vhost-vsock': No such file or directory
+crw-rw-rw- 1 root root 10, 200 Dec 24 23:52 /dev/net/tun
+crw-rw---- 1 root kvm  10, 238 Dec 24 23:52 /dev/vhost-net
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+/usr/bin/rsync
+/usr/bin/kmod
+KVM_GET_API_VERSION 12
+KVM_CAP_XSAVE2 4096
+exit_code=0

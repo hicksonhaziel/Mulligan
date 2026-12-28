@@ -1,0 +1,17 @@
+4822722cf779d6d62d59d3e868c8885be04601c26c4f8a866a27cb33b23d2967  setup
+setup: packages from Ubuntu
+setup: apt refuses to install what setup asks (bc bison build-essential ca-certificates cpio curl e2fsprogs erofs-utils flex git gnupg libelf-dev libssl-dev rpm unzip xz-utils zstd iproute2 util-linux busybox-static file gcc-aarch64-linux-gnu g++-aarch64-linux-gnu libc6-dev-arm64-cross linux-headers-generic qemu-system-x86 qemu-utils nftables python3-venv); it says:
+setup: and its resolver, step by step:
+E: Package 'linux-headers-generic' has no installation candidate
+NOTE: This is only a simulation!
+      apt-get needs root privileges for real execution.
+      Keep also in mind that locking is deactivated,
+      so don't depend on the relevance to the real current situation!
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package linux-headers-generic is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Package 'linux-headers-generic' has no installation candidate

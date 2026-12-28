@@ -1,0 +1,2 @@
+{"mode":"live","image":"docker.io/library/alpine:3.24","runs":30}
+{"run":1,"step":"upstream rollback","code":"wrong-phase"}

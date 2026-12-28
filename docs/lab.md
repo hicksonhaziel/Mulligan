@@ -1,0 +1,78 @@
+# Reproduce the nested lab
+
+Use a disposable x86-64 VM with nested KVM. Keep experimental module loads off
+the workstation. The [outer host](../evidence/phase-0/logs/host-check.log)
+lacks headers for its kernel and [setup stops](../evidence/phase-0/logs/setup.log)
+at its package policy. The [Ubuntu VM](../evidence/phase-0/logs/ubuntu-check.log)
+has a matching kernel build tree. This adds one level between Boxd and the guest.
+
+## Build
+
+Check out [the measured revision](../evidence/phase-0/logs/source.log) in
+`virtax/`. The inner VM uses Ubuntu 24.04.5, QEMU with KVM, host CPU, 7 vCPUs,
+24 GiB RAM and a 76 GiB sparse disk. Use a private network with SSH access.
+Install linux-generic-hwe-24.04, reboot and check the release with `uname -r`.
+The archived scripts require 7.0.0-56-generic. Check /dev/kvm, /dev/vhost-net,
+/dev/net/tun and /lib/modules/$(uname -r)/build/Module.symvers.
+
+Run `./setup --without-go-modules` inside Ubuntu and start a new shell.
+Compile against its running headers. For the recorded build, the compiler
+ran on the outer host with both prepared header directories copied from
+Ubuntu and VIRTAX_KERNEL_HEADERS pointing to the generic tree.
+
+```bash
+cd ~/virtax
+export VIRTAX_KERNEL_HEADERS=/lib/modules/$(uname -r)/build
+export CARGO_PROFILE_TEST_DEBUG=0 CARGO_BUILD_JOBS=6
+cargo test --locked -p virtax-host-module --test memory --no-run --message-format=json-render-diagnostics > stock.json
+CARGO_TARGET_DIR="$PWD/target/module-hooks" VIRTAX_MODULE_TEST_HOOKS=1 \
+  cargo test --locked -p virtax-host-module --test memory --no-run --message-format=json-render-diagnostics > hooks.json
+cargo test --locked -p virtax-vmm --release --lib --test save_cost --test carry --no-run
+worker/vmm/try/guest target/mulligan-phase-0/guest
+```
+
+In each Cargo JSON file, take the memory test's executable and the host
+module build script's out_dir/module/virtax_host.ko. Put them in
+`~/phase0/{stock,hooks}/` as memory and virtax_host.ko. Copy the three VMM
+executables to ~/phase0 as kvm-tests, save_cost and carry, and the generated
+guest directory alongside them. [Reference hashes](../evidence/phase-0/logs/ubuntu-setup.log).
+
+## Run
+
+Use the [scripts](../evidence/phase-0/scripts) inside Ubuntu. Power off the
+inner VM and checkpoint the outer VM before loading each new module build.
+Boot Ubuntu and load kvm_amd and vhost_net.
+
+1. The supplemental `bash memory.sh hooks` exercises fault injection. The
+   recorded timeout left the module loaded. After the test exits, unload it
+   with `sudo rmmod virtax_host` before `bash memory.sh hooks-tail`.
+2. With a fresh boot and stock checkpoint, run `bash memory.sh stock`, then
+   `bash vmm.sh`. Unload virtax_host before running `bash clock.sh`. This
+   temporarily switches Ubuntu to TSC and restores its previous setting.
+3. On a separate clean disk or checkpoint, run the single-node installer.
+   Keep the release worker separate from the manual tests.
+
+## Measure the release
+
+On the outer host, point a private SSH alias named phase0-lab at Ubuntu.
+In ~/lab/single use the Virtax 0.1.25 installer and
+[the single-node template](https://github.com/boxd-sh/virtax/blob/v0.1.25/installer/single-node.example.toml).
+Set version 0.1.25, the SSH alias, the actual private address in all ranges,
+the outside interface and a 16 GiB file pool. Run `./virtax-install up cluster.toml --dry-run`,
+then `./virtax-install up cluster.toml`. Keep .virtax-state private.
+
+Copy rollback.ts from the scripts directory to ~/virtax/sdk/typescript/try/phase0.ts.
+Copy forced.patch and measure.sh to ~/lab. Use fresh benchmark names in a
+disposable cluster. The example leaves disks behind.
+
+```bash
+cd ~/virtax/sdk/typescript
+bun install --frozen-lockfile
+patch -o try/phase0-forced.ts try/phase0.ts < ~/lab/forced.patch
+bun run check
+bash ~/lab/measure.sh live > rollback-live.jsonl
+bash ~/lab/measure.sh settled > rollback-settled.jsonl
+bash ~/lab/measure.sh forced > rollback-forced.jsonl
+```
+
+Treat the three calls independently. See the [recorded failure and cleanup](../evidence/phase-0/README.md).

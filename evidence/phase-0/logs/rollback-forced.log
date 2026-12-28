@@ -1,0 +1,6 @@
+30 runs, forced, nearest rank, milliseconds
+stopped p50=117.939 p99=136.838
+example_only p50=24.521 p99=29.573
+returned p50=143.705 p99=166.411
+running p50=202.248 p99=231.794
+checked p50=771.036 p99=900.797

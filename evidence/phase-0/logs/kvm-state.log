@@ -1,0 +1,12 @@
+7.0.0-56-generic
+4e09270eff3d19f0d1a4d2a7cdec9a3cc7306cc4917ce47834d3974557d6ef06  kvm-tests
+
+running 4 tests
+test vm::arch::x86_64::state::tests::on_kvm_a_bootstrap_processor_saved_halted_at_the_reset_vector_is_restored_halted ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_processor_the_state_does_not_hold_is_given_processor_0_s_set_and_rate ... ok
+test vm::arch::x86_64::state::tests::on_kvm_a_state_holding_an_nmi_as_its_vector_s_exception_restores_and_takes_it ... ok
+test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... LACKING vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out: this host's KVM keeps no masterclock (its clocksource is not the TSC): that a hold leaves the clock stable, and that each processor's TSC goes on from where it was held, are not tested here
+ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 358 filtered out; finished in 0.39s
+

@@ -1,0 +1,64 @@
+Mon Dec 28 14:21:33 UTC 2026
+7.0.0-56-generic
+crw-rw---- 1 root kvm 10, 232 Dec 28 14:21 /dev/kvm
+7
+               total        used        free      shared  buff/cache   available
+Mem:              23           0          22           0           0          22
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda1        73G  3.9G   69G   6% /
+Documentation
+Kbuild
+Kconfig
+Makefile
+Module.symvers
+arch
+block
+certs
+crypto
+drivers
+fs
+include
+init
+io_uring
+ipc
+kernel
+lib
+mm
+net
+rust
+samples
+scripts
+security
+sound
+tools
+ubuntu
+usr
+virt
+/sys/module/kvm_amd/parameters/nested 1
+Address sizes:                           52 bits physical, 57 bits virtual
+Model name:                              AMD EPYC
+Virtualization:                          AMD-V
+Virtualization type:                     full
+loop modprobe succeeded
+0
+CONFIG_KVM=m
+CONFIG_KVM_INTEL=m
+CONFIG_KVM_AMD=m
+CONFIG_MODULES=y
+CONFIG_BLK_DEV_LOOP=y
+CONFIG_TUN=y
+CONFIG_VHOST_NET=m
+CONFIG_VHOST_VSOCK=m
+crw-rw-rw- 1 root root 10, 200 Dec 28 14:21 /dev/net/tun
+crw-rw---- 1 root kvm  10, 238 Dec 28 14:21 /dev/vhost-net
+crw-rw---- 1 root kvm  10, 241 Dec 28 14:21 /dev/vhost-vsock
+6.8.0-155-generic
+7.0.0-56-generic
+[none] integrity confidentiality
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+/usr/bin/rsync
+/usr/bin/kmod
+KVM_GET_API_VERSION 12
+KVM_CAP_XSAVE2 4096
+7.0.0-56-generic

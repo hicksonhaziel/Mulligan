@@ -1,0 +1,9 @@
+Tests requiring hooks: 21 distinct test names, exact match
+Hooks, both sections combined: 123 distinct test names, exact match
+First section, seven threads. Outer timeout after 600s, interrupted during locking.
+FAIL faults::faults_scale_across_threads_and_memories
+Remaining sections from locking onward, then independent eight-worker diagnostic
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 89 filtered out; finished in 338.89s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 122 filtered out; finished in 2.03s
+Stock: 102 distinct test names, exact match
+test result: ok. 102 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 702.43s

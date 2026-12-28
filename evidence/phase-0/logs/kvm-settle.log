@@ -1,0 +1,9 @@
+7.0.0-56-generic
+4e09270eff3d19f0d1a4d2a7cdec9a3cc7306cc4917ce47834d3974557d6ef06  kvm-tests
+
+running 2 tests
+test vm::vcpu::settle_tests::a_split_access_and_a_rep_string_held_at_their_first_part_give_each_byte_once ... ok
+test vm::vcpu::settle_tests::a_start_whose_thread_cannot_be_made_ends_the_threads_it_had_made ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 360 filtered out; finished in 0.43s
+

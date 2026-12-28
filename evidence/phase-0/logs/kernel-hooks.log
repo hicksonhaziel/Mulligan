@@ -1,0 +1,17 @@
+[   21.275841] virtax_host: loading out-of-tree module taints kernel.
+[   21.885021] virtax_host: writing 1024 pages to the put-away file failed (-5): 1024 put back in memory, nothing lost; putting away rests a second
+[   21.893157] virtax_host: writing 1024 pages to the put-away file failed (-5): 1024 put back in memory, nothing lost; putting away rests a second
+[   22.923203] virtax_host: writing 1024 pages to the put-away file failed (-5): 1024 put back in memory, nothing lost; putting away rests a second
+[  355.319459] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  355.327102] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  388.763341] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  388.771696] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  409.955302] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  409.964443] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  431.273694] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  431.281309] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  452.162734] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+[  452.170900] virtax_host: writing 1024 pages to the put-away file failed (-5): 0 put back in memory, nothing lost; putting away rests a second
+virtax_host 303104 0 - Live
+unloaded hooks
+Mon Dec 28 14:35:27 UTC 2026

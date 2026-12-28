@@ -1,0 +1,27 @@
+setup: packages from Ubuntu
+setup: clang, lld and llvm 22 from apt.llvm.org
+setup: zig 0.17.1
+setup: go 1.27.5
+setup: bun 1.4.4
+setup: uv 0.13.10
+setup: python 3.10.22, for the Python SDK's tests
+setup: node 24.22.2
+setup: rustup and the Rust toolchains
+setup: what builds the arm64 guest here: the cross compiler for its kernel, qemu-user and the aarch64 toolchain for its init
+setup: bpf-linker 0.13.0
+setup: pebble 2.10.3
+setup: the crates of every target
+setup: virtme-ng 1.42, which boots a stock kernel for worker/kernel/try/in-stock-vm, pinned by hash
+setup: the kinds of link the installer's root tests make
+link-kinds: bond, bridge, veth, vlan, vrf and dummy links can be made here
+setup: done; ./check can run in a new login shell
+e7706894c17b3c16fc20f491bc8bfc44a6f6eb9c3ab76d622abd3e89ac7eb373  guest/root.ext4
+41ba36d860aa0b0cd995f4ca8856d80249b244577e704929b55be13fbd1ebd2f  guest/vmlinuz
+70d040f629631a1b9870d91c81db782483adba3ad2fece2418373162e27fa362  stock/memory
+443ab9b1b699271148d2fe32b7d141c5e5652fc5d4c2759b96d6b617bec9d060  stock/virtax_host.ko
+70d040f629631a1b9870d91c81db782483adba3ad2fece2418373162e27fa362  hooks/memory
+31678229764a25d24ec4123eaaaf2dc3f3300d73ed99a68ef9d0b8098fc39afc  hooks/virtax_host.ko
+58159d2b004a8e62c0c39829219dd35900c3974dbd283ae8ceb7f1ee9b5dd269  save_cost
+0179e5932cebd1290b08b01a7d696cb88e4bc91dcea9383d07ca53b524dfb84d  carry
+7.0.0-56-generic
+Mon Dec 28 14:24:07 UTC 2026

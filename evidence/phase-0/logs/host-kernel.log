@@ -1,0 +1,25 @@
+/sys/module/kvm_intel/parameters/nested Y
+/sys/module/kvm_amd/parameters/nested 1
+/sys/module/kvm
+/sys/module/kvm_amd
+/sys/module/loop
+CapInh:	0000000000000000
+CapPrm:	000001ffffffffff
+CapEff:	000001ffffffffff
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+cap_sys_module
+crw-rw---- 1 root disk 10, 237 Dec 24 23:52 /dev/loop-control
+brw------- 1 root root  7,   0 Dec 24 23:52 /dev/loop0
+brw------- 1 root root  7,   1 Dec 24 23:52 /dev/loop1
+brw------- 1 root root  7,   2 Dec 24 23:52 /dev/loop2
+brw------- 1 root root  7,   3 Dec 24 23:52 /dev/loop3
+brw------- 1 root root  7,   4 Dec 24 23:52 /dev/loop4
+brw------- 1 root root  7,   5 Dec 24 23:52 /dev/loop5
+brw------- 1 root root  7,   6 Dec 24 23:52 /dev/loop6
+brw------- 1 root root  7,   7 Dec 24 23:52 /dev/loop7
+0
+/usr/bin/apt-get
+modprobe: FATAL: Module loop not found in directory /lib/modules/6.18.0-boxd6
+/usr/bin/gcc
+amd64
