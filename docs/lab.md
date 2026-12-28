@@ -159,3 +159,51 @@ cd ~/phase0
 sudo env VIRTAX_TRY_KERNEL="$PWD/guest/vmlinuz" VIRTAX_TRY_ROOT="$PWD/guest/root.ext4" \
   VIRTAX_TRY_MODULE=1 timeout 180 ../phase1/carry --ignored --nocapture --test-threads=1
 ```
+
+## Run under load
+
+Keep the stock module and the TSC preflight from the counter lab. The
+[preflight log](../evidence/phase-2/logs/preflight.log) identifies the module
+and release guest kernel. Keep the counter image in `~/phase1`. Build from
+[ec9ddf2d3](https://github.com/hicksonhaziel/virtax/tree/ec9ddf2d33091091e7a2fd5250215bfc45930406)
+with the same headers and tools as above. Test builds enable the rewind
+feature. For a standalone VMM use `--features rewind` at build time.
+
+```bash
+cd ~/virtax
+export CARGO_PROFILE_TEST_DEBUG=0 CARGO_BUILD_JOBS=6
+cargo test --locked -p virtax-vmm --no-run --lib --test rewind_lab --test carry --test save_cost
+```
+
+Copy the four printed executables to `~/phase2/` inside Ubuntu. Drop the
+hash suffixes and name the library test `virtax_vmm`. Copy
+[load.c](../evidence/phase-2/scripts/load.c),
+[root.sh](../evidence/phase-2/scripts/root.sh) and
+[run.sh](../evidence/phase-2/scripts/run.sh) there. With a static BusyBox
+and static libc installed, run the following in that directory.
+
+```bash
+file /usr/bin/busybox
+bash root.sh
+bash run.sh short
+bash run.sh load
+```
+
+The [image build](../evidence/phase-2/logs/root.log) uses a fresh ext4
+filesystem. Its UUID and creation time vary. Keep one image across all
+cases. The guest mounts it read-only, exchanges messages over two local
+sockets, verifies direct reads and exercises a timer and fork. The only
+commands it accepts come from the harness. Run one case at a time.
+
+## Compare the two KVM hosts
+
+Build [first.c](../evidence/phase-2/scripts/first.c) once on the outer VM.
+Run the same executable there and inside Ubuntu, with access to /dev/kvm.
+It uses anonymous memory without the Virtax module or a guest kernel.
+
+```bash
+cc -std=c11 -static -Wall -Wextra -Werror -O2 first.c -o first
+uname -r
+sha256sum first
+timeout 45 ./first
+```

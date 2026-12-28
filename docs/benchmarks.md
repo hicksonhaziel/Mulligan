@@ -86,3 +86,23 @@ write and checksum take 4,229.450 ms and the next 99 take a median
 8,071.769 ms. The intervals include command and serial handling. The
 first scan also includes the gap from the initial report to the mark.
 These estimates cannot isolate the cost of one page fault.
+
+## Cost of the extra VM
+
+The [same static executable](../evidence/phase-2/logs/anon.log) writes
+one byte to each of 16,384 new 4 KiB pages of anonymous memory, then
+repeats the loop on those pages. It verifies every byte it set. The
+[timer](../evidence/phase-2/scripts/first.c) spans a KVM entry through
+the guest's next port write. Each host runs the test once in this pair.
+
+| KVM host | First pass, ms | Second pass, ms |
+|---|---:|---:|
+| Boxd 6.18.0-boxd6 | 595.549 | 0.174 |
+| Ubuntu 7.0.0-56-generic inside Boxd | 2,158.138 | 0.280 |
+
+The first pass takes 3.62 times as long inside Ubuntu. An
+[earlier pair](../evidence/phase-2/logs/first.log) during other lab work
+gives 4.40. Both pairs use the [same hosts](lab.md) and one bare vCPU.
+The kernel and nesting depth change together. A first store to anonymous
+RAM differs from a scan through module-backed pages after release. Neither
+ratio predicts a rewind time on a different host.
