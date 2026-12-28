@@ -159,3 +159,28 @@ A fall wakes the same coordinator. The latched reason survives until
 the coordinator reads it. In the [recovery sequence](../evidence/phase-4/logs/notebook.log#L3387-L3439),
 the host reports the panic, keeps its console text and receives a valid
 result from the very next job.
+
+## Retaining frequently written pages
+
+A mark keeps the original bytes and a [history](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind/hot.rs)
+of private pages. One byte per page tracks the last eight returns. A
+page held on at least three qualifies. If too many qualify, the most
+frequent win, with lower addresses breaking ties. The limit rounds the
+current private count up to a power of two, capped at one sixteenth of
+RAM and 16,384 pages.
+
+A retained page stays private even when the next job never writes it.
+A rotating sample releases up to one sixty-fourth of the candidates,
+rounded up, on each return. A single remaining page is sampled once in
+64 returns. A released page must fault again to rejoin the set. The
+counts approximate writes. They cannot distinguish an unchanged private
+copy from a fresh write.
+
+While devices and processors are stopped, the VMM copies marked bytes
+over retained pages and releases the intervening ranges. A short release
+stops the restore. [The verifier](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind/prove.rs)
+lists the layer again and requires exactly the selected pages and bytes.
+After processor restore the only permitted additions are unchanged
+clock pages. A forced translation flush covers the restored page tables.
+The [negative controls](../evidence/phase-5/logs/build.log) exercise
+the byte and ownership checks.

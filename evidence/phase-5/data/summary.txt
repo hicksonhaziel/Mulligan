@@ -1,0 +1,8 @@
+process jobs=1010 plain QEMU=15+15 memory controls=8
+baseline ordinary=1000 total=1010 full=21 retained_max=0 fast=989 rewind_ms=22.539/28.822
+two n=100 fast=95 retained_max=253 release=0.411/1.407 rewind=2.769/4.467 post=4.919/59.862 cycle=7.727/63.800
+fall two processors parked, unmark refused and guest replied 20/20
+flush after entry +1, omitted flush +0 detected
+wide completed forks beyond mark in 985/1000 returns
+wide n=1000 fast=959 retained_max=299 release=0.525/1.113 rewind=3.001/5.224 post=4.942/7.130 cycle=8.073/11.504
+hot ordinary=1000 total=1010 full=21 retained_max=279 fast=989 rewind_ms=3.162/5.898

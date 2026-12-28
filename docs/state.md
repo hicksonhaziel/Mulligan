@@ -15,8 +15,8 @@ The [lab](lab.md#run-under-load) lists the inputs.
 | State | File and function | Restore and check |
 |---|---|---|
 | Unfinished port and memory accesses | `mod.rs:1877` pause, `vcpu.rs:594` settle | Complete pending accesses before parking. A KVM shutdown parks directly |
-| Ownership and topology | `rewind.rs:136,210,367` lab_memory, capture and rewind_checked | Require fixed RAM and CPUs, no put-away and matching VM, region and layer. Require an empty writable layer immediately after release. Check ownership again after processor restore, even on a fast rewind |
-| RAM | `rewind.rs:367` rewind_checked, `rewind/prove.rs:136` ram | Release the full region. On a full check hash all stretches twice, after release and after restoring processors. Locate the first differing byte against the original capture |
+| Ownership and topology | `rewind.rs:136,210,367` lab_memory, capture and rewind_checked | Require fixed RAM and CPUs, no put-away and matching VM, region and layer. After release require exactly the selected [retained pages](#private-ram), empty on a full release. Check ownership again after processor restore, even on a fast rewind |
+| RAM | `rewind.rs:367` rewind_checked, `rewind/prove.rs:136` ram | Release cold pages and copy back any retained pages. On a full check hash all stretches twice, after release and after restoring processors. Locate the first differing byte against the original capture |
 | PCI and virtio | `pci.rs:621` stage, `virtio/mod.rs:1026` restore_transport | Restore PCI address, pending eject bits, device config, transport, MSI-X and [queue positions](decisions/0003-restore-queues-while-parked.md). Read the staged state through the save path before thaw |
 | Serial | `serial.rs:244,263` Port::restore and save | Keep the interrupt and output channel. Rebuild registers and input FIFO. [Skipping restore](../evidence/phase-2/logs/serial.log) leaves an extra byte |
 | ACPI timer and RTC | `arch/x86_64/legacy.rs:136,196` set_count and set_setting | Check timer base and CMOS index. The timer keeps counting. RTC setting is a no-op and the clock still reads host UTC |
@@ -49,11 +49,23 @@ readable values still have to match. The KVM clock is set to the marked
 value and checked for stability. No test requires elapsed wall time to
 stand still.
 
+## Private RAM
+
+The [mark](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind.rs)
+owns a history protected by a mutex. Access to the mark serializes the
+selection, release and both ownership checks. A policy change clears
+the history. The [release routine](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind/hot.rs)
+uses page offsets in the region. It translates them into guest addresses
+before copying. The [independent scan](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind/prove.rs)
+requires every retained page to match the original 4 KiB. An extra
+private copy can be wrong even if it reads correctly. See the
+[extra-page controls](../evidence/phase-5/logs/build.log).
+
 ## Clock pages
 
 Restoring an enabled system-time MSR can [map its page for writing](https://github.com/torvalds/linux/blob/v7.0/arch/x86/kvm/x86.c#L2450-L2470).
 After processor restore, `rewind/prove.rs:78` translates held pages to guest
-addresses. Each must match an enabled saved system-time address (0x12
+addresses. Each additional private page must match an enabled saved system-time address (0x12
 or 0x4b564d01 with bit zero set) and equal the original 4 KiB byte for
 byte. Two processors can [share a page](../evidence/phase-2/closing/logs/trace-fall.log).
 The checker rejects both [a different page](../evidence/phase-2/closing/logs/fast-wall.log)

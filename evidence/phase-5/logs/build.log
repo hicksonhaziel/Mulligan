@@ -1,0 +1,47 @@
+Mon Dec 28 22:50:57 UTC 2026
+6.18.0-boxd6
+rustc 1.100.1 (20ddd0171 2026-11-25)
+0.17.1
+available=58G
+    Finished `release` profile [optimized] target(s) in 2m 30s
+59804b90f05cf63e46d60433441c864e4240b7d4259dc137376d4e2f0d5831c5  virtax_vmm
+b0fb20b58d4a45532ce8b8b08580333c159dfa28cecbeec5ce8e1e15d4fc9cf2  rewind_lab
+
+running 3 tests
+test vm::rewind::hot::tests::high_frequent_pages_beat_low_intermittent_pages ... ok
+test vm::rewind::hot::tests::hot_faults_must_be_visible_before_resume ... caught 2 skipped copy: restore: retained page 2 offset 0x0 expected 0x2, read 0xff, allowed {}
+caught 3 neighbour: restore: retained page 2 offset 0x0 expected 0x2, read 0x3, allowed {}
+caught 9 half page table: restore: retained page 2 offset 0x800 expected 0x2, read 0x80, allowed {}
+caught 4 late reference
+caught 5 evicted but private: restore: unexpected page 0 identical but private, allowed {}
+caught 6 unlisted: restore: unexpected page 38 identical but private, allowed {}
+caught 8: device active before memory restore
+caught 10: hot set exceeds cap
+ok
+test vm::rewind::hot::tests::learning_does_not_drop_the_entire_set ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.01s
+
+
+running 3 tests
+test vm::notebook::tests::notebook_is_in_neither_ram_nor_the_pci_windows ... ok
+test vm::notebook::tests::only_the_gate_can_signal_a_fall ... ok
+test vm::notebook::tests::the_exit_thread_cannot_coordinate_its_own_rewind ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.00s
+
+
+running 9 tests
+test reader::tests::a_restored_root_cannot_report_damage - should panic ... ok
+test reader::tests::a_rewind_can_cut_the_stack_message_at_any_byte ... ok
+test reader::tests::an_interruption_never_manufactures_a_wrong_nonce ... ok
+test reader::tests::an_unterminated_reply_is_not_an_answer ... ok
+test reader::tests::errors_in_fragments_and_after_a_cut_are_fatal ... ok
+test reader::tests::only_a_complete_decimal_reply_can_be_wrong ... ok
+test reader::tests::only_a_kernel_warning_stops_the_guest ... ok
+test reader::tests::the_reply_on_line_1825_survives_either_boundary ... ok
+test reader::tests::the_timeout_keeps_the_last_four_kib_including_cuts ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+Mon Dec 28 22:53:28 UTC 2026

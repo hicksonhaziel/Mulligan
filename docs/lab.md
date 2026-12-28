@@ -265,3 +265,46 @@ with the same stock module, kernel and TSC preflight. Start with the
 process test and plain QEMU. The ordinary disk control needs the database
 template above. The notebook guest uses a separate image containing
 only the static agent. Keep both templates unchanged.
+
+## Measure retained pages
+
+Use the [recorded revisions](../evidence/phase-5/README.md#reproduce).
+Run the [local process tests](notebook.md#run-without-a-vm) first, then
+repeat the static musl build at the revision with the paired guest.
+Use the [image script](../evidence/phase-4/scripts/image.sh) with the
+new static binaries and a copy of the release kernel as `vmlinuz`.
+In the same directory run the [plain QEMU checks](../evidence/phase-5/scripts/dry.py).
+
+```bash
+bash image.sh
+python3 dry.py
+```
+
+The two-processor TCG controls run here with QEMU
+[11.1.4](../evidence/phase-5/logs/paired.log) and again on the outer VM
+with [8.2.2](../evidence/phase-5/logs/dry.log). Preserve the latter
+image unchanged for all the nested runs. Build the optimized tests on
+the outer VM with the [same headers](#run-under-load) and Cargo cache.
+
+```bash
+cd ~/virtax
+cargo test --release --locked --offline -p virtax-vmm --no-run \
+  --lib --test rewind_lab --message-format=json-render-diagnostics > lab.json
+for name in virtax_vmm rewind_lab; do
+  cp "$(jq -r --arg n "$name" 'select(.target.name==$n and .executable!=null) | .executable' lab.json)" "$name"
+done
+./virtax_vmm 'vm::rewind::hot::tests::' --nocapture --test-threads=1
+./virtax_vmm 'vm::notebook::tests::' --nocapture --test-threads=1
+./rewind_lab 'reader::tests::' --nocapture --test-threads=1
+```
+
+In Ubuntu use the stock module, TSC preflight and warning checks
+from [the load lab](#run-under-load). Keep its `~/phase2/host.sh`,
+`load.ext4`, `framed.ext4`, the [database template](#exercise-a-writable-root)
+and `~/phase1/vmlinuz`. Put both test binaries, `mulligan-host`,
+`notebook.ext4`, [run.sh](../evidence/phase-5/scripts/run.sh) and
+[root_check.py](../evidence/phase-3/scripts/root_check.py) in
+`~/phase5`. This lab requires an isolated host with an empty module.
+Run the [cases](../evidence/phase-5/README.md#reproduce) one at a time.
+Every writable image lives in its own temporary directory. Keep the
+original and the resulting copies separate.

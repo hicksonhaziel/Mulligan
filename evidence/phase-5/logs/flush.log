@@ -1,0 +1,40 @@
+Mon Dec 28 22:58:29 UTC 2026
+7.0.0-56-generic
+59804b90f05cf63e46d60433441c864e4240b7d4259dc137376d4e2f0d5831c5  virtax_vmm
+b0fb20b58d4a45532ce8b8b08580333c159dfa28cecbeec5ce8e1e15d4fc9cf2  rewind_lab
+d1a02e667fabaf6ee01e8c4871abf90d6c251328e0430efa22126302744703f5  mulligan-host
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+CASE flush
+PROBE clean
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=0
+tlb_flush before=0 staged=0 after_entry=1
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 371 filtered out; finished in 0.02s
+
+exit 0
+PROBE tlb
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=0
+tlb_flush before=0 staged=0 after_entry=0
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... FAILED
+
+failures:
+
+failures:
+    vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 371 filtered out; finished in 0.03s
+
+exit 101
+Clock source after=tsc
+Host warning/error lines before=12 after=12
+
+thread 'vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment' (10822) panicked at worker/vmm/src/vm/arch/x86_64/rewind_tests.rs:116:5:
+no guest TLB flush
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

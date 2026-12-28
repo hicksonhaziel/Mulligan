@@ -90,7 +90,7 @@ A thread on CPU 1 advances an atomic counter. Each return checks forward
 progress and reads two page mappings 2 MiB apart, then swaps them and
 checks the new values. The mapping changes exercise different leaf page
 tables. Nested hardware can mask a missing translation flush, so the
-[separate counter test](../evidence/phase-2/logs/probe.log) still matters.
+[separate counter test](../evidence/phase-5/logs/flush.log) still matters.
 
 The [plain QEMU transcript](../evidence/phase-5/logs/paired.log) contains
 ten guest actions and five write sizes. The curve allocates its memory

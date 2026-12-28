@@ -69,3 +69,14 @@ Run `python3 phase-4/scripts/check.py` from this directory to replay the evidenc
 | The host rejects a torn result, a missing bell and a double bell | One shared file, a fresh child per job | [Process test](phase-4/logs/offline-drained.log) and [guard tests](phase-4/logs/guards.log) | [Offline commands](../docs/notebook.md#run-without-a-vm) |
 | Refusing a mark leaves the guest responsive | Ordinary writable disk, PostgreSQL 16 | [Control](phase-4/logs/ordinary-resume.log) | `bash run.sh ordinary` |
 | 1,000 results arrive in order, then three failures each precede a pass | One guest, one vCPU, 512 MiB RAM, 17 full RAM checks | [Run](phase-4/logs/notebook.log) and [summary](phase-4/data/summary.txt) | `bash run.sh notebook 1000` |
+
+## Retained pages
+
+See the [paired guest and optimized VMM](phase-5/README.md) for the
+machine and commands. Replay from `phase-5/` with `python3 scripts/check.py`.
+
+| Claim | Conditions | Raw evidence | Reproduce in Ubuntu |
+|---|---|---|---|
+| Median rewind falls from 22.539 to 3.162 ms | Two processors, 989 ordinary timings per policy | [Release](phase-5/logs/baseline.log), [hot](phase-5/logs/hot.log) | `bash run.sh notebook all 1000`, then `bash run.sh notebook hot 1000` |
+| 985 runs cross a fork | One processor, 1,000 returns with hot pages | [Progress](phase-5/logs/wide.log) | `bash run.sh wide` |
+| Omitting the flush leaves the counter flat | Live KVM processor | [Both cases](phase-5/logs/flush.log) | `bash run.sh flush` |
