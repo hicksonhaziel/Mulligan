@@ -26,3 +26,4 @@ From `phase-1/`, run `python3 scripts/check.py` to verify the existing logs.
 | An invalid release keeps the VM parked | Real ioctl returns EINVAL | [Refusal](phase-1/logs/release-error.log) | `bash run.sh release-error the_same` |
 | The saved TSC offset fails on rewind two | Same mark, two mutations | [Clock readback](phase-1/logs/offset.log) | `bash run.sh offset the_same` |
 | Median release takes 34.549 or 38.104 ms | 1 GiB with 0 or 1,000 private pages | [20 calls](phase-1/logs/release.log) | `bash run.sh release release_walks` |
+| Skipping the forced TLB flush escapes detection | Three rewinds with stock page release | [Missed fault](phase-1/logs/tlb.log) | `bash run.sh tlb the_same` |

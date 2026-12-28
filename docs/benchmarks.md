@@ -55,3 +55,34 @@ Ubuntu. No Virtax guest runs in this case. The [nearest-rank medians](../evidenc
 are 34.549 ms and 38.104 ms respectively. Even the empty call takes time.
 These two conditions alone cannot separate the cost of walking the range
 from all other work in the ioctl.
+
+## Where the time goes
+
+The [100 reports](../evidence/phase-1/logs/gate.log) split each checked
+rewind into steps. The [checker](../evidence/phase-1/scripts/check.py)
+computes nearest ranks, summing within each run before ranking the last row.
+
+| Step | Median ms | p99 ms |
+|---|---:|---:|
+| Park | 0.079 | 0.170 |
+| Quiesce | 0.814 | 1.605 |
+| Validate | 0.088 | 0.183 |
+| Release | 18.778 | 25.716 |
+| First RAM check and ownership | 205.047 | 221.227 |
+| Processor | 0.166 | 0.245 |
+| Second RAM check | 163.180 | 178.575 |
+| Clocks | 0.034 | 0.067 |
+| Resume | 0.627 | 0.994 |
+| Sum excluding both RAM checks | 20.643 | 28.553 |
+
+Both RAM checks still run in every sample. Removing their time from the
+sum cannot account for their effect on later memory accesses.
+
+The [guest timestamps](../evidence/phase-1/data/summary.txt) show where
+to look next. From the marked report to the restored report the median
+is 3,450.590 ms for a 64 MiB scan. Four warm checks of those same bytes
+take 10.854–12.068 ms after subtracting the measured sleep. The first
+write and checksum take 4,229.450 ms and the next 99 take a median
+8,071.769 ms. The intervals include command and serial handling. The
+first scan also includes the gap from the initial report to the mark.
+These estimates cannot isolate the cost of one page fault.

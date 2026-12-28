@@ -5,6 +5,21 @@ sleep run=2 guest_ns=1002472957 host_ns=1006724254
 sleep run=3 guest_ns=1002140387 host_ns=1006514239
 sleep run=100 guest_ns=1002138597 host_ns=1006440763
 rewind through checked 64 MiB read n=100 p50=3846750 p99=4089972 us
+pause n=100 p50=79 p99=170 us
+quiesce n=100 p50=814 p99=1605 us
+validate n=100 p50=88 p99=183 us
+release n=100 p50=18778 p99=25716 us
+hash n=100 p50=205047 p99=221227 us
+processor n=100 p50=166 p99=245 us
+check n=100 p50=163180 p99=178575 us
+clocks n=100 p50=34 p99=67 us
+resume n=100 p50=627 p99=994 us
+sum excluding hash and check n=100 p50=20643 p99=28553 us
+mark report to restored count n=100 p50=3450590101 p99=3688495828 ns
+sleep check less sleep n=4 p50=11314027 p99=12067697 ns
+warm interval min=10854366 max=12067697 ns
+first write and read 4229449501 ns
+subsequent write and read n=99 p50=8071768948 p99=8803323718 ns
 module read returned to the mark after 16592 pages
 1 GiB release with 0 pages n=10 p50=34549287 p99=37013401 ns
 1 GiB release with 1000 pages n=10 p50=38103563 p99=49874042 ns

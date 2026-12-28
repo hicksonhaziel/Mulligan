@@ -1,4 +1,5 @@
 """Check the serial transcript against the counter's closed-form sum and VMM reports."""
+import ast
 import re
 from pathlib import Path
 
@@ -64,13 +65,28 @@ def gate(log, rounds=100):
     require(re.fullmatch(r"[0-9a-f]{64}", mark["hash"]), "invalid RAM digest")
     for n in (1, 2):
         require(values(take(f"IMMEDIATE {n}"))["hash"] == mark["hash"], "immediate mismatch")
-    sleeps, times = [], []
+    sleeps, times, cold, warm, writes = [], [], [], [], []
+    steps = {}
+    previous = when
     for n in range(1, rounds + 1):
-        dirty, _ = counter()
+        dirty, written = counter()
+        writes.append(written - previous)
         require(dirty == (start[0], 2, checksum(2)), f"dirty {n}")
         restored, ns = counter()
         require(restored == start and ns >= when, f"wrong guest after {n}")
-        row = values(take("VERIFIED"))
+        cold.append(ns - when)
+        previous = ns
+        line = take("VERIFIED")
+        row = values(line)
+        pairs = ast.literal_eval(line.split("steps_us=", 1)[1])
+        require([k for k, _ in pairs] == [
+            "pause", "quiesce", "validate", "release", "hash", "processor",
+            "check", "clocks", "resume"
+        ], f"wrong steps at {n}")
+        for name, value in pairs:
+            steps.setdefault(name, []).append(value)
+        other = sum(v for k, v in pairs if k not in ("hash", "check"))
+        steps.setdefault("sum excluding hash and check", []).append(other)
         require(int(row["run"]) == n and int(row["released"]) >= 16384, f"bad iteration {n}")
         require(row["hash"] == mark["hash"], f"RAM mismatch {n}")
         require((int(row["pid"]), int(row["count"]), row["checksum"]) == start, f"report {n}")
@@ -84,12 +100,21 @@ def gate(log, rounds=100):
             require(later == start and end >= ns + slept, f"time did not advance at {n}")
             require(slept // 10**9 == host // 10**9 == 1, f"sleep duration at {n}")
             sleeps.append((n, slept, host))
+            warm.append(end - ns - slept)
+            previous = end
     require(next(lines, None) is None, "unexpected extra observation")
     print(f"{rounds} verified dirty rewinds and two immediate rewinds, PID {start[0]}")
     print("RAM SHA-256", mark["hash"])
     for run, ns, host in sleeps:
         print(f"sleep run={run} guest_ns={ns} host_ns={host}")
     summary("rewind through checked 64 MiB read", times, "us")
+    for name, observations in steps.items():
+        summary(name, observations, "us")
+    summary("mark report to restored count", cold, "ns")
+    summary("sleep check less sleep", warm, "ns")
+    print(f"warm interval min={min(warm)} max={max(warm)} ns")
+    print(f"first write and read {writes[0]} ns")
+    summary("subsequent write and read", writes[1:], "ns")
 
 
 def release():
