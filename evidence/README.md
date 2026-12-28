@@ -27,3 +27,19 @@ From `phase-1/`, run `python3 scripts/check.py` to verify the existing logs.
 | The saved TSC offset fails on rewind two | Same mark, two mutations | [Clock readback](phase-1/logs/offset.log) | `bash run.sh offset the_same` |
 | Median release takes 34.549 or 38.104 ms | 1 GiB with 0 or 1,000 private pages | [20 calls](phase-1/logs/release.log) | `bash run.sh release release_walks` |
 | Skipping the forced TLB flush escapes detection | Three rewinds with stock page release | [Missed fault](phase-1/logs/tlb.log) | `bash run.sh tlb the_same` |
+
+## Devices, clocks and guest shutdown
+
+The [load lab](phase-2/README.md) records the inputs, expected failures
+and limits. Run `python3 scripts/check.py` from `phase-2/` to verify
+the [summary](phase-2/data/summary.txt) without a VM.
+
+| Claim | Conditions | Raw evidence | Reproduce in Ubuntu |
+|---|---|---|---|
+| 1,000 verified returns, 41 full checks | Seed 1374496523, one CPU, Unix and loopback TCP | [Load](phase-2/logs/load.log) | `bash run.sh load` |
+| Ten returns with two processors | Same seed, same read-only disk | [Two CPUs](phase-2/logs/two.log) | `bash run.sh two` |
+| 20 recoveries per shutdown path | SysRq, forced reboot, triple fault and poweroff | [All four runs](phase-2/README.md) | `bash run.sh CASE` for panic, reboot, triple and power |
+| First queue test missed a fault | Delay alone versus a completed read | [Miss](phase-2/logs/trial-held.log) and [refusal](phase-2/logs/held.log) | `bash run.sh held` |
+| Counter detects missing flush | No releases, one entry after restore | [KVM probe](phase-2/logs/probe.log) | `bash probe.sh` |
+| Partial release leaves processors parked | 8,298 private pages dropped before EINVAL | [Half release](phase-2/logs/half.log) | `bash run.sh half` |
+| 21.492 ms VMM median, 3,313.194 ms through read | Five counter rewinds with RAM hashes disabled | [Counter](phase-2/logs/nohash.log) | `bash run.sh nohash` |

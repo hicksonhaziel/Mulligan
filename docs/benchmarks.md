@@ -106,3 +106,24 @@ gives 4.40. Both pairs use the [same hosts](lab.md) and one bare vCPU.
 The kernel and nesting depth change together. A first store to anonymous
 RAM differs from a scan through module-backed pages after release. Neither
 ratio predicts a rewind time on a different host.
+
+## Rewind without the RAM hashes
+
+The [same binary](../evidence/phase-2/logs/checks.log) runs the
+[256 MiB counter guest](../evidence/phase-2/README.md) in both cases.
+The VMM still checks page ownership, devices and processors. Each sample
+starts after a 64 MiB write and ends when the restored guest reports
+its checksum. The [checker](../evidence/phase-2/scripts/check.py) takes
+the median of each column separately.
+
+| Case | Samples | Sum of VMM steps, ms | Guest scan interval, ms | Host through checksum, ms |
+|---|---:|---:|---:|---:|
+| [Hashes off](../evidence/phase-2/logs/nohash.log) | 5 | 21.492 | 3,287.413 | 3,313.194 |
+| [Both hashes on](../evidence/phase-2/logs/smoke.log) | 3 | 385.823 | 3,131.113 | 3,516.173 |
+
+The guest interval starts at the report just before marking and ends at
+the restored report. It includes serial handling. The guest clock goes
+back with the mark. The host interval includes the rewind itself. Both
+cases retain a multi-second first scan. These small, sequential samples
+cannot settle whether hashing warms the pages. Only the hash-on case
+also performs two immediate rewinds before dirtying memory.

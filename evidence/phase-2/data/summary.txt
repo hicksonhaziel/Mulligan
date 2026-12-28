@@ -1,0 +1,24 @@
+load  1000 ordered pairs, 41 full checks, 163..313 pages released
+two  10 ordered pairs, 2 full checks, 204..348 pages released
+power  20 returns via power, one hash and one boot
+reboot  20 returns via keyboard, one hash and one boot
+triple  20 returns via KVM, one hash and one boot
+panic  20 returns via keyboard, one hash and one boot
+orders  three refusals, periodic and explicit proofs, failed capture recovered
+held  first test missed the stale queue without a completed read
+held  expected failure, root queue 0
+queue  expected failure, root queue 0
+ioapic  expected failure, IOAPIC byte 0x10
+serial  expected failure, serial state differs
+early  expected failure, device active before RAM proof
+msr  expected failure, MSR 0xc0000081
+xsave  expected failure, XSAVE byte 0xa0
+end  expected failure, machine ended instead of parking: Some(PowerOff)
+t3  expected failure, TSC outside host interval
+half  8298 of 16597 dropped, EINVAL and parked
+KVM  flushes 1 vs 0, TSC_ADJUST 0 vs 7
+nohash  5 rounds, medians in ms, VMM steps 21.492, guest scan 3287.413, through read 3313.194
+smoke  3 rounds, medians in ms, VMM steps 385.823, guest scan 3131.113, through read 3516.173
+anon  first stores 595.549 ms outer, 2158.138 ms inner, 3.62x
+first  first stores 647.366 ms outer, 2845.237 ms inner, 4.40x
+regression  284 crate tests, 4 KVM tests, 2 save cases, 3 carry tests
