@@ -1,0 +1,86 @@
+Plain QEMU QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20), software emulation, no Virtax. Kernel: Ubuntu mainline 6.18.0-061800-generic.
+init 28828d91b33a7917925c22adcdb87e3d4939874515e915fdd05b687256163da8, the same binary as evidence/phase-3/logs/root.log
+
+ORDER v answered=True seconds=1.9
+DISK empty amcheck=ok
+ORDER m answered=None seconds=30.0
+[   40.884819] sysrq: Show Blocked State
+[   40.885515] task:postgres        state:D stack:0     pid:82    tgid:82    ppid:72     task_flags:0x400040 flags:0x00080001
+[   40.886201] Call Trace:
+[   40.886863]  <TASK>
+[   40.887317]  __schedule+0x2ed/0x7c0
+[   40.887869]  schedule+0x27/0x90
+[   40.887946]  percpu_rwsem_wait+0x14b/0x1c0
+[   40.888041]  ? __pfx_percpu_rwsem_wake_function+0x10/0x10
+[   40.888133]  __percpu_down_read+0x8b/0x150
+[   40.888220]  vfs_write+0x427/0x490
+[   40.888324]  ? dequeue_signal+0x7e/0x190
+[   40.888420]  __x64_sys_pwrite64+0xa3/0xe0
+[   40.888507]  x64_sys_call+0x1df6/0x2350
+[   40.888594]  do_syscall_64+0x81/0x10f0
+[   40.888709]  ? vfs_read+0x270/0x3a0
+[   40.888819]  ? ksys_read+0x71/0xf0
+[   40.888942]  ? arch_exit_to_user_mode_prepare.isra.0+0xd/0xe0
+[   40.889054]  ? do_syscall_64+0xb9/0x10f0
+[   40.889143]  ? pick_next_task_fair+0x23e/0x320
+[   40.889245]  ? sched_clock_noinstr+0x9/0x10
+[   40.889327]  ? sched_clock+0x10/0x30
+[   40.889419]  ? sched_clock_cpu+0xb/0x40
+[   40.889498]  ? psi_task_switch+0xb7/0x390
+[   40.889576]  ? finish_task_switch.isra.0+0x9c/0x310
+[   40.889672]  ? rseq_get_rseq_cs.isra.0+0x16/0x240
+[   40.889784]  ? __schedule+0x2f5/0x7c0
+[   40.889906]  ? __rseq_handle_notify_resume+0xbb/0x1c0
+[   40.889996]  ? arch_exit_to_user_mode_prepare.isra.0+0xc5/0x100
+[   40.890093]  ? irqentry_exit_to_user_mode+0x2d/0x1d0
+[   40.890179]  ? irqentry_exit+0x43/0x50
+[   40.890244]  ? sysvec_apic_timer_interrupt+0x54/0xd0
+[   40.890330]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[   40.890546] RIP: 0033:0x75c98b6fa2f7
+[   40.891095] RSP: 002b:00007ffce95b77d8 EFLAGS: 00000202 ORIG_RAX: 0000000000000012
+[   40.891257] RAX: ffffffffffffffda RBX: 00005ce24c649a20 RCX: 000075c98b6fa2f7
+[   40.891370] RDX: 0000000000002000 RSI: 000075c987b24000 RDI: 0000000000000006
+[   40.891481] RBP: 00007ffce95b78c0 R08: 0000000000000000 R09: 0000000000000000
+[   40.891594] R10: 000000000053a000 R11: 0000000000000202 R12: 000000000053a000
+[   40.891707] R13: 0000000000000000 R14: 00005ce24c642ac8 R15: 0000000000002000
+[   40.891940]  </TASK>
+[   40.892077] task:mkfs.ext4       state:D stack:0     pid:97    tgid:97    ppid:1      task_flags:0x400000 flags:0x00080001
+[   40.892220] Call Trace:
+[   40.892295]  <TASK>
+[   40.892372]  __schedule+0x2ed/0x7c0
+[   40.892492]  schedule+0x27/0x90
+[   40.892579]  percpu_rwsem_wait+0x14b/0x1c0
+[   40.892690]  ? __pfx_percpu_rwsem_wake_function+0x10/0x10
+[   40.892808]  __percpu_down_read+0x8b/0x150
+[   40.892927]  mnt_want_write+0xa3/0xd0
+[   40.893025]  open_last_lookups+0x24c/0x600
+[   40.893147]  ? link_path_walk+0x28a/0x2c0
+[   40.893251]  path_openat+0x87/0x290
+[   40.893363]  do_filp_open+0xd4/0x1a0
+[   40.893485]  do_sys_openat2+0x87/0xe0
+[   40.893608]  __x64_sys_openat+0x5f/0xa0
+[   40.893718]  x64_sys_call+0x134f/0x2350
+[   40.893802]  do_syscall_64+0x81/0x10f0
+[   40.893898]  ? swake_up_one+0x5f/0x80
+[   40.893978]  ? rcu_gp_kthread_wake+0x53/0x80
+[   40.894058]  ? rcu_accelerate_cbs_unlocked+0x85/0xc0
+[   40.894152]  ? __pfx_read_tsc+0x10/0x10
+[   40.894241]  ? ktime_get+0x41/0x100
+[   40.894327]  ? rcu_core+0x1b6/0x3b0
+[   40.894400]  ? clockevents_program_event+0xba/0x140
+[   40.894604]  ? rcu_core_si+0xe/0x20
+[   40.894683]  ? handle_softirqs+0xdf/0x330
+[   40.894803]  ? arch_exit_to_user_mode_prepare.isra.0+0xd/0x100
+[   40.894933]  ? irqentry_exit_to_user_mode+0x2d/0x1d0
+[   40.895061]  ? irqentry_exit+0x43/0x50
+[   40.895166]  ? sysvec_apic_timer_interrupt+0x54/0xd0
+[   40.895295]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[   40.895402] RIP: 0033:0x7fd76cb1b085
+[   40.895497] RSP: 002b:00007ffec4fe08a0 EFLAGS: 00000202 ORIG_RAX: 0000000000000101
+[   40.895683] RAX: ffffffffffffffda RBX: 0000000000000042 RCX: 00007fd76cb1b085
+[   40.895905] RDX: 0000000000000042 RSI: 00007fd76cda2743 RDI: 00000000ffffff9c
+[   40.896075] RBP: 00007ffec4fe0910 R08: 0000000000000001 R09: 0000000000000000
+[   40.896240] R10: 0000000000000180 R11: 0000000000000202 R12: 00007fd76cda2743
+[   40.896372] R13: 00007ffec4fe10a4 R14: 000000000000fd00 R15: 0000000000000000
+[   40.896583]  </TASK>
+exit=1

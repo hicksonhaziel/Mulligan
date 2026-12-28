@@ -1,0 +1,20 @@
+Package: libpq5
+Version: 16.16-0ubuntu[address]
+Package: postgresql-16
+Version: 16.16-0ubuntu[address]
+Package: postgresql-client-16
+Version: 16.16-0ubuntu[address]
+cb95fd1a1f04d0bc3d69ed8ab9d68c4040e4784db511d881e16016a410dfcec9  init.c
+28828d91b33a7917925c22adcdb87e3d4939874515e915fdd05b687256163da8  init
+154M	.
+Creating regular file ../template.ext4
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 3328/98304 files (0.1% non-contiguous), 46556/98304 blocks
+a678cd2406dfcf52fc261165c8c0406761a3aff8c8e352b19af427a35d972eeb  template.ext4
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+Mon Dec 28 20:28:12 UTC 2026

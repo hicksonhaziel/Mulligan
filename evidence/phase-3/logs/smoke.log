@@ -1,0 +1,414 @@
+Mon Dec 28 20:30:50 UTC 2026
+7.0.0-56-generic
+8b7a01985c6336956f5730ac11b3602a9c815a7ff9d48032db03217c048f7575  ../phase2/rewind_lab
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+a678cd2406dfcf52fc261165c8c0406761a3aff8c8e352b19af427a35d972eeb  template.ext4
+CASE disk-smoke
+
+running 1 test
+test the_same_process_returns_to_its_mark ... [    0.000000] Linux version 6.18.66 (virtax@virtax) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026
+[    0.000000] Command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase3 init=/init panic=-1 
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000e00fffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 3511583667 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000004] tsc: Detected 3249.998 MHz processor
+[    0.006374] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.007301] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+[    0.007330] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.012483] Using GB pages for direct mapping
+[    0.012629] ACPI: Early table checksum verification disabled
+[    0.012633] ACPI: RSDP 0x00000000000E0000 000024 (v02 VIRTAX)
+[    0.012637] ACPI: XSDT 0x00000000000E0FF0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.012643] ACPI: FACP 0x00000000000E0E50 000114 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.012648] ACPI: DSDT 0x00000000000E0100 000D4A (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.012650] ACPI: APIC 0x00000000000E0F70 000040 (v05 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.012652] ACPI: MCFG 0x00000000000E0FB0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.012653] ACPI: Reserving FACP table memory at [mem 0xe0e50-0xe0f63]
+[    0.012655] ACPI: Reserving DSDT table memory at [mem 0xe0100-0xe0e49]
+[    0.012655] ACPI: Reserving APIC table memory at [mem 0xe0f70-0xe0faf]
+[    0.012656] ACPI: Reserving MCFG table memory at [mem 0xe0fb0-0xe0feb]
+[    0.016532] No NUMA configuration found
+[    0.016533] Faking a node at [mem 0x0000000000000000-0x000000001fffffff]
+[    0.016536] NODE_DATA(0) allocated [mem 0x1fffb740-0x1fffffff]
+[    0.062013] Zone ranges:
+[    0.062015]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.062018]   DMA32    [mem 0x0000000001000000-0x000000001fffffff]
+[    0.062019]   Normal   empty
+[    0.062020]   Device   empty
+[    0.062021] Movable zone start for each node
+[    0.062021] Early memory node ranges
+[    0.062021]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.062023]   node   0: [mem 0x0000000000100000-0x000000001fffffff]
+[    0.062024] Initmem setup node 0 [mem 0x0000000000001000-0x000000001fffffff]
+[    0.062580] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.071635] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.411685] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.411692] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.411693] TSC deadline timer available
+[    0.411697] CPU topo: Max. logical packages:   1
+[    0.411698] CPU topo: Max. logical dies:       1
+[    0.411698] CPU topo: Max. dies per package:   1
+[    0.411702] CPU topo: Max. threads per core:   1
+[    0.411703] CPU topo: Num. cores per package:     1
+[    0.411703] CPU topo: Num. threads per package:   1
+[    0.411703] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.411861] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.412070] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.412071] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.412072] [mem 0x20000000-0xdfffffff] available for PCI devices
+[    0.412074] Booting paravirtualized kernel on KVM
+[    0.412076] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.418285] setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.516875] percpu: Embedded 54 pages/cpu s182616 r8192 d30376 u2097152
+[    0.517550] Kernel command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase3 init=/init panic=-1 
+[    0.517606] random: crng init done
+[    0.517607] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    0.543336] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.557926] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.558386] Fallback order for Node 0: 0 
+[    0.558389] Built 1 zonelists, mobility grouping on.  Total pages: 130974
+[    0.558391] Policy zone: DMA32
+[    0.558393] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.559043] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.560680] Dynamic Preempt: voluntary
+[    0.561107] rcu: Preemptible hierarchical RCU implementation.
+[    0.561108] rcu: 	RCU event tracing is enabled.
+[    0.561109] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+[    0.561110] 	Trampoline variant of Tasks RCU enabled.
+[    0.561111] 	Tracing variant of Tasks RCU enabled.
+[    0.561112] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.561112] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.561118] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.561120] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.564660] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+[    0.565918] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.565992] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.568058] Console: colour dummy device 80x25
+[    0.568539] printk: legacy console [ttyS0] enabled
+[    1.380392] ACPI: Core revision 20250807
+[    1.386518] APIC: Switch to symmetric I/O mode setup
+[    1.396577] x2apic enabled
+[    1.403652] APIC: Switched APIC routing to: physical x2apic
+[    1.412239] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    1.426343] Calibrating delay loop (skipped) preset value.. 6499.99 BogoMIPS (lpj=3249998)
+[    1.427337] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    1.427337] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    1.427337] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    1.427337] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    1.427337] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    1.427337] Transient Scheduler Attacks: Vulnerable: No microcode
+[    1.427337] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    1.427337] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    1.427337] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    1.427337] Spectre V2 : Enabling IBPB for BPF
+[    1.427337] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    1.427337] active return thunk: srso_alias_return_thunk
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    1.427337] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    1.427337] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    1.427337] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    1.427337] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    1.427337] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    1.427337] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    1.427337] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    1.427337] Freeing SMP alternatives memory: 64K
+[    1.427337] pid_max: default: 32768 minimum: 301
+[    1.427337] LSM: initializing lsm=capability,selinux
+[    1.427337] SELinux:  Initializing.
+[    1.427337] VFS: Disk quotas dquot_6.6.0
+[    1.427337] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.427337] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.427337] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.427337] smpboot: CPU0: AMD 19/11 (family: 0x19, model: 0x11, stepping: 0x1)
+[    1.442394] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    1.443391] ... version:                   0
+[    1.444361] ... bit width:                 48
+[    1.445362] ... generic counters:          6
+[    1.446363] ... generic bitmap:            000000000000003f
+[    1.447362] ... fixed-purpose counters:    0
+[    1.448362] ... fixed-purpose bitmap:      0000000000000000
+[    1.449375] ... value mask:                0000ffffffffffff
+[    1.450361] ... max period:                00007fffffffffff
+[    1.451361] ... global_ctrl mask:          000000000000003f
+[    1.453461] signal: max sigframe size: 3376
+[    1.456372] rcu: Hierarchical SRCU implementation.
+[    1.457361] rcu: 	Max phase no-delay instances is 400.
+[    1.471832] smp: Bringing up secondary CPUs ...
+[    1.472390] smp: Brought up 1 node, 1 CPU
+[    1.473366] smpboot: Total of 1 processors activated (6499.99 BogoMIPS)
+[    1.475701] Memory: 462908K/523896K available (22187K kernel code, 3220K rwdata, 8548K rodata, 3180K init, 1044K bss, 57992K reserved, 0K cma-reserved)
+[    1.480325] devtmpfs: initialized
+[    1.480885] x86/mm: Memory block size: 128MB
+[    1.486181] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.487605] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    1.490361] PM: RTC time: 20:30:56, date: 2026-12-28
+[    1.582332] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.583639] audit: initializing netlink subsys (disabled)
+[    1.585364] audit: type=2000 audit(1798489855.457:1): state=initialized audit_enabled=0 res=1
+[    1.587458] thermal_sys: Registered thermal governor 'step_wise'
+[    1.587472] cpuidle: using governor menu
+[    1.597427] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    1.599629] PCI: ECAM [mem 0xe0000000-0xe00fffff] (base 0xe0000000) for domain 0000 [bus 00-00]
+[    1.601931] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.613413] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.614362] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.615363] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.616361] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.628278] ACPI: Added _OSI(Module Device)
+[    1.630281] ACPI: Added _OSI(Processor Device)
+[    1.630362] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.635070] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.637833] ACPI: Interpreter enabled
+[    1.638375] ACPI: PM: (supports S0 S5)
+[    1.641158] ACPI: Using IOAPIC for interrupt routing
+[    1.641386] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    1.642362] PCI: Using E820 reservations for host bridge windows
+[    1.666465] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+[    1.668718] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    1.669374] acpi PNP0A08:00: _OSC: OS requested [PME PCIeCapability LTR]
+[    1.670364] acpi PNP0A08:00: _OSC: platform willing to grant [PME PCIeCapability LTR]
+[    1.671363] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+[    1.676920] acpiphp: Slot [1] registered
+[    1.678801] acpiphp: Slot [2] registered
+[    1.679617] acpiphp: Slot [3] registered
+[    1.682123] acpiphp: Slot [4] registered
+[    1.682481] acpiphp: Slot [5] registered
+[    1.685121] acpiphp: Slot [6] registered
+[    1.685612] acpiphp: Slot [7] registered
+[    1.687536] acpiphp: Slot [8] registered
+[    1.688629] acpiphp: Slot [9] registered
+[    1.690941] acpiphp: Slot [10] registered
+[    1.691612] acpiphp: Slot [11] registered
+[    1.693487] acpiphp: Slot [12] registered
+[    1.695676] acpiphp: Slot [13] registered
+[    1.698005] acpiphp: Slot [14] registered
+[    1.698459] acpiphp: Slot [15] registered
+[    1.701375] acpiphp: Slot [16] registered
+[    1.703760] acpiphp: Slot [17] registered
+[    1.704662] acpiphp: Slot [18] registered
+[    1.707427] acpiphp: Slot [19] registered
+[    1.708446] acpiphp: Slot [20] registered
+[    1.711217] acpiphp: Slot [21] registered
+[    1.711637] acpiphp: Slot [22] registered
+[    1.713406] acpiphp: Slot [23] registered
+[    1.716670] acpiphp: Slot [24] registered
+[    1.717453] acpiphp: Slot [25] registered
+[    1.718614] acpiphp: Slot [26] registered
+[    1.720778] acpiphp: Slot [27] registered
+[    1.721440] acpiphp: Slot [28] registered
+[    1.724745] acpiphp: Slot [29] registered
+[    1.726447] acpiphp: Slot [30] registered
+[    1.729191] acpiphp: Slot [31] registered
+[    1.729493] PCI host bridge to bus 0000:00
+[    1.730370] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xdfffffff window]
+[    1.733218] pci_bus 0000:00: root bus resource [mem 0x100000000-0x10ffffffff window]
+[    1.733363] pci_bus 0000:00: root bus resource [bus 00]
+[    1.735313] pci 0000:00:01.0: [1af4:1042] type 00 class 0x018000 PCIe Root Complex Integrated Endpoint
+[    1.737411] pci 0000:00:01.0: BAR 0 [mem 0xc0000000-0xc0007fff 64bit]
+[    1.756705] pci 0000:00:02.0: [1af4:1053] type 00 class 0x078000 PCIe Root Complex Integrated Endpoint
+[    1.759466] pci 0000:00:02.0: BAR 0 [mem 0xc0008000-0xc000ffff 64bit]
+[    1.773264] pci 0000:00:03.0: [1af4:1045] type 00 class 0x050000 PCIe Root Complex Integrated Endpoint
+[    1.775370] pci 0000:00:03.0: BAR 0 [mem 0xc0010000-0xc0017fff 64bit]
+[    1.808849] iommu: Default domain type: Translated
+[    1.809361] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.815038] SCSI subsystem initialized
+[    1.825575] ACPI: bus type USB registered
+[    1.827952] usbcore: registered new interface driver usbfs
+[    1.828593] usbcore: registered new interface driver hub
+[    1.830828] usbcore: registered new device driver usb
+[    1.831810] pps_core: LinuxPPS API ver. 1 registered
+[    1.832362] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.834774] PTP clock support registered
+[    1.838984] Advanced Linux Sound Architecture Driver Initialized.
+[    1.845250] NetLabel: Initializing
+[    1.845361] NetLabel:  domain hash size = 128
+[    1.846362] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.849470] NetLabel:  unlabeled traffic allowed by default
+[    1.852389] PCI: Using ACPI for IRQ routing
+[    1.854615] vgaarb: loaded
+[    1.859556] clocksource: Switched to clocksource kvm-clock
+[    1.916949] pnp: PnP ACPI init
+[    1.928563] system 00:01: [mem 0xe0000000-0xe00fffff] has been reserved
+[    1.948478] system 00:01: [mem 0xe0100000-0xe010000f] has been reserved
+[    1.958510] system 00:01: [mem 0xe0101000-0xe01013ff] has been reserved
+[    1.968507] pnp: PnP ACPI: found 2 devices
+[    1.997879] NET: Registered PF_INET protocol family
+[    2.008075] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    2.023999] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    2.036558] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    2.048052] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    2.061985] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    2.080671] TCP: Hash tables configured (established 4096 bind 4096)
+[    2.095510] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    2.108603] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    2.122229] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.137865] RPC: Registered named UNIX socket transport module.
+[    2.147504] RPC: Registered udp transport module.
+[    2.154910] RPC: Registered tcp transport module.
+[    2.161665] RPC: Registered tcp-with-tls transport module.
+[    2.169426] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.180130] NET: Registered PF_XDP protocol family
+[    2.187021] pci_bus 0000:00: resource 4 [mem 0xc0000000-0xdfffffff window]
+[    2.196853] pci_bus 0000:00: resource 5 [mem 0x100000000-0x10ffffffff window]
+[    2.207687] PCI: CLS 0 bytes, default 64
+[    2.214106] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    2.228262] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    2.243817] Initialise system trusted keyrings
+[    2.251313] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    2.264872] NFS: Registering the id_resolver key type
+[    2.272313] Key type id_resolver registered
+[    2.278291] Key type id_legacy registered
+[    2.284263] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.294027] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.305053] fuse: init (API version 7.45)
+[    2.311222] 9p: Installing v9fs 9p2000 file system support
+[    2.336857] NET: Registered PF_ALG protocol family
+[    2.343882] Key type asymmetric registered
+[    2.349857] Asymmetric key parser 'x509' registered
+[    2.357091] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    2.370543] io scheduler mq-deadline registered
+[    2.377376] io scheduler kyber registered
+[    2.385906] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[    2.396264] ACPI: button: Power Button [PWRB]
+[    2.404453] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    2.423314] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+[    2.437470] virtio-pci 0000:00:03.0: enabling device (0000 -> 0002)
+[    2.471179] Free page reporting enabled
+[    2.479459] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.490477] 00:00: ttyS0 at I/O 0x3f8 (irq = 25, base_baud = 115200) is a 16550A
+[    2.506816] Non-volatile memory driver v1.3
+[    2.512924] Linux agpgart interface v0.103
+[    2.519033] ACPI: bus type drm_connector registered
+[    2.567848] loop: module loaded
+[    2.574262] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.596544] virtio_blk virtio0: [vda] 786432 512-byte logical blocks (403 MB/384 MiB)
+[    2.837291] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    2.848127] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    2.868088] tun: Universal TUN/TAP device driver, 1.6
+[    2.877300] e100: Intel(R) PRO/100 Network Driver
+[    2.885208] e100: Copyright(c) 1999-2006 Intel Corporation
+[    2.894206] e1000: Intel(R) PRO/1000 Network Driver
+[    2.902095] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.910976] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.919027] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.928529] sky2: driver version 1.30
+[    2.936248] usbcore: registered new interface driver usblp
+[    2.944882] usbcore: registered new interface driver usb-storage
+[    2.953866] i8042: PNP: No PS/2 controller found.
+[    2.965506] rtc_cmos rtc_cmos: probe with driver rtc_cmos failed with error -22
+[    2.979117] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.994961] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+[    2.994961] Please enable it if your BIOS has the CPPC option.
+[    3.014968] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    3.026044] hid: raw HID events driver (C) Jiri Kosina
+[    3.036827] usbcore: registered new interface driver usbhid
+[    3.045186] usbhid: USB HID core driver
+[    3.052920] GACT probability NOT on
+[    3.058038] Mirror/redirect action on
+[    3.064095] netem: version 1.3
+[    3.068951] u32 classifier
+[    3.072660]     input device check on
+[    3.078145]     Actions configured
+[    3.087490] xt_time: kernel timezone is -0000
+[    3.093845] IPVS: Registered protocols (TCP, UDP, SCTP)
+[    3.101806] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    3.113916] IPVS: ipvs loaded.
+[    3.118372] IPVS: [rr] scheduler registered.
+[    3.124583] IPVS: [wrr] scheduler registered.
+[    3.131222] IPVS: [lc] scheduler registered.
+[    3.137512] IPVS: [wlc] scheduler registered.
+[    3.144060] IPVS: [sh] scheduler registered.
+[    3.150249] IPVS: [mh] scheduler registered.
+[    3.156461] IPVS: [sed] scheduler registered.
+[    3.162547] IPVS: [nq] scheduler registered.
+[    3.170142] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    3.181002] Initializing XFRM netlink socket
+[    3.187201] IPsec XFRM device driver
+[    3.192486] NET: Registered PF_INET6 protocol family
+[    3.212970] Segment Routing with IPv6
+[    3.218601] In-situ OAM (IOAM) with IPv6
+[    3.225556] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    3.237844] NET: Registered PF_PACKET protocol family
+[    3.245826] NET: Registered PF_KEY protocol family
+[    3.254543] Bridge firewalling registered
+[    3.262621] 8021q: 802.1Q VLAN Support v1.8
+[    3.269414] 9pnet: Installing 9P2000 support
+[    3.276089] Key type dns_resolver registered
+[    3.282560] NET: Registered PF_VSOCK protocol family
+[    3.360035] IPI shorthand broadcast: enabled
+[    3.390842] sched_clock: Marking stable (2530100381, 860345569)->(4565508379, -1175062429)
+[    3.405180] registered taskstats version 1
+[    3.411807] Loading compiled-in X.509 certificates
+[    3.455121] Demotion targets for Node 0: null
+[    3.462977] PM:   Magic number: 6:742:549
+[    3.469123] clockevents clockevent0: hash matches
+[    3.476967] netconsole: network logging started
+[    3.484976] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.498253] kworker/u4:1 (48) used greatest stack depth: 15008 bytes left
+[    3.509539] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.517866] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.527945] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.540148] ALSA device list:
+[    3.544391]   No soundcards found.
+[    3.550666] cfg80211: failed to load regulatory.db
+[    3.560265] check access for rdinit=/init failed: -2, ignoring
+[    3.565503] md: Waiting for all devices to be available before autodetect
+[    3.571295] md: If you don't use raid, use raid=noautodetect
+[    3.576048] md: Autodetecting RAID arrays.
+[    3.579613] md: autorun ...
+[    3.582098] md: ... autorun DONE.
+[    3.816053] EXT4-fs (vda): mounted filesystem d9785416-04ef-4ac0-95b7-15f5e204590d r/w with ordered data mode. Quota mode: none.
+[    3.825155] VFS: Mounted root (ext4 filesystem) on device 253:0.
+[    3.831984] devtmpfs: mounted
+[    3.835550] Freeing unused kernel image (initmem) memory: 3180K
+[    3.840565] Write protecting the kernel read-only data: 32768k
+[    3.845846] Freeing unused kernel image (text/rodata gap) memory: 340K
+[    3.851659] Freeing unused kernel image (rodata/data gap) memory: 1692K
+[    3.903216] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    3.908478] Run /init as init process
+[    4.294279] psql (55) used greatest stack depth: 12648 bytes left
+2026-12-28 20:30:58.550 UTC [54] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu[address]) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-28 20:30:58.571 UTC [54] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-28 20:30:58.717 UTC [60] LOG:  database system was shut down at 2026-12-28 20:28:10 UTC
+2026-12-28 20:30:58.748 UTC [61] FATAL:  the database system is starting up
+2026-12-28 20:30:58.837 UTC [54] LOG:  database system is ready to accept connections
+[    5.493938] psql (66) used greatest stack depth: 12072 bytes left
+DISK ready postgres=16 root=vda
+DISK frozen
+BASE writes=169 flushes=107 mark_flush=1 sha256=2812a3bc0ac16f3f75cfb596a0854009288bda80208203d3520865de29073e9f ram=13c8200734b89eb305221e9a0c9132dc5e6b0091a9fde43a1e3a2789adf1ad64
+DISK inserted 1 checkpoint
+DISK empty amcheck=ok
+RETURN run=1 op=i pages=65 generation=2 full=true disk_us=213 writes=0 flushes=0
+DISK removed rc=1
+DISK empty amcheck=ok
+RETURN run=2 op=d pages=456 generation=3 full=true disk_us=456 writes=0 flushes=0
+
+thread 'the_same_process_returns_to_its_mark' (17399) panicked at worker/vmm/tests/rewind_lab.rs:126:9:
+waiting for "DISK ", fallen=None parked=false last bytes=[116, 105, 109, 101, 58, 32, 107, 101, 114, 110, 101, 108, 32, 116, 105, 109, 101, 122, 111, 110, 101, 32, 105, 115, 32, 45, 48, 48, 48, 48, 13, 10, 91, 32, 32, 32, 32, 51, 46, 48, 57, 51, 56, 52, 53, 93, 32, 73, 80, 86, 83, 58, 32, 82, 101, 103, 105, 115, 116, 101, 114, 101, 100, 32, 112, 114, 111, 116, 111, 99, 111, 108, 115, 32, 40, 84, 67, 80, 44, 32, 85, 68, 80, 44, 32, 83, 67, 84, 80, 41, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 48, 49, 56, 48, 54, 93, 32, 73, 80, 86, 83, 58, 32, 67, 111, 110, 110, 101, 99, 116, 105, 111, 110, 32, 104, 97, 115, 104, 32, 116, 97, 98, 108, 101, 32, 99, 111, 110, 102, 105, 103, 117, 114, 101, 100, 32, 40, 115, 105, 122, 101, 61, 52, 48, 57, 54, 44, 32, 109, 101, 109, 111, 114, 121, 61, 51, 50, 75, 98, 121, 116, 101, 115, 41, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 49, 51, 57, 49, 54, 93, 32, 73, 80, 86, 83, 58, 32, 105, 112, 118, 115, 32, 108, 111, 97, 100, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 49, 56, 51, 55, 50, 93, 32, 73, 80, 86, 83, 58, 32, 91, 114, 114, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 50, 52, 53, 56, 51, 93, 32, 73, 80, 86, 83, 58, 32, 91, 119, 114, 114, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 51, 49, 50, 50, 50, 93, 32, 73, 80, 86, 83, 58, 32, 91, 108, 99, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 51, 55, 53, 49, 50, 93, 32, 73, 80, 86, 83, 58, 32, 91, 119, 108, 99, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 52, 52, 48, 54, 48, 93, 32, 73, 80, 86, 83, 58, 32, 91, 115, 104, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 53, 48, 50, 52, 57, 93, 32, 73, 80, 86, 83, 58, 32, 91, 109, 104, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 53, 54, 52, 54, 49, 93, 32, 73, 80, 86, 83, 58, 32, 91, 115, 101, 100, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 54, 50, 53, 52, 55, 93, 32, 73, 80, 86, 83, 58, 32, 91, 110, 113, 93, 32, 115, 99, 104, 101, 100, 117, 108, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 55, 48, 49, 52, 50, 93, 32, 105, 112, 105, 112, 58, 32, 73, 80, 118, 52, 32, 97, 110, 100, 32, 77, 80, 76, 83, 32, 111, 118, 101, 114, 32, 73, 80, 118, 52, 32, 116, 117, 110, 110, 101, 108, 105, 110, 103, 32, 100, 114, 105, 118, 101, 114, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 56, 49, 48, 48, 50, 93, 32, 73, 110, 105, 116, 105, 97, 108, 105, 122, 105, 110, 103, 32, 88, 70, 82, 77, 32, 110, 101, 116, 108, 105, 110, 107, 32, 115, 111, 99, 107, 101, 116, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 56, 55, 50, 48, 49, 93, 32, 73, 80, 115, 101, 99, 32, 88, 70, 82, 77, 32, 100, 101, 118, 105, 99, 101, 32, 100, 114, 105, 118, 101, 114, 13, 10, 91, 32, 32, 32, 32, 51, 46, 49, 57, 50, 52, 56, 54, 93, 32, 78, 69, 84, 58, 32, 82, 101, 103, 105, 115, 116, 101, 114, 101, 100, 32, 80, 70, 95, 73, 78, 69, 84, 54, 32, 112, 114, 111, 116, 111, 99, 111, 108, 32, 102, 97, 109, 105, 108, 121, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 49, 50, 57, 55, 48, 93, 32, 83, 101, 103, 109, 101, 110, 116, 32, 82, 111, 117, 116, 105, 110, 103, 32, 119, 105, 116, 104, 32, 73, 80, 118, 54, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 49, 56, 54, 48, 49, 93, 32, 73, 110, 45, 115, 105, 116, 117, 32, 79, 65, 77, 32, 40, 73, 79, 65, 77, 41, 32, 119, 105, 116, 104, 32, 73, 80, 118, 54, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 50, 53, 53, 53, 54, 93, 32, 115, 105, 116, 58, 32, 73, 80, 118, 54, 44, 32, 73, 80, 118, 52, 32, 97, 110, 100, 32, 77, 80, 76, 83, 32, 111, 118, 101, 114, 32, 73, 80, 118, 52, 32, 116, 117, 110, 110, 101, 108, 105, 110, 103, 32, 100, 114, 105, 118, 101, 114, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 51, 55, 56, 52, 52, 93, 32, 78, 69, 84, 58, 32, 82, 101, 103, 105, 115, 116, 101, 114, 101, 100, 32, 80, 70, 95, 80, 65, 67, 75, 69, 84, 32, 112, 114, 111, 116, 111, 99, 111, 108, 32, 102, 97, 109, 105, 108, 121, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 52, 53, 56, 50, 54, 93, 32, 78, 69, 84, 58, 32, 82, 101, 103, 105, 115, 116, 101, 114, 101, 100, 32, 80, 70, 95, 75, 69, 89, 32, 112, 114, 111, 116, 111, 99, 111, 108, 32, 102, 97, 109, 105, 108, 121, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 53, 52, 53, 52, 51, 93, 32, 66, 114, 105, 100, 103, 101, 32, 102, 105, 114, 101, 119, 97, 108, 108, 105, 110, 103, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 54, 50, 54, 50, 49, 93, 32, 56, 48, 50, 49, 113, 58, 32, 56, 48, 50, 46, 49, 81, 32, 86, 76, 65, 78, 32, 83, 117, 112, 112, 111, 114, 116, 32, 118, 49, 46, 56, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 54, 57, 52, 49, 52, 93, 32, 57, 112, 110, 101, 116, 58, 32, 73, 110, 115, 116, 97, 108, 108, 105, 110, 103, 32, 57, 80, 50, 48, 48, 48, 32, 115, 117, 112, 112, 111, 114, 116, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 55, 54, 48, 56, 57, 93, 32, 75, 101, 121, 32, 116, 121, 112, 101, 32, 100, 110, 115, 95, 114, 101, 115, 111, 108, 118, 101, 114, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 13, 10, 91, 32, 32, 32, 32, 51, 46, 50, 56, 50, 53, 54, 48, 93, 32, 78, 69, 84, 58, 32, 82, 101, 103, 105, 115, 116, 101, 114, 101, 100, 32, 80, 70, 95, 86, 83, 79, 67, 75, 32, 112, 114, 111, 116, 111, 99, 111, 108, 32, 102, 97, 109, 105, 108, 121, 13, 10, 91, 32, 32, 32, 32, 51, 46, 51, 54, 48, 48, 51, 53, 93, 32, 73, 80, 73, 32, 115, 104, 111, 114, 116, 104, 97, 110, 100, 32, 98, 114, 111, 97, 100, 99, 97, 115, 116, 58, 32, 101, 110, 97, 98, 108, 101, 100, 13, 10, 91, 32, 32, 32, 32, 51, 46, 51, 57, 48, 56, 52, 50, 93, 32, 115, 99, 104, 101, 100, 95, 99, 108, 111, 99, 107, 58, 32, 77, 97, 114, 107, 105, 110, 103, 32, 115, 116, 97, 98, 108, 101, 32, 40, 50, 53, 51, 48, 49, 48, 48, 51, 56, 49, 44, 32, 56, 54, 48, 51, 52, 53, 53, 54, 57, 41, 45, 62, 40, 52, 53, 54, 53, 53, 48, 56, 51, 55, 57, 44, 32, 45, 49, 49, 55, 53, 48, 54, 50, 52, 50, 57, 41, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 48, 53, 49, 56, 48, 93, 32, 114, 101, 103, 105, 115, 116, 101, 114, 101, 100, 32, 116, 97, 115, 107, 115, 116, 97, 116, 115, 32, 118, 101, 114, 115, 105, 111, 110, 32, 49, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 49, 49, 56, 48, 55, 93, 32, 76, 111, 97, 100, 105, 110, 103, 32, 99, 111, 109, 112, 105, 108, 101, 100, 45, 105, 110, 32, 88, 46, 53, 48, 57, 32, 99, 101, 114, 116, 105, 102, 105, 99, 97, 116, 101, 115, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 53, 53, 49, 50, 49, 93, 32, 68, 101, 109, 111, 116, 105, 111, 110, 32, 116, 97, 114, 103, 101, 116, 115, 32, 102, 111, 114, 32, 78, 111, 100, 101, 32, 48, 58, 32, 110, 117, 108, 108, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 54, 50, 57, 55, 55, 93, 32, 80, 77, 58, 32, 32, 32, 77, 97, 103, 105, 99, 32, 110, 117, 109, 98, 101, 114, 58, 32, 54, 58, 55, 52, 50, 58, 53, 52, 57, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 54, 57, 49, 50, 51, 93, 32, 99, 108, 111, 99, 107, 101, 118, 101, 110, 116, 115, 32, 99, 108, 111, 99, 107, 101, 118, 101, 110, 116, 48, 58, 32, 104, 97, 115, 104, 32, 109, 97, 116, 99, 104, 101, 115, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 55, 54, 57, 54, 55, 93, 32, 110, 101, 116, 99, 111, 110, 115, 111, 108, 101, 58, 32, 110, 101, 116, 119, 111, 114, 107, 32, 108, 111, 103, 103, 105, 110, 103, 32, 115, 116, 97, 114, 116, 101, 100, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 56, 52, 57, 55, 54, 93, 32, 99, 102, 103, 56, 48, 50, 49, 49, 58, 32, 76, 111, 97, 100, 105, 110, 103, 32, 99, 111, 109, 112, 105, 108, 101, 100, 45, 105, 110, 32, 88, 46, 53, 48, 57, 32, 99, 101, 114, 116, 105, 102, 105, 99, 97, 116, 101, 115, 32, 102, 111, 114, 32, 114, 101, 103, 117, 108, 97, 116, 111, 114, 121, 32, 100, 97, 116, 97, 98, 97, 115, 101, 13, 10, 91, 32, 32, 32, 32, 51, 46, 52, 57, 56, 50, 53, 51, 93, 32, 107, 119, 111, 114, 107, 101, 114, 47, 117, 52, 58, 49, 32, 40, 52, 56, 41, 32, 117, 115, 101, 100, 32, 103, 114, 101, 97, 116, 101, 115, 116, 32, 115, 116, 97, 99, 107, 32, 100, 101, 112, 116, 104, 58, 32, 49, 53, 48, 48, 56, 32, 98, 121, 116, 101, 115, 32, 108, 101, 102, 116, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 48, 57, 53, 51, 57, 93, 32, 76, 111, 97, 100, 101, 100, 32, 88, 46, 53, 48, 57, 32, 99, 101, 114, 116, 32, 39, 115, 102, 111, 114, 115, 104, 101, 101, 58, 32, 48, 48, 98, 50, 56, 100, 100, 102, 52, 55, 97, 101, 102, 57, 99, 101, 97, 55, 39, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 49, 55, 56, 54, 54, 93, 32, 76, 111, 97, 100, 101, 100, 32, 88, 46, 53, 48, 57, 32, 99, 101, 114, 116, 32, 39, 119, 101, 110, 115, 58, 32, 54, 49, 99, 48, 51, 56, 54, 53, 49, 97, 97, 98, 100, 99, 102, 57, 52, 98, 100, 48, 97, 99, 55, 102, 102, 48, 54, 99, 55, 50, 52, 56, 100, 98, 49, 56, 99, 54, 48, 48, 39, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 50, 55, 57, 52, 53, 93, 32, 102, 97, 117, 120, 95, 100, 114, 105, 118, 101, 114, 32, 114, 101, 103, 117, 108, 97, 116, 111, 114, 121, 58, 32, 68, 105, 114, 101, 99, 116, 32, 102, 105, 114, 109, 119, 97, 114, 101, 32, 108, 111, 97, 100, 32, 102, 111, 114, 32, 114, 101, 103, 117, 108, 97, 116, 111, 114, 121, 46, 100, 98, 32, 102, 97, 105, 108, 101, 100, 32, 119, 105, 116, 104, 32, 101, 114, 114, 111, 114, 32, 45, 50, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 52, 48, 49, 52, 56, 93, 32, 65, 76, 83, 65, 32, 100, 101, 118, 105, 99, 101, 32, 108, 105, 115, 116, 58, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 52, 52, 51, 57, 49, 93, 32, 32, 32, 78, 111, 32, 115, 111, 117, 110, 100, 99, 97, 114, 100, 115, 32, 102, 111, 117, 110, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 53, 48, 54, 54, 54, 93, 32, 99, 102, 103, 56, 48, 50, 49, 49, 58, 32, 102, 97, 105, 108, 101, 100, 32, 116, 111, 32, 108, 111, 97, 100, 32, 114, 101, 103, 117, 108, 97, 116, 111, 114, 121, 46, 100, 98, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 54, 48, 50, 54, 53, 93, 32, 99, 104, 101, 99, 107, 32, 97, 99, 99, 101, 115, 115, 32, 102, 111, 114, 32, 114, 100, 105, 110, 105, 116, 61, 47, 105, 110, 105, 116, 32, 102, 97, 105, 108, 101, 100, 58, 32, 45, 50, 44, 32, 105, 103, 110, 111, 114, 105, 110, 103, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 54, 53, 53, 48, 51, 93, 32, 109, 100, 58, 32, 87, 97, 105, 116, 105, 110, 103, 32, 102, 111, 114, 32, 97, 108, 108, 32, 100, 101, 118, 105, 99, 101, 115, 32, 116, 111, 32, 98, 101, 32, 97, 118, 97, 105, 108, 97, 98, 108, 101, 32, 98, 101, 102, 111, 114, 101, 32, 97, 117, 116, 111, 100, 101, 116, 101, 99, 116, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 55, 49, 50, 57, 53, 93, 32, 109, 100, 58, 32, 73, 102, 32, 121, 111, 117, 32, 100, 111, 110, 39, 116, 32, 117, 115, 101, 32, 114, 97, 105, 100, 44, 32, 117, 115, 101, 32, 114, 97, 105, 100, 61, 110, 111, 97, 117, 116, 111, 100, 101, 116, 101, 99, 116, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 55, 54, 48, 52, 56, 93, 32, 109, 100, 58, 32, 65, 117, 116, 111, 100, 101, 116, 101, 99, 116, 105, 110, 103, 32, 82, 65, 73, 68, 32, 97, 114, 114, 97, 121, 115, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 55, 57, 54, 49, 51, 93, 32, 109, 100, 58, 32, 97, 117, 116, 111, 114, 117, 110, 32, 46, 46, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 53, 56, 50, 48, 57, 56, 93, 32, 109, 100, 58, 32, 46, 46, 46, 32, 97, 117, 116, 111, 114, 117, 110, 32, 68, 79, 78, 69, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 49, 54, 48, 53, 51, 93, 32, 69, 88, 84, 52, 45, 102, 115, 32, 40, 118, 100, 97, 41, 58, 32, 109, 111, 117, 110, 116, 101, 100, 32, 102, 105, 108, 101, 115, 121, 115, 116, 101, 109, 32, 100, 57, 55, 56, 53, 52, 49, 54, 45, 48, 52, 101, 102, 45, 52, 97, 99, 48, 45, 57, 53, 98, 55, 45, 49, 53, 102, 53, 101, 50, 48, 52, 53, 57, 48, 100, 32, 114, 47, 119, 32, 119, 105, 116, 104, 32, 111, 114, 100, 101, 114, 101, 100, 32, 100, 97, 116, 97, 32, 109, FAILED
+
+failures:
+
+failures:
+    the_same_process_returns_to_its_mark
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 199.19s
+
+Clock source after=tsc
+Host warning/error lines before=9 after=9
+111, 100, 101, 46, 32, 81, 117, 111, 116, 97, 32, 109, 111, 100, 101, 58, 32, 110, 111, 110, 101, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 50, 53, 49, 53, 53, 93, 32, 86, 70, 83, 58, 32, 77, 111, 117, 110, 116, 101, 100, 32, 114, 111, 111, 116, 32, 40, 101, 120, 116, 52, 32, 102, 105, 108, 101, 115, 121, 115, 116, 101, 109, 41, 32, 111, 110, 32, 100, 101, 118, 105, 99, 101, 32, 50, 53, 51, 58, 48, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 51, 49, 57, 56, 52, 93, 32, 100, 101, 118, 116, 109, 112, 102, 115, 58, 32, 109, 111, 117, 110, 116, 101, 100, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 51, 53, 53, 53, 48, 93, 32, 70, 114, 101, 101, 105, 110, 103, 32, 117, 110, 117, 115, 101, 100, 32, 107, 101, 114, 110, 101, 108, 32, 105, 109, 97, 103, 101, 32, 40, 105, 110, 105, 116, 109, 101, 109, 41, 32, 109, 101, 109, 111, 114, 121, 58, 32, 51, 49, 56, 48, 75, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 52, 48, 53, 54, 53, 93, 32, 87, 114, 105, 116, 101, 32, 112, 114, 111, 116, 101, 99, 116, 105, 110, 103, 32, 116, 104, 101, 32, 107, 101, 114, 110, 101, 108, 32, 114, 101, 97, 100, 45, 111, 110, 108, 121, 32, 100, 97, 116, 97, 58, 32, 51, 50, 55, 54, 56, 107, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 52, 53, 56, 52, 54, 93, 32, 70, 114, 101, 101, 105, 110, 103, 32, 117, 110, 117, 115, 101, 100, 32, 107, 101, 114, 110, 101, 108, 32, 105, 109, 97, 103, 101, 32, 40, 116, 101, 120, 116, 47, 114, 111, 100, 97, 116, 97, 32, 103, 97, 112, 41, 32, 109, 101, 109, 111, 114, 121, 58, 32, 51, 52, 48, 75, 13, 10, 91, 32, 32, 32, 32, 51, 46, 56, 53, 49, 54, 53, 57, 93, 32, 70, 114, 101, 101, 105, 110, 103, 32, 117, 110, 117, 115, 101, 100, 32, 107, 101, 114, 110, 101, 108, 32, 105, 109, 97, 103, 101, 32, 40, 114, 111, 100, 97, 116, 97, 47, 100, 97, 116, 97, 32, 103, 97, 112, 41, 32, 109, 101, 109, 111, 114, 121, 58, 32, 49, 54, 57, 50, 75, 13, 10, 91, 32, 32, 32, 32, 51, 46, 57, 48, 51, 50, 49, 54, 93, 32, 120, 56, 54, 47, 109, 109, 58, 32, 67, 104, 101, 99, 107, 101, 100, 32, 87, 43, 88, 32, 109, 97, 112, 112, 105, 110, 103, 115, 58, 32, 112, 97, 115, 115, 101, 100, 44, 32, 110, 111, 32, 87, 43, 88, 32, 112, 97, 103, 101, 115, 32, 102, 111, 117, 110, 100, 46, 13, 10, 91, 32, 32, 32, 32, 51, 46, 57, 48, 56, 52, 55, 56, 93, 32, 82, 117, 110, 32, 47, 105, 110, 105, 116, 32, 97, 115, 32, 105, 110, 105, 116, 32, 112, 114, 111, 99, 101, 115, 115, 13, 10, 91, 32, 32, 32, 32, 52, 46, 50, 57, 52, 50, 55, 57, 93, 32, 112, 115, 113, 108, 32, 40, 53, 53, 41, 32, 117, 115, 101, 100, 32, 103, 114, 101, 97, 116, 101, 115, 116, 32, 115, 116, 97, 99, 107, 32, 100, 101, 112, 116, 104, 58, 32, 49, 50, 54, 52, 56, 32, 98, 121, 116, 101, 115, 32, 108, 101, 102, 116, 13, 10, 50, 48, 50, 54, 45, 49, 50, 45, 50, 56, 32, 50, 48, 58, 51, 48, 58, 53, 56, 46, 53, 53, 48, 32, 85, 84, 67, 32, 91, 53, 52, 93, 32, 76, 79, 71, 58, 32, 32, 115, 116, 97, 114, 116, 105, 110, 103, 32, 80, 111, 115, 116, 103, 114, 101, 83, 81, 76, 32, 49, 54, 46, 49, 54, 32, 40, 85, 98, 117, 110, 116, 117, 32, 49, 54, 46, 49, 54, 45, 48, 117, 98, 117, 110, 116, 117, 48, 46, 50, 52, 46, 48, 52, 46, 49, 41, 32, 111, 110, 32, 120, 56, 54, 95, 54, 52, 45, 112, 99, 45, 108, 105, 110, 117, 120, 45, 103, 110, 117, 44, 32, 99, 111, 109, 112, 105, 108, 101, 100, 32, 98, 121, 32, 103, 99, 99, 32, 40, 85, 98, 117, 110, 116, 117, 32, 49, 51, 46, 51, 46, 48, 45, 54, 117, 98, 117, 110, 116, 117, 50, 126, 50, 52, 46, 48, 52, 46, 49, 41, 32, 49, 51, 46, 51, 46, 48, 44, 32, 54, 52, 45, 98, 105, 116, 10, 50, 48, 50, 54, 45, 49, 50, 45, 50, 56, 32, 50, 48, 58, 51, 48, 58, 53, 56, 46, 53, 55, 49, 32, 85, 84, 67, 32, 91, 53, 52, 93, 32, 76, 79, 71, 58, 32, 32, 108, 105, 115, 116, 101, 110, 105, 110, 103, 32, 111, 110, 32, 85, 110, 105, 120, 32, 115, 111, 99, 107, 101, 116, 32, 34, 47, 116, 109, 112, 47, 46, 115, 46, 80, 71, 83, 81, 76, 46, 53, 52, 51, 50, 34, 10, 50, 48, 50, 54, 45, 49, 50, 45, 50, 56, 32, 50, 48, 58, 51, 48, 58, 53, 56, 46, 55, 49, 55, 32, 85, 84, 67, 32, 91, 54, 48, 93, 32, 76, 79, 71, 58, 32, 32, 100, 97, 116, 97, 98, 97, 115, 101, 32, 115, 121, 115, 116, 101, 109, 32, 119, 97, 115, 32, 115, 104, 117, 116, 32, 100, 111, 119, 110, 32, 97, 116, 32, 50, 48, 50, 54, 45, 49, 50, 45, 50, 56, 32, 50, 48, 58, 50, 56, 58, 49, 48, 32, 85, 84, 67, 10, 50, 48, 50, 54, 45, 49, 50, 45, 50, 56, 32, 50, 48, 58, 51, 48, 58, 53, 56, 46, 55, 52, 56, 32, 85, 84, 67, 32, 91, 54, 49, 93, 32, 70, 65, 84, 65, 76, 58, 32, 32, 116, 104, 101, 32, 100, 97, 116, 97, 98, 97, 115, 101, 32, 115, 121, 115, 116, 101, 109, 32, 105, 115, 32, 115, 116, 97, 114, 116, 105, 110, 103, 32, 117, 112, 10, 50, 48, 50, 54, 45, 49, 50, 45, 50, 56, 32, 50, 48, 58, 51, 48, 58, 53, 56, 46, 56, 51, 55, 32, 85, 84, 67, 32, 91, 53, 52, 93, 32, 76, 79, 71, 58, 32, 32, 100, 97, 116, 97, 98, 97, 115, 101, 32, 115, 121, 115, 116, 101, 109, 32, 105, 115, 32, 114, 101, 97, 100, 121, 32, 116, 111, 32, 97, 99, 99, 101, 112, 116, 32, 99, 111, 110, 110, 101, 99, 116, 105, 111, 110, 115, 10, 91, 32, 32, 32, 32, 53, 46, 52, 57, 51, 57, 51, 56, 93, 32, 112, 115, 113, 108, 32, 40, 54, 54, 41, 32, 117, 115, 101, 100, 32, 103, 114, 101, 97, 116, 101, 115, 116, 32, 115, 116, 97, 99, 107, 32, 100, 101, 112, 116, 104, 58, 32, 49, 50, 48, 55, 50, 32, 98, 121, 116, 101, 115, 32, 108, 101, 102, 116, 13, 10, 10, 68, 73, 83, 75, 32, 114, 101, 97, 100, 121, 32, 112, 111, 115, 116, 103, 114, 101, 115, 61, 49, 54, 32, 114, 111, 111, 116, 61, 118, 100, 97, 10, 10, 68, 73, 83, 75, 32, 102, 114, 111, 122, 101, 110, 10, 10, 68, 73, 83, 75, 32, 105, 110, 115, 101, 114, 116, 101, 100, 32, 49, 32, 99, 104, 101, 99, 107, 112, 111, 105, 110, 116, 10, 10, 68, 73, 83, 75, 32, 101, 109, 112, 116, 121, 32, 97, 109, 99, 104, 101, 99, 107, 61, 111, 107, 10, 10, 68, 73, 83, 75, 32, 114, 101, 109, 111, 118, 101, 100, 32, 114, 99, 61, 49, 10, 10, 68, 73, 83, 75, 32, 101, 109, 112, 116, 121, 32, 97, 109, 99, 104, 101, 99, 107, 61, 111, 107, 10]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

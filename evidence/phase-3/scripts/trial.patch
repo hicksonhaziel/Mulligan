@@ -1,0 +1,165 @@
+--- a/init.c
++++ b/init.c
+@@ -2,7 +2,6 @@
+ #define _GNU_SOURCE
+ #include <errno.h>
+ #include <fcntl.h>
+-#include <signal.h>
+ #include <linux/fs.h>
+ #include <stdint.h>
+ #include <stdio.h>
+@@ -97,97 +96,6 @@
+     dprintf(1,"\nFILLED bytes=%llu ENOSPC\n",(unsigned long long)total);
+ }
+ 
+-// The guest kernel has no hung task detector. If an order takes longer than a
+-// minute, ask the kernel for the stack of every blocked task.
+-static pid_t watch(void)
+-{
+-    pid_t pid=fork();
+-    check(pid>=0,"watchdog");
+-    if (pid) return pid;
+-    sleep(60);
+-    int fd=open("/proc/sysrq-trigger",O_WRONLY);
+-    dprintf(1,"\nSLOW order, blocked tasks follow\n");
+-    _exit(fd<0 || write(fd,"w",1)!=1);
+-}
+-
+-// mkfs.ext4 opens its target with O_EXCL and the kernel refuses that for a
+-// mounted disk. Make the new filesystem in tmpfs, then write it over the live
+-// root. Copy the first 64 MiB and every later MiB containing allocated data.
+-static void format(void)
+-{
+-    char *args[]={"/sbin/mkfs.ext4","-q","-F","-E","nodiscard,lazy_itable_init=0","-L","REPLACED","/tmp/new.ext4",NULL};
+-    int from=open("/tmp/new.ext4",O_RDWR|O_CREAT|O_EXCL|O_CLOEXEC,0600);
+-    check(from>=0 && !ftruncate(from,384LL<<20) && !run(args,0),"new filesystem");
+-    int to=open("/dev/vda",O_WRONLY|O_CLOEXEC);
+-    check(to>=0,"open live disk");
+-    static unsigned char data[1<<20];
+-    for (off_t at=0; at<384LL<<20; at+=sizeof(data)) {
+-        off_t next=lseek(from,at,SEEK_DATA);
+-        check(next>=0 || errno==ENXIO,"find filesystem data");
+-        // Past the first 64 MiB copy only what the new filesystem uses.
+-        if (at>=64<<20 && (next<0 || next>=at+(off_t)sizeof(data))) continue;
+-        check(pread(from,data,sizeof(data),at)==(ssize_t)sizeof(data) &&
+-              pwrite(to,data,sizeof(data),at)==(ssize_t)sizeof(data),"overwrite live disk");
+-    }
+-    check(!fsync(to) && !close(to) && !close(from),"sync live disk");
+-    static _Alignas(4096) unsigned char head[4096];
+-    int raw=open("/dev/vda",O_RDONLY|O_DIRECT|O_CLOEXEC);
+-    check(raw>=0 && pread(raw,head,sizeof(head),0)==(ssize_t)sizeof(head) &&
+-          !memcmp(head+1144,"REPLACED",9),"new label on the disk");
+-    close(raw);
+-}
+-
+-// Leave fresh dirty pages on the actual root. Read them back on every return.
+-static unsigned char dirty[1<<20];
+-static void prepare_live(void)
+-{
+-    int fd=open("/dirty",O_CREAT|O_EXCL|O_WRONLY,0600);
+-    memset(dirty,0xa7,sizeof(dirty));
+-    check(fd>=0 && write(fd,dirty,sizeof(dirty))==sizeof(dirty) && !close(fd),"dirty root");
+-    FILE *fp=fopen("/proc/meminfo","r");
+-    char line[128];
+-    unsigned long kb=0;
+-    check(fp!=NULL,"meminfo");
+-    while (fgets(line,sizeof(line),fp) && sscanf(line,"Dirty: %lu",&kb)!=1) {}
+-    fclose(fp);
+-    check(kb>=1024,"no dirty pages");
+-    dprintf(1,"\nDISK live dirty_kib=%lu\n",kb);
+-}
+-
+-static void check_live(void)
+-{
+-    int fd=open("/dirty",O_RDONLY);
+-    unsigned char buf[4096];
+-    check(fd>=0,"live file");
+-    for (size_t off=0; off<sizeof(dirty); off+=sizeof(buf))
+-        check(read(fd,buf,sizeof(buf))==sizeof(buf) && !memcmp(buf,dirty+off,sizeof(buf)),"dirty contents");
+-    check(!close(fd),"close live file");
+-}
+-
+-// A warm Postgres buffer can hide a discarded disk map. Also check a full
+-// page through direct I/O on two separate opens across the unmark.
+-static void keep(int before)
+-{
+-    static _Alignas(4096) unsigned char page[4096], got[4096];
+-    memset(page,0x5b,sizeof(page));
+-    int flags=before ? O_CREAT|O_EXCL|O_WRONLY : O_RDONLY;
+-    int fd=open("/kept",flags|O_DIRECT,0600);
+-    check(fd>=0,"unmark file");
+-    if (before) {
+-        check(write(fd,page,sizeof(page))==sizeof(page) && !fsync(fd),"unmark write");
+-        sql("INSERT INTO turns VALUES (301)");
+-    } else {
+-        check(read(fd,got,sizeof(got))==sizeof(got) && !memcmp(page,got,sizeof(page)),"unmark read");
+-        sql("INSERT INTO turns VALUES (302)");
+-    }
+-    check(!close(fd),"unmark close");
+-    sql("CHECKPOINT");
+-    sql(before ?
+-        "DO $$BEGIN IF (SELECT array_agg(n) FROM turns) IS DISTINCT FROM ARRAY[301] THEN RAISE EXCEPTION 'before'; END IF; END$$" :
+-        "DO $$BEGIN IF (SELECT array_agg(n ORDER BY n) FROM turns) IS DISTINCT FROM ARRAY[301,302] THEN RAISE EXCEPTION 'after'; END IF; END$$");
+-    dprintf(1,"\nDISK %s\n",before ? "kept 301 direct=written" : "kept 301,302 direct=ok");
+-}
+-
+ int main(void)
+ {
+     if (getpid()!=1 || getuid()!=0) return 125;
+@@ -220,23 +128,16 @@
+     sql("CHECKPOINT");
+     verify();
+     dprintf(1,"\nDISK ready postgres=16 root=vda\n");
+-    char cmd[1024]={0};
+-    int fd=open("/proc/cmdline",O_RDONLY);
+-    check(fd>=0 && read(fd,cmd,sizeof(cmd)-1)>0 && !close(fd),"boot mode");
+-    int live=strstr(cmd,"mulligan.unfrozen=1")!=NULL;
+-    int frozen=!live;
+-    if (live) prepare_live();
+-    else {
+-        check(!ioctl(root,FIFREEZE,0),"freeze");
+-        dprintf(1,"\nDISK frozen\n");
+-    }
++    check(!ioctl(root,FIFREEZE,0),"freeze");
++    dprintf(1,"\nDISK frozen\n");
++    int frozen=1;
+     for (;;) {
+         unsigned char op;
+         check(read(0,&op,1)==1,"order");
+-        pid_t dog=watch();
+         guard();
+-        if (frozen) check(!ioctl(root,FITHAW,0),"thaw");
+-        frozen=0;
++        if (op=='m' && !frozen) check(!ioctl(root,FIFREEZE,0),"freeze live disk");
++        if (op!='m' && frozen) check(!ioctl(root,FITHAW,0),"thaw");
++        frozen=op=='m';
+         if (op=='i') {
+             uint32_t n;
+             unsigned char *p=(unsigned char *)&n;
+@@ -248,10 +149,7 @@
+             snprintf(command,sizeof(command),"DO $$BEGIN IF (SELECT array_agg(n) FROM turns) IS DISTINCT FROM ARRAY[%u] THEN RAISE EXCEPTION 'insert'; END IF; END$$",n);
+             sql(command);
+             dprintf(1,"\nDISK inserted %u checkpoint\n",n);
+-        } else if (op=='k' || op=='u') {
+-            keep(op=='k');
+         } else if (op=='v') {
+-            if (live) check_live();
+             check(access("/fill", F_OK)!=0,"full disk survived");
+             verify();
+             dprintf(1,"\nDISK empty amcheck=ok\n");
+@@ -263,12 +161,13 @@
+             sync();
+             dprintf(1,"\nDISK removed rc=%d\n",rc);
+         } else if (op=='m') {
+-            format();
++            char *args[]={"/sbin/mkfs.ext4","-q","-F","-F","-E","nodiscard","-L","REPLACED","/dev/vda",NULL};
++            char label[16];
++            check(!run(args,0) && pread(disk,label,16,1144)==16 && !memcmp(label,"REPLACED",9),"new filesystem");
+             dprintf(1,"\nDISK formatted label=REPLACED\n");
+         } else if (op=='f') {
+             fill();
+             dprintf(1,"\nDISK full\n");
+         } else check(0,"unknown operation");
+-        check(!kill(dog,SIGKILL) && waitpid(dog,NULL,0)==dog,"stop watchdog");
+     }
+ }

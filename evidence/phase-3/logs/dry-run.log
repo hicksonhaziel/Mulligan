@@ -1,0 +1,74 @@
+Mon Dec 28 21:03:16 UTC 2026
+6.18.0-boxd6
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  vmlinuz
+328150f2104a5a3a4437d301ad53fbaeaf92bae274428ec75973e90c69dc363d  template.ext4
+1a36ea640ab33ce5d400858ecf6afeaf58b90a7f831605ef21a731da58c8a669  dry-run.py
+ORDERS i
+ROOT frozen
+ORDER i answered=True seconds=0.1
+DISK inserted 7 checkpoint
+ORDERS vi
+ROOT frozen
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER i answered=True seconds=0.1
+DISK inserted 7 checkpoint
+ORDERS vd
+ROOT frozen
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER d answered=True seconds=0.1
+DISK removed rc=1
+ORDERS vm
+ROOT frozen
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER m answered=True seconds=0.2
+DISK formatted label=REPLACED
+[    2.119974] EXT4-fs error (device vda): ext4_ext_map_blocks:4277: inode #1004: comm postgres: bad extent address lblock: 1338, depth: 1 pblock 0
+[    2.123245] EXT4-fs (vda): Delayed block allocation failed for inode 1004 at logical offset 1338 with max blocks 2 with error 117
+[    2.126103] EXT4-fs (vda): This should not happen!! Data will be lost
+[    2.126103] 
+2026-12-28 21:03:26.886 UTC [80] PANIC:  could not fdatasync file "000000010000000000000001": Structure needs cleaning
+2026-12-28 21:03:26.889 UTC [73] LOG:  WAL writer process (PID 80) was terminated by signal 6: Aborted
+2026-12-28 21:03:26.892 UTC [73] LOG:  terminating any other active server processes
+[    2.136762] EXT4-fs (vda): pa 00000000f6625965: logic 1336, phys. 43059, len 712
+[    2.138697] EXT4-fs error (device vda): ext4_mb_release_inode_pa:5462: group 1, free 712, pa_free 710
+2026-12-28 21:03:26.899 UTC [73] LOG:  all server processes term
+ORDERS vf
+ROOT frozen
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER f answered=True seconds=0.4
+FILLED bytes=203321344 ENOSPC
+
+DISK full
+ORDERS vku
+ROOT frozen
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER k answered=True seconds=0.1
+DISK kept 301 direct=written
+ORDER u answered=True seconds=0.1
+DISK kept 301,302 direct=ok
+ORDERS live-i
+ROOT live dirty_kib=1400
+ORDER i answered=True seconds=0.1
+DISK inserted 7 checkpoint
+ORDERS live-vi
+ROOT live dirty_kib=1400
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER i answered=True seconds=0.1
+DISK inserted 7 checkpoint
+ORDERS live-vku
+ROOT live dirty_kib=1400
+ORDER v answered=True seconds=0.1
+DISK empty amcheck=ok
+ORDER k answered=True seconds=0.1
+DISK kept 301 direct=written
+ORDER u answered=True seconds=0.1
+DISK kept 301,302 direct=ok
+328150f2104a5a3a4437d301ad53fbaeaf92bae274428ec75973e90c69dc363d  template.ext4
+Mon Dec 28 21:03:41 UTC 2026
