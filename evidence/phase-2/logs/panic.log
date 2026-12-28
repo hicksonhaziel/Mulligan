@@ -1,0 +1,976 @@
+7.0.0-56-generic
+8761cbc70f1ed925d1cf59675225167edeb352a30296bf19575f26da19660cfe  rewind_lab
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+226f89d068c239959fa425fe8919808260fd93d9a1a06947f018817c636cd048  load.ext4
+CASE panic
+Mon Dec 28 18:56:10 UTC 2026
+
+running 1 test
+test the_same_process_returns_to_its_mark ... [    0.000000] Linux version 6.18.66 (virtax@virtax) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026
+[    0.000000] Command line: console=ttyS0 root=/dev/vda ro init=/init panic=-1 reboot=k
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000e00fffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 3105499569 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000005] tsc: Detected 3249.998 MHz processor
+[    0.007424] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.008374] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+[    0.008430] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT
+[    0.013474] Using GB pages for direct mapping
+[    0.013577] ACPI: Early table checksum verification disabled
+[    0.013580] ACPI: RSDP 0x00000000000E0000 000024 (v02 VIRTAX)
+[    0.013583] ACPI: XSDT 0x00000000000E0FF0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.013588] ACPI: FACP 0x00000000000E0E50 000114 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.013591] ACPI: DSDT 0x00000000000E0100 000D4A (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.013593] ACPI: APIC 0x00000000000E0F70 000040 (v05 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.013594] ACPI: MCFG 0x00000000000E0FB0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.013595] ACPI: Reserving FACP table memory at [mem 0xe0e50-0xe0f63]
+[    0.013596] ACPI: Reserving DSDT table memory at [mem 0xe0100-0xe0e49]
+[    0.013597] ACPI: Reserving APIC table memory at [mem 0xe0f70-0xe0faf]
+[    0.013597] ACPI: Reserving MCFG table memory at [mem 0xe0fb0-0xe0feb]
+[    0.017095] No NUMA configuration found
+[    0.017096] Faking a node at [mem 0x0000000000000000-0x000000001fffffff]
+[    0.017099] NODE_DATA(0) allocated [mem 0x1fffb740-0x1fffffff]
+[    0.053243] Zone ranges:
+[    0.053245]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.053247]   DMA32    [mem 0x0000000001000000-0x000000001fffffff]
+[    0.053248]   Normal   empty
+[    0.053249]   Device   empty
+[    0.053249] Movable zone start for each node
+[    0.053250] Early memory node ranges
+[    0.053250]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.053252]   node   0: [mem 0x0000000000100000-0x000000001fffffff]
+[    0.053253] Initmem setup node 0 [mem 0x0000000000001000-0x000000001fffffff]
+[    0.053675] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.061432] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.366772] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.366778] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.366780] TSC deadline timer available
+[    0.366784] CPU topo: Max. logical packages:   1
+[    0.366785] CPU topo: Max. logical dies:       1
+[    0.366785] CPU topo: Max. dies per package:   1
+[    0.366788] CPU topo: Max. threads per core:   1
+[    0.366789] CPU topo: Num. cores per package:     1
+[    0.366789] CPU topo: Num. threads per package:   1
+[    0.366790] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.366888] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.367111] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.367113] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.367114] [mem 0x20000000-0xdfffffff] available for PCI devices
+[    0.367116] Booting paravirtualized kernel on KVM
+[    0.367118] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.373261] setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.449367] percpu: Embedded 54 pages/cpu s182616 r8192 d30376 u2097152
+[    0.449893] Kernel command line: console=ttyS0 root=/dev/vda ro init=/init panic=-1 reboot=k
+[    0.449928] random: crng init done
+[    0.449929] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    0.471420] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.482562] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.482955] Fallback order for Node 0: 0
+[    0.482958] Built 1 zonelists, mobility grouping on.  Total pages: 130974
+[    0.482959] Policy zone: DMA32
+[    0.482961] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.483486] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.484911] Dynamic Preempt: voluntary
+[    0.485185] rcu: Preemptible hierarchical RCU implementation.
+[    0.485186] rcu: 	RCU event tracing is enabled.
+[    0.485186] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+[    0.485188] 	Trampoline variant of Tasks RCU enabled.
+[    0.485188] 	Tracing variant of Tasks RCU enabled.
+[    0.485189] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.485190] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.485194] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.485195] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.488548] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+[    0.489589] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.489650] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.491443] Console: colour dummy device 80x25
+[    0.491836] printk: legacy console [ttyS0] enabled
+[    1.249795] ACPI: Core revision 20250807
+[    1.256127] APIC: Switch to symmetric I/O mode setup
+[    1.266560] x2apic enabled
+[    1.273760] APIC: Switched APIC routing to: physical x2apic
+[    1.282598] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    1.296868] Calibrating delay loop (skipped) preset value.. 6499.99 BogoMIPS (lpj=3249998)
+[    1.297863] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    1.297863] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    1.297863] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    1.297863] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    1.297863] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    1.297863] Transient Scheduler Attacks: Vulnerable: No microcode
+[    1.297863] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    1.297863] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    1.297863] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    1.297863] Spectre V2 : Enabling IBPB for BPF
+[    1.297863] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    1.297863] active return thunk: srso_alias_return_thunk
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    1.297863] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    1.297863] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    1.297863] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    1.297863] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    1.297863] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    1.297863] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    1.297863] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    1.297863] Freeing SMP alternatives memory: 64K
+[    1.297863] pid_max: default: 32768 minimum: 301
+[    1.297863] LSM: initializing lsm=capability,selinux
+[    1.297863] SELinux:  Initializing.
+[    1.297863] VFS: Disk quotas dquot_6.6.0
+[    1.297863] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.297863] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.297863] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.297863] smpboot: CPU0: AMD 19/11 (family: 0x19, model: 0x11, stepping: 0x1)
+[    1.314074] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    1.314920] ... version:                   0
+[    1.315893] ... bit width:                 48
+[    1.316889] ... generic counters:          6
+[    1.317889] ... generic bitmap:            000000000000003f
+[    1.318894] ... fixed-purpose counters:    0
+[    1.319897] ... fixed-purpose bitmap:      0000000000000000
+[    1.320892] ... value mask:                0000ffffffffffff
+[    1.321892] ... max period:                00007fffffffffff
+[    1.322888] ... global_ctrl mask:          000000000000003f
+[    1.325214] signal: max sigframe size: 3376
+[    1.327991] rcu: Hierarchical SRCU implementation.
+[    1.328889] rcu: 	Max phase no-delay instances is 400.
+[    1.344892] smp: Bringing up secondary CPUs ...
+[    1.345911] smp: Brought up 1 node, 1 CPU
+[    1.346892] smpboot: Total of 1 processors activated (6499.99 BogoMIPS)
+[    1.349295] Memory: 462908K/523896K available (22187K kernel code, 3220K rwdata, 8548K rodata, 3180K init, 1044K bss, 57992K reserved, 0K cma-reserved)
+[    1.353580] devtmpfs: initialized
+[    1.354354] x86/mm: Memory block size: 128MB
+[    1.359650] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.361402] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    1.363885] PM: RTC time: 18:56:15, date: 2026-12-28
+[    1.449344] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.450105] audit: initializing netlink subsys (disabled)
+[    1.451916] audit: type=2000 audit(1798484174.007:1): state=initialized audit_enabled=0 res=1
+[    1.454230] thermal_sys: Registered thermal governor 'step_wise'
+[    1.454247] cpuidle: using governor menu
+[    1.464311] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    1.466200] PCI: ECAM [mem 0xe0000000-0xe00fffff] (base 0xe0000000) for domain 0000 [bus 00-00]
+[    1.468512] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.477968] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.478887] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.479891] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.480888] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.491995] ACPI: Added _OSI(Module Device)
+[    1.493888] ACPI: Added _OSI(Processor Device)
+[    1.496839] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.500383] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.501443] ACPI: Interpreter enabled
+[    1.503796] ACPI: PM: (supports S0 S5)
+[    1.503887] ACPI: Using IOAPIC for interrupt routing
+[    1.504916] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    1.505888] PCI: Using E820 reservations for host bridge windows
+[    1.527635] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+[    1.527894] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    1.530340] acpi PNP0A08:00: _OSC: OS requested [PME PCIeCapability LTR]
+[    1.530889] acpi PNP0A08:00: _OSC: platform willing to grant [PME PCIeCapability LTR]
+[    1.531890] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+[    1.537395] acpiphp: Slot [1] registered
+[    1.537983] acpiphp: Slot [2] registered
+[    1.541930] acpiphp: Slot [3] registered
+[    1.542987] acpiphp: Slot [4] registered
+[    1.543976] acpiphp: Slot [5] registered
+[    1.546351] acpiphp: Slot [6] registered
+[    1.547155] acpiphp: Slot [7] registered
+[    1.549223] acpiphp: Slot [8] registered
+[    1.551831] acpiphp: Slot [9] registered
+[    1.551969] acpiphp: Slot [10] registered
+[    1.554897] acpiphp: Slot [11] registered
+[    1.555968] acpiphp: Slot [12] registered
+[    1.558106] acpiphp: Slot [13] registered
+[    1.560739] acpiphp: Slot [14] registered
+[    1.561053] acpiphp: Slot [15] registered
+[    1.562936] acpiphp: Slot [16] registered
+[    1.565404] acpiphp: Slot [17] registered
+[    1.566344] acpiphp: Slot [18] registered
+[    1.568400] acpiphp: Slot [19] registered
+[    1.569139] acpiphp: Slot [20] registered
+[    1.571025] acpiphp: Slot [21] registered
+[    1.573181] acpiphp: Slot [22] registered
+[    1.575423] acpiphp: Slot [23] registered
+[    1.576031] acpiphp: Slot [24] registered
+[    1.578031] acpiphp: Slot [25] registered
+[    1.581006] acpiphp: Slot [26] registered
+[    1.581972] acpiphp: Slot [27] registered
+[    1.584036] acpiphp: Slot [28] registered
+[    1.586211] acpiphp: Slot [29] registered
+[    1.588014] acpiphp: Slot [30] registered
+[    1.590417] acpiphp: Slot [31] registered
+[    1.590955] PCI host bridge to bus 0000:00
+[    1.593550] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xdfffffff window]
+[    1.593890] pci_bus 0000:00: root bus resource [mem 0x100000000-0x10ffffffff window]
+[    1.596271] pci_bus 0000:00: root bus resource [bus 00]
+[    1.597942] pci 0000:00:01.0: [1af4:1042] type 00 class 0x018000 PCIe Root Complex Integrated Endpoint
+[    1.600957] pci 0000:00:01.0: BAR 0 [mem 0xc0000000-0xc0007fff 64bit]
+[    1.619235] pci 0000:00:02.0: [1af4:1053] type 00 class 0x078000 PCIe Root Complex Integrated Endpoint
+[    1.622281] pci 0000:00:02.0: BAR 0 [mem 0xc0008000-0xc000ffff 64bit]
+[    1.637771] pci 0000:00:03.0: [1af4:1045] type 00 class 0x050000 PCIe Root Complex Integrated Endpoint
+[    1.639937] pci 0000:00:03.0: BAR 0 [mem 0xc0010000-0xc0017fff 64bit]
+[    1.672119] iommu: Default domain type: Translated
+[    1.672887] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.677711] SCSI subsystem initialized
+[    1.686420] ACPI: bus type USB registered
+[    1.686915] usbcore: registered new interface driver usbfs
+[    1.688153] usbcore: registered new interface driver hub
+[    1.691754] usbcore: registered new device driver usb
+[    1.692288] pps_core: LinuxPPS API ver. 1 registered
+[    1.692888] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.693899] PTP clock support registered
+[    1.698330] Advanced Linux Sound Architecture Driver Initialized.
+[    1.705942] NetLabel: Initializing
+[    1.706957] NetLabel:  domain hash size = 128
+[    1.707887] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.712008] NetLabel:  unlabeled traffic allowed by default
+[    1.714613] PCI: Using ACPI for IRQ routing
+[    1.715275] vgaarb: loaded
+[    1.719153] clocksource: Switched to clocksource kvm-clock
+[    1.772528] pnp: PnP ACPI init
+[    1.784482] system 00:01: [mem 0xe0000000-0xe00fffff] has been reserved
+[    1.801760] system 00:01: [mem 0xe0100000-0xe010000f] has been reserved
+[    1.817414] system 00:01: [mem 0xe0101000-0xe01013ff] has been reserved
+[    1.832462] pnp: PnP ACPI: found 2 devices
+[    1.857364] NET: Registered PF_INET protocol family
+[    1.866535] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.881622] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    1.893375] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.903780] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.916765] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    1.931598] TCP: Hash tables configured (established 4096 bind 4096)
+[    1.942863] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    1.953000] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    1.964029] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    1.975764] RPC: Registered named UNIX socket transport module.
+[    1.983876] RPC: Registered udp transport module.
+[    1.990459] RPC: Registered tcp transport module.
+[    1.997014] RPC: Registered tcp-with-tls transport module.
+[    2.004577] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.014828] NET: Registered PF_XDP protocol family
+[    2.021594] pci_bus 0000:00: resource 4 [mem 0xc0000000-0xdfffffff window]
+[    2.031191] pci_bus 0000:00: resource 5 [mem 0x100000000-0x10ffffffff window]
+[    2.041333] PCI: CLS 0 bytes, default 64
+[    2.047702] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    2.061361] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    2.076363] Initialise system trusted keyrings
+[    2.083852] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    2.096974] NFS: Registering the id_resolver key type
+[    2.104141] Key type id_resolver registered
+[    2.110025] Key type id_legacy registered
+[    2.115648] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.125083] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.135625] fuse: init (API version 7.45)
+[    2.141728] 9p: Installing v9fs 9p2000 file system support
+[    2.166051] NET: Registered PF_ALG protocol family
+[    2.172743] Key type asymmetric registered
+[    2.179341] Asymmetric key parser 'x509' registered
+[    2.186429] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    2.198424] io scheduler mq-deadline registered
+[    2.204727] io scheduler kyber registered
+[    2.212684] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[    2.223018] ACPI: button: Power Button [PWRB]
+[    2.230822] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    2.245310] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+[    2.258660] virtio-pci 0000:00:03.0: enabling device (0000 -> 0002)
+[    2.285980] Free page reporting enabled
+[    2.294833] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.306348] 00:00: ttyS0 at I/O 0x3f8 (irq = 25, base_baud = 115200) is a 16550A
+[    2.321665] Non-volatile memory driver v1.3
+[    2.327433] Linux agpgart interface v0.103
+[    2.333396] ACPI: bus type drm_connector registered
+[    2.377477] loop: module loaded
+[    2.383489] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.402796] virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+[    2.607134] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    2.617826] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    2.636432] tun: Universal TUN/TAP device driver, 1.6
+[    2.644183] e100: Intel(R) PRO/100 Network Driver
+[    2.650999] e100: Copyright(c) 1999-2006 Intel Corporation
+[    2.658648] e1000: Intel(R) PRO/1000 Network Driver
+[    2.665362] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.673085] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.679798] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.688011] sky2: driver version 1.30
+[    2.695054] usbcore: registered new interface driver usblp
+[    2.702652] usbcore: registered new interface driver usb-storage
+[    2.710971] i8042: PNP: No PS/2 controller found.
+[    2.719732] rtc_cmos rtc_cmos: probe with driver rtc_cmos failed with error -22
+[    2.730614] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.744339] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+[    2.744339] Please enable it if your BIOS has the CPPC option.
+[    2.763037] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    2.773321] hid: raw HID events driver (C) Jiri Kosina
+[    2.782199] usbcore: registered new interface driver usbhid
+[    2.789978] usbhid: USB HID core driver
+[    2.797462] GACT probability NOT on
+[    2.802489] Mirror/redirect action on
+[    2.807955] netem: version 1.3
+[    2.812306] u32 classifier
+[    2.816105]     input device check on
+[    2.821203]     Actions configured
+[    2.830114] xt_time: kernel timezone is -0000
+[    2.836196] IPVS: Registered protocols (TCP, UDP, SCTP)
+[    2.843183] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    2.854076] IPVS: ipvs loaded.
+[    2.858406] IPVS: [rr] scheduler registered.
+[    2.864267] IPVS: [wrr] scheduler registered.
+[    2.870319] IPVS: [lc] scheduler registered.
+[    2.876295] IPVS: [wlc] scheduler registered.
+[    2.882346] IPVS: [sh] scheduler registered.
+[    2.888293] IPVS: [mh] scheduler registered.
+[    2.894291] IPVS: [sed] scheduler registered.
+[    2.900339] IPVS: [nq] scheduler registered.
+[    2.907564] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    2.917758] Initializing XFRM netlink socket
+[    2.923726] IPsec XFRM device driver
+[    2.928721] NET: Registered PF_INET6 protocol family
+[    2.946051] Segment Routing with IPv6
+[    2.951343] In-situ OAM (IOAM) with IPv6
+[    2.957702] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.968002] NET: Registered PF_PACKET protocol family
+[    2.974880] NET: Registered PF_KEY protocol family
+[    2.981545] Bridge firewalling registered
+[    2.987751] 8021q: 802.1Q VLAN Support v1.8
+[    2.993791] 9pnet: Installing 9P2000 support
+[    2.999820] Key type dns_resolver registered
+[    3.006063] NET: Registered PF_VSOCK protocol family
+[    3.071857] IPI shorthand broadcast: enabled
+[    3.098607] sched_clock: Marking stable (2291104170, 807213777)->(4285718767, -1187400820)
+[    3.111077] registered taskstats version 1
+[    3.117305] Loading compiled-in X.509 certificates
+[    3.155006] Demotion targets for Node 0: null
+[    3.162411] PM:   Magic number: 6:942:949
+[    3.168109] mdio_bus fixed-0: hash matches
+[    3.173860] tty tty6: hash matches
+[    3.178574] memory memory2: hash matches
+[    3.184135] netconsole: network logging started
+[    3.190536] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.202178] kworker/u4:1 (48) used greatest stack depth: 15008 bytes left
+[    3.212749] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.220759] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.230682] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.242644] ALSA device list:
+[    3.247053]   No soundcards found.
+[    3.252016] cfg80211: failed to load regulatory.db
+[    3.263950] check access for rdinit=/init failed: -2, ignoring
+[    3.269008] md: Waiting for all devices to be available before autodetect
+[    3.274534] md: If you don't use raid, use raid=noautodetect
+[    3.279303] md: Autodetecting RAID arrays.
+[    3.282740] md: autorun ...
+[    3.285302] md: ... autorun DONE.
+[    3.295637] EXT4-fs (vda): mounted filesystem 9310df1a-1773-4037-a9db-586dad1e911b ro with ordered data mode. Quota mode: none.
+[    3.304831] VFS: Mounted root (ext4 filesystem) readonly on device 253:0.
+[    3.310562] devtmpfs: mounted
+[    3.313717] Freeing unused kernel image (initmem) memory: 3180K
+[    3.318627] Write protecting the kernel read-only data: 32768k
+[    3.323980] Freeing unused kernel image (text/rodata gap) memory: 340K
+[    3.329817] Freeing unused kernel image (rodata/data gap) memory: 1692K
+[    3.381646] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    3.387003] Run /init as init process
+GUEST uname -r 6.18.66
+[    3.422079] init (54) used greatest stack depth: 14472 bytes left
+READY unix tcp direct timer fork pid=1
+[    4.402324] clocksource: Long readout interval, skipping watchdog check: cs_nsec: 1090015188 wd_nsec: 1089742374
+[    4.661904] sysrq: Trigger a crash
+[    4.665962] Kernel panic - not syncing: sysrq triggered crash
+[    4.671889] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    4.677872] Call Trace:
+[    4.681154]  <TASK>
+[    4.683494]  vpanic+0x30b/0x360
+[    4.688866]  panic+0x5e/0x60
+[    4.691006]  sysrq_handle_crash+0x15/0x20
+[    4.695360]  __handle_sysrq+0xba/0x170
+[    4.698046]  write_sysrq_trigger+0x54/0x70
+[    4.700928]  proc_reg_write+0x54/0xa0
+[    4.704848]  vfs_write+0xf6/0x450
+[    4.708368]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    4.712190]  ? do_sys_openat2+0x9f/0xe0
+[    4.715112]  ksys_write+0x68/0xe0
+[    4.717489]  do_syscall_64+0xa4/0x300
+[    4.721700]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    4.725684] RIP: 0033:0x412e44
+[    4.728333] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    4.740507] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    4.745850] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    4.750574] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    4.755608] RBP: 0000000000000000 R08: 0000000000000064 R09: 0000000000000000
+[    4.760459] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    4.765323] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    4.770173]  </TASK>
+[    4.774104] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 1 1 0
+SURVIVED case=panic run=1 event=Reset source=keyboard pages=250 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.553448] sysrq: Trigger a crash
+[    3.559556] Kernel panic - not syncing: sysrq triggered crash
+[    3.563900] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.569385] Call Trace:
+[    3.571415]  <TASK>
+[    3.573112]  vpanic+0x30b/0x360
+[    3.575371]  panic+0x5e/0x60
+[    3.577546]  sysrq_handle_crash+0x15/0x20
+[    3.580378]  __handle_sysrq+0xba/0x170
+[    3.583024]  write_sysrq_trigger+0x54/0x70
+[    3.585893]  proc_reg_write+0x54/0xa0
+[    3.588575]  vfs_write+0xf6/0x450
+[    3.590922]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.594304]  ? do_sys_openat2+0x9f/0xe0
+[    3.597137]  ksys_write+0x68/0xe0
+[    3.599533]  do_syscall_64+0xa4/0x300
+[    3.602114]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.605628] RIP: 0033:0x412e44
+[    3.607873] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.620263] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.625461] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.630264] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.635163] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.640189] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.644891] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.649611]  </TASK>
+[    3.652655] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 2 1 0
+SURVIVED case=panic run=2 event=Reset source=keyboard pages=206 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.509292] sysrq: Trigger a crash
+[    3.516024] Kernel panic - not syncing: sysrq triggered crash
+[    3.520403] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.526377] Call Trace:
+[    3.528383]  <TASK>
+[    3.530018]  vpanic+0x30b/0x360
+[    3.532327]  panic+0x5e/0x60
+[    3.534450]  sysrq_handle_crash+0x15/0x20
+[    3.537226]  __handle_sysrq+0xba/0x170
+[    3.539792]  write_sysrq_trigger+0x54/0x70
+[    3.542580]  proc_reg_write+0x54/0xa0
+[    3.545144]  vfs_write+0xf6/0x450
+[    3.547470]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.550739]  ? do_sys_openat2+0x9f/0xe0
+[    3.553422]  ksys_write+0x68/0xe0
+[    3.555703]  do_syscall_64+0xa4/0x300
+[    3.558267]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.561690] RIP: 0033:0x412e44
+[    3.563854] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.575846] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.580902] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.585623] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.590472] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.596416] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.601288] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.606009]  </TASK>
+[    3.609149] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 3 1 0
+SURVIVED case=panic run=3 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.501059] sysrq: Trigger a crash
+[    3.506936] Kernel panic - not syncing: sysrq triggered crash
+[    3.511190] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.516569] Call Trace:
+[    3.518470]  <TASK>
+[    3.520155]  vpanic+0x30b/0x360
+[    3.522542]  panic+0x5e/0x60
+[    3.524690]  sysrq_handle_crash+0x15/0x20
+[    3.527441]  __handle_sysrq+0xba/0x170
+[    3.530054]  write_sysrq_trigger+0x54/0x70
+[    3.532900]  proc_reg_write+0x54/0xa0
+[    3.535449]  vfs_write+0xf6/0x450
+[    3.537890]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.541142]  ? do_sys_openat2+0x9f/0xe0
+[    3.543864]  ksys_write+0x68/0xe0
+[    3.546272]  do_syscall_64+0xa4/0x300
+[    3.548911]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.552357] RIP: 0033:0x412e44
+[    3.554583] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.566873] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.572058] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.576994] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.581885] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.587017] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.591880] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.596757]  </TASK>
+[    3.599738] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 4 1 0
+SURVIVED case=panic run=4 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.495501] sysrq: Trigger a crash
+[    3.501408] Kernel panic - not syncing: sysrq triggered crash
+[    3.505564] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.510734] Call Trace:
+[    3.512719]  <TASK>
+[    3.514339]  vpanic+0x30b/0x360
+[    3.516684]  panic+0x5e/0x60
+[    3.518880]  sysrq_handle_crash+0x15/0x20
+[    3.521671]  __handle_sysrq+0xba/0x170
+[    3.524211]  write_sysrq_trigger+0x54/0x70
+[    3.527033]  proc_reg_write+0x54/0xa0
+[    3.529748]  vfs_write+0xf6/0x450
+[    3.532172]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.535441]  ? do_sys_openat2+0x9f/0xe0
+[    3.538072]  ksys_write+0x68/0xe0
+[    3.540497]  do_syscall_64+0xa4/0x300
+[    3.543029]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.546397] RIP: 0033:0x412e44
+[    3.548616] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.560395] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.565579] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.570330] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.575060] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.579981] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.584875] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.589707]  </TASK>
+[    3.592768] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 5 1 0
+SURVIVED case=panic run=5 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.502876] sysrq: Trigger a crash
+[    3.510138] Kernel panic - not syncing: sysrq triggered crash
+[    3.514418] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.520209] Call Trace:
+[    3.522198]  <TASK>
+[    3.523801]  vpanic+0x30b/0x360
+[    3.526037]  panic+0x5e/0x60
+[    3.528236]  sysrq_handle_crash+0x15/0x20
+[    3.531022]  __handle_sysrq+0xba/0x170
+[    3.533632]  write_sysrq_trigger+0x54/0x70
+[    3.536981]  proc_reg_write+0x54/0xa0
+[    3.539564]  vfs_write+0xf6/0x450
+[    3.541990]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.545292]  ? do_sys_openat2+0x9f/0xe0
+[    3.548311]  ksys_write+0x68/0xe0
+[    3.550876]  do_syscall_64+0xa4/0x300
+[    3.553578]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.557352] RIP: 0033:0x412e44
+[    3.559883] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.574259] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.580196] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.585520] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.590722] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.596026] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.600883] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.605704]  </TASK>
+[    3.608699] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 6 1 0
+SURVIVED case=panic run=6 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.500576] sysrq: Trigger a crash
+[    3.507427] Kernel panic - not syncing: sysrq triggered crash
+[    3.511916] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.517244] Call Trace:
+[    3.519249]  <TASK>
+[    3.520912]  vpanic+0x30b/0x360
+[    3.523271]  panic+0x5e/0x60
+[    3.525565]  sysrq_handle_crash+0x15/0x20
+[    3.528446]  __handle_sysrq+0xba/0x170
+[    3.531163]  write_sysrq_trigger+0x54/0x70
+[    3.534201]  proc_reg_write+0x54/0xa0
+[    3.536895]  vfs_write+0xf6/0x450
+[    3.539412]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.542775]  ? do_sys_openat2+0x9f/0xe0
+[    3.545547]  ksys_write+0x68/0xe0
+[    3.547962]  do_syscall_64+0xa4/0x300
+[    3.550576]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.554023] RIP: 0033:0x412e44
+[    3.556261] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.568580] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.573703] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.578697] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.583615] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.588866] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.593704] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.598650]  </TASK>
+[    3.601888] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 7 1 0
+SURVIVED case=panic run=7 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.501201] sysrq: Trigger a crash
+[    3.508160] Kernel panic - not syncing: sysrq triggered crash
+[    3.512480] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.517682] Call Trace:
+[    3.519629]  <TASK>
+[    3.521316]  vpanic+0x30b/0x360
+[    3.523572]  panic+0x5e/0x60
+[    3.525826]  sysrq_handle_crash+0x15/0x20
+[    3.528643]  __handle_sysrq+0xba/0x170
+[    3.531297]  write_sysrq_trigger+0x54/0x70
+[    3.534178]  proc_reg_write+0x54/0xa0
+[    3.536853]  vfs_write+0xf6/0x450
+[    3.539282]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.542528]  ? do_sys_openat2+0x9f/0xe0
+[    3.545305]  ksys_write+0x68/0xe0
+[    3.547678]  do_syscall_64+0xa4/0x300
+[    3.550378]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.553901] RIP: 0033:0x412e44
+[    3.556184] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.568494] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.573593] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.578442] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.583188] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.588201] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.592920] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.597573]  </TASK>
+[    3.600476] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 8 1 0
+SURVIVED case=panic run=8 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.498360] sysrq: Trigger a crash
+[    3.504109] Kernel panic - not syncing: sysrq triggered crash
+[    3.508320] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.513431] Call Trace:
+[    3.515409]  <TASK>
+[    3.517011]  vpanic+0x30b/0x360
+[    3.519206]  panic+0x5e/0x60
+[    3.521310]  sysrq_handle_crash+0x15/0x20
+[    3.524001]  __handle_sysrq+0xba/0x170
+[    3.526577]  write_sysrq_trigger+0x54/0x70
+[    3.529322]  proc_reg_write+0x54/0xa0
+[    3.531889]  vfs_write+0xf6/0x450
+[    3.534237]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.537529]  ? do_sys_openat2+0x9f/0xe0
+[    3.540103]  ksys_write+0x68/0xe0
+[    3.542412]  do_syscall_64+0xa4/0x300
+[    3.544984]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.548388] RIP: 0033:0x412e44
+[    3.550598] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.562391] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.567364] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.572000] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.576709] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.581682] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.586373] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.591064]  </TASK>
+[    3.594000] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 9 1 0
+SURVIVED case=panic run=9 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.499790] sysrq: Trigger a crash
+[    3.505708] Kernel panic - not syncing: sysrq triggered crash
+[    3.510147] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.515591] Call Trace:
+[    3.517658]  <TASK>
+[    3.519506]  vpanic+0x30b/0x360
+[    3.521803]  panic+0x5e/0x60
+[    3.524004]  sysrq_handle_crash+0x15/0x20
+[    3.526891]  __handle_sysrq+0xba/0x170
+[    3.529622]  write_sysrq_trigger+0x54/0x70
+[    3.532541]  proc_reg_write+0x54/0xa0
+[    3.535261]  vfs_write+0xf6/0x450
+[    3.537638]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.541127]  ? do_sys_openat2+0x9f/0xe0
+[    3.543949]  ksys_write+0x68/0xe0
+[    3.546545]  do_syscall_64+0xa4/0x300
+[    3.549273]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.552682] RIP: 0033:0x412e44
+[    3.554922] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.566789] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.572137] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.577025] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.581874] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.586934] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.591701] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.596460]  </TASK>
+[    3.599356] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 10 1 0
+SURVIVED case=panic run=10 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.500494] sysrq: Trigger a crash
+[    3.506409] Kernel panic - not syncing: sysrq triggered crash
+[    3.510690] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.516186] Call Trace:
+[    3.518240]  <TASK>
+[    3.519895]  vpanic+0x30b/0x360
+[    3.522473]  panic+0x5e/0x60
+[    3.524636]  sysrq_handle_crash+0x15/0x20
+[    3.527590]  __handle_sysrq+0xba/0x170
+[    3.530230]  write_sysrq_trigger+0x54/0x70
+[    3.532965]  proc_reg_write+0x54/0xa0
+[    3.535544]  vfs_write+0xf6/0x450
+[    3.537835]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.541166]  ? do_sys_openat2+0x9f/0xe0
+[    3.543884]  ksys_write+0x68/0xe0
+[    3.546274]  do_syscall_64+0xa4/0x300
+[    3.548800]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.552329] RIP: 0033:0x412e44
+[    3.554502] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.566667] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.571631] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.576426] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.581278] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.586418] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.591159] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.595854]  </TASK>
+[    3.598947] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 11 1 0
+SURVIVED case=panic run=11 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.499640] sysrq: Trigger a crash
+[    3.505679] Kernel panic - not syncing: sysrq triggered crash
+[    3.509881] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.515254] Call Trace:
+[    3.517243]  <TASK>
+[    3.518815]  vpanic+0x30b/0x360
+[    3.521069]  panic+0x5e/0x60
+[    3.523203]  sysrq_handle_crash+0x15/0x20
+[    3.525888]  __handle_sysrq+0xba/0x170
+[    3.528527]  write_sysrq_trigger+0x54/0x70
+[    3.531315]  proc_reg_write+0x54/0xa0
+[    3.533887]  vfs_write+0xf6/0x450
+[    3.536320]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.539664]  ? do_sys_openat2+0x9f/0xe0
+[    3.542316]  ksys_write+0x68/0xe0
+[    3.544613]  do_syscall_64+0xa4/0x300
+[    3.547243]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.550714] RIP: 0033:0x412e44
+[    3.552958] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.565929] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.571422] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.576288] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.581030] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.586026] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.590767] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.595518]  </TASK>
+[    3.598337] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 12 1 0
+SURVIVED case=panic run=12 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.537397] sysrq: Trigger a crash
+[    3.543900] Kernel panic - not syncing: sysrq triggered crash
+[    3.548076] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.553309] Call Trace:
+[    3.555253]  <TASK>
+[    3.556890]  vpanic+0x30b/0x360
+[    3.559134]  panic+0x5e/0x60
+[    3.561313]  sysrq_handle_crash+0x15/0x20
+[    3.564237]  __handle_sysrq+0xba/0x170
+[    3.566906]  write_sysrq_trigger+0x54/0x70
+[    3.569795]  proc_reg_write+0x54/0xa0
+[    3.572377]  vfs_write+0xf6/0x450
+[    3.574814]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.578090]  ? do_sys_openat2+0x9f/0xe0
+[    3.580843]  ksys_write+0x68/0xe0
+[    3.583173]  do_syscall_64+0xa4/0x300
+[    3.585810]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.589353] RIP: 0033:0x412e44
+[    3.591616] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.603841] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.609018] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.613788] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.618757] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.623905] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.628667] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.633516]  </TASK>
+[    3.636608] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 13 1 0
+SURVIVED case=panic run=13 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.497858] sysrq: Trigger a crash
+[    3.503868] Kernel panic - not syncing: sysrq triggered crash
+[    3.508277] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.513540] Call Trace:
+[    3.515480]  <TASK>
+[    3.517232]  vpanic+0x30b/0x360
+[    3.519534]  panic+0x5e/0x60
+[    3.521682]  sysrq_handle_crash+0x15/0x20
+[    3.524403]  __handle_sysrq+0xba/0x170
+[    3.527393]  write_sysrq_trigger+0x54/0x70
+[    3.530503]  proc_reg_write+0x54/0xa0
+[    3.533026]  vfs_write+0xf6/0x450
+[    3.535516]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.538819]  ? do_sys_openat2+0x9f/0xe0
+[    3.541589]  ksys_write+0x68/0xe0
+[    3.543969]  do_syscall_64+0xa4/0x300
+[    3.546532]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.550013] RIP: 0033:0x412e44
+[    3.552223] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.564534] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.569770] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.575330] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.580774] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.586365] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.591720] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.596535]  </TASK>
+[    3.599545] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 14 1 0
+SURVIVED case=panic run=14 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.497438] sysrq: Trigger a crash
+[    3.503523] Kernel panic - not syncing: sysrq triggered crash
+[    3.507781] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.513177] Call Trace:
+[    3.515183]  <TASK>
+[    3.516898]  vpanic+0x30b/0x360
+[    3.519160]  panic+0x5e/0x60
+[    3.521294]  sysrq_handle_crash+0x15/0x20
+[    3.524201]  __handle_sysrq+0xba/0x170
+[    3.526888]  write_sysrq_trigger+0x54/0x70
+[    3.529770]  proc_reg_write+0x54/0xa0
+[    3.532435]  vfs_write+0xf6/0x450
+[    3.535058]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.538758]  ? do_sys_openat2+0x9f/0xe0
+[    3.541499]  ksys_write+0x68/0xe0
+[    3.543954]  do_syscall_64+0xa4/0x300
+[    3.546452]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.549929] RIP: 0033:0x412e44
+[    3.552120] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.564381] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.569393] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.574226] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.579016] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.583987] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.588908] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.593712]  </TASK>
+[    3.596716] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 15 1 0
+SURVIVED case=panic run=15 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.502976] sysrq: Trigger a crash
+[    3.509010] Kernel panic - not syncing: sysrq triggered crash
+[    3.513335] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.518808] Call Trace:
+[    3.520858]  <TASK>
+[    3.522456]  vpanic+0x30b/0x360
+[    3.524718]  panic+0x5e/0x60
+[    3.526927]  sysrq_handle_crash+0x15/0x20
+[    3.529687]  __handle_sysrq+0xba/0x170
+[    3.532305]  write_sysrq_trigger+0x54/0x70
+[    3.535179]  proc_reg_write+0x54/0xa0
+[    3.537866]  vfs_write+0xf6/0x450
+[    3.540224]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.543532]  ? do_sys_openat2+0x9f/0xe0
+[    3.546212]  ksys_write+0x68/0xe0
+[    3.548499]  do_syscall_64+0xa4/0x300
+[    3.551056]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.554448] RIP: 0033:0x412e44
+[    3.556623] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.568443] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.573578] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.578260] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.583155] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.588324] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.593318] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.598294]  </TASK>
+[    3.601291] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 16 1 0
+SURVIVED case=panic run=16 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.499374] sysrq: Trigger a crash
+[    3.505844] Kernel panic - not syncing: sysrq triggered crash
+[    3.510335] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.515768] Call Trace:
+[    3.517758]  <TASK>
+[    3.519465]  vpanic+0x30b/0x360
+[    3.521863]  panic+0x5e/0x60
+[    3.524029]  sysrq_handle_crash+0x15/0x20
+[    3.526908]  __handle_sysrq+0xba/0x170
+[    3.529551]  write_sysrq_trigger+0x54/0x70
+[    3.532401]  proc_reg_write+0x54/0xa0
+[    3.535031]  vfs_write+0xf6/0x450
+[    3.537405]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.541076]  ? do_sys_openat2+0x9f/0xe0
+[    3.543785]  ksys_write+0x68/0xe0
+[    3.546082]  do_syscall_64+0xa4/0x300
+[    3.548586]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.551934] RIP: 0033:0x412e44
+[    3.554046] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.565919] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.571098] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.575933] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.580696] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.585905] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.590795] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.595664]  </TASK>
+[    3.598811] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 17 1 0
+SURVIVED case=panic run=17 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.501668] sysrq: Trigger a crash
+[    3.507953] Kernel panic - not syncing: sysrq triggered crash
+[    3.512319] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.517861] Call Trace:
+[    3.519846]  <TASK>
+[    3.521503]  vpanic+0x30b/0x360
+[    3.523812]  panic+0x5e/0x60
+[    3.525919]  sysrq_handle_crash+0x15/0x20
+[    3.528630]  __handle_sysrq+0xba/0x170
+[    3.531268]  write_sysrq_trigger+0x54/0x70
+[    3.534145]  proc_reg_write+0x54/0xa0
+[    3.536677]  vfs_write+0xf6/0x450
+[    3.539285]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.542887]  ? do_sys_openat2+0x9f/0xe0
+[    3.545589]  ksys_write+0x68/0xe0
+[    3.547940]  do_syscall_64+0xa4/0x300
+[    3.550546]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.554069] RIP: 0033:0x412e44
+[    3.556257] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.568395] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.573611] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.578365] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.583194] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.588188] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.593044] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.597806]  </TASK>
+[    3.600666] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 18 1 0
+SURVIVED case=panic run=18 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.500545] sysrq: Trigger a crash
+[    3.506607] Kernel panic - not syncing: sysrq triggered crash
+[    3.510838] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.516070] Call Trace:
+[    3.518056]  <TASK>
+[    3.519734]  vpanic+0x30b/0x360
+[    3.522045]  panic+0x5e/0x60
+[    3.524170]  sysrq_handle_crash+0x15/0x20
+[    3.526937]  __handle_sysrq+0xba/0x170
+[    3.529592]  write_sysrq_trigger+0x54/0x70
+[    3.532472]  proc_reg_write+0x54/0xa0
+[    3.535036]  vfs_write+0xf6/0x450
+[    3.537407]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.540772]  ? do_sys_openat2+0x9f/0xe0
+[    3.543454]  ksys_write+0x68/0xe0
+[    3.545834]  do_syscall_64+0xa4/0x300
+[    3.548439]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.551964] RIP: 0033:0x412e44
+[    3.554132] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.566090] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.571131] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.576200] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.581349] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.586330] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.591090] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.595948]  </TASK>
+[    3.599109] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 19 1 0
+SURVIVED case=panic run=19 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+[    3.500437] sysrq: Trigger a crash
+[    3.507036] Kernel panic - not syncing: sysrq triggered crash
+[    3.511388] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary)
+[    3.516691] Call Trace:
+[    3.518703]  <TASK>
+[    3.520562]  vpanic+0x30b/0x360
+[    3.522950]  panic+0x5e/0x60
+[    3.525132]  sysrq_handle_crash+0x15/0x20
+[    3.527989]  __handle_sysrq+0xba/0x170
+[    3.530721]  write_sysrq_trigger+0x54/0x70
+[    3.533707]  proc_reg_write+0x54/0xa0
+[    3.536278]  vfs_write+0xf6/0x450
+[    3.538818]  ? srso_alias_return_thunk+0x5/0xfbef5
+[    3.542181]  ? do_sys_openat2+0x9f/0xe0
+[    3.545036]  ksys_write+0x68/0xe0
+[    3.547674]  do_syscall_64+0xa4/0x300
+[    3.550262]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[    3.553776] RIP: 0033:0x412e44
+[    3.556012] Code: 1f 80 00 00 00 00 b8 ff ff ff ff eb da e8 b4 1a 00 00 0f 1f 40 00 f3 0f 1e fa 80 3d 3d ac 09 00 00 74 13 b8 01 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 54 c3 0f 1f 00 55 48 89 e5 48 83 ec 20 48 89
+[    3.568641] RSP: 002b:00007fffeff7a6f8 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
+[    3.573828] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 0000000000412e44
+[    3.578836] RDX: 0000000000000001 RSI: 0000000000482187 RDI: 0000000000000009
+[    3.583752] RBP: 0000000000000001 R08: 0000000000000075 R09: 0000000000000000
+[    3.588953] R10: 0000000000000000 R11: 0000000000000202 R12: 00000000ffffffff
+[    3.593617] R13: 0000000100000000 R14: 00007fffeff7a738 R15: 0000000000486b68
+[    3.598524]  </TASK>
+[    3.601420] Kernel Offset: 0x37c00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+BOTH 20 1 0
+SURVIVED case=panic run=20 event=Reset source=keyboard pages=203 hash=0fa9cf7bdba7b1cc55e80724227ecf07699c74df67747eb958daa62273cfe71d
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 25.93s
+
+test_exit=0
+Host warning/error lines before=9 after=9
+Mon Dec 28 18:56:36 UTC 2026

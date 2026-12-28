@@ -12,12 +12,16 @@ flowchart LR
     D -->|Mark| E[Save state and freeze RAM]
     D -->|Rewind| F[Validate the memory layer]
     F --> G[Release changes and verify RAM]
-    G --> H[Restore CPU and clock state]
+    G --> J[Stage devices and interrupt chips]
+    J --> H[Restore processors and check state]
+    H --> K[Set clocks and thaw devices]
     E --> A
-    H --> A
+    K --> A
     F -->|Stale| I[Stay parked]
     G -->|Error| I
+    J -->|Error| I
     H -->|Error| I
+    K -->|Error| I
 ```
 
 The [stock transfer check](../evidence/phase-0/logs/vmm.log) exercises
@@ -56,3 +60,34 @@ The lab thaws the same block device and sends the next serial command only
 after rewind returns. A failure after parking leaves the processor parked.
 [The error test](../evidence/phase-1/logs/release-error.log) checks the
 barrier directly and attempts both an ordinary resume and a second rewind.
+
+## Restore under load
+
+Devices stay stopped while the VMM [replaces their queue positions](decisions/0003-restore-queues-while-parked.md).
+The processor threads execute restore jobs inside the park barrier. The
+coordinator waits for every reply before reading KVM state back. It moves
+all TSC offsets by the same amount relative to the mark and arms deadlines
+last. Only then does it start the backends and let the processors run.
+
+The [load transcript](../evidence/phase-2/logs/load.log) records the seed
+and each requested delay. A fresh number must pass through a Unix stream
+and a loopback TCP connection opened before the mark. The guest also
+reads a disk page with direct I/O, checks its pattern and reports over the
+serial port. Replaying the seed repeats the requests. Host scheduling and
+the exact instruction interrupted can vary.
+
+## When the guest shuts down
+
+The [park barrier](https://github.com/hicksonhaziel/virtax/blob/ec9ddf2d33091091e7a2fd5250215bfc45930406/worker/vmm/src/vm/vcpu.rs#L586-L639)
+retains the first shutdown reason on a marked machine. The keyboard and
+power ports use the same barrier. The processor thread stays available.
+The ordinary end handler receives no request to free or replace the VM.
+An explicit host stop still disposes of it.
+
+The guest runs with `panic=-1`. [SysRq](../evidence/phase-2/logs/panic.log)
+and [forced reboot](../evidence/phase-2/logs/reboot.log) exercise keyboard
+reset. [Poweroff](../evidence/phase-2/logs/power.log) goes through the power
+port. For [triple fault](../evidence/phase-2/logs/triple.log) the guest uses
+`reboot=t`, the [x86 triple-fault reboot path](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kernel/reboot.c).
+KVM reports shutdown. This last test identifies the path by the boot
+argument and exit source. It has no independent hardware trace.
