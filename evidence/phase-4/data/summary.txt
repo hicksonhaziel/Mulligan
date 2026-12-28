@@ -1,0 +1,5 @@
+host test failures with guard removed=9, processor thread refused
+root final scan clean, ordinary disk refused before mark, guest responsive
+fork ordinary=1000 total=1006 kill=timeout missing=timeout duplicate=invalid
+vm ordinary=3 total=9 full_ram=8 panic=crashed kill=timeout missing=timeout following=passed layers=2
+vm ordinary=1000 total=1006 full_ram=17 panic=crashed kill=timeout missing=timeout following=passed layers=2

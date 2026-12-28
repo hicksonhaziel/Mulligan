@@ -9,15 +9,18 @@ flowchart LR
     A[Running guest] --> B[Park CPUs and settle I/O]
     B --> C[Quiesce device writers]
     C --> D{Operation}
-    D -->|Mark| E[Save state and freeze RAM]
+    D -->|Mark| V[Check disk capability if writable]
+    V -->|Unsupported| A
+    V -->|Ready| E[Save state and freeze RAM]
     D -->|Rewind| F[Validate the memory layer]
     F --> L[Reset scratch disk if present]
     L --> G[Release changes and verify RAM]
     G --> J[Stage devices and interrupt chips]
     J --> H[Restore processors and check state]
-    H --> K[Set clocks and thaw devices]
+    H --> P[Publish next job if attached]
+    P --> K[Set clocks and thaw devices]
     E --> M[Flush backing and start scratch if present]
-    M --> A
+    M --> P
     K --> A
     F -->|Stale| I[Stay parked]
     L -->|Error| I
@@ -138,3 +141,21 @@ with a bounded backlog. Unmark keeps the map for the rest of the
 attachment and refuses a second mark. **Flush is a no-op once marked,
 including after unmark.** The [database test](../evidence/phase-3/logs/disk-smoke.log)
 checks rollback and continued use. Disconnect loses the private writes.
+
+The [ordinary disk control](../evidence/phase-4/logs/ordinary-resume.log)
+checks a refusal. The VMM looks for scratch support in the normal block
+configuration before freezing RAM. The guest resumes if support is missing.
+Once the VMM starts sending the mark order, a lost reply leaves it parked.
+
+## A guest that asks to return
+
+The [notebook](notebook.md) keeps the next job outside the rewind. The
+guest rings a port and waits for an epoch change. The coordinator parks
+the processors, restores the mark and asks the host for a new job while
+the processors are still parked. The host checks the previous record,
+writes the new job and publishes its epoch last.
+
+A fall wakes the same coordinator. The latched reason survives until
+the coordinator reads it. In the [recovery sequence](../evidence/phase-4/logs/notebook.log#L3387-L3439),
+the host reports the panic, keeps its console text and receives a valid
+result from the very next job.

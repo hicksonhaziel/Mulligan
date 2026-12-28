@@ -1,0 +1,37 @@
+Mon Dec 28 21:50:44 UTC 2026
+971e77b384ee2b0068ec783828e32e1705126f02ab3335ea3fe254ece8124818  virtax_vmm
+29f7f3f269ba20cb1b32629a60a28554456194e3d86eab70c234af590be6032c  rewind_lab
+
+running 1 test
+test vm::rewind::disk::ordinary_disk_refuses_probe_and_remains_available ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.00s
+
+
+running 1 test
+test vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.00s
+
+
+running 2 tests
+test vm::notebook::tests::notebook_is_in_neither_ram_nor_the_pci_windows ... ok
+test vm::notebook::tests::the_exit_thread_cannot_coordinate_its_own_rewind ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.00s
+
+
+running 9 tests
+test reader::tests::an_unterminated_reply_is_not_an_answer ... ok
+test reader::tests::a_restored_root_cannot_report_damage - should panic ... ok
+test reader::tests::only_a_complete_decimal_reply_can_be_wrong ... ok
+test reader::tests::an_interruption_never_manufactures_a_wrong_nonce ... ok
+test reader::tests::errors_in_fragments_and_after_a_cut_are_fatal ... ok
+test reader::tests::only_a_kernel_warning_stops_the_guest ... ok
+test reader::tests::the_reply_on_line_1825_survives_either_boundary ... ok
+test reader::tests::the_timeout_keeps_the_last_four_kib_including_cuts ... ok
+test reader::tests::a_rewind_can_cut_the_stack_message_at_any_byte ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+Mon Dec 28 21:50:45 UTC 2026

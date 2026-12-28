@@ -1,0 +1,35 @@
+
+running 2 tests
+test vm::notebook::tests::notebook_is_in_neither_ram_nor_the_pci_windows ... ok
+test vm::notebook::tests::the_exit_thread_cannot_coordinate_its_own_rewind ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 365 filtered out; finished in 0.00s
+
+
+running 1 test
+test vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 366 filtered out; finished in 0.01s
+
+
+running 9 tests
+test reader::tests::a_restored_root_cannot_report_damage - should panic ... ok
+test reader::tests::a_rewind_can_cut_the_stack_message_at_any_byte ... ok
+test reader::tests::an_interruption_never_manufactures_a_wrong_nonce ... ok
+test reader::tests::an_unterminated_reply_is_not_an_answer ... ok
+test reader::tests::errors_in_fragments_and_after_a_cut_are_fatal ... ok
+test reader::tests::only_a_complete_decimal_reply_can_be_wrong ... ok
+test reader::tests::only_a_kernel_warning_stops_the_guest ... ok
+test reader::tests::the_reply_on_line_1825_survives_either_boundary ... ok
+test reader::tests::the_timeout_keeps_the_last_four_kib_including_cuts ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+Mon Dec 28 21:43:40 UTC 2026
+Could not access KVM kernel module: Permission denied
+qemu-system-x86_64: -accel kvm: failed to initialize kvm: Permission denied
+qemu-system-x86_64: falling back to tcg
+ROOT frozen
+ORDER v answered=True seconds=0.8
+DISK empty amcheck=ok
+Mon Dec 28 21:43:48 UTC 2026

@@ -1,0 +1,14 @@
+Mon Dec 28 21:56:21 UTC 2026
+7.0.0-56-generic
+[    2.601121] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+               Please enable it if your BIOS has the CPPC option.
+[    2.603227] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    2.831557] Unstable clock detected, switching default tracing clock to "global"
+               If you want to keep using the local clock, then add:
+                 "trace_clock=local"
+               on the kernel command line
+[    5.342262] virtax_host: loading out-of-tree module taints kernel.
+[   10.251127] kauditd_printk_skb: 108 callbacks suppressed
+kvm-clock
+kvm-clock
+Mon Dec 28 21:56:21 UTC 2026

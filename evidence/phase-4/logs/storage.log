@@ -1,0 +1,4 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.21s
+test vhost::scratch::tests::a_million_operations_match_a_flat_disk ... ok
+test result: ok. 163 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 21.07s
+Mon Dec 28 21:51:28 UTC 2026

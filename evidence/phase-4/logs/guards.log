@@ -1,0 +1,26 @@
+Mon Dec 28 21:58:44 UTC 2026
+7.3.11-300.fc45.x86_64
+rustc 1.91.1 (ed61e7d7e 2025-11-07)
+64c861f42c7b27a6020b062125d9e6e8c110ae3e532e99242386739dcef9d2f9  evidence/phase-4/scripts/guards.py
+d18742c7bfbc3850d6aa5132e24c168cb860b443d9f7d7c7dd49d2941968b25b  runner/src/main.rs
+2476641f557e934aae5f857ba4b73a48ba30b663a1b5f67c03a119515c8926ee  notebook/src/lib.rs
+0 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+fault=1 test=old_sequence
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=2 test=bad_checksum
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=3 test=epoch_not_raised
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=4 test=late_publication
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=5 test=notebook_rolled_back
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=6 test=lost_bell
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=7 test=duplicate_bell
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=9 test=fall_overrides_valid_record
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+fault=10 test=timeout_without_rewind
+101 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+0 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

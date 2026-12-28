@@ -257,3 +257,11 @@ Never give it a real disk. Keep the original backing file intact.
 The unfrozen case replays only the journal on a separate copy before
 the read-only filesystem check. If only the global totals are stale,
 the checker refreshes them on that copy and requires a clean second scan.
+
+## Run jobs from the guest
+
+Follow the [notebook checks](../evidence/phase-4/README.md#reproduce)
+with the same stock module, kernel and TSC preflight. Start with the
+process test and plain QEMU. The ordinary disk control needs the database
+template above. The notebook guest uses a separate image containing
+only the static agent. Keep both templates unchanged.

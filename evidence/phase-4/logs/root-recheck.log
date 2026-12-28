@@ -1,0 +1,30 @@
+volume.ZMIqVgDT/root.ext4: OK
+MULLIGAN_LAB: recovering journal
+replay_exit=0
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong (51715, counted=51656).
+Fix? no
+
+Free inodes count wrong (94976, counted=94971).
+Fix? no
+
+MULLIGAN_LAB: 3328/98304 files (0.5% non-contiguous), 46589/98304 blocks
+fsck_exit=0
+MULLIGAN_LAB: 3333/98304 files (0.5% non-contiguous), 46648/98304 blocks
+totals_exit=1
+e2fsck 1.47.0 (5-Feb-2023)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 3333/98304 files (0.5% non-contiguous), 46648/98304 blocks
+final_exit=0
+root=unfrozen clean
+3cf5965ba9bc2305fff6180443340b8768554cac1c1fdc95ef118f832626a048  volume.ZMIqVgDT/root.ext4
+Mon Dec 28 21:44:31 UTC 2026

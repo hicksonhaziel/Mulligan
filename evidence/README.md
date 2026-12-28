@@ -58,3 +58,14 @@ The [disk lab](phase-3/README.md) records 227 returns. Run
 | 200 committed inserts disappear, deletion, replacement and exhaustion recover | PostgreSQL 16 on one disposable ext4 disk | [Full run](phase-3/logs/disk.log) | `bash run.sh disk` |
 | 20 returns restore the running database and dirty file | Live root, unchanged backing digest | [Live](phase-3/logs/disk-unfrozen.log) and [control](phase-3/logs/control.log) | `bash run.sh disk-unfrozen` |
 | The original formatter blocked on its own frozen root | Plain QEMU | [Stack](phase-3/logs/plain-hang.log) and [reproduction](phase-3/format.md) | `python3 dry-run.py vmlinuz template.ext4 vm` with the reconstructed guest |
+
+## Guest-requested rewinds
+
+The [notebook lab](phase-4/README.md) gives build instructions and limits.
+Run `python3 phase-4/scripts/check.py` from this directory to replay the evidence.
+
+| Claim | Conditions | Raw evidence | Reproduce |
+|---|---|---|---|
+| The host rejects a torn result, a missing bell and a double bell | One shared file, a fresh child per job | [Process test](phase-4/logs/offline-drained.log) and [guard tests](phase-4/logs/guards.log) | [Offline commands](../docs/notebook.md#run-without-a-vm) |
+| Refusing a mark leaves the guest responsive | Ordinary writable disk, PostgreSQL 16 | [Control](phase-4/logs/ordinary-resume.log) | `bash run.sh ordinary` |
+| 1,000 results arrive in order, then three failures each precede a pass | One guest, one vCPU, 512 MiB RAM, 17 full RAM checks | [Run](phase-4/logs/notebook.log) and [summary](phase-4/data/summary.txt) | `bash run.sh notebook 1000` |

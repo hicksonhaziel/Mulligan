@@ -70,6 +70,18 @@ The disk generation advances even when RAM returns to the same bytes.
 The host keeps the counter outside the guest. Backing writes stop at
 the mark and the map must be empty on return, before queues restart.
 An ambiguous storage response leaves the VM parked.
+The [capability probe](https://github.com/hicksonhaziel/virtax/blob/905561ee5198e39ef3c5203dcbb73272a33a2c48/worker/vmm/src/vm/rewind/disk.rs)
+precedes freeze. A [refused mark](../evidence/phase-4/logs/ordinary-resume.log)
+on an ordinary disk leaves the guest running.
+
+## State outside the mark
+
+| State | Owner and lifetime | Check |
+|---|---|---|
+| Job and result records | [Vm::start_notebook](https://github.com/hicksonhaziel/virtax/blob/905561ee5198e39ef3c5203dcbb73272a33a2c48/worker/vmm/src/vm/notebook.rs) registers a size-sealed file in a separate KVM slot. The mapping lives as long as the VM | [Layer ranges and job epochs](../evidence/phase-4/README.md) |
+| Bell and fall | The port handler only queues an event. The [coordinator](https://github.com/hicksonhaziel/virtax/blob/905561ee5198e39ef3c5203dcbb73272a33a2c48/worker/vmm/tests/support/notebook.rs) checks the fall latch and drains extra events while parked | [Unit tests](../evidence/phase-4/logs/socket-after.log) and [recovery](../evidence/phase-4/logs/notebook.log#L3387-L3439) |
+| Sequence, deadline and last accepted output | The [host](../runner/src/main.rs) owns the queue. The guest's saved epoch goes back with RAM | [Offline jobs](../evidence/phase-4/logs/offline-drained.log) |
+| Serial output | The agent drains the terminal before marking. The host labels partial output at each boundary | [Repeated boot output before the drain](../evidence/phase-4/logs/notebook-smoke.log) |
 
 ## Limits
 

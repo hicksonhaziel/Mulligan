@@ -1,0 +1,7 @@
+Mon Dec 28 21:48:41 UTC 2026
+   1406 rewind_lab      Sl         03:20 futex_do_wait
+   1407 the_same_proces Sl         03:20 unix_stream_read_generic
+   1416 the_same_proces Sl         03:20 unix_stream_read_generic
+   1439 virtax-cpu-0    Sl         03:20 futex_do_wait
+ended ordinary test after >180 s inside mark
+Mon Dec 28 21:48:41 UTC 2026
