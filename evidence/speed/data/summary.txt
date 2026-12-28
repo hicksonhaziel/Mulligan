@@ -1,0 +1,57 @@
+fast rounds only, median and nearest-rank p99
+byte search
+all 120 rounds, 6 full, 114 fast
+released 172.0 187
+kept 0.0 0
+calls 1.0 1
+release_us 17932.0 28979
+proof_us 321.5 455
+rewind_us 21808.0 32801
+reply_after_us 49526.5 62737
+total_us 72122.0 86734
+runs 120 rounds, 6 full, 114 fast
+released 178.0 187
+kept 0.0 0
+calls 102.0 104
+release_us 1777.5 4310
+proof_us 304.5 751
+rewind_us 5500.0 17358
+reply_after_us 57125.5 72459
+total_us 63302.5 81681
+hot 120 rounds, 6 full, 114 fast
+released 11.0 172
+kept 165.0 168
+calls 7.0 99
+release_us 502.0 1551
+proof_us 19092.0 22487
+rewind_us 22478.0 26540
+reply_after_us 4522.0 50922
+total_us 27305.0 55931
+slice
+all 120 rounds, 6 full, 114 fast
+released 174.0 190
+kept 0.0 0
+calls 1.0 1
+release_us 17454.5 38850
+proof_us 232.5 425
+rewind_us 20929.5 43214
+reply_after_us 46675.5 60300
+total_us 69456.0 92653
+runs 120 rounds, 6 full, 114 fast
+released 177.0 189
+kept 0.0 0
+calls 100.5 107
+release_us 1612.5 4224
+proof_us 223.0 575
+rewind_us 5154.5 10911
+reply_after_us 56448.0 74341
+total_us 61767.0 79971
+hot 120 rounds, 6 full, 114 fast
+released 11.0 167
+kept 161.0 165
+calls 7.0 100
+release_us 528.5 1985
+proof_us 658.5 1063
+rewind_us 3988.5 6586
+reply_after_us 4523.0 51266
+total_us 8841.5 57852

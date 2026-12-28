@@ -1,0 +1,56 @@
+7.0.0-56-generic
+0b91974a2556b00940ae8fa4ffc4ecf5bca96c25df52abef0521c055ad8a33c7  virtax_vmm
+CASE clean
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=0
+tlb_flush before=0 staged=0 after_entry=1
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 0.04s
+
+exit 0
+CASE tlb
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=0
+tlb_flush before=0 staged=0 after_entry=0
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... FAILED
+
+failures:
+
+failures:
+    vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 363 filtered out; finished in 0.02s
+
+exit 101
+CASE adjust
+
+running 1 test
+TSC_ADJUST marked=0 guest_write=7
+TSC_ADJUST restored=7
+
+thread 'vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment' (9726) panicked at worker/vmm/src/vm/arch/x86_64/rewind_tests.rs:116:5:
+no guest TLB flush
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment' (9731) panicked at worker/vmm/src/vm/arch/x86_64/rewind_tests.rs:111:5:
+assertion `left == right` failed: TSC_ADJUST differs
+  left: 0
+ right: 7
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment ... FAILED
+
+failures:
+
+failures:
+    vm::arch::x86_64::state::rewind::tests::restoring_a_live_processor_flushes_and_restores_the_guest_adjustment
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 363 filtered out; finished in 0.03s
+
+exit 101
+Clock source after=tsc
+Host warning/error lines before=9 after=9

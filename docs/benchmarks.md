@@ -127,3 +127,13 @@ back with the mark. The host interval includes the rewind itself. Both
 cases retain a multi-second first scan. These small, sequential samples
 cannot settle whether hashing warms the pages. Only the hash-on case
 also performs two immediate rewinds before dirtying memory.
+
+## Release policy and the first reply
+
+In the [small-write experiment](../evidence/speed/README.md) the median
+rewind takes 20.930 ms with a full walk, 5.155 ms releasing held runs
+and 3.989 ms keeping frequently written pages in place. Timing through
+the guest reply gives 69.456, 61.767 and 8.842 ms. The latter has a
+57.852 ms p99 including relearning. Each measurement covers 114 fast
+rounds with the same delay seed on the nested lab. The experimental
+policies are off by default.

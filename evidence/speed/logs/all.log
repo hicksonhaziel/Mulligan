@@ -1,0 +1,758 @@
+7.0.0-56-generic
+ea72b18d9462964bce08a124c6945973654f4b9aa518a4a46ff5332c481deb64  rewind_lab
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+226f89d068c239959fa425fe8919808260fd93d9a1a06947f018817c636cd048  load.ext4
+CASE speed-all
+Mon Dec 28 20:14:18 UTC 2026
+
+running 1 test
+test the_same_process_returns_to_its_mark ... [    0.000000] Linux version 6.18.66 (virtax@virtax) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026
+[    0.000000] Command line: console=ttyS0 root=/dev/vda ro init=/init panic=-1 
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000e00fffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 2923207404 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000005] tsc: Detected 3249.998 MHz processor
+[    0.005899] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.006852] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+[    0.006881] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.011651] Using GB pages for direct mapping
+[    0.011748] ACPI: Early table checksum verification disabled
+[    0.011752] ACPI: RSDP 0x00000000000E0000 000024 (v02 VIRTAX)
+[    0.011756] ACPI: XSDT 0x00000000000E0FF0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011761] ACPI: FACP 0x00000000000E0E50 000114 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011765] ACPI: DSDT 0x00000000000E0100 000D4A (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011767] ACPI: APIC 0x00000000000E0F70 000040 (v05 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011768] ACPI: MCFG 0x00000000000E0FB0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011769] ACPI: Reserving FACP table memory at [mem 0xe0e50-0xe0f63]
+[    0.011770] ACPI: Reserving DSDT table memory at [mem 0xe0100-0xe0e49]
+[    0.011771] ACPI: Reserving APIC table memory at [mem 0xe0f70-0xe0faf]
+[    0.011771] ACPI: Reserving MCFG table memory at [mem 0xe0fb0-0xe0feb]
+[    0.015312] No NUMA configuration found
+[    0.015314] Faking a node at [mem 0x0000000000000000-0x000000001fffffff]
+[    0.015317] NODE_DATA(0) allocated [mem 0x1fffb740-0x1fffffff]
+[    0.055758] Zone ranges:
+[    0.055761]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.055764]   DMA32    [mem 0x0000000001000000-0x000000001fffffff]
+[    0.055765]   Normal   empty
+[    0.055766]   Device   empty
+[    0.055766] Movable zone start for each node
+[    0.055767] Early memory node ranges
+[    0.055767]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.055769]   node   0: [mem 0x0000000000100000-0x000000001fffffff]
+[    0.055769] Initmem setup node 0 [mem 0x0000000000001000-0x000000001fffffff]
+[    0.056170] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.063740] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.395783] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.395789] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.395791] TSC deadline timer available
+[    0.395795] CPU topo: Max. logical packages:   1
+[    0.395796] CPU topo: Max. logical dies:       1
+[    0.395796] CPU topo: Max. dies per package:   1
+[    0.395799] CPU topo: Max. threads per core:   1
+[    0.395800] CPU topo: Num. cores per package:     1
+[    0.395800] CPU topo: Num. threads per package:   1
+[    0.395800] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.395911] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.396113] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.396114] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.396116] [mem 0x20000000-0xdfffffff] available for PCI devices
+[    0.396117] Booting paravirtualized kernel on KVM
+[    0.396119] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.402217] setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.484696] percpu: Embedded 54 pages/cpu s182616 r8192 d30376 u2097152
+[    0.485265] Kernel command line: console=ttyS0 root=/dev/vda ro init=/init panic=-1 
+[    0.485297] random: crng init done
+[    0.485298] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    0.506687] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.519084] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.519510] Fallback order for Node 0: 0 
+[    0.519513] Built 1 zonelists, mobility grouping on.  Total pages: 130974
+[    0.519515] Policy zone: DMA32
+[    0.519517] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.520058] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.521517] Dynamic Preempt: voluntary
+[    0.521963] rcu: Preemptible hierarchical RCU implementation.
+[    0.521963] rcu: 	RCU event tracing is enabled.
+[    0.521964] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+[    0.521966] 	Trampoline variant of Tasks RCU enabled.
+[    0.521966] 	Tracing variant of Tasks RCU enabled.
+[    0.521967] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.521967] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.521972] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.521974] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.525332] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+[    0.526639] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.526673] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.528962] Console: colour dummy device 80x25
+[    0.529413] printk: legacy console [ttyS0] enabled
+[    1.263664] ACPI: Core revision 20250807
+[    1.270004] APIC: Switch to symmetric I/O mode setup
+[    1.280639] x2apic enabled
+[    1.287746] APIC: Switched APIC routing to: physical x2apic
+[    1.296615] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    1.311093] Calibrating delay loop (skipped) preset value.. 6499.99 BogoMIPS (lpj=3249998)
+[    1.312086] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    1.312086] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    1.312086] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    1.312086] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    1.312086] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    1.312086] Transient Scheduler Attacks: Vulnerable: No microcode
+[    1.312086] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    1.312086] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    1.312086] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    1.312086] Spectre V2 : Enabling IBPB for BPF
+[    1.312086] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    1.312086] active return thunk: srso_alias_return_thunk
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    1.312086] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    1.312086] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    1.312086] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    1.312086] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    1.312086] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    1.312086] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    1.312086] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    1.312086] Freeing SMP alternatives memory: 64K
+[    1.312086] pid_max: default: 32768 minimum: 301
+[    1.312086] LSM: initializing lsm=capability,selinux
+[    1.312086] SELinux:  Initializing.
+[    1.312086] VFS: Disk quotas dquot_6.6.0
+[    1.312086] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.312086] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.312086] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.312086] smpboot: CPU0: AMD 19/11 (family: 0x19, model: 0x11, stepping: 0x1)
+[    1.327734] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    1.328152] ... version:                   0
+[    1.329112] ... bit width:                 48
+[    1.330111] ... generic counters:          6
+[    1.331109] ... generic bitmap:            000000000000003f
+[    1.332111] ... fixed-purpose counters:    0
+[    1.333112] ... fixed-purpose bitmap:      0000000000000000
+[    1.334111] ... value mask:                0000ffffffffffff
+[    1.335110] ... max period:                00007fffffffffff
+[    1.336110] ... global_ctrl mask:          000000000000003f
+[    1.338379] signal: max sigframe size: 3376
+[    1.341188] rcu: Hierarchical SRCU implementation.
+[    1.342110] rcu: 	Max phase no-delay instances is 400.
+[    1.358121] smp: Bringing up secondary CPUs ...
+[    1.359121] smp: Brought up 1 node, 1 CPU
+[    1.360180] smpboot: Total of 1 processors activated (6499.99 BogoMIPS)
+[    1.362445] Memory: 462908K/523896K available (22187K kernel code, 3220K rwdata, 8548K rodata, 3180K init, 1044K bss, 57992K reserved, 0K cma-reserved)
+[    1.367604] devtmpfs: initialized
+[    1.368634] x86/mm: Memory block size: 128MB
+[    1.374930] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.376623] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    1.379109] PM: RTC time: 20:14:23, date: 2026-12-28
+[    1.492965] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.493364] audit: initializing netlink subsys (disabled)
+[    1.495961] audit: type=2000 audit(1798488862.313:1): state=initialized audit_enabled=0 res=1
+[    1.497957] thermal_sys: Registered thermal governor 'step_wise'
+[    1.497977] cpuidle: using governor menu
+[    1.510816] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    1.512475] PCI: ECAM [mem 0xe0000000-0xe00fffff] (base 0xe0000000) for domain 0000 [bus 00-00]
+[    1.515111] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.527178] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.528110] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.529112] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.530111] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.540899] ACPI: Added _OSI(Module Device)
+[    1.543113] ACPI: Added _OSI(Processor Device)
+[    1.545607] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.549661] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.551745] ACPI: Interpreter enabled
+[    1.552129] ACPI: PM: (supports S0 S5)
+[    1.554909] ACPI: Using IOAPIC for interrupt routing
+[    1.555156] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    1.556145] PCI: Using E820 reservations for host bridge windows
+[    1.578635] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+[    1.579126] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    1.582370] acpi PNP0A08:00: _OSC: OS requested [PME PCIeCapability LTR]
+[    1.583116] acpi PNP0A08:00: _OSC: platform willing to grant [PME PCIeCapability LTR]
+[    1.584117] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+[    1.588537] acpiphp: Slot [1] registered
+[    1.590964] acpiphp: Slot [2] registered
+[    1.591482] acpiphp: Slot [3] registered
+[    1.593487] acpiphp: Slot [4] registered
+[    1.594206] acpiphp: Slot [5] registered
+[    1.596465] acpiphp: Slot [6] registered
+[    1.598948] acpiphp: Slot [7] registered
+[    1.599188] acpiphp: Slot [8] registered
+[    1.601849] acpiphp: Slot [9] registered
+[    1.602247] acpiphp: Slot [10] registered
+[    1.604430] acpiphp: Slot [11] registered
+[    1.606634] acpiphp: Slot [12] registered
+[    1.607186] acpiphp: Slot [13] registered
+[    1.609397] acpiphp: Slot [14] registered
+[    1.611517] acpiphp: Slot [15] registered
+[    1.612194] acpiphp: Slot [16] registered
+[    1.614511] acpiphp: Slot [17] registered
+[    1.616408] acpiphp: Slot [18] registered
+[    1.618149] acpiphp: Slot [19] registered
+[    1.620671] acpiphp: Slot [20] registered
+[    1.621189] acpiphp: Slot [21] registered
+[    1.624163] acpiphp: Slot [22] registered
+[    1.626135] acpiphp: Slot [23] registered
+[    1.628989] acpiphp: Slot [24] registered
+[    1.629200] acpiphp: Slot [25] registered
+[    1.630421] acpiphp: Slot [26] registered
+[    1.633399] acpiphp: Slot [27] registered
+[    1.634255] acpiphp: Slot [28] registered
+[    1.636800] acpiphp: Slot [29] registered
+[    1.637199] acpiphp: Slot [30] registered
+[    1.639463] acpiphp: Slot [31] registered
+[    1.641287] PCI host bridge to bus 0000:00
+[    1.642130] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xdfffffff window]
+[    1.645001] pci_bus 0000:00: root bus resource [mem 0x100000000-0x10ffffffff window]
+[    1.645113] pci_bus 0000:00: root bus resource [bus 00]
+[    1.649006] pci 0000:00:01.0: [1af4:1042] type 00 class 0x018000 PCIe Root Complex Integrated Endpoint
+[    1.651109] pci 0000:00:01.0: BAR 0 [mem 0xc0000000-0xc0007fff 64bit]
+[    1.667213] pci 0000:00:02.0: [1af4:1053] type 00 class 0x078000 PCIe Root Complex Integrated Endpoint
+[    1.670334] pci 0000:00:02.0: BAR 0 [mem 0xc0008000-0xc000ffff 64bit]
+[    1.688263] pci 0000:00:03.0: [1af4:1045] type 00 class 0x050000 PCIe Root Complex Integrated Endpoint
+[    1.691314] pci 0000:00:03.0: BAR 0 [mem 0xc0010000-0xc0017fff 64bit]
+[    1.724810] iommu: Default domain type: Translated
+[    1.725111] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.730855] SCSI subsystem initialized
+[    1.739618] ACPI: bus type USB registered
+[    1.740151] usbcore: registered new interface driver usbfs
+[    1.743235] usbcore: registered new interface driver hub
+[    1.744137] usbcore: registered new device driver usb
+[    1.746972] pps_core: LinuxPPS API ver. 1 registered
+[    1.747110] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.749225] PTP clock support registered
+[    1.753038] Advanced Linux Sound Architecture Driver Initialized.
+[    1.760474] NetLabel: Initializing
+[    1.761113] NetLabel:  domain hash size = 128
+[    1.762109] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.765343] NetLabel:  unlabeled traffic allowed by default
+[    1.768068] PCI: Using ACPI for IRQ routing
+[    1.768505] vgaarb: loaded
+[    1.772185] clocksource: Switched to clocksource kvm-clock
+[    1.829718] pnp: PnP ACPI init
+[    1.842037] system 00:01: [mem 0xe0000000-0xe00fffff] has been reserved
+[    1.860533] system 00:01: [mem 0xe0100000-0xe010000f] has been reserved
+[    1.878714] system 00:01: [mem 0xe0101000-0xe01013ff] has been reserved
+[    1.889549] pnp: PnP ACPI: found 2 devices
+[    1.914660] NET: Registered PF_INET protocol family
+[    1.923653] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.938048] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    1.951600] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.962021] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.975046] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    1.989406] TCP: Hash tables configured (established 4096 bind 4096)
+[    2.001362] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    2.011673] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    2.023598] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.035608] RPC: Registered named UNIX socket transport module.
+[    2.043898] RPC: Registered udp transport module.
+[    2.050543] RPC: Registered tcp transport module.
+[    2.056914] RPC: Registered tcp-with-tls transport module.
+[    2.064511] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.074565] NET: Registered PF_XDP protocol family
+[    2.081041] pci_bus 0000:00: resource 4 [mem 0xc0000000-0xdfffffff window]
+[    2.090281] pci_bus 0000:00: resource 5 [mem 0x100000000-0x10ffffffff window]
+[    2.099956] PCI: CLS 0 bytes, default 64
+[    2.106079] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    2.121894] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    2.138221] Initialise system trusted keyrings
+[    2.146549] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    2.161292] NFS: Registering the id_resolver key type
+[    2.169672] Key type id_resolver registered
+[    2.176714] Key type id_legacy registered
+[    2.183484] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.194093] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.206278] fuse: init (API version 7.45)
+[    2.213323] 9p: Installing v9fs 9p2000 file system support
+[    2.238649] NET: Registered PF_ALG protocol family
+[    2.246513] Key type asymmetric registered
+[    2.253086] Asymmetric key parser 'x509' registered
+[    2.261550] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    2.275651] io scheduler mq-deadline registered
+[    2.283261] io scheduler kyber registered
+[    2.292247] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[    2.302065] ACPI: button: Power Button [PWRB]
+[    2.309518] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    2.324295] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+[    2.337114] virtio-pci 0000:00:03.0: enabling device (0000 -> 0002)
+[    2.363662] Free page reporting enabled
+[    2.372265] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.382958] 00:00: ttyS0 at I/O 0x3f8 (irq = 25, base_baud = 115200) is a 16550A
+[    2.397996] Non-volatile memory driver v1.3
+[    2.403699] Linux agpgart interface v0.103
+[    2.409586] ACPI: bus type drm_connector registered
+[    2.456819] loop: module loaded
+[    2.463120] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.483878] virtio_blk virtio0: [vda] 65536 512-byte logical blocks (33.6 MB/32.0 MiB)
+[    2.733224] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    2.744039] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    2.762872] tun: Universal TUN/TAP device driver, 1.6
+[    2.771353] e100: Intel(R) PRO/100 Network Driver
+[    2.777954] e100: Copyright(c) 1999-2006 Intel Corporation
+[    2.785737] e1000: Intel(R) PRO/1000 Network Driver
+[    2.792591] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.800504] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.807496] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.815617] sky2: driver version 1.30
+[    2.823136] usbcore: registered new interface driver usblp
+[    2.830551] usbcore: registered new interface driver usb-storage
+[    2.838869] i8042: PNP: No PS/2 controller found.
+[    2.848112] rtc_cmos rtc_cmos: probe with driver rtc_cmos failed with error -22
+[    2.859397] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.873241] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+[    2.873241] Please enable it if your BIOS has the CPPC option.
+[    2.891718] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    2.901781] hid: raw HID events driver (C) Jiri Kosina
+[    2.911076] usbcore: registered new interface driver usbhid
+[    2.918700] usbhid: USB HID core driver
+[    2.926546] GACT probability NOT on
+[    2.931377] Mirror/redirect action on
+[    2.936456] netem: version 1.3
+[    2.940838] u32 classifier
+[    2.944787]     input device check on
+[    2.949999]     Actions configured
+[    2.960601] xt_time: kernel timezone is -0000
+[    2.966556] IPVS: Registered protocols (TCP, UDP, SCTP)
+[    2.973814] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    2.985032] IPVS: ipvs loaded.
+[    2.989555] IPVS: [rr] scheduler registered.
+[    2.995643] IPVS: [wrr] scheduler registered.
+[    3.001727] IPVS: [lc] scheduler registered.
+[    3.007873] IPVS: [wlc] scheduler registered.
+[    3.013772] IPVS: [sh] scheduler registered.
+[    3.019774] IPVS: [mh] scheduler registered.
+[    3.025738] IPVS: [sed] scheduler registered.
+[    3.031732] IPVS: [nq] scheduler registered.
+[    3.039330] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    3.050021] Initializing XFRM netlink socket
+[    3.056112] IPsec XFRM device driver
+[    3.061489] NET: Registered PF_INET6 protocol family
+[    3.080857] Segment Routing with IPv6
+[    3.085952] In-situ OAM (IOAM) with IPv6
+[    3.092598] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    3.103289] NET: Registered PF_PACKET protocol family
+[    3.110295] NET: Registered PF_KEY protocol family
+[    3.116889] Bridge firewalling registered
+[    3.122961] 8021q: 802.1Q VLAN Support v1.8
+[    3.128964] 9pnet: Installing 9P2000 support
+[    3.134881] Key type dns_resolver registered
+[    3.141222] NET: Registered PF_VSOCK protocol family
+[    3.214622] IPI shorthand broadcast: enabled
+[    3.241368] sched_clock: Marking stable (2456064728, 784413793)->(4500916620, -1260438099)
+[    3.254007] registered taskstats version 1
+[    3.260002] Loading compiled-in X.509 certificates
+[    3.300600] Demotion targets for Node 0: null
+[    3.307867] PM:   Magic number: 6:433:246
+[    3.313531] netconsole: network logging started
+[    3.319914] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.331575] kworker/u4:1 (48) used greatest stack depth: 15008 bytes left
+[    3.342581] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.350654] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.360886] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.373479] ALSA device list:
+[    3.378291]   No soundcards found.
+[    3.384590] cfg80211: failed to load regulatory.db
+[    3.394125] check access for rdinit=/init failed: -2, ignoring
+[    3.399104] md: Waiting for all devices to be available before autodetect
+[    3.404732] md: If you don't use raid, use raid=noautodetect
+[    3.409595] md: Autodetecting RAID arrays.
+[    3.413077] md: autorun ...
+[    3.415529] md: ... autorun DONE.
+[    3.424274] EXT4-fs (vda): mounted filesystem 9310df1a-1773-4037-a9db-586dad1e911b ro with ordered data mode. Quota mode: none.
+[    3.433819] VFS: Mounted root (ext4 filesystem) readonly on device 253:0.
+[    3.440285] devtmpfs: mounted
+[    3.443932] Freeing unused kernel image (initmem) memory: 3180K
+[    3.449126] Write protecting the kernel read-only data: 32768k
+[    3.454711] Freeing unused kernel image (text/rodata gap) memory: 340K
+[    3.460742] Freeing unused kernel image (rodata/data gap) memory: 1692K
+[    3.514040] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    3.519373] Run /init as init process
+GUEST uname -r 6.18.66
+[    3.556962] init (53) used greatest stack depth: 14472 bytes left
+READY unix tcp direct timer fork pid=1
+LOAD seed=1374496523 rounds=120 full_every=25
+BUSY 0
+MARK hash=914152470397957d9dc41e15a483266d342de60a0db84ef642273265b6476ff8
+BOTH 0 2 145
+BOTH 1418431533 2 63
+SPEED run=1 kept=0 calls=1 rewind_us=666084 answered_us=716616 steps_us=[("pause", 267), ("quiesce", 950), ("validate", 1578), ("release", 17074), ("hash", 323969), ("devices", 916), ("processor", 605), ("check", 319402), ("clocks", 92), ("resume", 1197)]
+CHECK run=1 delay_us=7533 nonce=1418431533 pages=177 full=true
+BOTH 2227825642 2 62
+SPEED run=2 kept=0 calls=1 rewind_us=21030 answered_us=69788 steps_us=[("pause", 293), ("quiesce", 828), ("validate", 411), ("release", 17168), ("hash", 40), ("devices", 722), ("processor", 420), ("check", 304), ("clocks", 40), ("resume", 777)]
+CHECK run=2 delay_us=1642 nonce=2227825642 pages=165 full=false
+BOTH 2401898800 2 62
+SPEED run=3 kept=0 calls=1 rewind_us=21191 answered_us=70639 steps_us=[("pause", 238), ("quiesce", 963), ("validate", 387), ("release", 17222), ("hash", 87), ("devices", 691), ("processor", 456), ("check", 240), ("clocks", 30), ("resume", 848)]
+CHECK run=3 delay_us=2800 nonce=2401898800 pages=170 full=false
+BOTH 1820492150 2 68
+SPEED run=4 kept=0 calls=1 rewind_us=20945 answered_us=76045 steps_us=[("pause", 224), ("quiesce", 946), ("validate", 390), ("release", 17182), ("hash", 33), ("devices", 754), ("processor", 418), ("check", 249), ("clocks", 33), ("resume", 588)]
+CHECK run=4 delay_us=4150 nonce=1820492150 pages=171 full=false
+BOTH 2837953312 2 61
+SPEED run=5 kept=0 calls=1 rewind_us=27880 answered_us=76119 steps_us=[("pause", 209), ("quiesce", 1154), ("validate", 669), ("release", 22832), ("hash", 30), ("devices", 962), ("processor", 457), ("check", 461), ("clocks", 100), ("resume", 910)]
+CHECK run=5 delay_us=1312 nonce=2837953312 pages=168 full=false
+BOTH 2519798817 2 61
+SPEED run=6 kept=0 calls=1 rewind_us=20673 answered_us=68750 steps_us=[("pause", 166), ("quiesce", 905), ("validate", 381), ("release", 17150), ("hash", 28), ("devices", 744), ("processor", 423), ("check", 299), ("clocks", 34), ("resume", 510)]
+CHECK run=6 delay_us=6817 nonce=2519798817 pages=177 full=false
+BOTH 572039451 2 59
+SPEED run=7 kept=0 calls=1 rewind_us=21061 answered_us=67579 steps_us=[("pause", 270), ("quiesce", 962), ("validate", 416), ("release", 17266), ("hash", 29), ("devices", 850), ("processor", 357), ("check", 290), ("clocks", 33), ("resume", 551)]
+CHECK run=7 delay_us=7451 nonce=572039451 pages=180 full=false
+BOTH 4047542982 2 70
+SPEED run=8 kept=0 calls=1 rewind_us=24052 answered_us=83255 steps_us=[("pause", 207), ("quiesce", 820), ("validate", 404), ("release", 20167), ("hash", 110), ("devices", 809), ("processor", 391), ("check", 345), ("clocks", 52), ("resume", 713)]
+CHECK run=8 delay_us=6982 nonce=4047542982 pages=184 full=false
+BOTH 2703053450 2 86
+SPEED run=9 kept=0 calls=1 rewind_us=21654 answered_us=96311 steps_us=[("pause", 258), ("quiesce", 812), ("validate", 374), ("release", 17613), ("hash", 33), ("devices", 932), ("processor", 633), ("check", 308), ("clocks", 46), ("resume", 611)]
+CHECK run=9 delay_us=5450 nonce=2703053450 pages=171 full=false
+BOTH 1657729708 2 64
+SPEED run=10 kept=0 calls=1 rewind_us=25598 answered_us=76456 steps_us=[("pause", 184), ("quiesce", 1009), ("validate", 633), ("release", 21164), ("hash", 45), ("devices", 898), ("processor", 541), ("check", 343), ("clocks", 50), ("resume", 695)]
+CHECK run=10 delay_us=1708 nonce=1657729708 pages=164 full=false
+BOTH 805220545 2 57
+SPEED run=11 kept=0 calls=1 rewind_us=24931 answered_us=69063 steps_us=[("pause", 223), ("quiesce", 802), ("validate", 648), ("release", 20562), ("hash", 40), ("devices", 1180), ("processor", 386), ("check", 350), ("clocks", 51), ("resume", 654)]
+CHECK run=11 delay_us=4545 nonce=805220545 pages=173 full=false
+BOTH 3309005426 2 59
+SPEED run=12 kept=0 calls=1 rewind_us=23244 answered_us=69287 steps_us=[("pause", 336), ("quiesce", 982), ("validate", 534), ("release", 19035), ("hash", 102), ("devices", 737), ("processor", 369), ("check", 339), ("clocks", 62), ("resume", 711)]
+CHECK run=12 delay_us=5426 nonce=3309005426 pages=179 full=false
+BOTH 2799351624 2 64
+SPEED run=13 kept=0 calls=1 rewind_us=25068 answered_us=76723 steps_us=[("pause", 273), ("quiesce", 886), ("validate", 423), ("release", 20915), ("hash", 42), ("devices", 998), ("processor", 401), ("check", 395), ("clocks", 49), ("resume", 652)]
+CHECK run=13 delay_us=7624 nonce=2799351624 pages=176 full=false
+BOTH 4132054385 2 59
+SPEED run=14 kept=0 calls=1 rewind_us=25132 answered_us=72086 steps_us=[("pause", 224), ("quiesce", 1004), ("validate", 536), ("release", 20905), ("hash", 44), ("devices", 952), ("processor", 528), ("check", 332), ("clocks", 42), ("resume", 528)]
+CHECK run=14 delay_us=6385 nonce=4132054385 pages=179 full=false
+BOTH 4000308323 2 60
+SPEED run=15 kept=0 calls=1 rewind_us=26011 answered_us=73030 steps_us=[("pause", 256), ("quiesce", 905), ("validate", 693), ("release", 21734), ("hash", 46), ("devices", 820), ("processor", 465), ("check", 347), ("clocks", 116), ("resume", 584)]
+CHECK run=15 delay_us=4323 nonce=4000308323 pages=172 full=false
+BOTH 2845140178 2 64
+SPEED run=16 kept=0 calls=1 rewind_us=21151 answered_us=72855 steps_us=[("pause", 236), ("quiesce", 945), ("validate", 386), ("release", 17231), ("hash", 44), ("devices", 900), ("processor", 478), ("check", 273), ("clocks", 34), ("resume", 588)]
+CHECK run=16 delay_us=4178 nonce=2845140178 pages=173 full=false
+BOTH 2766925045 2 57
+SPEED run=17 kept=0 calls=1 rewind_us=21137 answered_us=65237 steps_us=[("pause", 218), ("quiesce", 1106), ("validate", 468), ("release", 17185), ("hash", 41), ("devices", 870), ("processor", 390), ("check", 256), ("clocks", 95), ("resume", 475)]
+CHECK run=17 delay_us=5045 nonce=2766925045 pages=174 full=false
+BOTH 4157680047 2 58
+SPEED run=18 kept=0 calls=1 rewind_us=20491 answered_us=65567 steps_us=[("pause", 183), ("quiesce", 982), ("validate", 394), ("release", 16924), ("hash", 41), ("devices", 670), ("processor", 388), ("check", 255), ("clocks", 78), ("resume", 546)]
+CHECK run=18 delay_us=47 nonce=4157680047 pages=165 full=false
+BOTH 2389752701 2 59
+SPEED run=19 kept=0 calls=1 rewind_us=21486 answered_us=68108 steps_us=[("pause", 244), ("quiesce", 817), ("validate", 406), ("release", 17935), ("hash", 44), ("devices", 785), ("processor", 357), ("check", 255), ("clocks", 33), ("resume", 522)]
+CHECK run=19 delay_us=701 nonce=2389752701 pages=168 full=false
+BOTH 3136661938 2 60
+SPEED run=20 kept=0 calls=1 rewind_us=25945 answered_us=72915 steps_us=[("pause", 262), ("quiesce", 1040), ("validate", 621), ("release", 21491), ("hash", 47), ("devices", 952), ("processor", 404), ("check", 350), ("clocks", 43), ("resume", 697)]
+CHECK run=20 delay_us=5938 nonce=3136661938 pages=176 full=false
+BOTH 4156433459 2 60
+SPEED run=21 kept=0 calls=1 rewind_us=25386 answered_us=73012 steps_us=[("pause", 304), ("quiesce", 1068), ("validate", 521), ("release", 21038), ("hash", 45), ("devices", 949), ("processor", 467), ("check", 339), ("clocks", 43), ("resume", 576)]
+CHECK run=21 delay_us=1459 nonce=4156433459 pages=167 full=false
+BOTH 1412687951 2 60
+SPEED run=22 kept=0 calls=1 rewind_us=21278 answered_us=68973 steps_us=[("pause", 259), ("quiesce", 894), ("validate", 413), ("release", 17505), ("hash", 47), ("devices", 688), ("processor", 386), ("check", 319), ("clocks", 88), ("resume", 636)]
+CHECK run=22 delay_us=7951 nonce=1412687951 pages=185 full=false
+BOTH 242845330 2 62
+SPEED run=23 kept=0 calls=1 rewind_us=22012 answered_us=71227 steps_us=[("pause", 267), ("quiesce", 1380), ("validate", 436), ("release", 17378), ("hash", 46), ("devices", 790), ("processor", 529), ("check", 355), ("clocks", 40), ("resume", 747)]
+CHECK run=23 delay_us=5330 nonce=242845330 pages=175 full=false
+BOTH 3956334887 2 59
+SPEED run=24 kept=0 calls=1 rewind_us=25635 answered_us=71371 steps_us=[("pause", 286), ("quiesce", 925), ("validate", 595), ("release", 21554), ("hash", 38), ("devices", 703), ("processor", 417), ("check", 297), ("clocks", 37), ("resume", 748)]
+CHECK run=24 delay_us=6887 nonce=3956334887 pages=184 full=false
+BOTH 159064445 2 66
+SPEED run=25 kept=0 calls=1 rewind_us=680898 answered_us=735178 steps_us=[("pause", 349), ("quiesce", 1061), ("validate", 1467), ("release", 30951), ("hash", 322607), ("devices", 944), ("processor", 443), ("check", 322124), ("clocks", 93), ("resume", 819)]
+CHECK run=25 delay_us=445 nonce=159064445 pages=164 full=true
+BOTH 3351399735 2 67
+SPEED run=26 kept=0 calls=1 rewind_us=30965 answered_us=86734 steps_us=[("pause", 194), ("quiesce", 998), ("validate", 694), ("release", 26977), ("hash", 24), ("devices", 799), ("processor", 477), ("check", 240), ("clocks", 31), ("resume", 504)]
+CHECK run=26 delay_us=7735 nonce=3351399735 pages=174 full=false
+BOTH 1123658405 2 64
+SPEED run=27 kept=0 calls=1 rewind_us=20436 answered_us=71565 steps_us=[("pause", 173), ("quiesce", 966), ("validate", 412), ("release", 17099), ("hash", 24), ("devices", 595), ("processor", 410), ("check", 261), ("clocks", 37), ("resume", 434)]
+CHECK run=27 delay_us=2405 nonce=1123658405 pages=170 full=false
+BOTH 2181766931 2 61
+SPEED run=28 kept=0 calls=1 rewind_us=20595 answered_us=69040 steps_us=[("pause", 262), ("quiesce", 821), ("validate", 459), ("release", 17106), ("hash", 45), ("devices", 568), ("processor", 469), ("check", 287), ("clocks", 36), ("resume", 513)]
+CHECK run=28 delay_us=6931 nonce=2181766931 pages=176 full=false
+BOTH 3704156935 2 68
+SPEED run=29 kept=0 calls=1 rewind_us=20664 answered_us=76146 steps_us=[("pause", 297), ("quiesce", 738), ("validate", 399), ("release", 17139), ("hash", 31), ("devices", 699), ("processor", 526), ("check", 303), ("clocks", 37), ("resume", 465)]
+CHECK run=29 delay_us=4935 nonce=3704156935 pages=175 full=false
+BOTH 2544252979 2 63
+SPEED run=30 kept=0 calls=1 rewind_us=20840 answered_us=70978 steps_us=[("pause", 242), ("quiesce", 886), ("validate", 376), ("release", 17407), ("hash", 24), ("devices", 659), ("processor", 419), ("check", 257), ("clocks", 31), ("resume", 511)]
+CHECK run=30 delay_us=4979 nonce=2544252979 pages=175 full=false
+BOTH 1152285699 2 61
+SPEED run=31 kept=0 calls=1 rewind_us=24950 answered_us=73692 steps_us=[("pause", 195), ("quiesce", 883), ("validate", 504), ("release", 21258), ("hash", 26), ("devices", 840), ("processor", 429), ("check", 297), ("clocks", 34), ("resume", 442)]
+CHECK run=31 delay_us=5699 nonce=1152285699 pages=175 full=false
+BOTH 4008012564 2 64
+SPEED run=32 kept=0 calls=1 rewind_us=21373 answered_us=72287 steps_us=[("pause", 217), ("quiesce", 761), ("validate", 397), ("release", 17333), ("hash", 29), ("devices", 613), ("processor", 385), ("check", 242), ("clocks", 32), ("resume", 1336)]
+CHECK run=32 delay_us=4564 nonce=4008012564 pages=172 full=false
+BOTH 863932471 2 62
+SPEED run=33 kept=0 calls=1 rewind_us=25977 answered_us=76187 steps_us=[("pause", 216), ("quiesce", 938), ("validate", 643), ("release", 21962), ("hash", 37), ("devices", 816), ("processor", 382), ("check", 332), ("clocks", 43), ("resume", 564)]
+CHECK run=33 delay_us=4471 nonce=863932471 pages=171 full=false
+BOTH 3463975403 2 61
+SPEED run=34 kept=0 calls=1 rewind_us=22667 answered_us=70560 steps_us=[("pause", 272), ("quiesce", 961), ("validate", 388), ("release", 19022), ("hash", 40), ("devices", 663), ("processor", 345), ("check", 268), ("clocks", 31), ("resume", 643)]
+CHECK run=34 delay_us=7403 nonce=3463975403 pages=178 full=false
+BOTH 1156050665 2 61
+SPEED run=35 kept=0 calls=1 rewind_us=25252 answered_us=73972 steps_us=[("pause", 302), ("quiesce", 963), ("validate", 671), ("release", 21095), ("hash", 38), ("devices", 881), ("processor", 414), ("check", 262), ("clocks", 35), ("resume", 550)]
+CHECK run=35 delay_us=2665 nonce=1156050665 pages=171 full=false
+BOTH 2657672436 2 62
+SPEED run=36 kept=0 calls=1 rewind_us=23235 answered_us=72054 steps_us=[("pause", 186), ("quiesce", 910), ("validate", 541), ("release", 19278), ("hash", 44), ("devices", 714), ("processor", 406), ("check", 381), ("clocks", 45), ("resume", 694)]
+CHECK run=36 delay_us=436 nonce=2657672436 pages=164 full=false
+BOTH 993386479 2 62
+SPEED run=37 kept=0 calls=1 rewind_us=22022 answered_us=71913 steps_us=[("pause", 220), ("quiesce", 818), ("validate", 556), ("release", 18225), ("hash", 36), ("devices", 805), ("processor", 389), ("check", 306), ("clocks", 36), ("resume", 598)]
+CHECK run=37 delay_us=2479 nonce=993386479 pages=171 full=false
+BOTH 2579992299 2 60
+SPEED run=38 kept=0 calls=1 rewind_us=20994 answered_us=69209 steps_us=[("pause", 207), ("quiesce", 903), ("validate", 482), ("release", 17383), ("hash", 35), ("devices", 686), ("processor", 442), ("check", 323), ("clocks", 38), ("resume", 464)]
+CHECK run=38 delay_us=299 nonce=2579992299 pages=164 full=false
+BOTH 1799456294 2 61
+SPEED run=39 kept=0 calls=1 rewind_us=20544 answered_us=68359 steps_us=[("pause", 259), ("quiesce", 994), ("validate", 457), ("release", 16969), ("hash", 28), ("devices", 666), ("processor", 364), ("check", 232), ("clocks", 29), ("resume", 516)]
+CHECK run=39 delay_us=294 nonce=1799456294 pages=166 full=false
+BOTH 724047716 2 60
+SPEED run=40 kept=0 calls=1 rewind_us=25437 answered_us=73146 steps_us=[("pause", 255), ("quiesce", 919), ("validate", 608), ("release", 21475), ("hash", 33), ("devices", 777), ("processor", 381), ("check", 360), ("clocks", 46), ("resume", 554)]
+CHECK run=40 delay_us=7716 nonce=724047716 pages=185 full=false
+BOTH 290779974 2 70
+SPEED run=41 kept=0 calls=1 rewind_us=21014 answered_us=79338 steps_us=[("pause", 240), ("quiesce", 742), ("validate", 465), ("release", 17581), ("hash", 33), ("devices", 644), ("processor", 436), ("check", 234), ("clocks", 31), ("resume", 580)]
+CHECK run=41 delay_us=3974 nonce=290779974 pages=174 full=false
+BOTH 1756557272 2 64
+SPEED run=42 kept=0 calls=1 rewind_us=25836 answered_us=78076 steps_us=[("pause", 172), ("quiesce", 893), ("validate", 689), ("release", 21838), ("hash", 30), ("devices", 767), ("processor", 363), ("check", 303), ("clocks", 41), ("resume", 664)]
+CHECK run=42 delay_us=5272 nonce=1756557272 pages=179 full=false
+BOTH 2625067772 2 67
+SPEED run=43 kept=0 calls=1 rewind_us=22512 answered_us=76787 steps_us=[("pause", 223), ("quiesce", 914), ("validate", 552), ("release", 18884), ("hash", 34), ("devices", 626), ("processor", 405), ("check", 295), ("clocks", 33), ("resume", 517)]
+CHECK run=43 delay_us=3772 nonce=2625067772 pages=172 full=false
+BOTH 2452933736 2 64
+SPEED run=44 kept=0 calls=1 rewind_us=25601 answered_us=76630 steps_us=[("pause", 230), ("quiesce", 964), ("validate", 656), ("release", 21537), ("hash", 43), ("devices", 758), ("processor", 429), ("check", 305), ("clocks", 41), ("resume", 609)]
+CHECK run=44 delay_us=5736 nonce=2452933736 pages=179 full=false
+BOTH 2088828724 2 61
+SPEED run=45 kept=0 calls=1 rewind_us=20874 answered_us=68814 steps_us=[("pause", 215), ("quiesce", 693), ("validate", 396), ("release", 17571), ("hash", 28), ("devices", 716), ("processor", 401), ("check", 256), ("clocks", 32), ("resume", 533)]
+CHECK run=45 delay_us=4724 nonce=2088828724 pages=175 full=false
+BOTH 263167591 2 61
+SPEED run=46 kept=0 calls=1 rewind_us=21147 answered_us=69088 steps_us=[("pause", 168), ("quiesce", 848), ("validate", 424), ("release", 17411), ("hash", 41), ("devices", 905), ("processor", 458), ("check", 282), ("clocks", 35), ("resume", 548)]
+CHECK run=46 delay_us=7591 nonce=263167591 pages=183 full=false
+BOTH 1879247510 2 62
+SPEED run=47 kept=0 calls=1 rewind_us=21299 answered_us=72158 steps_us=[("pause", 297), ("quiesce", 941), ("validate", 461), ("release", 17456), ("hash", 35), ("devices", 759), ("processor", 403), ("check", 331), ("clocks", 47), ("resume", 535)]
+CHECK run=47 delay_us=7510 nonce=1879247510 pages=188 full=false
+BOTH 996771326 2 61
+SPEED run=48 kept=0 calls=1 rewind_us=20731 answered_us=68730 steps_us=[("pause", 193), ("quiesce", 789), ("validate", 392), ("release", 17424), ("hash", 21), ("devices", 542), ("processor", 442), ("check", 271), ("clocks", 32), ("resume", 595)]
+CHECK run=48 delay_us=3326 nonce=996771326 pages=173 full=false
+BOTH 1897808565 2 61
+SPEED run=49 kept=0 calls=1 rewind_us=20306 answered_us=69049 steps_us=[("pause", 183), ("quiesce", 615), ("validate", 413), ("release", 17296), ("hash", 23), ("devices", 619), ("processor", 426), ("check", 232), ("clocks", 79), ("resume", 394)]
+CHECK run=49 delay_us=565 nonce=1897808565 pages=167 full=false
+BOTH 2422176817 2 65
+SPEED run=50 kept=0 calls=1 rewind_us=663621 answered_us=716339 steps_us=[("pause", 198), ("quiesce", 1000), ("validate", 547), ("release", 17837), ("hash", 321480), ("devices", 903), ("processor", 447), ("check", 320106), ("clocks", 91), ("resume", 980)]
+CHECK run=50 delay_us=817 nonce=2422176817 pages=163 full=true
+BOTH 2230655101 2 67
+SPEED run=51 kept=0 calls=1 rewind_us=20840 answered_us=76066 steps_us=[("pause", 172), ("quiesce", 759), ("validate", 488), ("release", 17417), ("hash", 34), ("devices", 620), ("processor", 411), ("check", 246), ("clocks", 29), ("resume", 634)]
+CHECK run=51 delay_us=7101 nonce=2230655101 pages=176 full=false
+BOTH 3635403648 2 61
+SPEED run=52 kept=0 calls=1 rewind_us=21740 answered_us=69817 steps_us=[("pause", 200), ("quiesce", 903), ("validate", 503), ("release", 18010), ("hash", 30), ("devices", 677), ("processor", 438), ("check", 283), ("clocks", 36), ("resume", 627)]
+CHECK run=52 delay_us=3648 nonce=3635403648 pages=171 full=false
+BOTH 1478920079 2 61
+SPEED run=53 kept=0 calls=1 rewind_us=20929 answered_us=69457 steps_us=[("pause", 163), ("quiesce", 846), ("validate", 379), ("release", 17319), ("hash", 30), ("devices", 763), ("processor", 380), ("check", 228), ("clocks", 29), ("resume", 765)]
+CHECK run=53 delay_us=79 nonce=1478920079 pages=164 full=false
+BOTH 2452840292 2 65
+SPEED run=54 kept=0 calls=1 rewind_us=26009 answered_us=79486 steps_us=[("pause", 184), ("quiesce", 1180), ("validate", 646), ("release", 21599), ("hash", 27), ("devices", 787), ("processor", 497), ("check", 321), ("clocks", 42), ("resume", 695)]
+CHECK run=54 delay_us=292 nonce=2452840292 pages=164 full=false
+BOTH 3257651947 2 75
+SPEED run=55 kept=0 calls=1 rewind_us=22118 answered_us=84855 steps_us=[("pause", 156), ("quiesce", 925), ("validate", 385), ("release", 18387), ("hash", 27), ("devices", 759), ("processor", 494), ("check", 253), ("clocks", 35), ("resume", 668)]
+CHECK run=55 delay_us=3947 nonce=3257651947 pages=171 full=false
+BOTH 3064673488 2 67
+SPEED run=56 kept=0 calls=1 rewind_us=22228 answered_us=77458 steps_us=[("pause", 188), ("quiesce", 768), ("validate", 376), ("release", 18643), ("hash", 34), ("devices", 736), ("processor", 472), ("check", 255), ("clocks", 40), ("resume", 687)]
+CHECK run=56 delay_us=1488 nonce=3064673488 pages=168 full=false
+BOTH 3592078792 2 63
+SPEED run=57 kept=0 calls=1 rewind_us=21011 answered_us=70925 steps_us=[("pause", 267), ("quiesce", 879), ("validate", 404), ("release", 17325), ("hash", 25), ("devices", 697), ("processor", 413), ("check", 260), ("clocks", 32), ("resume", 680)]
+CHECK run=57 delay_us=6792 nonce=3592078792 pages=186 full=false
+BOTH 1523831225 2 64
+SPEED run=58 kept=0 calls=1 rewind_us=21580 answered_us=73597 steps_us=[("pause", 201), ("quiesce", 970), ("validate", 610), ("release", 17600), ("hash", 26), ("devices", 807), ("processor", 393), ("check", 274), ("clocks", 43), ("resume", 620)]
+CHECK run=58 delay_us=7225 nonce=1523831225 pages=179 full=false
+BOTH 1014552747 2 63
+SPEED run=59 kept=0 calls=1 rewind_us=21962 answered_us=72202 steps_us=[("pause", 222), ("quiesce", 1009), ("validate", 481), ("release", 17883), ("hash", 51), ("devices", 941), ("processor", 402), ("check", 361), ("clocks", 38), ("resume", 544)]
+CHECK run=59 delay_us=747 nonce=1014552747 pages=165 full=false
+BOTH 3403204797 2 63
+SPEED run=60 kept=0 calls=1 rewind_us=20684 answered_us=72184 steps_us=[("pause", 200), ("quiesce", 857), ("validate", 379), ("release", 17228), ("hash", 43), ("devices", 639), ("processor", 500), ("check", 280), ("clocks", 34), ("resume", 490)]
+CHECK run=60 delay_us=4797 nonce=3403204797 pages=172 full=false
+BOTH 2855217690 2 59
+SPEED run=61 kept=0 calls=1 rewind_us=21217 answered_us=67701 steps_us=[("pause", 232), ("quiesce", 778), ("validate", 386), ("release", 17628), ("hash", 44), ("devices", 800), ("processor", 435), ("check", 319), ("clocks", 34), ("resume", 528)]
+CHECK run=61 delay_us=1690 nonce=2855217690 pages=171 full=false
+BOTH 2732980268 2 62
+SPEED run=62 kept=0 calls=1 rewind_us=21631 answered_us=71102 steps_us=[("pause", 186), ("quiesce", 844), ("validate", 378), ("release", 17869), ("hash", 41), ("devices", 709), ("processor", 497), ("check", 336), ("clocks", 36), ("resume", 700)]
+CHECK run=62 delay_us=4268 nonce=2732980268 pages=173 full=false
+BOTH 2716773724 2 62
+SPEED run=63 kept=0 calls=1 rewind_us=20975 answered_us=70061 steps_us=[("pause", 164), ("quiesce", 1010), ("validate", 402), ("release", 17289), ("hash", 75), ("devices", 760), ("processor", 447), ("check", 267), ("clocks", 34), ("resume", 490)]
+CHECK run=63 delay_us=5724 nonce=2716773724 pages=173 full=false
+BOTH 4243060926 2 62
+SPEED run=64 kept=0 calls=1 rewind_us=21065 answered_us=70212 steps_us=[("pause", 280), ("quiesce", 807), ("validate", 468), ("release", 17360), ("hash", 42), ("devices", 680), ("processor", 413), ("check", 252), ("clocks", 33), ("resume", 699)]
+CHECK run=64 delay_us=4926 nonce=4243060926 pages=174 full=false
+BOTH 2113343878 2 63
+SPEED run=65 kept=0 calls=1 rewind_us=21552 answered_us=71715 steps_us=[("pause", 293), ("quiesce", 972), ("validate", 381), ("release", 17459), ("hash", 29), ("devices", 976), ("processor", 409), ("check", 327), ("clocks", 35), ("resume", 636)]
+CHECK run=65 delay_us=7878 nonce=2113343878 pages=185 full=false
+BOTH 1731482309 2 64
+SPEED run=66 kept=0 calls=1 rewind_us=20646 answered_us=71677 steps_us=[("pause", 204), ("quiesce", 686), ("validate", 400), ("release", 17012), ("hash", 23), ("devices", 803), ("processor", 718), ("check", 255), ("clocks", 30), ("resume", 480)]
+CHECK run=66 delay_us=2309 nonce=1731482309 pages=171 full=false
+BOTH 1090259475 2 62
+SPEED run=67 kept=0 calls=1 rewind_us=35211 answered_us=84599 steps_us=[("pause", 297), ("quiesce", 1525), ("validate", 1003), ("release", 30319), ("hash", 27), ("devices", 865), ("processor", 439), ("check", 239), ("clocks", 31), ("resume", 436)]
+CHECK run=67 delay_us=3475 nonce=1090259475 pages=170 full=false
+BOTH 4135539532 2 60
+SPEED run=68 kept=0 calls=1 rewind_us=24467 answered_us=72318 steps_us=[("pause", 194), ("quiesce", 922), ("validate", 679), ("release", 20589), ("hash", 42), ("devices", 693), ("processor", 425), ("check", 316), ("clocks", 40), ("resume", 535)]
+CHECK run=68 delay_us=3532 nonce=4135539532 pages=170 full=false
+BOTH 2664265127 2 61
+SPEED run=69 kept=0 calls=1 rewind_us=24967 answered_us=73710 steps_us=[("pause", 218), ("quiesce", 915), ("validate", 647), ("release", 20728), ("hash", 46), ("devices", 781), ("processor", 489), ("check", 389), ("clocks", 45), ("resume", 624)]
+CHECK run=69 delay_us=1127 nonce=2664265127 pages=166 full=false
+BOTH 1061699323 2 66
+SPEED run=70 kept=0 calls=1 rewind_us=24942 answered_us=78280 steps_us=[("pause", 234), ("quiesce", 1068), ("validate", 580), ("release", 20619), ("hash", 45), ("devices", 720), ("processor", 442), ("check", 354), ("clocks", 45), ("resume", 799)]
+CHECK run=70 delay_us=3323 nonce=1061699323 pages=172 full=false
+BOTH 712971440 2 68
+SPEED run=71 kept=0 calls=1 rewind_us=21903 answered_us=76685 steps_us=[("pause", 216), ("quiesce", 958), ("validate", 445), ("release", 18109), ("hash", 38), ("devices", 756), ("processor", 481), ("check", 252), ("clocks", 33), ("resume", 560)]
+CHECK run=71 delay_us=3440 nonce=712971440 pages=172 full=false
+BOTH 3586615364 2 65
+SPEED run=72 kept=0 calls=1 rewind_us=22573 answered_us=75846 steps_us=[("pause", 288), ("quiesce", 756), ("validate", 456), ("release", 19084), ("hash", 28), ("devices", 681), ("processor", 428), ("check", 242), ("clocks", 30), ("resume", 549)]
+CHECK run=72 delay_us=7364 nonce=3586615364 pages=185 full=false
+BOTH 556888131 2 66
+SPEED run=73 kept=0 calls=1 rewind_us=21400 answered_us=74820 steps_us=[("pause", 278), ("quiesce", 1110), ("validate", 377), ("release", 17363), ("hash", 30), ("devices", 898), ("processor", 484), ("check", 243), ("clocks", 88), ("resume", 499)]
+CHECK run=73 delay_us=131 nonce=556888131 pages=164 full=false
+BOTH 3894144063 2 63
+SPEED run=74 kept=0 calls=1 rewind_us=19953 answered_us=70890 steps_us=[("pause", 145), ("quiesce", 700), ("validate", 379), ("release", 16958), ("hash", 21), ("devices", 552), ("processor", 476), ("check", 231), ("clocks", 29), ("resume", 437)]
+CHECK run=74 delay_us=63 nonce=3894144063 pages=162 full=false
+BOTH 638884049 2 62
+SPEED run=75 kept=0 calls=1 rewind_us=666948 answered_us=716776 steps_us=[("pause", 367), ("quiesce", 1294), ("validate", 1070), ("release", 18879), ("hash", 319983), ("devices", 978), ("processor", 464), ("check", 323086), ("clocks", 124), ("resume", 664)]
+CHECK run=75 delay_us=4049 nonce=638884049 pages=172 full=true
+BOTH 349350038 2 69
+SPEED run=76 kept=0 calls=1 rewind_us=22107 answered_us=78060 steps_us=[("pause", 195), ("quiesce", 1060), ("validate", 555), ("release", 18126), ("hash", 30), ("devices", 839), ("processor", 458), ("check", 249), ("clocks", 29), ("resume", 536)]
+CHECK run=76 delay_us=6038 nonce=349350038 pages=181 full=false
+BOTH 2043233974 2 60
+SPEED run=77 kept=0 calls=1 rewind_us=20380 answered_us=67157 steps_us=[("pause", 142), ("quiesce", 854), ("validate", 372), ("release", 17416), ("hash", 20), ("devices", 531), ("processor", 289), ("check", 235), ("clocks", 39), ("resume", 458)]
+CHECK run=77 delay_us=1974 nonce=2043233974 pages=165 full=false
+BOTH 1927964953 2 59
+SPEED run=78 kept=0 calls=1 rewind_us=20304 answered_us=65513 steps_us=[("pause", 160), ("quiesce", 715), ("validate", 534), ("release", 17245), ("hash", 22), ("devices", 684), ("processor", 253), ("check", 216), ("clocks", 26), ("resume", 427)]
+CHECK run=78 delay_us=4953 nonce=1927964953 pages=175 full=false
+BOTH 3336800605 2 62
+SPEED run=79 kept=0 calls=1 rewind_us=19960 answered_us=69721 steps_us=[("pause", 249), ("quiesce", 680), ("validate", 445), ("release", 16894), ("hash", 31), ("devices", 601), ("processor", 308), ("check", 281), ("clocks", 27), ("resume", 423)]
+CHECK run=79 delay_us=605 nonce=3336800605 pages=164 full=false
+BOTH 1321608601 2 62
+SPEED run=80 kept=0 calls=1 rewind_us=23731 answered_us=72590 steps_us=[("pause", 395), ("quiesce", 1000), ("validate", 540), ("release", 19935), ("hash", 38), ("devices", 537), ("processor", 407), ("check", 322), ("clocks", 43), ("resume", 485)]
+CHECK run=80 delay_us=601 nonce=1321608601 pages=164 full=false
+BOTH 3302839491 2 62
+SPEED run=81 kept=0 calls=1 rewind_us=21295 answered_us=70761 steps_us=[("pause", 291), ("quiesce", 1333), ("validate", 453), ("release", 17143), ("hash", 25), ("devices", 853), ("processor", 378), ("check", 240), ("clocks", 31), ("resume", 513)]
+CHECK run=81 delay_us=7491 nonce=3302839491 pages=180 full=false
+BOTH 2800058305 2 66
+SPEED run=82 kept=0 calls=1 rewind_us=26906 answered_us=78429 steps_us=[("pause", 197), ("quiesce", 794), ("validate", 577), ("release", 21589), ("hash", 36), ("devices", 709), ("processor", 330), ("check", 301), ("clocks", 87), ("resume", 2254)]
+CHECK run=82 delay_us=2305 nonce=2800058305 pages=172 full=false
+BOTH 716583599 2 69
+SPEED run=83 kept=0 calls=1 rewind_us=22790 answered_us=79584 steps_us=[("pause", 142), ("quiesce", 656), ("validate", 376), ("release", 18670), ("hash", 36), ("devices", 1434), ("processor", 442), ("check", 283), ("clocks", 34), ("resume", 685)]
+CHECK run=83 delay_us=7599 nonce=716583599 pages=187 full=false
+BOTH 1888960286 2 66
+SPEED run=84 kept=0 calls=1 rewind_us=20707 answered_us=74198 steps_us=[("pause", 181), ("quiesce", 730), ("validate", 396), ("release", 17223), ("hash", 89), ("devices", 713), ("processor", 532), ("check", 279), ("clocks", 32), ("resume", 504)]
+CHECK run=84 delay_us=286 nonce=1888960286 pages=163 full=false
+BOTH 2044862500 2 62
+SPEED run=85 kept=0 calls=1 rewind_us=23200 answered_us=72782 steps_us=[("pause", 242), ("quiesce", 853), ("validate", 443), ("release", 19324), ("hash", 97), ("devices", 847), ("processor", 485), ("check", 263), ("clocks", 32), ("resume", 579)]
+CHECK run=85 delay_us=6500 nonce=2044862500 pages=177 full=false
+BOTH 2167497783 2 63
+SPEED run=86 kept=0 calls=1 rewind_us=20366 answered_us=70212 steps_us=[("pause", 162), ("quiesce", 871), ("validate", 390), ("release", 17177), ("hash", 26), ("devices", 521), ("processor", 383), ("check", 280), ("clocks", 34), ("resume", 493)]
+CHECK run=86 delay_us=1783 nonce=2167497783 pages=167 full=false
+BOTH 458067820 2 63
+SPEED run=87 kept=0 calls=1 rewind_us=24926 answered_us=75718 steps_us=[("pause", 275), ("quiesce", 965), ("validate", 551), ("release", 20720), ("hash", 35), ("devices", 892), ("processor", 423), ("check", 346), ("clocks", 43), ("resume", 635)]
+CHECK run=87 delay_us=3820 nonce=458067820 pages=174 full=false
+BOTH 4272627132 2 72
+SPEED run=88 kept=0 calls=1 rewind_us=24874 answered_us=84303 steps_us=[("pause", 260), ("quiesce", 1082), ("validate", 557), ("release", 20457), ("hash", 48), ("devices", 785), ("processor", 479), ("check", 405), ("clocks", 44), ("resume", 723)]
+CHECK run=88 delay_us=3132 nonce=4272627132 pages=169 full=false
+BOTH 1049015666 2 65
+SPEED run=89 kept=0 calls=1 rewind_us=24844 answered_us=76380 steps_us=[("pause", 245), ("quiesce", 972), ("validate", 608), ("release", 20623), ("hash", 32), ("devices", 713), ("processor", 581), ("check", 317), ("clocks", 45), ("resume", 651)]
+CHECK run=89 delay_us=7666 nonce=1049015666 pages=184 full=false
+BOTH 3979914662 2 62
+SPEED run=90 kept=0 calls=1 rewind_us=24741 answered_us=74435 steps_us=[("pause", 167), ("quiesce", 865), ("validate", 584), ("release", 20893), ("hash", 38), ("devices", 688), ("processor", 405), ("check", 396), ("clocks", 45), ("resume", 626)]
+CHECK run=90 delay_us=2662 nonce=3979914662 pages=166 full=false
+BOTH 3910020576 2 61
+SPEED run=91 kept=0 calls=1 rewind_us=22267 answered_us=70475 steps_us=[("pause", 233), ("quiesce", 841), ("validate", 412), ("release", 18535), ("hash", 29), ("devices", 747), ("processor", 399), ("check", 333), ("clocks", 38), ("resume", 667)]
+CHECK run=91 delay_us=4576 nonce=3910020576 pages=178 full=false
+BOTH 3136638105 2 59
+SPEED run=92 kept=0 calls=1 rewind_us=32801 answered_us=79856 steps_us=[("pause", 247), ("quiesce", 950), ("validate", 623), ("release", 28979), ("hash", 31), ("devices", 690), ("processor", 427), ("check", 302), ("clocks", 33), ("resume", 488)]
+CHECK run=92 delay_us=6105 nonce=3136638105 pages=174 full=false
+BOTH 2141896810 2 63
+SPEED run=93 kept=0 calls=1 rewind_us=23840 answered_us=73829 steps_us=[("pause", 184), ("quiesce", 994), ("validate", 413), ("release", 19062), ("hash", 66), ("devices", 1091), ("processor", 336), ("check", 254), ("clocks", 32), ("resume", 1380)]
+CHECK run=93 delay_us=810 nonce=2141896810 pages=166 full=false
+BOTH 3545621657 2 63
+SPEED run=94 kept=0 calls=1 rewind_us=22701 answered_us=73022 steps_us=[("pause", 301), ("quiesce", 1716), ("validate", 419), ("release", 18019), ("hash", 42), ("devices", 756), ("processor", 505), ("check", 253), ("clocks", 34), ("resume", 623)]
+CHECK run=94 delay_us=5657 nonce=3545621657 pages=172 full=false
+BOTH 2534972474 2 71
+SPEED run=95 kept=0 calls=1 rewind_us=22296 answered_us=80349 steps_us=[("pause", 204), ("quiesce", 923), ("validate", 580), ("release", 18514), ("hash", 45), ("devices", 746), ("processor", 417), ("check", 312), ("clocks", 34), ("resume", 485)]
+CHECK run=95 delay_us=4474 nonce=2534972474 pages=178 full=false
+BOTH 392974549 2 63
+SPEED run=96 kept=0 calls=1 rewind_us=21279 answered_us=71406 steps_us=[("pause", 222), ("quiesce", 751), ("validate", 495), ("release", 17667), ("hash", 23), ("devices", 856), ("processor", 360), ("check", 284), ("clocks", 35), ("resume", 556)]
+CHECK run=96 delay_us=6549 nonce=392974549 pages=179 full=false
+BOTH 866218926 2 62
+SPEED run=97 kept=0 calls=1 rewind_us=22591 answered_us=71501 steps_us=[("pause", 197), ("quiesce", 797), ("validate", 509), ("release", 18963), ("hash", 26), ("devices", 630), ("processor", 360), ("check", 331), ("clocks", 41), ("resume", 708)]
+CHECK run=97 delay_us=2926 nonce=866218926 pages=171 full=false
+BOTH 2806191556 2 65
+SPEED run=98 kept=0 calls=1 rewind_us=24759 answered_us=77129 steps_us=[("pause", 299), ("quiesce", 885), ("validate", 662), ("release", 20971), ("hash", 27), ("devices", 600), ("processor", 494), ("check", 261), ("clocks", 33), ("resume", 487)]
+CHECK run=98 delay_us=7556 nonce=2806191556 pages=182 full=false
+BOTH 2055540761 2 59
+SPEED run=99 kept=0 calls=1 rewind_us=20938 answered_us=68335 steps_us=[("pause", 248), ("quiesce", 796), ("validate", 537), ("release", 17553), ("hash", 24), ("devices", 533), ("processor", 482), ("check", 241), ("clocks", 30), ("resume", 465)]
+CHECK run=99 delay_us=4761 nonce=2055540761 pages=176 full=false
+BOTH 3360544538 2 67
+SPEED run=100 kept=0 calls=1 rewind_us=661835 answered_us=716632 steps_us=[("pause", 199), ("quiesce", 792), ("validate", 350), ("release", 18863), ("hash", 318037), ("devices", 748), ("processor", 645), ("check", 321256), ("clocks", 90), ("resume", 820)]
+CHECK run=100 delay_us=538 nonce=3360544538 pages=166 full=true
+BOTH 662398957 2 65
+SPEED run=101 kept=0 calls=1 rewind_us=21876 answered_us=73538 steps_us=[("pause", 211), ("quiesce", 820), ("validate", 497), ("release", 18521), ("hash", 27), ("devices", 632), ("processor", 312), ("check", 327), ("clocks", 38), ("resume", 462)]
+CHECK run=101 delay_us=6957 nonce=662398957 pages=177 full=false
+BOTH 995796974 2 63
+SPEED run=102 kept=0 calls=1 rewind_us=25118 answered_us=75424 steps_us=[("pause", 233), ("quiesce", 812), ("validate", 655), ("release", 21634), ("hash", 27), ("devices", 603), ("processor", 468), ("check", 228), ("clocks", 28), ("resume", 404)]
+CHECK run=102 delay_us=4974 nonce=995796974 pages=176 full=false
+BOTH 2605537181 2 65
+SPEED run=103 kept=0 calls=1 rewind_us=24181 answered_us=76031 steps_us=[("pause", 153), ("quiesce", 858), ("validate", 656), ("release", 20618), ("hash", 29), ("devices", 779), ("processor", 339), ("check", 223), ("clocks", 37), ("resume", 461)]
+CHECK run=103 delay_us=1181 nonce=2605537181 pages=167 full=false
+BOTH 107153154 2 64
+SPEED run=104 kept=0 calls=1 rewind_us=20077 answered_us=70370 steps_us=[("pause", 138), ("quiesce", 666), ("validate", 386), ("release", 17184), ("hash", 22), ("devices", 619), ("processor", 292), ("check", 233), ("clocks", 28), ("resume", 481)]
+CHECK run=104 delay_us=1154 nonce=107153154 pages=166 full=false
+BOTH 3069049891 2 58
+SPEED run=105 kept=0 calls=1 rewind_us=20003 answered_us=64421 steps_us=[("pause", 127), ("quiesce", 708), ("validate", 463), ("release", 16984), ("hash", 22), ("devices", 551), ("processor", 339), ("check", 240), ("clocks", 29), ("resume", 517)]
+CHECK run=105 delay_us=1891 nonce=3069049891 pages=170 full=false
+BOTH 609913463 2 59
+SPEED run=106 kept=0 calls=1 rewind_us=24928 answered_us=71091 steps_us=[("pause", 140), ("quiesce", 941), ("validate", 656), ("release", 21310), ("hash", 26), ("devices", 677), ("processor", 273), ("check", 340), ("clocks", 36), ("resume", 507)]
+CHECK run=106 delay_us=1463 nonce=609913463 pages=166 full=false
+BOTH 3617476445 2 59
+SPEED run=107 kept=0 calls=1 rewind_us=25527 answered_us=70824 steps_us=[("pause", 201), ("quiesce", 1009), ("validate", 728), ("release", 21236), ("hash", 45), ("devices", 790), ("processor", 376), ("check", 404), ("clocks", 52), ("resume", 650)]
+CHECK run=107 delay_us=4445 nonce=3617476445 pages=176 full=false
+BOTH 3502894215 2 58
+SPEED run=108 kept=0 calls=1 rewind_us=24250 answered_us=69264 steps_us=[("pause", 139), ("quiesce", 852), ("validate", 441), ("release", 21054), ("hash", 23), ("devices", 522), ("processor", 322), ("check", 248), ("clocks", 28), ("resume", 560)]
+CHECK run=108 delay_us=6215 nonce=3502894215 pages=178 full=false
+BOTH 1182154571 2 60
+SPEED run=109 kept=0 calls=1 rewind_us=21141 answered_us=68056 steps_us=[("pause", 167), ("quiesce", 762), ("validate", 395), ("release", 17929), ("hash", 24), ("devices", 777), ("processor", 281), ("check", 262), ("clocks", 30), ("resume", 490)]
+CHECK run=109 delay_us=2571 nonce=1182154571 pages=170 full=false
+BOTH 2994532100 2 66
+SPEED run=110 kept=0 calls=1 rewind_us=20561 answered_us=74977 steps_us=[("pause", 240), ("quiesce", 837), ("validate", 426), ("release", 17353), ("hash", 23), ("devices", 507), ("processor", 432), ("check", 254), ("clocks", 29), ("resume", 423)]
+CHECK run=110 delay_us=4100 nonce=2994532100 pages=171 full=false
+BOTH 3692257674 2 62
+SPEED run=111 kept=0 calls=1 rewind_us=20597 answered_us=70569 steps_us=[("pause", 158), ("quiesce", 850), ("validate", 425), ("release", 17326), ("hash", 22), ("devices", 618), ("processor", 380), ("check", 233), ("clocks", 39), ("resume", 517)]
+CHECK run=111 delay_us=1674 nonce=3692257674 pages=168 full=false
+BOTH 3027061499 2 66
+SPEED run=112 kept=0 calls=1 rewind_us=20994 answered_us=74094 steps_us=[("pause", 184), ("quiesce", 822), ("validate", 459), ("release", 17678), ("hash", 24), ("devices", 594), ("processor", 409), ("check", 295), ("clocks", 35), ("resume", 467)]
+CHECK run=112 delay_us=5499 nonce=3027061499 pages=179 full=false
+BOTH 3145115682 2 60
+SPEED run=113 kept=0 calls=1 rewind_us=22036 answered_us=69463 steps_us=[("pause", 268), ("quiesce", 861), ("validate", 681), ("release", 18347), ("hash", 56), ("devices", 580), ("processor", 400), ("check", 250), ("clocks", 33), ("resume", 529)]
+CHECK run=113 delay_us=3682 nonce=3145115682 pages=171 full=false
+BOTH 2687057019 2 60
+SPEED run=114 kept=0 calls=1 rewind_us=20412 answered_us=66925 steps_us=[("pause", 181), ("quiesce", 971), ("validate", 415), ("release", 17028), ("hash", 23), ("devices", 631), ("processor", 384), ("check", 275), ("clocks", 35), ("resume", 433)]
+CHECK run=114 delay_us=1019 nonce=2687057019 pages=165 full=false
+BOTH 1936059048 2 64
+SPEED run=115 kept=0 calls=1 rewind_us=29669 answered_us=80196 steps_us=[("pause", 220), ("quiesce", 1214), ("validate", 1154), ("release", 24879), ("hash", 82), ("devices", 764), ("processor", 488), ("check", 267), ("clocks", 43), ("resume", 528)]
+CHECK run=115 delay_us=3048 nonce=1936059048 pages=166 full=false
+BOTH 136395696 2 62
+SPEED run=116 kept=0 calls=1 rewind_us=21137 answered_us=69644 steps_us=[("pause", 146), ("quiesce", 749), ("validate", 377), ("release", 17603), ("hash", 21), ("devices", 932), ("processor", 354), ("check", 248), ("clocks", 45), ("resume", 636)]
+CHECK run=116 delay_us=3696 nonce=136395696 pages=173 full=false
+BOTH 3316821883 2 60
+SPEED run=117 kept=0 calls=1 rewind_us=20418 answered_us=67012 steps_us=[("pause", 165), ("quiesce", 858), ("validate", 378), ("release", 17265), ("hash", 22), ("devices", 583), ("processor", 360), ("check", 302), ("clocks", 31), ("resume", 395)]
+CHECK run=117 delay_us=5883 nonce=3316821883 pages=176 full=false
+BOTH 2616028661 2 59
+SPEED run=118 kept=0 calls=1 rewind_us=20742 answered_us=66947 steps_us=[("pause", 204), ("quiesce", 795), ("validate", 415), ("release", 17449), ("hash", 20), ("devices", 666), ("processor", 361), ("check", 233), ("clocks", 29), ("resume", 529)]
+CHECK run=118 delay_us=4661 nonce=2616028661 pages=172 full=false
+BOTH 4230548828 2 61
+SPEED run=119 kept=0 calls=1 rewind_us=20292 answered_us=68615 steps_us=[("pause", 207), ("quiesce", 577), ("validate", 386), ("release", 17280), ("hash", 33), ("devices", 607), ("processor", 395), ("check", 249), ("clocks", 32), ("resume", 500)]
+CHECK run=119 delay_us=4828 nonce=4230548828 pages=179 full=false
+BOTH 1843302461 2 70
+SPEED run=120 kept=0 calls=1 rewind_us=657672 answered_us=714712 steps_us=[("pause", 225), ("quiesce", 827), ("validate", 416), ("release", 16950), ("hash", 319301), ("devices", 735), ("processor", 614), ("check", 317667), ("clocks", 124), ("resume", 779)]
+CHECK run=120 delay_us=6461 nonce=1843302461 pages=185 full=true
+CONSOLE kernel=0 cuts=0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 22.45s
+
+test_exit=0
+Clock source after=tsc
+Host warning/error lines before=9 after=9
+Mon Dec 28 20:14:41 UTC 2026

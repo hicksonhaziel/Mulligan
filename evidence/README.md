@@ -45,3 +45,4 @@ the [summary](phase-2/data/summary.txt) without a VM.
 | Counter detects missing flush | No releases, one entry after restore | [KVM probe](phase-2/logs/probe.log) | `bash probe.sh` |
 | Partial release leaves processors parked | 8,298 private pages dropped before EINVAL | [Half release](phase-2/logs/half.log) | `bash run.sh half` |
 | 21.492 ms VMM median, 3,313.194 ms through read | Five counter rewinds with RAM hashes disabled | [Counter](phase-2/logs/nohash.log) | `bash run.sh nohash` |
+| 3.989 ms rewind, 8.842 ms through reply, medians | 114 fast rounds with retained pages in the nested lab | [Comparison](speed/README.md) | `python3 speed/scripts/compare.py` |
