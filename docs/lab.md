@@ -76,3 +76,40 @@ bash ~/lab/measure.sh forced > rollback-forced.jsonl
 ```
 
 Treat the three calls independently. See the [recorded failure and cleanup](../evidence/phase-0/README.md).
+
+## Build the counter guest
+
+Use a disposable overlay on a **powered-off** Ubuntu lab disk. Keep the
+base disk offline while its overlay runs. Disable the release services
+inside the overlay, reboot, and check for an automatically loaded DKMS
+module. Remove that module only after all workers stop. The test uses
+the [stock module from the pinned build](../evidence/phase-0/logs/ubuntu-setup.log).
+Keep put-away off and give the test exclusive access to the module.
+
+Copy [the counter](../evidence/phase-1/scripts/counter.c),
+[the image builder](../evidence/phase-1/scripts/root.sh) and
+[the preparation script](../evidence/phase-1/scripts/prepare.sh) to a new
+`~/phase1` directory in the overlay. Take the kernel from the installed
+[0.1.25 guest bundle](../evidence/phase-0/logs/install.log). Keep the stock
+clock test and module under `~/phase0` as above. Power off, checkpoint the
+outer host, then boot the overlay and run inside Ubuntu with KVM available.
+
+```bash
+cd ~/phase1
+cp /usr/share/virtax/guest/bzImage vmlinuz
+bash root.sh
+bash prepare.sh
+```
+
+The [image build](../evidence/phase-1/logs/root.log) puts a static init in
+a fresh ext4 filesystem. Its UUID varies per build. The child checks that
+root is read-only, keeps a 64 MiB file in tmpfs and reports its PID,
+count, checksum and monotonic time over serial. Send `w` to increment the
+count and change every word, `r` to recheck it, or `s` to time a one-second
+sleep and check again.
+
+The [clock preflight](../evidence/phase-1/logs/prepare.log) selects TSC in
+Ubuntu and runs the stock KVM clock test before loading the module. A
+`LACKING` result stops the script. Keep TSC selected for the entire run.
+When the test process exits, unload the module with `sudo rmmod virtax_host`
+and restore Ubuntu's previous clocksource (kvm-clock on this machine).
