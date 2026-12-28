@@ -1,0 +1,20 @@
+
+running 8 tests
+test reader::tests::a_rewind_can_cut_the_stack_message_at_any_byte ... ok
+test reader::tests::an_interruption_never_manufactures_a_wrong_nonce ... ok
+test reader::tests::an_unterminated_reply_is_not_an_answer ... ok
+test reader::tests::errors_in_fragments_and_after_a_cut_are_fatal ... ok
+test reader::tests::only_a_complete_decimal_reply_can_be_wrong ... ok
+test reader::tests::only_a_kernel_warning_stops_the_guest ... ok
+test reader::tests::the_reply_on_line_1825_survives_either_boundary ... ok
+test reader::tests::the_timeout_keeps_the_last_four_kib_including_cuts ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+running 1 test
+test vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 364 filtered out; finished in 0.00s
+
+Mon Dec 28 21:04:57 UTC 2026

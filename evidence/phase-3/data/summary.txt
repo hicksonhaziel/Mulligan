@@ -1,0 +1,5 @@
+Trial timeout preserved. Plain QEMU verified 9 sequences. Model matched 1000000 operations and caught 10 faults.
+disk-smoke returns=4 full_ram=4 disk_us_p50/p99=283/576 backing=2f061522da21 fsck=0
+disk returns=203 full_ram=12 disk_us_p50/p99=300/681 backing=980e2af4389e fsck=0
+Live and plain QEMU totals agree (59 blocks and 5 inodes).
+disk-unfrozen returns=20 full_ram=2 disk_us_p50/p99=330/700 backing=3cf5965ba9bc fsck=0

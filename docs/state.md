@@ -59,12 +59,24 @@ byte. Two processors can [share a page](../evidence/phase-2/closing/logs/trace-f
 The checker rejects both [a different page](../evidence/phase-2/closing/logs/fast-wall.log)
 and [a changed byte on the right page](../evidence/phase-2/closing/logs/clock-byte.log).
 
+## Writable storage
+
+The [scratch volume](../evidence/phase-3/README.md) adds one state
+transition while all queues are stopped. The VMM sends each command
+through [Disk::order](https://github.com/hicksonhaziel/virtax/blob/f637441740a5858348e8be73330d5368bcf5e695/worker/vmm/src/vm/rewind/disk.rs).
+The server checks the old state and
+[changes the map](https://github.com/hicksonhaziel/virtax/blob/0b5a81e3518be72296d41a934f8714f4b19f617a/worker/storage/src/vhost/scratch.rs#L221-L277).
+The disk generation advances even when RAM returns to the same bytes.
+The host keeps the counter outside the guest. Backing writes stop at
+the mark and the map must be empty on return, before queues restart.
+An ambiguous storage response leaves the VM parked.
+
 ## Limits
 
 The VMM checks its own view of the transport. A successful
 [guest exchange](../evidence/phase-2/logs/load.log) also exercises the
-backend after thaw. The profile excludes external networking, writable
-disks, hotplug, concurrent layer operations and external input replay.
+backend after thaw. The profile excludes external networking, ordinary
+writable disks, hotplug, concurrent layer operations and external input replay.
 Only both ends of connections inside the guest can return together.
 Host console output, the test driver and its timestamps remain outside
 the mark. There is no explicit drain of asynchronous page faults or

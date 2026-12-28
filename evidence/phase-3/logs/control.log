@@ -1,0 +1,85 @@
+== template
+TOTALS base.ext4 superblock=[51242, 94251] groups=[51242, 94251]
+== mounted, never frozen
+DISK live dirty_kib=1424
+DISK inserted 7 checkpoint
+-- live-now
+$ e2fsck -p -E journal_only live-now.ext4
+MULLIGAN_LAB: recovering journal
+exit 0
+TOTALS live-now.ext4 superblock=[51242, 94251] groups=[51183, 94246]
+$ e2fsck -fn live-now.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong (51242, counted=51183).
+Fix? no
+Free inodes count wrong (94251, counted=94246).
+Fix? no
+MULLIGAN_LAB: 4053/98304 files (0.4% non-contiguous), 47062/98304 blocks
+e2fsck 1.47.0 (5-Feb-2023)
+exit 0
+-- live-later
+$ e2fsck -p -E journal_only live-later.ext4
+MULLIGAN_LAB: recovering journal
+exit 0
+TOTALS live-later.ext4 superblock=[51242, 94251] groups=[51183, 94245]
+$ e2fsck -fn live-later.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong (51242, counted=51183).
+Fix? no
+Free inodes count wrong (94251, counted=94245).
+Fix? no
+MULLIGAN_LAB: 4053/98304 files (0.4% non-contiguous), 47062/98304 blocks
+e2fsck 1.47.0 (5-Feb-2023)
+exit 0
+-- live-insert
+$ e2fsck -p -E journal_only live-insert.ext4
+MULLIGAN_LAB: recovering journal
+exit 0
+TOTALS live-insert.ext4 superblock=[51242, 94251] groups=[51179, 94245]
+$ e2fsck -fn live-insert.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong (51242, counted=51179).
+Fix? no
+Free inodes count wrong (94251, counted=94245).
+Fix? no
+MULLIGAN_LAB: 4053/98304 files (0.4% non-contiguous), 47062/98304 blocks
+e2fsck 1.47.0 (5-Feb-2023)
+exit 0
+== the same guest, frozen
+DISK frozen
+TOTALS frozen.ext4 superblock=[51132, 94246] groups=[51132, 94246]
+$ e2fsck -fn frozen.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 4058/98304 files (0.4% non-contiguous), 47172/98304 blocks
+e2fsck 1.47.0 (5-Feb-2023)
+exit 0
+== repair only what e2fsck -p may repair, then check again
+$ e2fsck -fp live-now-fixed.ext4
+MULLIGAN_LAB: 4058/98304 files (0.4% non-contiguous), 47121/98304 blocks
+exit 1
+TOTALS live-now-fixed.ext4 superblock=[51183, 94246] groups=[51183, 94246]
+$ e2fsck -fn live-now-fixed.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 4058/98304 files (0.4% non-contiguous), 47121/98304 blocks
+e2fsck 1.47.0 (5-Feb-2023)
+exit 0

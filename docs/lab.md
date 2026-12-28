@@ -214,3 +214,46 @@ uname -r
 sha256sum first
 timeout 45 ./first
 ```
+
+## Exercise a writable root
+
+Use the [disk revision and evidence](../evidence/phase-3/README.md).
+Build the four executables as in [the load lab](#run-under-load) and
+copy them to the same paths. Keep the stock module, kernel and
+`~/phase2/host.sh`. On the outer build machine run the independent
+model, the reader cases and the volume socket check.
+
+```bash
+cargo test --locked -p virtax-storage --lib vhost::scratch:: -- --nocapture --test-threads=1
+cargo test --locked -p virtax-vmm --test rewind_lab reader::
+cargo test --locked -p virtax-vmm --lib storage_confirms
+```
+
+Copy [these scripts](../evidence/phase-3/scripts/) to `~/phase3` in the
+isolated Ubuntu VM. Build once with `bash root.sh` as UID 1000, with
+static BusyBox, static libc, e2fsprogs, timezone data and Ubuntu 24.04
+PostgreSQL 16 packages available. The script creates a new regular file
+without mounting it. Keep it unchanged across cases.
+
+Before the Virtax cases, copy the image, `~/phase1/vmlinuz` and
+`dry-run.py` to a directory on the outer QEMU host. Check both hashes
+against the build output and use a new QEMU snapshot per sequence.
+
+```bash
+set -e
+sha256sum vmlinuz template.ext4
+for step in i vi vd vm vf vku live-i live-vi live-vku; do
+    python3 dry-run.py vmlinuz template.ext4 "$step"
+done
+sha256sum template.ext4
+```
+
+After all sequences answer, run the TSC preflight in Ubuntu, then
+the [cases in order](../evidence/phase-3/README.md#checks) from
+`~/phase3`. Each case creates a new backing file. The guest initializer
+is PID 1 **only inside the disposable guest**. It checks the marker,
+boot arguments, root device, label and size before accepting orders.
+Never give it a real disk. Keep the original backing file intact.
+The unfrozen case replays only the journal on a separate copy before
+the read-only filesystem check. If only the global totals are stale,
+the checker refreshes them on that copy and requires a clean second scan.

@@ -46,3 +46,15 @@ the [summary](phase-2/data/summary.txt) without a VM.
 | Partial release leaves processors parked | 8,298 private pages dropped before EINVAL | [Half release](phase-2/logs/half.log) | `bash run.sh half` |
 | 21.492 ms VMM median, 3,313.194 ms through read | Five counter rewinds with RAM hashes disabled | [Counter](phase-2/logs/nohash.log) | `bash run.sh nohash` |
 | 3.989 ms rewind, 8.842 ms through reply, medians | 114 fast rounds with retained pages in the nested lab | [Comparison](speed/README.md) | `python3 speed/scripts/compare.py` |
+
+## Writable root
+
+The [disk lab](phase-3/README.md) records 227 returns. Run
+`python3 scripts/check.py` from `phase-3/` to check the archived output.
+
+| Claim | Conditions | Raw evidence | Reproduce |
+|---|---|---|---|
+| One million operations match a flat disk | Seed 0x51ed270b, ten faults detected separately | [Model](phase-3/logs/model-t28.log) | [Storage tests](../docs/lab.md#exercise-a-writable-root) |
+| 200 committed inserts disappear, deletion, replacement and exhaustion recover | PostgreSQL 16 on one disposable ext4 disk | [Full run](phase-3/logs/disk.log) | `bash run.sh disk` |
+| 20 returns restore the running database and dirty file | Live root, unchanged backing digest | [Live](phase-3/logs/disk-unfrozen.log) and [control](phase-3/logs/control.log) | `bash run.sh disk-unfrozen` |
+| The original formatter blocked on its own frozen root | Plain QEMU | [Stack](phase-3/logs/plain-hang.log) and [reproduction](phase-3/format.md) | `python3 dry-run.py vmlinuz template.ext4 vm` with the reconstructed guest |

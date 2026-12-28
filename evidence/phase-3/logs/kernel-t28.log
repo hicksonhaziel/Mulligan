@@ -1,0 +1,17 @@
+Mon Dec 28 21:11:12 UTC 2026
+3cf5965ba9bc2305fff6180443340b8768554cac1c1fdc95ef118f832626a048  volume.ZMIqVgDT/root.ext4
+751f0f79c50140a2998253dd1f71cf8740c18bbbc76e869da78715cd73fcc835  volume.ZMIqVgDT/replay.ext4
+328150f2104a5a3a4437d301ad53fbaeaf92bae274428ec75973e90c69dc363d  template.ext4
+7.0.0-56-generic
+[    2.471620] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+               Please enable it if your BIOS has the CPPC option.
+[    2.474229] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    2.699757] Unstable clock detected, switching default tracing clock to "global"
+               If you want to keep using the local clock, then add:
+                 "trace_clock=local"
+               on the kernel command line
+[    5.144107] virtax_host: loading out-of-tree module taints kernel.
+[    9.926620] kauditd_printk_skb: 108 callbacks suppressed
+kvm-clock
+kvm-clock
+Mon Dec 28 21:11:13 UTC 2026

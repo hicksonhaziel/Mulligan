@@ -1,0 +1,1027 @@
+Mon Dec 28 21:06:16 UTC 2026
+7.0.0-56-generic
+dd295ef7f49a06afc9adc6a8211e2a2c90653ab656c7a72d0a38f5b45ebe2192  ../phase2/rewind_lab
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+328150f2104a5a3a4437d301ad53fbaeaf92bae274428ec75973e90c69dc363d  template.ext4
+CASE disk
+
+running 1 test
+test the_same_process_returns_to_its_mark ... [    0.000000] Linux version 6.18.66 (virtax@virtax) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026
+[    0.000000] Command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase3 init=/init panic=-1 
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000001fffffff] usable
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000e00fffff] reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI not present or invalid.
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000002] kvm-clock: using sched offset of 2738629742 cycles
+[    0.000004] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000006] tsc: Detected 3249.998 MHz processor
+[    0.005827] last_pfn = 0x20000 max_arch_pfn = 0x10000000000
+[    0.006756] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+[    0.006785] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.011644] Using GB pages for direct mapping
+[    0.011892] ACPI: Early table checksum verification disabled
+[    0.011896] ACPI: RSDP 0x00000000000E0000 000024 (v02 VIRTAX)
+[    0.011900] ACPI: XSDT 0x00000000000E0FF0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011905] ACPI: FACP 0x00000000000E0E50 000114 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011909] ACPI: DSDT 0x00000000000E0100 000D4A (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011911] ACPI: APIC 0x00000000000E0F70 000040 (v05 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011912] ACPI: MCFG 0x00000000000E0FB0 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+[    0.011913] ACPI: Reserving FACP table memory at [mem 0xe0e50-0xe0f63]
+[    0.011914] ACPI: Reserving DSDT table memory at [mem 0xe0100-0xe0e49]
+[    0.011915] ACPI: Reserving APIC table memory at [mem 0xe0f70-0xe0faf]
+[    0.011915] ACPI: Reserving MCFG table memory at [mem 0xe0fb0-0xe0feb]
+[    0.015519] No NUMA configuration found
+[    0.015521] Faking a node at [mem 0x0000000000000000-0x000000001fffffff]
+[    0.015524] NODE_DATA(0) allocated [mem 0x1fffb740-0x1fffffff]
+[    0.048922] Zone ranges:
+[    0.048924]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.048927]   DMA32    [mem 0x0000000001000000-0x000000001fffffff]
+[    0.048928]   Normal   empty
+[    0.048929]   Device   empty
+[    0.048929] Movable zone start for each node
+[    0.048930] Early memory node ranges
+[    0.048930]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.048932]   node   0: [mem 0x0000000000100000-0x000000001fffffff]
+[    0.048933] Initmem setup node 0 [mem 0x0000000000001000-0x000000001fffffff]
+[    0.049288] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.056111] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.361387] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.361394] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.361395] TSC deadline timer available
+[    0.361399] CPU topo: Max. logical packages:   1
+[    0.361400] CPU topo: Max. logical dies:       1
+[    0.361400] CPU topo: Max. dies per package:   1
+[    0.361403] CPU topo: Max. threads per core:   1
+[    0.361404] CPU topo: Num. cores per package:     1
+[    0.361404] CPU topo: Num. threads per package:   1
+[    0.361405] CPU topo: Allowing 1 present CPUs plus 0 hotplug CPUs
+[    0.361502] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.361774] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.361775] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.361776] [mem 0x20000000-0xdfffffff] available for PCI devices
+[    0.361778] Booting paravirtualized kernel on KVM
+[    0.361780] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.367968] setup_percpu: NR_CPUS:64 nr_cpumask_bits:1 nr_cpu_ids:1 nr_node_ids:1
+[    0.451567] percpu: Embedded 54 pages/cpu s182616 r8192 d30376 u2097152
+[    0.452254] Kernel command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase3 init=/init panic=-1 
+[    0.452306] random: crng init done
+[    0.452307] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+[    0.472188] Dentry cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.482661] Inode-cache hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.483049] Fallback order for Node 0: 0 
+[    0.483052] Built 1 zonelists, mobility grouping on.  Total pages: 130974
+[    0.483054] Policy zone: DMA32
+[    0.483056] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.483491] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.485033] Dynamic Preempt: voluntary
+[    0.485301] rcu: Preemptible hierarchical RCU implementation.
+[    0.485302] rcu: 	RCU event tracing is enabled.
+[    0.485303] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=1.
+[    0.485304] 	Trampoline variant of Tasks RCU enabled.
+[    0.485304] 	Tracing variant of Tasks RCU enabled.
+[    0.485305] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.485306] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.485310] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.485311] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.488590] NR_IRQS: 4352, nr_irqs: 256, preallocated irqs: 0
+[    0.489496] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.489557] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.491248] Console: colour dummy device 80x25
+[    0.491670] printk: legacy console [ttyS0] enabled
+[    1.285898] ACPI: Core revision 20250807
+[    1.292404] APIC: Switch to symmetric I/O mode setup
+[    1.303104] x2apic enabled
+[    1.310404] APIC: Switched APIC routing to: physical x2apic
+[    1.319434] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    1.333975] Calibrating delay loop (skipped) preset value.. 6499.99 BogoMIPS (lpj=3249998)
+[    1.334969] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    1.334969] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+[    1.334969] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+[    1.334969] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+[    1.334969] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    1.334969] Transient Scheduler Attacks: Vulnerable: No microcode
+[    1.334969] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    1.334969] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    1.334969] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    1.334969] Spectre V2 : Enabling IBPB for BPF
+[    1.334969] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    1.334969] active return thunk: srso_alias_return_thunk
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    1.334969] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    1.334969] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    1.334969] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    1.334969] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    1.334969] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    1.334969] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    1.334969] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+[    1.334969] Freeing SMP alternatives memory: 64K
+[    1.334969] pid_max: default: 32768 minimum: 301
+[    1.334969] LSM: initializing lsm=capability,selinux
+[    1.334969] SELinux:  Initializing.
+[    1.334969] VFS: Disk quotas dquot_6.6.0
+[    1.334969] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    1.334969] Mount-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.334969] Mountpoint-cache hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    1.334969] smpboot: CPU0: AMD 19/11 (family: 0x19, model: 0x11, stepping: 0x1)
+[    1.350090] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+[    1.351023] ... version:                   0
+[    1.352000] ... bit width:                 48
+[    1.352994] ... generic counters:          6
+[    1.353994] ... generic bitmap:            000000000000003f
+[    1.354998] ... fixed-purpose counters:    0
+[    1.355995] ... fixed-purpose bitmap:      0000000000000000
+[    1.356995] ... value mask:                0000ffffffffffff
+[    1.357993] ... max period:                00007fffffffffff
+[    1.358999] ... global_ctrl mask:          000000000000003f
+[    1.361298] signal: max sigframe size: 3376
+[    1.364323] rcu: Hierarchical SRCU implementation.
+[    1.364998] rcu: 	Max phase no-delay instances is 400.
+[    1.382913] smp: Bringing up secondary CPUs ...
+[    1.383012] smp: Brought up 1 node, 1 CPU
+[    1.384001] smpboot: Total of 1 processors activated (6499.99 BogoMIPS)
+[    1.386306] Memory: 462908K/523896K available (22187K kernel code, 3220K rwdata, 8548K rodata, 3180K init, 1044K bss, 57992K reserved, 0K cma-reserved)
+[    1.390731] devtmpfs: initialized
+[    1.391473] x86/mm: Memory block size: 128MB
+[    1.396724] posixtimers hash table entries: 512 (order: 1, 8192 bytes, linear)
+[    1.398306] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    1.400992] PM: RTC time: 21:06:21, date: 2026-12-28
+[    1.484865] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    1.485207] audit: initializing netlink subsys (disabled)
+[    1.486929] audit: type=2000 audit(1798491980.034:1): state=initialized audit_enabled=0 res=1
+[    1.488194] thermal_sys: Registered thermal governor 'step_wise'
+[    1.488213] cpuidle: using governor menu
+[    1.498161] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    1.500290] PCI: ECAM [mem 0xe0000000-0xe00fffff] (base 0xe0000000) for domain 0000 [bus 00-00]
+[    1.502273] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    1.511105] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    1.511994] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    1.512996] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    1.513998] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    1.525385] ACPI: Added _OSI(Module Device)
+[    1.527015] ACPI: Added _OSI(Processor Device)
+[    1.529378] ACPI: Added _OSI(Processor Aggregator Device)
+[    1.532792] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    1.534708] ACPI: Interpreter enabled
+[    1.536756] ACPI: PM: (supports S0 S5)
+[    1.536996] ACPI: Using IOAPIC for interrupt routing
+[    1.538039] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    1.538996] PCI: Using E820 reservations for host bridge windows
+[    1.565372] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+[    1.566007] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    1.568348] acpi PNP0A08:00: _OSC: OS requested [PME PCIeCapability LTR]
+[    1.568995] acpi PNP0A08:00: _OSC: platform willing to grant [PME PCIeCapability LTR]
+[    1.569995] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+[    1.574353] acpiphp: Slot [1] registered
+[    1.577358] acpiphp: Slot [2] registered
+[    1.578304] acpiphp: Slot [3] registered
+[    1.580427] acpiphp: Slot [4] registered
+[    1.581075] acpiphp: Slot [5] registered
+[    1.584552] acpiphp: Slot [6] registered
+[    1.585290] acpiphp: Slot [7] registered
+[    1.586092] acpiphp: Slot [8] registered
+[    1.588463] acpiphp: Slot [9] registered
+[    1.590258] acpiphp: Slot [10] registered
+[    1.592787] acpiphp: Slot [11] registered
+[    1.593073] acpiphp: Slot [12] registered
+[    1.596058] acpiphp: Slot [13] registered
+[    1.597328] acpiphp: Slot [14] registered
+[    1.599205] acpiphp: Slot [15] registered
+[    1.600076] acpiphp: Slot [16] registered
+[    1.602560] acpiphp: Slot [17] registered
+[    1.603293] acpiphp: Slot [18] registered
+[    1.605204] acpiphp: Slot [19] registered
+[    1.607425] acpiphp: Slot [20] registered
+[    1.609446] acpiphp: Slot [21] registered
+[    1.610333] acpiphp: Slot [22] registered
+[    1.612044] acpiphp: Slot [23] registered
+[    1.615283] acpiphp: Slot [24] registered
+[    1.616090] acpiphp: Slot [25] registered
+[    1.619095] acpiphp: Slot [26] registered
+[    1.620090] acpiphp: Slot [27] registered
+[    1.622861] acpiphp: Slot [28] registered
+[    1.623292] acpiphp: Slot [29] registered
+[    1.625905] acpiphp: Slot [30] registered
+[    1.626074] acpiphp: Slot [31] registered
+[    1.627062] PCI host bridge to bus 0000:00
+[    1.629227] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xdfffffff window]
+[    1.631357] pci_bus 0000:00: root bus resource [mem 0x100000000-0x10ffffffff window]
+[    1.632019] pci_bus 0000:00: root bus resource [bus 00]
+[    1.635323] pci 0000:00:01.0: [1af4:1042] type 00 class 0x018000 PCIe Root Complex Integrated Endpoint
+[    1.637993] pci 0000:00:01.0: BAR 0 [mem 0xc0000000-0xc0007fff 64bit]
+[    1.655561] pci 0000:00:02.0: [1af4:1053] type 00 class 0x078000 PCIe Root Complex Integrated Endpoint
+[    1.657992] pci 0000:00:02.0: BAR 0 [mem 0xc0008000-0xc000ffff 64bit]
+[    1.675095] pci 0000:00:03.0: [1af4:1045] type 00 class 0x050000 PCIe Root Complex Integrated Endpoint
+[    1.678100] pci 0000:00:03.0: BAR 0 [mem 0xc0010000-0xc0017fff 64bit]
+[    1.709857] iommu: Default domain type: Translated
+[    1.710000] iommu: DMA domain TLB invalidation policy: lazy mode
+[    1.717321] SCSI subsystem initialized
+[    1.726188] ACPI: bus type USB registered
+[    1.727046] usbcore: registered new interface driver usbfs
+[    1.731004] usbcore: registered new interface driver hub
+[    1.732045] usbcore: registered new device driver usb
+[    1.734738] pps_core: LinuxPPS API ver. 1 registered
+[    1.734999] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    1.737748] PTP clock support registered
+[    1.739575] Advanced Linux Sound Architecture Driver Initialized.
+[    1.748194] NetLabel: Initializing
+[    1.749000] NetLabel:  domain hash size = 128
+[    1.749994] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    1.753605] NetLabel:  unlabeled traffic allowed by default
+[    1.755263] PCI: Using ACPI for IRQ routing
+[    1.757636] vgaarb: loaded
+[    1.760879] clocksource: Switched to clocksource kvm-clock
+[    1.806832] pnp: PnP ACPI init
+[    1.816345] system 00:01: [mem 0xe0000000-0xe00fffff] has been reserved
+[    1.834527] system 00:01: [mem 0xe0100000-0xe010000f] has been reserved
+[    1.848641] system 00:01: [mem 0xe0101000-0xe01013ff] has been reserved
+[    1.863519] pnp: PnP ACPI: found 2 devices
+[    1.888018] NET: Registered PF_INET protocol family
+[    1.896802] IP idents hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    1.913273] tcp_listen_portaddr_hash hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    1.927767] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    1.940558] TCP established hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    1.953752] TCP bind hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    1.967616] TCP: Hash tables configured (established 4096 bind 4096)
+[    1.978558] UDP hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    1.989889] UDP-Lite hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    2.001556] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    2.013084] RPC: Registered named UNIX socket transport module.
+[    2.021173] RPC: Registered udp transport module.
+[    2.027624] RPC: Registered tcp transport module.
+[    2.033979] RPC: Registered tcp-with-tls transport module.
+[    2.041683] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    2.051985] NET: Registered PF_XDP protocol family
+[    2.058693] pci_bus 0000:00: resource 4 [mem 0xc0000000-0xdfffffff window]
+[    2.068258] pci_bus 0000:00: resource 5 [mem 0x100000000-0x10ffffffff window]
+[    2.078190] PCI: CLS 0 bytes, default 64
+[    2.084688] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+[    2.098272] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    2.112751] Initialise system trusted keyrings
+[    2.120110] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    2.132834] NFS: Registering the id_resolver key type
+[    2.140150] Key type id_resolver registered
+[    2.146031] Key type id_legacy registered
+[    2.151650] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    2.160932] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    2.171588] fuse: init (API version 7.45)
+[    2.177862] 9p: Installing v9fs 9p2000 file system support
+[    2.201257] NET: Registered PF_ALG protocol family
+[    2.208241] Key type asymmetric registered
+[    2.214016] Asymmetric key parser 'x509' registered
+[    2.220959] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+[    2.232712] io scheduler mq-deadline registered
+[    2.238847] io scheduler kyber registered
+[    2.246186] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[    2.256148] ACPI: button: Power Button [PWRB]
+[    2.264377] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+[    2.281556] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+[    2.295899] virtio-pci 0000:00:03.0: enabling device (0000 -> 0002)
+[    2.328000] Free page reporting enabled
+[    2.337595] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    2.349388] 00:00: ttyS0 at I/O 0x3f8 (irq = 25, base_baud = 115200) is a 16550A
+[    2.365855] Non-volatile memory driver v1.3
+[    2.371566] Linux agpgart interface v0.103
+[    2.377772] ACPI: bus type drm_connector registered
+[    2.428560] loop: module loaded
+[    2.435528] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.457990] virtio_blk virtio0: [vda] 786432 512-byte logical blocks (403 MB/384 MiB)
+[    2.651019] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    2.662109] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    2.680665] tun: Universal TUN/TAP device driver, 1.6
+[    2.689147] e100: Intel(R) PRO/100 Network Driver
+[    2.696135] e100: Copyright(c) 1999-2006 Intel Corporation
+[    2.704356] e1000: Intel(R) PRO/1000 Network Driver
+[    2.711650] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.719989] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.727243] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.735776] sky2: driver version 1.30
+[    2.743159] usbcore: registered new interface driver usblp
+[    2.751878] usbcore: registered new interface driver usb-storage
+[    2.760610] i8042: PNP: No PS/2 controller found.
+[    2.769887] rtc_cmos rtc_cmos: probe with driver rtc_cmos failed with error -22
+[    2.781119] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    2.794577] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+[    2.794577] Please enable it if your BIOS has the CPPC option.
+[    2.813761] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+[    2.823939] hid: raw HID events driver (C) Jiri Kosina
+[    2.833595] usbcore: registered new interface driver usbhid
+[    2.843620] usbhid: USB HID core driver
+[    2.853008] GACT probability NOT on
+[    2.859250] Mirror/redirect action on
+[    2.865622] netem: version 1.3
+[    2.870957] u32 classifier
+[    2.875682]     input device check on
+[    2.881878]     Actions configured
+[    2.892602] xt_time: kernel timezone is -0000
+[    2.900049] IPVS: Registered protocols (TCP, UDP, SCTP)
+[    2.908913] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[    2.920933] IPVS: ipvs loaded.
+[    2.925140] IPVS: [rr] scheduler registered.
+[    2.930994] IPVS: [wrr] scheduler registered.
+[    2.936988] IPVS: [lc] scheduler registered.
+[    2.942970] IPVS: [wlc] scheduler registered.
+[    2.949054] IPVS: [sh] scheduler registered.
+[    2.955126] IPVS: [mh] scheduler registered.
+[    2.961038] IPVS: [sed] scheduler registered.
+[    2.967047] IPVS: [nq] scheduler registered.
+[    2.974200] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    2.984269] Initializing XFRM netlink socket
+[    2.990279] IPsec XFRM device driver
+[    2.995357] NET: Registered PF_INET6 protocol family
+[    3.013228] Segment Routing with IPv6
+[    3.018377] In-situ OAM (IOAM) with IPv6
+[    3.024798] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    3.034954] NET: Registered PF_PACKET protocol family
+[    3.042142] NET: Registered PF_KEY protocol family
+[    3.049129] Bridge firewalling registered
+[    3.055561] 8021q: 802.1Q VLAN Support v1.8
+[    3.061568] 9pnet: Installing 9P2000 support
+[    3.067760] Key type dns_resolver registered
+[    3.074526] NET: Registered PF_VSOCK protocol family
+[    3.136929] IPI shorthand broadcast: enabled
+[    3.165795] sched_clock: Marking stable (2321080436, 844413320)->(4364745866, -1199252110)
+[    3.181618] registered taskstats version 1
+[    3.188988] Loading compiled-in X.509 certificates
+[    3.234886] Demotion targets for Node 0: null
+[    3.243256] PM:   Magic number: 6:436:147
+[    3.248762] acpi device:18: hash matches
+[    3.254124] netconsole: network logging started
+[    3.260312] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    3.271677] kworker/u4:1 (48) used greatest stack depth: 15008 bytes left
+[    3.283928] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    3.292344] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    3.302067] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    3.313979] ALSA device list:
+[    3.318140]   No soundcards found.
+[    3.323925] cfg80211: failed to load regulatory.db
+[    3.333851] check access for rdinit=/init failed: -2, ignoring
+[    3.339980] md: Waiting for all devices to be available before autodetect
+[    3.347072] md: If you don't use raid, use raid=noautodetect
+[    3.352534] md: Autodetecting RAID arrays.
+[    3.356096] md: autorun ...
+[    3.358606] md: ... autorun DONE.
+[    3.674833] EXT4-fs (vda): mounted filesystem a60f7b6a-93bc-4386-a025-84593baa4f80 r/w with ordered data mode. Quota mode: none.
+[    3.683935] VFS: Mounted root (ext4 filesystem) on device 253:0.
+[    3.690861] devtmpfs: mounted
+[    3.694033] Freeing unused kernel image (initmem) memory: 3180K
+[    3.698044] Write protecting the kernel read-only data: 32768k
+[    3.701848] Freeing unused kernel image (text/rodata gap) memory: 340K
+[    3.705992] Freeing unused kernel image (rodata/data gap) memory: 1692K
+[    3.753244] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    3.756917] Run /init as init process
+[    4.057406] psql (55) used greatest stack depth: 12648 bytes left
+2026-12-28 21:06:22.946 UTC [54] LOG:  starting PostgreSQL 16.16 (Ubuntu 16.16-0ubuntu[address]) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-28 21:06:22.967 UTC [54] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-12-28 21:06:23.075 UTC [60] LOG:  database system was shut down at 2026-12-28 21:03:00 UTC
+2026-12-28 21:06:23.098 UTC [61] FATAL:  the database system is starting up
+2026-12-28 21:06:23.193 UTC [63] FATAL:  the database system is starting up
+2026-12-28 21:06:23.211 UTC [54] LOG:  database system is ready to accept connections
+[    5.112062] psql (70) used greatest stack depth: 12584 bytes left
+DISK ready postgres=16 root=vda
+DISK frozen
+BASE writes=171 flushes=119 mark_flush=1 sha256=980e2af4389e6bd0ff177382dfc39ea5b0fc9d0e5f9460be12d03c8fea8fcda9 ram=89803e014d1a16247e7abb66c0d32a6302c0074771f633f9ef3e772c861dc1f3
+DISK inserted 1 checkpoint
+DISK empty amcheck=ok
+RETURN run=1 op=i pages=65 generation=2 full=true disk_us=261 writes=0 flushes=0 released=2379 kept=0 rewind_us=677567 verified_us=1872838
+DISK inserted 2 checkpoint
+DISK empty amcheck=ok
+RETURN run=2 op=i pages=65 generation=3 full=false disk_us=327 writes=0 flushes=0 released=2602 kept=0 rewind_us=32408 verified_us=858569
+DISK inserted 3 checkpoint
+DISK empty amcheck=ok
+RETURN run=3 op=i pages=65 generation=4 full=false disk_us=271 writes=0 flushes=0 released=2614 kept=0 rewind_us=32857 verified_us=880384
+DISK inserted 4 checkpoint
+DISK empty amcheck=ok
+RETURN run=4 op=i pages=65 generation=5 full=false disk_us=284 writes=0 flushes=0 released=2600 kept=0 rewind_us=27953 verified_us=839474
+DISK inserted 5 checkpoint
+DISK empty amcheck=ok
+RETURN run=5 op=i pages=65 generation=6 full=false disk_us=224 writes=0 flushes=0 released=2604 kept=0 rewind_us=27611 verified_us=923796
+DISK inserted 6 checkpoint
+DISK empty amcheck=ok
+RETURN run=6 op=i pages=65 generation=7 full=false disk_us=337 writes=0 flushes=0 released=2598 kept=0 rewind_us=27712 verified_us=837213
+DISK inserted 7 checkpoint
+DISK empty amcheck=ok
+RETURN run=7 op=i pages=65 generation=8 full=false disk_us=301 writes=0 flushes=0 released=2604 kept=0 rewind_us=29010 verified_us=811654
+DISK inserted 8 checkpoint
+DISK empty amcheck=ok
+RETURN run=8 op=i pages=65 generation=9 full=false disk_us=418 writes=0 flushes=0 released=2606 kept=0 rewind_us=27179 verified_us=941954
+DISK inserted 9 checkpoint
+DISK empty amcheck=ok
+RETURN run=9 op=i pages=65 generation=10 full=false disk_us=367 writes=0 flushes=0 released=2621 kept=0 rewind_us=31130 verified_us=866452
+DISK inserted 10 checkpoint
+DISK empty amcheck=ok
+RETURN run=10 op=i pages=65 generation=11 full=false disk_us=278 writes=0 flushes=0 released=2604 kept=0 rewind_us=27692 verified_us=868395
+DISK inserted 11 checkpoint
+DISK empty amcheck=ok
+RETURN run=11 op=i pages=65 generation=12 full=false disk_us=373 writes=0 flushes=0 released=2602 kept=0 rewind_us=29927 verified_us=866390
+DISK inserted 12 checkpoint
+DISK empty amcheck=ok
+RETURN run=12 op=i pages=65 generation=13 full=false disk_us=264 writes=0 flushes=0 released=2609 kept=0 rewind_us=26579 verified_us=909746
+DISK inserted 13 checkpoint
+DISK empty amcheck=ok
+RETURN run=13 op=i pages=65 generation=14 full=false disk_us=326 writes=0 flushes=0 released=2603 kept=0 rewind_us=33316 verified_us=888666
+DISK inserted 14 checkpoint
+DISK empty amcheck=ok
+RETURN run=14 op=i pages=65 generation=15 full=false disk_us=382 writes=0 flushes=0 released=2600 kept=0 rewind_us=27866 verified_us=881526
+DISK inserted 15 checkpoint
+DISK empty amcheck=ok
+RETURN run=15 op=i pages=65 generation=16 full=false disk_us=291 writes=0 flushes=0 released=2603 kept=0 rewind_us=27334 verified_us=917130
+DISK inserted 16 checkpoint
+DISK empty amcheck=ok
+RETURN run=16 op=i pages=65 generation=17 full=false disk_us=339 writes=0 flushes=0 released=2599 kept=0 rewind_us=26495 verified_us=899678
+DISK inserted 17 checkpoint
+DISK empty amcheck=ok
+RETURN run=17 op=i pages=65 generation=18 full=false disk_us=258 writes=0 flushes=0 released=2601 kept=0 rewind_us=27554 verified_us=866277
+DISK inserted 18 checkpoint
+DISK empty amcheck=ok
+RETURN run=18 op=i pages=65 generation=19 full=false disk_us=302 writes=0 flushes=0 released=2598 kept=0 rewind_us=27166 verified_us=852255
+DISK inserted 19 checkpoint
+DISK empty amcheck=ok
+RETURN run=19 op=i pages=65 generation=20 full=false disk_us=333 writes=0 flushes=0 released=2611 kept=0 rewind_us=27610 verified_us=882201
+DISK inserted 20 checkpoint
+DISK empty amcheck=ok
+RETURN run=20 op=i pages=65 generation=21 full=false disk_us=279 writes=0 flushes=0 released=2603 kept=0 rewind_us=28017 verified_us=872403
+DISK inserted 21 checkpoint
+DISK empty amcheck=ok
+RETURN run=21 op=i pages=65 generation=22 full=false disk_us=275 writes=0 flushes=0 released=2607 kept=0 rewind_us=26925 verified_us=860525
+DISK inserted 22 checkpoint
+DISK empty amcheck=ok
+RETURN run=22 op=i pages=65 generation=23 full=false disk_us=681 writes=0 flushes=0 released=2605 kept=0 rewind_us=48850 verified_us=863577
+DISK inserted 23 checkpoint
+DISK empty amcheck=ok
+RETURN run=23 op=i pages=65 generation=24 full=false disk_us=273 writes=0 flushes=0 released=2604 kept=0 rewind_us=32664 verified_us=861944
+DISK inserted 24 checkpoint
+DISK empty amcheck=ok
+RETURN run=24 op=i pages=65 generation=25 full=false disk_us=570 writes=0 flushes=0 released=2601 kept=0 rewind_us=26636 verified_us=841167
+DISK inserted 25 checkpoint
+DISK empty amcheck=ok
+RETURN run=25 op=i pages=65 generation=26 full=true disk_us=201 writes=0 flushes=0 released=2600 kept=0 rewind_us=675584 verified_us=1573130
+DISK inserted 26 checkpoint
+DISK empty amcheck=ok
+RETURN run=26 op=i pages=65 generation=27 full=false disk_us=390 writes=0 flushes=0 released=2601 kept=0 rewind_us=26158 verified_us=784981
+DISK inserted 27 checkpoint
+DISK empty amcheck=ok
+RETURN run=27 op=i pages=65 generation=28 full=false disk_us=231 writes=0 flushes=0 released=2598 kept=0 rewind_us=29455 verified_us=883742
+DISK inserted 28 checkpoint
+DISK empty amcheck=ok
+RETURN run=28 op=i pages=65 generation=29 full=false disk_us=266 writes=0 flushes=0 released=2766 kept=0 rewind_us=26849 verified_us=820094
+DISK inserted 29 checkpoint
+DISK empty amcheck=ok
+RETURN run=29 op=i pages=65 generation=30 full=false disk_us=417 writes=0 flushes=0 released=2608 kept=0 rewind_us=32877 verified_us=828242
+DISK inserted 30 checkpoint
+DISK empty amcheck=ok
+RETURN run=30 op=i pages=65 generation=31 full=false disk_us=337 writes=0 flushes=0 released=2620 kept=0 rewind_us=27451 verified_us=875825
+DISK inserted 31 checkpoint
+DISK empty amcheck=ok
+RETURN run=31 op=i pages=65 generation=32 full=false disk_us=272 writes=0 flushes=0 released=2615 kept=0 rewind_us=32188 verified_us=873072
+DISK inserted 32 checkpoint
+DISK empty amcheck=ok
+RETURN run=32 op=i pages=65 generation=33 full=false disk_us=294 writes=0 flushes=0 released=2607 kept=0 rewind_us=27140 verified_us=859081
+DISK inserted 33 checkpoint
+DISK empty amcheck=ok
+RETURN run=33 op=i pages=65 generation=34 full=false disk_us=347 writes=0 flushes=0 released=2594 kept=0 rewind_us=32809 verified_us=884260
+DISK inserted 34 checkpoint
+DISK empty amcheck=ok
+RETURN run=34 op=i pages=65 generation=35 full=false disk_us=248 writes=0 flushes=0 released=2603 kept=0 rewind_us=32544 verified_us=874646
+DISK inserted 35 checkpoint
+DISK empty amcheck=ok
+RETURN run=35 op=i pages=65 generation=36 full=false disk_us=300 writes=0 flushes=0 released=2600 kept=0 rewind_us=26794 verified_us=791039
+DISK inserted 36 checkpoint
+DISK empty amcheck=ok
+RETURN run=36 op=i pages=65 generation=37 full=false disk_us=248 writes=0 flushes=0 released=2603 kept=0 rewind_us=26709 verified_us=835015
+DISK inserted 37 checkpoint
+DISK empty amcheck=ok
+RETURN run=37 op=i pages=65 generation=38 full=false disk_us=287 writes=0 flushes=0 released=2642 kept=0 rewind_us=32336 verified_us=858774
+DISK inserted 38 checkpoint
+DISK empty amcheck=ok
+RETURN run=38 op=i pages=65 generation=39 full=false disk_us=247 writes=0 flushes=0 released=2603 kept=0 rewind_us=26541 verified_us=829167
+DISK inserted 39 checkpoint
+DISK empty amcheck=ok
+RETURN run=39 op=i pages=65 generation=40 full=false disk_us=443 writes=0 flushes=0 released=2605 kept=0 rewind_us=32692 verified_us=838320
+DISK inserted 40 checkpoint
+DISK empty amcheck=ok
+RETURN run=40 op=i pages=65 generation=41 full=false disk_us=312 writes=0 flushes=0 released=2599 kept=0 rewind_us=31946 verified_us=879512
+DISK inserted 41 checkpoint
+DISK empty amcheck=ok
+RETURN run=41 op=i pages=65 generation=42 full=false disk_us=414 writes=0 flushes=0 released=2598 kept=0 rewind_us=26306 verified_us=832568
+DISK inserted 42 checkpoint
+DISK empty amcheck=ok
+RETURN run=42 op=i pages=65 generation=43 full=false disk_us=321 writes=0 flushes=0 released=2601 kept=0 rewind_us=27336 verified_us=837495
+DISK inserted 43 checkpoint
+DISK empty amcheck=ok
+RETURN run=43 op=i pages=65 generation=44 full=false disk_us=349 writes=0 flushes=0 released=2623 kept=0 rewind_us=37416 verified_us=850533
+DISK inserted 44 checkpoint
+DISK empty amcheck=ok
+RETURN run=44 op=i pages=65 generation=45 full=false disk_us=251 writes=0 flushes=0 released=2615 kept=0 rewind_us=26717 verified_us=821907
+DISK inserted 45 checkpoint
+DISK empty amcheck=ok
+RETURN run=45 op=i pages=68 generation=46 full=false disk_us=248 writes=0 flushes=0 released=2597 kept=0 rewind_us=28465 verified_us=848061
+DISK inserted 46 checkpoint
+DISK empty amcheck=ok
+RETURN run=46 op=i pages=65 generation=47 full=false disk_us=274 writes=0 flushes=0 released=2601 kept=0 rewind_us=26977 verified_us=838884
+DISK inserted 47 checkpoint
+DISK empty amcheck=ok
+RETURN run=47 op=i pages=65 generation=48 full=false disk_us=447 writes=0 flushes=0 released=2609 kept=0 rewind_us=34042 verified_us=842621
+DISK inserted 48 checkpoint
+DISK empty amcheck=ok
+RETURN run=48 op=i pages=65 generation=49 full=false disk_us=224 writes=0 flushes=0 released=2602 kept=0 rewind_us=28051 verified_us=851159
+DISK inserted 49 checkpoint
+DISK empty amcheck=ok
+RETURN run=49 op=i pages=65 generation=50 full=false disk_us=366 writes=0 flushes=0 released=2601 kept=0 rewind_us=33216 verified_us=871096
+DISK inserted 50 checkpoint
+DISK empty amcheck=ok
+RETURN run=50 op=i pages=65 generation=51 full=true disk_us=256 writes=0 flushes=0 released=2600 kept=0 rewind_us=675084 verified_us=1603508
+DISK inserted 51 checkpoint
+DISK empty amcheck=ok
+RETURN run=51 op=i pages=65 generation=52 full=false disk_us=259 writes=0 flushes=0 released=2603 kept=0 rewind_us=32232 verified_us=863473
+DISK inserted 52 checkpoint
+DISK empty amcheck=ok
+RETURN run=52 op=i pages=65 generation=53 full=false disk_us=250 writes=0 flushes=0 released=2598 kept=0 rewind_us=32963 verified_us=838183
+DISK inserted 53 checkpoint
+DISK empty amcheck=ok
+RETURN run=53 op=i pages=65 generation=54 full=false disk_us=279 writes=0 flushes=0 released=2609 kept=0 rewind_us=25371 verified_us=828858
+DISK inserted 54 checkpoint
+DISK empty amcheck=ok
+RETURN run=54 op=i pages=65 generation=55 full=false disk_us=420 writes=0 flushes=0 released=2610 kept=0 rewind_us=29563 verified_us=859708
+DISK inserted 55 checkpoint
+DISK empty amcheck=ok
+RETURN run=55 op=i pages=65 generation=56 full=false disk_us=362 writes=0 flushes=0 released=2602 kept=0 rewind_us=27517 verified_us=865286
+DISK inserted 56 checkpoint
+DISK empty amcheck=ok
+RETURN run=56 op=i pages=65 generation=57 full=false disk_us=339 writes=0 flushes=0 released=2602 kept=0 rewind_us=28172 verified_us=850197
+DISK inserted 57 checkpoint
+DISK empty amcheck=ok
+RETURN run=57 op=i pages=65 generation=58 full=false disk_us=348 writes=0 flushes=0 released=2601 kept=0 rewind_us=25757 verified_us=868445
+KERNEL run=57 [    6.759044] psql (82) used greatest stack depth: 12576 bytes left
+DISK inserted 58 checkpoint
+DISK empty amcheck=ok
+RETURN run=58 op=i pages=65 generation=59 full=false disk_us=324 writes=0 flushes=0 released=2611 kept=0 rewind_us=31918 verified_us=855455
+DISK inserted 59 checkpoint
+DISK empty amcheck=ok
+RETURN run=59 op=i pages=65 generation=60 full=false disk_us=271 writes=0 flushes=0 released=2603 kept=0 rewind_us=27035 verified_us=803521
+DISK inserted 60 checkpoint
+DISK empty amcheck=ok
+RETURN run=60 op=i pages=65 generation=61 full=false disk_us=637 writes=0 flushes=0 released=2609 kept=0 rewind_us=29640 verified_us=850664
+DISK inserted 61 checkpoint
+DISK empty amcheck=ok
+RETURN run=61 op=i pages=65 generation=62 full=false disk_us=271 writes=0 flushes=0 released=2596 kept=0 rewind_us=25779 verified_us=817903
+DISK inserted 62 checkpoint
+DISK empty amcheck=ok
+RETURN run=62 op=i pages=65 generation=63 full=false disk_us=445 writes=0 flushes=0 released=2601 kept=0 rewind_us=29348 verified_us=860409
+DISK inserted 63 checkpoint
+DISK empty amcheck=ok
+RETURN run=63 op=i pages=65 generation=64 full=false disk_us=371 writes=0 flushes=0 released=2603 kept=0 rewind_us=26908 verified_us=819871
+DISK inserted 64 checkpoint
+DISK empty amcheck=ok
+RETURN run=64 op=i pages=65 generation=65 full=false disk_us=398 writes=0 flushes=0 released=2612 kept=0 rewind_us=27995 verified_us=871518
+DISK inserted 65 checkpoint
+DISK empty amcheck=ok
+RETURN run=65 op=i pages=65 generation=66 full=false disk_us=374 writes=0 flushes=0 released=2603 kept=0 rewind_us=26734 verified_us=830453
+DISK inserted 66 checkpoint
+DISK empty amcheck=ok
+RETURN run=66 op=i pages=65 generation=67 full=false disk_us=416 writes=0 flushes=0 released=2604 kept=0 rewind_us=28940 verified_us=853996
+DISK inserted 67 checkpoint
+DISK empty amcheck=ok
+RETURN run=67 op=i pages=65 generation=68 full=false disk_us=330 writes=0 flushes=0 released=2603 kept=0 rewind_us=27349 verified_us=873849
+DISK inserted 68 checkpoint
+DISK empty amcheck=ok
+RETURN run=68 op=i pages=65 generation=69 full=false disk_us=306 writes=0 flushes=0 released=2597 kept=0 rewind_us=26410 verified_us=886030
+DISK inserted 69 checkpoint
+DISK empty amcheck=ok
+RETURN run=69 op=i pages=65 generation=70 full=false disk_us=283 writes=0 flushes=0 released=2598 kept=0 rewind_us=30205 verified_us=860716
+DISK inserted 70 checkpoint
+DISK empty amcheck=ok
+RETURN run=70 op=i pages=65 generation=71 full=false disk_us=224 writes=0 flushes=0 released=2600 kept=0 rewind_us=25591 verified_us=854215
+DISK inserted 71 checkpoint
+DISK empty amcheck=ok
+RETURN run=71 op=i pages=65 generation=72 full=false disk_us=281 writes=0 flushes=0 released=2601 kept=0 rewind_us=28020 verified_us=847940
+DISK inserted 72 checkpoint
+DISK empty amcheck=ok
+RETURN run=72 op=i pages=65 generation=73 full=false disk_us=393 writes=0 flushes=0 released=2596 kept=0 rewind_us=34723 verified_us=893360
+DISK inserted 73 checkpoint
+DISK empty amcheck=ok
+RETURN run=73 op=i pages=65 generation=74 full=false disk_us=329 writes=0 flushes=0 released=2602 kept=0 rewind_us=26691 verified_us=869392
+DISK inserted 74 checkpoint
+DISK empty amcheck=ok
+RETURN run=74 op=i pages=65 generation=75 full=false disk_us=528 writes=0 flushes=0 released=2607 kept=0 rewind_us=54825 verified_us=879178
+DISK inserted 75 checkpoint
+DISK empty amcheck=ok
+RETURN run=75 op=i pages=65 generation=76 full=true disk_us=399 writes=0 flushes=0 released=2604 kept=0 rewind_us=678947 verified_us=1608779
+DISK inserted 76 checkpoint
+DISK empty amcheck=ok
+RETURN run=76 op=i pages=65 generation=77 full=false disk_us=291 writes=0 flushes=0 released=2603 kept=0 rewind_us=29346 verified_us=909188
+DISK inserted 77 checkpoint
+DISK empty amcheck=ok
+RETURN run=77 op=i pages=65 generation=78 full=false disk_us=319 writes=0 flushes=0 released=2602 kept=0 rewind_us=25936 verified_us=854328
+DISK inserted 78 checkpoint
+DISK empty amcheck=ok
+RETURN run=78 op=i pages=68 generation=79 full=false disk_us=415 writes=0 flushes=0 released=2601 kept=0 rewind_us=27316 verified_us=904993
+DISK inserted 79 checkpoint
+DISK empty amcheck=ok
+RETURN run=79 op=i pages=65 generation=80 full=false disk_us=296 writes=0 flushes=0 released=2597 kept=0 rewind_us=27014 verified_us=817609
+DISK inserted 80 checkpoint
+DISK empty amcheck=ok
+RETURN run=80 op=i pages=65 generation=81 full=false disk_us=299 writes=0 flushes=0 released=2600 kept=0 rewind_us=32016 verified_us=883275
+DISK inserted 81 checkpoint
+DISK empty amcheck=ok
+RETURN run=81 op=i pages=65 generation=82 full=false disk_us=447 writes=0 flushes=0 released=2599 kept=0 rewind_us=33709 verified_us=909914
+DISK inserted 82 checkpoint
+DISK empty amcheck=ok
+RETURN run=82 op=i pages=65 generation=83 full=false disk_us=249 writes=0 flushes=0 released=2615 kept=0 rewind_us=27077 verified_us=839926
+DISK inserted 83 checkpoint
+DISK empty amcheck=ok
+RETURN run=83 op=i pages=65 generation=84 full=false disk_us=310 writes=0 flushes=0 released=2605 kept=0 rewind_us=25981 verified_us=854348
+DISK inserted 84 checkpoint
+DISK empty amcheck=ok
+RETURN run=84 op=i pages=65 generation=85 full=false disk_us=328 writes=0 flushes=0 released=2624 kept=0 rewind_us=32141 verified_us=871934
+DISK inserted 85 checkpoint
+DISK empty amcheck=ok
+RETURN run=85 op=i pages=65 generation=86 full=false disk_us=456 writes=0 flushes=0 released=2616 kept=0 rewind_us=28152 verified_us=878514
+DISK inserted 86 checkpoint
+DISK empty amcheck=ok
+RETURN run=86 op=i pages=65 generation=87 full=false disk_us=328 writes=0 flushes=0 released=2606 kept=0 rewind_us=32343 verified_us=883519
+DISK inserted 87 checkpoint
+DISK empty amcheck=ok
+RETURN run=87 op=i pages=65 generation=88 full=false disk_us=218 writes=0 flushes=0 released=2601 kept=0 rewind_us=26771 verified_us=891494
+DISK inserted 88 checkpoint
+DISK empty amcheck=ok
+RETURN run=88 op=i pages=65 generation=89 full=false disk_us=258 writes=0 flushes=0 released=2599 kept=0 rewind_us=27557 verified_us=880439
+DISK inserted 89 checkpoint
+DISK empty amcheck=ok
+RETURN run=89 op=i pages=65 generation=90 full=false disk_us=226 writes=0 flushes=0 released=2608 kept=0 rewind_us=27036 verified_us=909098
+DISK inserted 90 checkpoint
+DISK empty amcheck=ok
+RETURN run=90 op=i pages=65 generation=91 full=false disk_us=245 writes=0 flushes=0 released=2604 kept=0 rewind_us=25913 verified_us=811124
+DISK inserted 91 checkpoint
+DISK empty amcheck=ok
+RETURN run=91 op=i pages=65 generation=92 full=false disk_us=375 writes=0 flushes=0 released=2603 kept=0 rewind_us=33022 verified_us=851278
+DISK inserted 92 checkpoint
+DISK empty amcheck=ok
+RETURN run=92 op=i pages=65 generation=93 full=false disk_us=319 writes=0 flushes=0 released=2607 kept=0 rewind_us=27036 verified_us=880846
+DISK inserted 93 checkpoint
+DISK empty amcheck=ok
+RETURN run=93 op=i pages=65 generation=94 full=false disk_us=257 writes=0 flushes=0 released=2600 kept=0 rewind_us=25883 verified_us=829519
+DISK inserted 94 checkpoint
+DISK empty amcheck=ok
+RETURN run=94 op=i pages=65 generation=95 full=false disk_us=276 writes=0 flushes=0 released=2605 kept=0 rewind_us=28046 verified_us=817575
+DISK inserted 95 checkpoint
+DISK empty amcheck=ok
+RETURN run=95 op=i pages=65 generation=96 full=false disk_us=347 writes=0 flushes=0 released=2597 kept=0 rewind_us=34418 verified_us=850855
+DISK inserted 96 checkpoint
+DISK empty amcheck=ok
+RETURN run=96 op=i pages=65 generation=97 full=false disk_us=341 writes=0 flushes=0 released=2601 kept=0 rewind_us=36280 verified_us=865192
+DISK inserted 97 checkpoint
+DISK empty amcheck=ok
+RETURN run=97 op=i pages=65 generation=98 full=false disk_us=248 writes=0 flushes=0 released=2611 kept=0 rewind_us=29673 verified_us=841323
+DISK inserted 98 checkpoint
+DISK empty amcheck=ok
+RETURN run=98 op=i pages=65 generation=99 full=false disk_us=352 writes=0 flushes=0 released=2607 kept=0 rewind_us=33080 verified_us=852667
+DISK inserted 99 checkpoint
+DISK empty amcheck=ok
+RETURN run=99 op=i pages=65 generation=100 full=false disk_us=334 writes=0 flushes=0 released=2601 kept=0 rewind_us=25995 verified_us=822466
+DISK inserted 100 checkpoint
+DISK empty amcheck=ok
+RETURN run=100 op=i pages=65 generation=101 full=true disk_us=300 writes=0 flushes=0 released=2606 kept=0 rewind_us=683484 verified_us=1595561
+DISK inserted 101 checkpoint
+DISK empty amcheck=ok
+RETURN run=101 op=i pages=65 generation=102 full=false disk_us=316 writes=0 flushes=0 released=2596 kept=0 rewind_us=30981 verified_us=868445
+DISK inserted 102 checkpoint
+DISK empty amcheck=ok
+RETURN run=102 op=i pages=65 generation=103 full=false disk_us=257 writes=0 flushes=0 released=2606 kept=0 rewind_us=26243 verified_us=923180
+DISK inserted 103 checkpoint
+DISK empty amcheck=ok
+RETURN run=103 op=i pages=65 generation=104 full=false disk_us=439 writes=0 flushes=0 released=2596 kept=0 rewind_us=30351 verified_us=856419
+DISK inserted 104 checkpoint
+DISK empty amcheck=ok
+RETURN run=104 op=i pages=65 generation=105 full=false disk_us=427 writes=0 flushes=0 released=2609 kept=0 rewind_us=28909 verified_us=852587
+DISK inserted 105 checkpoint
+DISK empty amcheck=ok
+RETURN run=105 op=i pages=65 generation=106 full=false disk_us=271 writes=0 flushes=0 released=2606 kept=0 rewind_us=29105 verified_us=877042
+DISK inserted 106 checkpoint
+DISK empty amcheck=ok
+RETURN run=106 op=i pages=65 generation=107 full=false disk_us=302 writes=0 flushes=0 released=2602 kept=0 rewind_us=27398 verified_us=840566
+DISK inserted 107 checkpoint
+DISK empty amcheck=ok
+RETURN run=107 op=i pages=65 generation=108 full=false disk_us=316 writes=0 flushes=0 released=2598 kept=0 rewind_us=29900 verified_us=834738
+DISK inserted 108 checkpoint
+DISK empty amcheck=ok
+RETURN run=108 op=i pages=65 generation=109 full=false disk_us=344 writes=0 flushes=0 released=2609 kept=0 rewind_us=28950 verified_us=904336
+DISK inserted 109 checkpoint
+DISK empty amcheck=ok
+RETURN run=109 op=i pages=65 generation=110 full=false disk_us=342 writes=0 flushes=0 released=2598 kept=0 rewind_us=30142 verified_us=913453
+DISK inserted 110 checkpoint
+DISK empty amcheck=ok
+RETURN run=110 op=i pages=65 generation=111 full=false disk_us=278 writes=0 flushes=0 released=2601 kept=0 rewind_us=26838 verified_us=850270
+DISK inserted 111 checkpoint
+DISK empty amcheck=ok
+RETURN run=111 op=i pages=65 generation=112 full=false disk_us=256 writes=0 flushes=0 released=2607 kept=0 rewind_us=26145 verified_us=912303
+DISK inserted 112 checkpoint
+DISK empty amcheck=ok
+RETURN run=112 op=i pages=65 generation=113 full=false disk_us=265 writes=0 flushes=0 released=2601 kept=0 rewind_us=25794 verified_us=889987
+DISK inserted 113 checkpoint
+DISK empty amcheck=ok
+RETURN run=113 op=i pages=65 generation=114 full=false disk_us=434 writes=0 flushes=0 released=2602 kept=0 rewind_us=26721 verified_us=918136
+DISK inserted 114 checkpoint
+DISK empty amcheck=ok
+RETURN run=114 op=i pages=65 generation=115 full=false disk_us=393 writes=0 flushes=0 released=2629 kept=0 rewind_us=26921 verified_us=904819
+DISK inserted 115 checkpoint
+DISK empty amcheck=ok
+RETURN run=115 op=i pages=65 generation=116 full=false disk_us=330 writes=0 flushes=0 released=2605 kept=0 rewind_us=31624 verified_us=863374
+DISK inserted 116 checkpoint
+DISK empty amcheck=ok
+RETURN run=116 op=i pages=65 generation=117 full=false disk_us=232 writes=0 flushes=0 released=2618 kept=0 rewind_us=29100 verified_us=851350
+DISK inserted 117 checkpoint
+DISK empty amcheck=ok
+RETURN run=117 op=i pages=65 generation=118 full=false disk_us=265 writes=0 flushes=0 released=2590 kept=0 rewind_us=26927 verified_us=860191
+DISK inserted 118 checkpoint
+DISK empty amcheck=ok
+RETURN run=118 op=i pages=65 generation=119 full=false disk_us=324 writes=0 flushes=0 released=2597 kept=0 rewind_us=27918 verified_us=849840
+DISK inserted 119 checkpoint
+DISK empty amcheck=ok
+RETURN run=119 op=i pages=65 generation=120 full=false disk_us=235 writes=0 flushes=0 released=2601 kept=0 rewind_us=26308 verified_us=875884
+DISK inserted 120 checkpoint
+DISK empty amcheck=ok
+RETURN run=120 op=i pages=65 generation=121 full=false disk_us=313 writes=0 flushes=0 released=2597 kept=0 rewind_us=26423 verified_us=869071
+DISK inserted 121 checkpoint
+DISK empty amcheck=ok
+RETURN run=121 op=i pages=65 generation=122 full=false disk_us=316 writes=0 flushes=0 released=2603 kept=0 rewind_us=27624 verified_us=857794
+DISK inserted 122 checkpoint
+DISK empty amcheck=ok
+RETURN run=122 op=i pages=65 generation=123 full=false disk_us=479 writes=0 flushes=0 released=2607 kept=0 rewind_us=27154 verified_us=880774
+DISK inserted 123 checkpoint
+DISK empty amcheck=ok
+RETURN run=123 op=i pages=65 generation=124 full=false disk_us=299 writes=0 flushes=0 released=2597 kept=0 rewind_us=26648 verified_us=920540
+DISK inserted 124 checkpoint
+DISK empty amcheck=ok
+RETURN run=124 op=i pages=65 generation=125 full=false disk_us=338 writes=0 flushes=0 released=2603 kept=0 rewind_us=31259 verified_us=871985
+DISK inserted 125 checkpoint
+DISK empty amcheck=ok
+RETURN run=125 op=i pages=65 generation=126 full=true disk_us=735 writes=0 flushes=0 released=2601 kept=0 rewind_us=678231 verified_us=1589651
+DISK inserted 126 checkpoint
+DISK empty amcheck=ok
+RETURN run=126 op=i pages=65 generation=127 full=false disk_us=288 writes=0 flushes=0 released=2604 kept=0 rewind_us=31521 verified_us=881308
+DISK inserted 127 checkpoint
+DISK empty amcheck=ok
+RETURN run=127 op=i pages=65 generation=128 full=false disk_us=285 writes=0 flushes=0 released=2603 kept=0 rewind_us=26872 verified_us=877062
+DISK inserted 128 checkpoint
+DISK empty amcheck=ok
+RETURN run=128 op=i pages=65 generation=129 full=false disk_us=277 writes=0 flushes=0 released=2602 kept=0 rewind_us=31779 verified_us=896760
+DISK inserted 129 checkpoint
+DISK empty amcheck=ok
+RETURN run=129 op=i pages=65 generation=130 full=false disk_us=248 writes=0 flushes=0 released=2602 kept=0 rewind_us=27621 verified_us=813607
+DISK inserted 130 checkpoint
+DISK empty amcheck=ok
+RETURN run=130 op=i pages=65 generation=131 full=false disk_us=263 writes=0 flushes=0 released=2609 kept=0 rewind_us=25510 verified_us=860946
+DISK inserted 131 checkpoint
+DISK empty amcheck=ok
+RETURN run=131 op=i pages=65 generation=132 full=false disk_us=349 writes=0 flushes=0 released=2602 kept=0 rewind_us=28364 verified_us=845696
+DISK inserted 132 checkpoint
+DISK empty amcheck=ok
+RETURN run=132 op=i pages=65 generation=133 full=false disk_us=358 writes=0 flushes=0 released=2596 kept=0 rewind_us=32436 verified_us=870195
+DISK inserted 133 checkpoint
+DISK empty amcheck=ok
+RETURN run=133 op=i pages=65 generation=134 full=false disk_us=308 writes=0 flushes=0 released=2605 kept=0 rewind_us=26584 verified_us=842225
+DISK inserted 134 checkpoint
+DISK empty amcheck=ok
+RETURN run=134 op=i pages=65 generation=135 full=false disk_us=361 writes=0 flushes=0 released=2603 kept=0 rewind_us=32457 verified_us=914114
+DISK inserted 135 checkpoint
+DISK empty amcheck=ok
+RETURN run=135 op=i pages=65 generation=136 full=false disk_us=499 writes=0 flushes=0 released=2635 kept=0 rewind_us=44933 verified_us=896500
+DISK inserted 136 checkpoint
+DISK empty amcheck=ok
+RETURN run=136 op=i pages=65 generation=137 full=false disk_us=335 writes=0 flushes=0 released=2627 kept=0 rewind_us=27191 verified_us=840629
+DISK inserted 137 checkpoint
+DISK empty amcheck=ok
+RETURN run=137 op=i pages=65 generation=138 full=false disk_us=252 writes=0 flushes=0 released=2599 kept=0 rewind_us=28028 verified_us=857380
+DISK inserted 138 checkpoint
+DISK empty amcheck=ok
+RETURN run=138 op=i pages=65 generation=139 full=false disk_us=257 writes=0 flushes=0 released=2603 kept=0 rewind_us=25751 verified_us=854001
+DISK inserted 139 checkpoint
+DISK empty amcheck=ok
+RETURN run=139 op=i pages=65 generation=140 full=false disk_us=267 writes=0 flushes=0 released=2609 kept=0 rewind_us=32246 verified_us=870088
+DISK inserted 140 checkpoint
+DISK empty amcheck=ok
+RETURN run=140 op=i pages=65 generation=141 full=false disk_us=340 writes=0 flushes=0 released=2601 kept=0 rewind_us=26780 verified_us=825970
+DISK inserted 141 checkpoint
+DISK empty amcheck=ok
+RETURN run=141 op=i pages=65 generation=142 full=false disk_us=253 writes=0 flushes=0 released=2600 kept=0 rewind_us=27733 verified_us=842929
+DISK inserted 142 checkpoint
+DISK empty amcheck=ok
+RETURN run=142 op=i pages=65 generation=143 full=false disk_us=256 writes=0 flushes=0 released=2600 kept=0 rewind_us=25574 verified_us=837881
+DISK inserted 143 checkpoint
+DISK empty amcheck=ok
+RETURN run=143 op=i pages=65 generation=144 full=false disk_us=409 writes=0 flushes=0 released=2610 kept=0 rewind_us=27585 verified_us=854826
+DISK inserted 144 checkpoint
+DISK empty amcheck=ok
+RETURN run=144 op=i pages=65 generation=145 full=false disk_us=198 writes=0 flushes=0 released=2601 kept=0 rewind_us=28542 verified_us=832142
+DISK inserted 145 checkpoint
+DISK empty amcheck=ok
+RETURN run=145 op=i pages=65 generation=146 full=false disk_us=285 writes=0 flushes=0 released=2605 kept=0 rewind_us=27180 verified_us=830128
+DISK inserted 146 checkpoint
+DISK empty amcheck=ok
+RETURN run=146 op=i pages=65 generation=147 full=false disk_us=268 writes=0 flushes=0 released=2601 kept=0 rewind_us=25351 verified_us=856157
+DISK inserted 147 checkpoint
+DISK empty amcheck=ok
+RETURN run=147 op=i pages=65 generation=148 full=false disk_us=338 writes=0 flushes=0 released=2606 kept=0 rewind_us=25910 verified_us=842661
+DISK inserted 148 checkpoint
+DISK empty amcheck=ok
+RETURN run=148 op=i pages=65 generation=149 full=false disk_us=294 writes=0 flushes=0 released=2607 kept=0 rewind_us=29773 verified_us=802313
+DISK inserted 149 checkpoint
+DISK empty amcheck=ok
+RETURN run=149 op=i pages=65 generation=150 full=false disk_us=295 writes=0 flushes=0 released=2599 kept=0 rewind_us=28334 verified_us=860981
+DISK inserted 150 checkpoint
+DISK empty amcheck=ok
+RETURN run=150 op=i pages=65 generation=151 full=true disk_us=253 writes=0 flushes=0 released=2597 kept=0 rewind_us=675692 verified_us=1609293
+DISK inserted 151 checkpoint
+DISK empty amcheck=ok
+RETURN run=151 op=i pages=65 generation=152 full=false disk_us=360 writes=0 flushes=0 released=2609 kept=0 rewind_us=32022 verified_us=837181
+DISK inserted 152 checkpoint
+DISK empty amcheck=ok
+RETURN run=152 op=i pages=65 generation=153 full=false disk_us=251 writes=0 flushes=0 released=2608 kept=0 rewind_us=26818 verified_us=836746
+DISK inserted 153 checkpoint
+DISK empty amcheck=ok
+RETURN run=153 op=i pages=65 generation=154 full=false disk_us=257 writes=0 flushes=0 released=2607 kept=0 rewind_us=26315 verified_us=835270
+DISK inserted 154 checkpoint
+DISK empty amcheck=ok
+RETURN run=154 op=i pages=68 generation=155 full=false disk_us=255 writes=0 flushes=0 released=2607 kept=0 rewind_us=39598 verified_us=854972
+DISK inserted 155 checkpoint
+DISK empty amcheck=ok
+RETURN run=155 op=i pages=65 generation=156 full=false disk_us=262 writes=0 flushes=0 released=2603 kept=0 rewind_us=26590 verified_us=812203
+DISK inserted 156 checkpoint
+DISK empty amcheck=ok
+RETURN run=156 op=i pages=65 generation=157 full=false disk_us=226 writes=0 flushes=0 released=2603 kept=0 rewind_us=26398 verified_us=816871
+DISK inserted 157 checkpoint
+DISK empty amcheck=ok
+RETURN run=157 op=i pages=65 generation=158 full=false disk_us=658 writes=0 flushes=0 released=2598 kept=0 rewind_us=28697 verified_us=837593
+DISK inserted 158 checkpoint
+DISK empty amcheck=ok
+RETURN run=158 op=i pages=65 generation=159 full=false disk_us=292 writes=0 flushes=0 released=2606 kept=0 rewind_us=26928 verified_us=809886
+DISK inserted 159 checkpoint
+DISK empty amcheck=ok
+RETURN run=159 op=i pages=65 generation=160 full=false disk_us=263 writes=0 flushes=0 released=2601 kept=0 rewind_us=26829 verified_us=838540
+DISK inserted 160 checkpoint
+DISK empty amcheck=ok
+RETURN run=160 op=i pages=65 generation=161 full=false disk_us=228 writes=0 flushes=0 released=2608 kept=0 rewind_us=26138 verified_us=788813
+DISK inserted 161 checkpoint
+DISK empty amcheck=ok
+RETURN run=161 op=i pages=65 generation=162 full=false disk_us=529 writes=0 flushes=0 released=2604 kept=0 rewind_us=27508 verified_us=825239
+DISK inserted 162 checkpoint
+DISK empty amcheck=ok
+RETURN run=162 op=i pages=65 generation=163 full=false disk_us=292 writes=0 flushes=0 released=2608 kept=0 rewind_us=25829 verified_us=818022
+DISK inserted 163 checkpoint
+DISK empty amcheck=ok
+RETURN run=163 op=i pages=65 generation=164 full=false disk_us=278 writes=0 flushes=0 released=2601 kept=0 rewind_us=27343 verified_us=812119
+DISK inserted 164 checkpoint
+DISK empty amcheck=ok
+RETURN run=164 op=i pages=65 generation=165 full=false disk_us=254 writes=0 flushes=0 released=2610 kept=0 rewind_us=26561 verified_us=800991
+DISK inserted 165 checkpoint
+DISK empty amcheck=ok
+RETURN run=165 op=i pages=65 generation=166 full=false disk_us=299 writes=0 flushes=0 released=2605 kept=0 rewind_us=25680 verified_us=826427
+DISK inserted 166 checkpoint
+DISK empty amcheck=ok
+RETURN run=166 op=i pages=65 generation=167 full=false disk_us=584 writes=0 flushes=0 released=2609 kept=0 rewind_us=32165 verified_us=824443
+DISK inserted 167 checkpoint
+DISK empty amcheck=ok
+RETURN run=167 op=i pages=65 generation=168 full=false disk_us=354 writes=0 flushes=0 released=2607 kept=0 rewind_us=31486 verified_us=820910
+DISK inserted 168 checkpoint
+DISK empty amcheck=ok
+RETURN run=168 op=i pages=65 generation=169 full=false disk_us=701 writes=0 flushes=0 released=2603 kept=0 rewind_us=33151 verified_us=828980
+DISK inserted 169 checkpoint
+DISK empty amcheck=ok
+RETURN run=169 op=i pages=65 generation=170 full=false disk_us=228 writes=0 flushes=0 released=2606 kept=0 rewind_us=26098 verified_us=840613
+DISK inserted 170 checkpoint
+DISK empty amcheck=ok
+RETURN run=170 op=i pages=65 generation=171 full=false disk_us=234 writes=0 flushes=0 released=2608 kept=0 rewind_us=26719 verified_us=835731
+DISK inserted 171 checkpoint
+DISK empty amcheck=ok
+RETURN run=171 op=i pages=65 generation=172 full=false disk_us=313 writes=0 flushes=0 released=2603 kept=0 rewind_us=26061 verified_us=832623
+DISK inserted 172 checkpoint
+DISK empty amcheck=ok
+RETURN run=172 op=i pages=65 generation=173 full=false disk_us=345 writes=0 flushes=0 released=2610 kept=0 rewind_us=26190 verified_us=820856
+DISK inserted 173 checkpoint
+DISK empty amcheck=ok
+RETURN run=173 op=i pages=65 generation=174 full=false disk_us=333 writes=0 flushes=0 released=2600 kept=0 rewind_us=57096 verified_us=865215
+DISK inserted 174 checkpoint
+DISK empty amcheck=ok
+RETURN run=174 op=i pages=65 generation=175 full=false disk_us=428 writes=0 flushes=0 released=2621 kept=0 rewind_us=27336 verified_us=828097
+DISK inserted 175 checkpoint
+DISK empty amcheck=ok
+RETURN run=175 op=i pages=65 generation=176 full=true disk_us=304 writes=0 flushes=0 released=2606 kept=0 rewind_us=677771 verified_us=1555223
+DISK inserted 176 checkpoint
+DISK empty amcheck=ok
+RETURN run=176 op=i pages=65 generation=177 full=false disk_us=345 writes=0 flushes=0 released=2604 kept=0 rewind_us=29703 verified_us=874574
+DISK inserted 177 checkpoint
+DISK empty amcheck=ok
+RETURN run=177 op=i pages=65 generation=178 full=false disk_us=236 writes=0 flushes=0 released=2596 kept=0 rewind_us=29238 verified_us=825056
+DISK inserted 178 checkpoint
+DISK empty amcheck=ok
+RETURN run=178 op=i pages=65 generation=179 full=false disk_us=404 writes=0 flushes=0 released=2603 kept=0 rewind_us=32502 verified_us=832196
+DISK inserted 179 checkpoint
+DISK empty amcheck=ok
+RETURN run=179 op=i pages=65 generation=180 full=false disk_us=263 writes=0 flushes=0 released=2596 kept=0 rewind_us=26300 verified_us=788880
+DISK inserted 180 checkpoint
+DISK empty amcheck=ok
+RETURN run=180 op=i pages=65 generation=181 full=false disk_us=312 writes=0 flushes=0 released=2603 kept=0 rewind_us=25901 verified_us=820645
+DISK inserted 181 checkpoint
+DISK empty amcheck=ok
+RETURN run=181 op=i pages=65 generation=182 full=false disk_us=207 writes=0 flushes=0 released=2605 kept=0 rewind_us=25953 verified_us=886101
+DISK inserted 182 checkpoint
+DISK empty amcheck=ok
+RETURN run=182 op=i pages=65 generation=183 full=false disk_us=316 writes=0 flushes=0 released=2599 kept=0 rewind_us=30379 verified_us=838938
+DISK inserted 183 checkpoint
+DISK empty amcheck=ok
+RETURN run=183 op=i pages=65 generation=184 full=false disk_us=234 writes=0 flushes=0 released=2602 kept=0 rewind_us=35618 verified_us=883889
+DISK inserted 184 checkpoint
+DISK empty amcheck=ok
+RETURN run=184 op=i pages=65 generation=185 full=false disk_us=335 writes=0 flushes=0 released=2598 kept=0 rewind_us=26553 verified_us=878276
+DISK inserted 185 checkpoint
+DISK empty amcheck=ok
+RETURN run=185 op=i pages=65 generation=186 full=false disk_us=257 writes=0 flushes=0 released=2625 kept=0 rewind_us=27799 verified_us=841401
+DISK inserted 186 checkpoint
+DISK empty amcheck=ok
+RETURN run=186 op=i pages=65 generation=187 full=false disk_us=281 writes=0 flushes=0 released=2608 kept=0 rewind_us=26817 verified_us=857461
+DISK inserted 187 checkpoint
+DISK empty amcheck=ok
+RETURN run=187 op=i pages=65 generation=188 full=false disk_us=622 writes=0 flushes=0 released=2617 kept=0 rewind_us=43809 verified_us=854924
+DISK inserted 188 checkpoint
+DISK empty amcheck=ok
+RETURN run=188 op=i pages=65 generation=189 full=false disk_us=295 writes=0 flushes=0 released=2604 kept=0 rewind_us=26588 verified_us=832103
+DISK inserted 189 checkpoint
+DISK empty amcheck=ok
+RETURN run=189 op=i pages=65 generation=190 full=false disk_us=605 writes=0 flushes=0 released=2606 kept=0 rewind_us=27140 verified_us=846206
+DISK inserted 190 checkpoint
+DISK empty amcheck=ok
+RETURN run=190 op=i pages=65 generation=191 full=false disk_us=283 writes=0 flushes=0 released=2599 kept=0 rewind_us=25537 verified_us=823122
+DISK inserted 191 checkpoint
+DISK empty amcheck=ok
+RETURN run=191 op=i pages=65 generation=192 full=false disk_us=247 writes=0 flushes=0 released=2602 kept=0 rewind_us=30418 verified_us=847113
+DISK inserted 192 checkpoint
+DISK empty amcheck=ok
+RETURN run=192 op=i pages=65 generation=193 full=false disk_us=287 writes=0 flushes=0 released=2601 kept=0 rewind_us=25939 verified_us=819209
+DISK inserted 193 checkpoint
+DISK empty amcheck=ok
+RETURN run=193 op=i pages=65 generation=194 full=false disk_us=677 writes=0 flushes=0 released=2602 kept=0 rewind_us=29366 verified_us=865049
+DISK inserted 194 checkpoint
+DISK empty amcheck=ok
+RETURN run=194 op=i pages=65 generation=195 full=false disk_us=382 writes=0 flushes=0 released=2601 kept=0 rewind_us=32388 verified_us=840831
+DISK inserted 195 checkpoint
+DISK empty amcheck=ok
+RETURN run=195 op=i pages=65 generation=196 full=false disk_us=403 writes=0 flushes=0 released=2606 kept=0 rewind_us=60440 verified_us=854698
+DISK inserted 196 checkpoint
+DISK empty amcheck=ok
+RETURN run=196 op=i pages=65 generation=197 full=false disk_us=274 writes=0 flushes=0 released=2601 kept=0 rewind_us=28819 verified_us=796996
+DISK inserted 197 checkpoint
+DISK empty amcheck=ok
+RETURN run=197 op=i pages=65 generation=198 full=false disk_us=250 writes=0 flushes=0 released=2603 kept=0 rewind_us=26483 verified_us=837875
+DISK inserted 198 checkpoint
+DISK empty amcheck=ok
+RETURN run=198 op=i pages=65 generation=199 full=false disk_us=236 writes=0 flushes=0 released=2604 kept=0 rewind_us=26456 verified_us=836019
+DISK inserted 199 checkpoint
+DISK empty amcheck=ok
+RETURN run=199 op=i pages=65 generation=200 full=false disk_us=244 writes=0 flushes=0 released=2601 kept=0 rewind_us=27148 verified_us=855540
+DISK inserted 200 checkpoint
+DISK empty amcheck=ok
+RETURN run=200 op=i pages=65 generation=201 full=true disk_us=253 writes=0 flushes=0 released=2606 kept=0 rewind_us=677964 verified_us=1545748
+DISK removed rc=1
+DISK empty amcheck=ok
+RETURN run=201 op=d pages=456 generation=202 full=true disk_us=211 writes=0 flushes=0 released=3173 kept=0 rewind_us=676379 verified_us=1577952
+DISK formatted label=REPLACED
+DISK empty amcheck=ok
+RETURN run=202 op=m pages=16896 generation=203 full=true disk_us=387 writes=0 flushes=0 released=20455 kept=0 rewind_us=720276 verified_us=1594264
+KERNEL run=202 FILLED bytes=203321344 ENOSPC
+DISK full
+DISK empty amcheck=ok
+RETURN run=203 op=f pages=49674 generation=204 full=true disk_us=243 writes=0 flushes=0 released=53571 kept=0 rewind_us=842030 verified_us=1857805
+DISK kept 301 direct=written
+DISK kept 301,302 direct=ok
+BACKING writes=0 flushes=0 sha256=980e2af4389e6bd0ff177382dfc39ea5b0fc9d0e5f9460be12d03c8fea8fcda9
+UNMARK scratch retained through attachment
+CONSOLE kernel=2 cuts=0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 239.32s
+
+980e2af4389e6bd0ff177382dfc39ea5b0fc9d0e5f9460be12d03c8fea8fcda9  volume.lLALKTVz/root.ext4
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 3333/98304 files (0.5% non-contiguous), 46699/98304 blocks
+fsck_exit=0
+e2fsck 1.47.0 (5-Feb-2023)
+volume.lLALKTVz/root.ext4: OK
+Mon Dec 28 21:10:16 UTC 2026
+Clock source after=tsc
+Host warning/error lines before=9 after=9

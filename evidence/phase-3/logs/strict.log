@@ -1,0 +1,8 @@
+test_clean_scan_required (__main__.Reports.test_clean_scan_required) ... ok
+test_exact_replay (__main__.Reports.test_exact_replay) ... ok
+test_stale_totals_only_on_live_copy (__main__.Reports.test_stale_totals_only_on_live_copy) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

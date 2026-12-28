@@ -1,0 +1,6 @@
+6.18.0-boxd6
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.96s
+test result: ok. 163 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 20.97s
+89affb42de114554ed26d8db05e3f92b89bf9673bec3cb76e3e531e9528435b8  worker/storage/src/vhost/scratch.rs
+d09364c044f03d76fced57a76971a9fba52e4b8ea6834281d3e5e215fddec7cc  worker/storage/src/vhost/scratch/tests.rs
+ff2a6e8e7aedd882e220ecd5c808f2616f8b1d127748c906e3d333fe10eb425f  worker/storage/src/vhost/mod.rs

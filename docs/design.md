@@ -11,13 +11,17 @@ flowchart LR
     C --> D{Operation}
     D -->|Mark| E[Save state and freeze RAM]
     D -->|Rewind| F[Validate the memory layer]
-    F --> G[Release changes and verify RAM]
+    F --> L[Reset scratch disk if present]
+    L --> G[Release changes and verify RAM]
     G --> J[Stage devices and interrupt chips]
     J --> H[Restore processors and check state]
     H --> K[Set clocks and thaw devices]
-    E --> A
+    E --> M[Flush backing and start scratch if present]
+    M --> A
     K --> A
     F -->|Stale| I[Stay parked]
+    L -->|Error| I
+    M -->|Unconfirmed| I
     G -->|Error| I
     J -->|Error| I
     H -->|Error| I
@@ -114,3 +118,23 @@ difference if a digest changes. This costs another guest-sized buffer.
 A capture error before freeze can [return to service](../evidence/phase-2/logs/capture.log).
 If a [release fails partway through](../evidence/phase-2/logs/half.log),
 the processors stay parked. Stop the machine after a failed restore.
+
+## A writable root
+
+The [disk lab](../evidence/phase-3/README.md) attaches one disposable
+volume. The storage server owns its queues. A control message on the
+same socket orders each change after the queues stop. The VMM requires
+the new generation and mode in the reply before it resumes the guest.
+
+At mark, the [scratch layer](https://github.com/hicksonhaziel/virtax/blob/0b5a81e3518be72296d41a934f8714f4b19f617a/worker/storage/src/vhost/scratch.rs)
+flushes the backing file once. Later writes change 4 KiB pages in RAM.
+Reads prefer private pages. A partial write preserves surrounding bytes.
+Discard and zero operations shadow the old bytes with zeros. A request
+that exceeds the cap fails and latches an error until rewind. No write
+can spill into the backing file.
+
+Rewind exchanges the map for an empty one. A worker frees retired pages
+with a bounded backlog. Unmark keeps the map for the rest of the
+attachment and refuses a second mark. **Flush is a no-op once marked,
+including after unmark.** The [database test](../evidence/phase-3/logs/disk-smoke.log)
+checks rollback and continued use. Disconnect loses the private writes.

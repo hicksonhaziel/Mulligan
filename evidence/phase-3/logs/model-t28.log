@@ -1,0 +1,73 @@
+6.18.0-boxd6
+rustc 1.100.1 (20ddd0171 2026-11-25)
+4a8cdcb65db75f84e6003573cab73623a332bdd440e44e05dbde7609d9fa38bf
+
+running 13 tests
+test vhost::scratch::tests::a_million_operations_match_a_flat_disk ... MODEL seed=0x51ed270b operations=1000000 differences=0 sweeps=100 rewind_flush_discard_zero_write_read=[3912, 15753, 89661, 89937, 390650, 410087]
+ok
+test vhost::scratch::tests::disjoint_regions_and_shared_sectors_survive_parallel_writers ... ok
+test vhost::scratch::tests::early_swap - should panic ... ok
+test vhost::scratch::tests::forget_live - should panic ... ok
+test vhost::scratch::tests::ignore_zero_and_discard - should panic ... ok
+test vhost::scratch::tests::lost_entry - should panic ... ok
+test vhost::scratch::tests::overflow_write - should panic ... ok
+test vhost::scratch::tests::pass_flush - should panic ... ok
+test vhost::scratch::tests::skip_barrier - should panic ... ok
+test vhost::scratch::tests::stale_map - should panic ... 
+thread 'vhost::scratch::tests::early_swap' (1718) panicked at worker/storage/src/vhost/scratch/tests.rs:70:5:
+active queue
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'vhost::scratch::tests::forget_live' (1720) panicked at worker/storage/src/vhost/scratch/tests.rs:83:5:
+assertion `left == right` failed: lost on unmark
+  left: 11
+ right: 4
+
+thread 'vhost::scratch::tests::ignore_zero_and_discard' (1722) panicked at worker/storage/src/vhost/scratch/tests.rs:64:5:
+missing zero
+
+thread 'vhost::scratch::tests::lost_entry' (1724) panicked at worker/storage/src/vhost/scratch/tests.rs:60:5:
+assertion `left == right` failed: lost entry
+  left: 90
+ right: 3
+
+thread 'vhost::scratch::tests::overflow_write' (1726) panicked at worker/storage/src/vhost/scratch/tests.rs:75:5:
+assertion `left == right` failed: leaked at cap
+  left: 2
+ right: 1
+
+thread 'vhost::scratch::tests::pass_flush' (1728) panicked at worker/storage/src/vhost/scratch/tests.rs:69:5:
+assertion `left == right` failed: leaked flush
+  left: 2
+ right: 1
+
+thread 'vhost::scratch::tests::skip_barrier' (1730) panicked at worker/storage/src/vhost/scratch/tests.rs:52:5:
+assertion `left == right` failed: missing mark flush
+  left: 0
+ right: 1
+ok
+test vhost::scratch::tests::transitions ... ok
+test vhost::scratch::tests::whole_sector - should panic ... ok
+test vhost::scratch::tests::write_through - should panic ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 153 filtered out; finished in 5.17s
+
+
+thread 'vhost::scratch::tests::stale_map' (1732) panicked at worker/storage/src/vhost/scratch/tests.rs:73:5:
+assertion `left == right` failed: stale map
+  left: 2
+ right: 11
+
+thread 'vhost::scratch::tests::whole_sector' (1736) panicked at worker/storage/src/vhost/scratch/tests.rs:57:5:
+assertion `left == right` failed: clobbered neighbour
+  left: 0
+ right: 90
+
+thread 'vhost::scratch::tests::write_through' (1738) panicked at worker/storage/src/vhost/scratch/tests.rs:54:5:
+assertion `left == right` failed: leaked write
+  left: 2
+ right: 1
+
+real	0m5.170s
+user	0m5.312s
+sys	0m0.239s
