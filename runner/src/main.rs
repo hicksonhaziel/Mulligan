@@ -94,6 +94,7 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
         jobs.extend([Task::Double, Task::Echo])
     }
     jobs.extend([Task::Fail, Task::Empty, Task::Long, Task::BadBell]);
+    let curve = std::env::var_os("MULLIGAN_CURVE").is_some();
     for task in jobs {
         let seq = queue.publish(book, task);
         queue.resume(book, task).unwrap();
@@ -108,6 +109,8 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
             _ => {
                 if offline {
                     5000
+                } else if curve {
+                    120000
                 } else {
                     30000
                 }

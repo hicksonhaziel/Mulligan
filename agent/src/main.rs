@@ -1,4 +1,5 @@
 //! The guest supervisor stays PID 1 so the marked agent can be killed.
+mod paired;
 use mulligan_notebook::{ADDRESS, BELL, Book, Task};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
@@ -237,7 +238,19 @@ fn guest() {
     assert!(book.valid(), "notebook signature");
     // SAFETY: enable only the single reserved guest port, never inherited by a job.
     assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
+    // The curve uses a pre-touched working set, so every run dirties
+    // the requested pages rather than allocating them after the mark.
+    let curve = cmd.split_whitespace().any(|a| a == "mulligan.curve=1");
+    let mut working = if curve {
+        vec![0x31u8; 100_000 * 4096]
+    } else {
+        Vec::new()
+    };
     settle();
+    let paired = cmd
+        .split_whitespace()
+        .any(|a| a == "mulligan.paired=1")
+        .then(paired::Pair::prepare);
     let seen = book.epoch();
     assert_eq!(seen, 0);
     book.ready();
@@ -249,13 +262,43 @@ fn guest() {
     assert_eq!(unsafe { libc::tcdrain(1) }, 0);
     ring(b'M');
     if let Some(t) = dry {
-        book.publish(1, 1, t)
+        let seq = cmd
+            .split_whitespace()
+            .find_map(|a| a.strip_prefix("mulligan.seq="))
+            .map_or(1, |n| n.parse().unwrap());
+        book.publish(1, seq, t)
     }
     while book.epoch() == seen {
         std::hint::spin_loop();
     }
+    if let Some(pair) = paired.as_ref() {
+        pair.returned();
+    }
     // SAFETY: revoke the port before starting the job process.
     assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 0) }, 0);
+    if curve {
+        let (_, seq, _) = book.job().expect("curve job");
+        let count = match seq {
+            1..=20 => 0,
+            21..=40 => 100,
+            41..=60 => 1000,
+            61..=80 => 10_000,
+            81..=85 => 100_000,
+            _ => 0,
+        };
+        for byte in working.iter_mut().step_by(4096).take(count) {
+            // SAFETY: a distinct live byte each time. Keep the writes observable
+            // even though the job will discard its address space.
+            unsafe {
+                assert_eq!(std::ptr::read_volatile(byte), 0x31);
+                std::ptr::write_volatile(byte, 0x73);
+            }
+        }
+        println!("TOUCHED seq={seq} pages={count}");
+        std::io::stdout().flush().unwrap();
+        // SAFETY: inherited guest console.
+        assert_eq!(unsafe { libc::tcdrain(1) }, 0);
+    }
     execute(&book, false, |b| {
         // SAFETY: the child has already exited, and the monitor owns this port.
         assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
@@ -266,13 +309,17 @@ fn guest() {
         hang();
     }
     if let Some(task) = dry {
-        let record = book.read(1, 1).unwrap();
+        let (_, seq, _) = book.job().unwrap();
+        let record = book.read(1, seq).unwrap();
         assert_eq!(record.status, u64::from(task == Task::Fail));
         assert_eq!(record.omitted, if task == Task::Long { 6 } else { 0 });
         match task {
             Task::Empty => assert!(record.output.is_empty()),
             Task::Long => assert_eq!(record.output, vec![b'x'; 4096]),
-            _ => assert_eq!(record.output, b"result for job 00000001\n"),
+            _ => assert_eq!(
+                record.output,
+                format!("result for job {seq:08}\n").as_bytes()
+            ),
         }
         println!("DRY record=ok task={task:?}");
     }

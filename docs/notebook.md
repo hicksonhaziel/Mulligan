@@ -82,3 +82,17 @@ and host binaries as the [plain QEMU checks](../evidence/phase-4/logs/drained.lo
 The local socket belongs to the experimental driver. No public orders API,
 network transport or external vsock stream is involved. The guest has
 no job isolation beyond the disposable VM and runs trusted commands.
+
+## Two processors
+
+In the [paired guest](../agent/src/paired.rs) the agent runs on CPU 0.
+A thread on CPU 1 advances an atomic counter. Each return checks forward
+progress and reads two page mappings 2 MiB apart, then swaps them and
+checks the new values. The mapping changes exercise different leaf page
+tables. Nested hardware can mask a missing translation flush, so the
+[separate counter test](../evidence/phase-2/logs/probe.log) still matters.
+
+The [plain QEMU transcript](../evidence/phase-5/logs/paired.log) contains
+ten guest actions and five write sizes. The curve allocates its memory
+before marking. Each job checks the initial byte of each requested page
+and changes it. Even the zero-page case runs the agent and its child.

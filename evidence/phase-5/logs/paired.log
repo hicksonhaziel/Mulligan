@@ -1,0 +1,97 @@
+Mon Dec 28 22:43:24 UTC 2026
+7.3.11-300.fc45.x86_64
+QEMU emulator version 11.1.4 (qemu-11.1.4-1.fc45)
+65a9d7e9c4a9f223835765ef424eca7ba4dc38b2432f393cb68e528eda3062ff  dry.py
+e2fsck 1.47.4 (6-Mar-2025)
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+MULLIGAN_LAB: 17/98304 files (5.9% non-contiguous), 35557/393216 blocks
+d1a02e667fabaf6ee01e8c4871abf90d6c251328e0430efa22126302744703f5  mulligan-host
+6d0aaeac9e5f91d37b3eb7bc3d3d5af71fb2ea4215fe47c7af27d33d516b2de5  mulligan-agent
+c174378065f8d9d88394d4ae2a77853e029cd355fe6617648e28f74419f0e9f7  notebook.ext4
+55ab4cdce90e775929e026bd124233b9bbab1dec8d1304614976453a2e1fd852  vmlinuz
+Mon Dec 28 22:43:25 UTC 2026
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Echo
+DRY task=3 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+AGENT exit=signal: 9 (SIGKILL) signal=Some(9)
+DRY task=4 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Silent
+DRY task=5 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Double
+DRY task=6 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY stopped
+DRY task=7 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Fail
+DRY task=8 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Empty
+DRY task=9 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=Long
+DRY task=10 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+DRY record=ok task=BadBell
+DRY task=2 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+[   16.610114] Kernel panic - not syncing: sysrq triggered crash
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+TOUCHED seq=1 pages=0
+DRY record=ok task=Echo
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+TOUCHED seq=21 pages=100
+DRY record=ok task=Echo
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+TOUCHED seq=41 pages=1000
+DRY record=ok task=Echo
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+TOUCHED seq=61 pages=10000
+DRY record=ok task=Echo
+DRY task=1 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+TOUCHED seq=81 pages=100000
+DRY record=ok task=Echo
+Mon Dec 28 22:48:20 UTC 2026
