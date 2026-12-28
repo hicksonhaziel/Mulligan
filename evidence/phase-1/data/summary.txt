@@ -1,0 +1,17 @@
+100 verified dirty rewinds and two immediate rewinds, PID 53
+RAM SHA-256 a2973af34ef3ce83dfba2aab6c2167c2d5ca54f36dfe87caeed2c373237ac2d7
+sleep run=1 guest_ns=1006604020 host_ns=1010975999
+sleep run=2 guest_ns=1002472957 host_ns=1006724254
+sleep run=3 guest_ns=1002140387 host_ns=1006514239
+sleep run=100 guest_ns=1002138597 host_ns=1006440763
+rewind through checked 64 MiB read n=100 p50=3846750 p99=4089972 us
+module read returned to the mark after 16592 pages
+1 GiB release with 0 pages n=10 p50=34549287 p99=37013401 ns
+1 GiB release with 1000 pages n=10 p50=38103563 p99=49874042 ns
+page refused on rewind 1
+register refused on rewind 1
+still refused on rewind 1
+offset refused on rewind 2
+wall refused on rewind 1
+release-error refused on rewind 1
+omitted translation flush undetected in 3 rewinds

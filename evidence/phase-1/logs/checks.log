@@ -1,0 +1,85 @@
+6.18.0-boxd6
+Mon Dec 28 15:57:03 UTC 2026
+cargo fmt -p virtax-vmm --check
+cargo clippy --locked --tests -p virtax-vmm -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.84s
+cargo test --locked -p virtax-vmm --lib
+
+test result: ok. 276 passed; 0 failed; 86 ignored; 0 measured; 0 filtered out; finished in 4.27s
+
+e997ef19eb8321b3c10ba9b31e126ad438f1d74f2d5e295c8294e29c06e46e16  rewind_lab
+3cd1b05751b9909fbc89cb318f3b767fb6c7fe7e6e30b65513ee90422493e628  carry
+cargo test --locked -p virtax-vmm
+     Running unittests src/lib.rs (target/debug/build/virtax-vmm/3538cb0a0de094cd/out/virtax_vmm-3538cb0a0de094cd)
+test result: ok. 276 passed; 0 failed; 86 ignored; 0 measured; 0 filtered out; finished in 4.71s
+     Running unittests src/main.rs (target/debug/build/virtax-vmm/142e5d760b5f4124/out/virtax_vmm-142e5d760b5f4124)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/across.rs (target/debug/build/virtax-vmm/cb7ad43137e5a85a/out/across-cb7ad43137e5a85a)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/assets.rs (target/debug/build/virtax-vmm/8413b31d0254883e/out/assets-8413b31d0254883e)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/balloon.rs (target/debug/build/virtax-vmm/c32c4ea39eb83f6d/out/balloon-c32c4ea39eb83f6d)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/boot.rs (target/debug/build/virtax-vmm/8fd6ba7f4effcdc8/out/boot-8fd6ba7f4effcdc8)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/call.rs (target/debug/build/virtax-vmm/e572c22229176eaa/out/call-e572c22229176eaa)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/carried_differing.rs (target/debug/build/virtax-vmm/0cb4da0d44f4afe9/out/carried_differing-0cb4da0d44f4afe9)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/carry.rs (target/debug/build/virtax-vmm/76c7e3735d0658dc/out/carry-76c7e3735d0658dc)
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/carry_call.rs (target/debug/build/virtax-vmm/3a903d1bf466f120/out/carry_call-3a903d1bf466f120)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/channels.rs (target/debug/build/virtax-vmm/6e70f7f498ed47cb/out/channels-6e70f7f498ed47cb)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.10s
+     Running tests/comeback.rs (target/debug/build/virtax-vmm/6e62321eacd9905d/out/comeback-6e62321eacd9905d)
+test result: ok. 0 passed; 0 failed; 9 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/end.rs (target/debug/build/virtax-vmm/d0d777ed578b77fc/out/end-d0d777ed578b77fc)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/ended.rs (target/debug/build/virtax-vmm/d6e53dc8d8fca2e7/out/ended-d6e53dc8d8fca2e7)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/firmware.rs (target/debug/build/virtax-vmm/047cac87869314b1/out/firmware-047cac87869314b1)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/forwards.rs (target/debug/build/virtax-vmm/80a889d63444e611/out/forwards-80a889d63444e611)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/frozen.rs (target/debug/build/virtax-vmm/94b66358f5266235/out/frozen-94b66358f5266235)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/gic_v2.rs (target/debug/build/virtax-vmm/087277788e214b3f/out/gic_v2-087277788e214b3f)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/hold.rs (target/debug/build/virtax-vmm/8fddf5cbf5c07b34/out/hold-8fddf5cbf5c07b34)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/inside.rs (target/debug/build/virtax-vmm/5ea5b4502652216f/out/inside-5ea5b4502652216f)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/perf_vmm.rs (target/debug/build/virtax-vmm/1533d52664b17e43/out/perf_vmm-1533d52664b17e43)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/plugged_inside.rs (target/debug/build/virtax-vmm/c7a8a78b353d5e3d/out/plugged_inside-c7a8a78b353d5e3d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/plugged_net.rs (target/debug/build/virtax-vmm/e86c8d57ff5227c0/out/plugged_net-e86c8d57ff5227c0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/power.rs (target/debug/build/virtax-vmm/e25a7cdaa9b95146/out/power-e25a7cdaa9b95146)
+test result: ok. 1 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.11s
+     Running tests/rejoin.rs (target/debug/build/virtax-vmm/6d7a6a13378fb06f/out/rejoin-6d7a6a13378fb06f)
+test result: ok. 0 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/replug.rs (target/debug/build/virtax-vmm/7f2b256c05fefaa8/out/replug-7f2b256c05fefaa8)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/resize.rs (target/debug/build/virtax-vmm/b04bd509580b32a3/out/resize-b04bd509580b32a3)
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/resized_inside.rs (target/debug/build/virtax-vmm/d53f032bb1072ff7/out/resized_inside-d53f032bb1072ff7)
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rewind_lab.rs (target/debug/build/virtax-vmm/6ab3595f7c21d323/out/rewind_lab-6ab3595f7c21d323)
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/save_cost.rs (target/debug/build/virtax-vmm/8f78b2528ad6ac5f/out/save_cost-8f78b2528ad6ac5f)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/saved_across.rs (target/debug/build/virtax-vmm/52aac308c8a24fd8/out/saved_across-52aac308c8a24fd8)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/telemetry.rs (target/debug/build/virtax-vmm/9b16d7284be42cea/out/telemetry-9b16d7284be42cea)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+     Running tests/throughput.rs (target/debug/build/virtax-vmm/a721651b4baafa84/out/throughput-a721651b4baafa84)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/two_nets.rs (target/debug/build/virtax-vmm/1dbd3ce2e1b6868c/out/two_nets-1dbd3ce2e1b6868c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/up.rs (target/debug/build/virtax-vmm/5f376dd72cf21922/out/up-5f376dd72cf21922)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests virtax_vmm
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+Mon Dec 28 15:57:26 UTC 2026

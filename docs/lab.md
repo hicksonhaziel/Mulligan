@@ -113,3 +113,49 @@ Ubuntu and runs the stock KVM clock test before loading the module. A
 `LACKING` result stops the script. Keep TSC selected for the entire run.
 When the test process exits, unload the module with `sudo rmmod virtax_host`
 and restore Ubuntu's previous clocksource (kvm-clock on this machine).
+
+## Run the rewind test
+
+Build the tests from [the rewind checkout](https://github.com/hicksonhaziel/virtax/tree/2072fe5831fdff80d1d40b5da2e0d74bb1e814ba).
+Use the compiler environment above. Install erofs-utils for the library
+tests and qemu-storage-daemon for the disk export. Run in the source root.
+
+```bash
+cargo fmt -p virtax-vmm --check
+cargo clippy --locked --tests -p virtax-vmm -- -D warnings
+cargo test --locked -p virtax-vmm --lib
+cargo test --locked -p virtax-vmm
+cargo test --locked --release -p virtax-vmm --no-run \
+  --message-format=json-render-diagnostics --test rewind_lab --test carry > lab.json
+jq -r 'select(.executable != null) | [.target.name,.executable] | @tsv' lab.json
+```
+
+Copy those two test executables into `~/phase1` in the overlay, named
+`rewind_lab` and `carry`. Copy [run.sh](../evidence/phase-1/scripts/run.sh)
+there too. Use a fresh root image for each independent reproduction and
+keep it unchanged across cases. Run one process at a time inside Ubuntu.
+
+```bash
+cd ~/phase1
+bash run.sh memory the_counter
+bash run.sh release release_walks
+bash run.sh gate the_same
+bash run.sh release-error the_same
+bash run.sh tlb the_same
+```
+
+For each of `page`, `register`, `wall`, `still` and `offset`, run
+`bash run.sh CASE the_same` separately. Each intentionally fails the Rust
+test. Check the refusal and round in the [results](../evidence/phase-1/README.md).
+Capture stdout and stderr for each case in `logs/CASE.log` in a separate
+copy of the evidence directory. Run `python3 scripts/check.py` there.
+The script requires the same binaries and boot inputs for all cases.
+
+The existing carry suite uses the separate Ubuntu try guest. Run it after
+the rewind cases. It has a writable disk and a temporary tap interface.
+
+```bash
+cd ~/phase0
+sudo env VIRTAX_TRY_KERNEL="$PWD/guest/vmlinuz" VIRTAX_TRY_ROOT="$PWD/guest/root.ext4" \
+  VIRTAX_TRY_MODULE=1 timeout 180 ../phase1/carry --ignored --nocapture --test-threads=1
+```

@@ -1,0 +1,37 @@
+7.0.0-56-generic
+e997ef19eb8321b3c10ba9b31e126ad438f1d74f2d5e295c8294e29c06e46e16  rewind_lab
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  vmlinuz
+52a6f54778b0077aa4368b492cdb1a4af77d39b36f10558fd7c3c1196cfc9e94  root.ext4
+mode=release
+Mon Dec 28 15:57:00 UTC 2026
+
+running 1 test
+test release_walks_one_gib_even_when_few_pages_are_held ... Host-only release measurement, no guest kernel runs
+release run=1 size=1073741824 pages=0 ns=36212800
+release run=1 size=1073741824 pages=1000 ns=37376842
+release run=2 size=1073741824 pages=0 ns=33229395
+release run=2 size=1073741824 pages=1000 ns=37272501
+release run=3 size=1073741824 pages=0 ns=33534136
+release run=3 size=1073741824 pages=1000 ns=37644693
+release run=4 size=1073741824 pages=0 ns=34594627
+release run=4 size=1073741824 pages=1000 ns=37655902
+release run=5 size=1073741824 pages=0 ns=33276706
+release run=5 size=1073741824 pages=1000 ns=38389513
+release run=6 size=1073741824 pages=0 ns=33089104
+release run=6 size=1073741824 pages=1000 ns=38103563
+release run=7 size=1073741824 pages=0 ns=35317249
+release run=7 size=1073741824 pages=1000 ns=40675148
+release run=8 size=1073741824 pages=0 ns=37013401
+release run=8 size=1073741824 pages=1000 ns=49874042
+release run=9 size=1073741824 pages=0 ns=34785667
+release run=9 size=1073741824 pages=1000 ns=39559135
+release run=10 size=1073741824 pages=0 ns=34549287
+release run=10 size=1073741824 pages=1000 ns=41145358
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.77s
+
+test_exit=0
+Host warnings and errors during test
+Host warning/error lines before=9 after=9
+Mon Dec 28 15:57:01 UTC 2026

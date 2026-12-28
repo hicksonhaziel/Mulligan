@@ -1,0 +1,17 @@
+thread 'assets::shown::tests::a_symlink_named_as_the_file_is_followed' (9488) panicked at worker/vmm/src/assets/shown/tests.rs:164:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::shown::tests::a_directory_is_gained_with_its_whole_tree' (9484) panicked at worker/vmm/src/assets/shown/tests.rs:164:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::shown::tests::a_directory_is_gained_into_one_that_is_there' (9483) panicked at worker/vmm/src/assets/shown/tests.rs:164:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::shown::tests::a_gained_file_is_seen_in_that_machines_mapping_only' (9487) panicked at worker/vmm/src/assets/shown/tests.rs:36:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::tests::a_file_added_later_appears_and_nothing_else_moves' (9500) panicked at worker/vmm/src/assets/tests.rs:45:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::shown::tests::assets_opened_again_from_their_file_gain_as_the_made_ones_do' (9494) panicked at worker/vmm/src/assets/shown/tests.rs:36:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::tests::a_later_directory_wins_a_clash' (9505) panicked at worker/vmm/src/assets/tests.rs:45:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+thread 'assets::tests::the_image_holds_every_file_of_the_directory' (9514) panicked at worker/vmm/src/assets/tests.rs:45:10:
+fsck.erofs from erofs-utils runs: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+test result: FAILED. 268 passed; 8 failed; 86 ignored; 0 measured; 0 filtered out; finished in 4.03s
