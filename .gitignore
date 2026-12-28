@@ -1,0 +1,15 @@
+/virtax/
+/.local/
+**/target/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.virtax-state/
+*.pem
+*.key
+*.qcow2
+*.ext4
+*.img
+*.ko
