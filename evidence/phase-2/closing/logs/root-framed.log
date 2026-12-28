@@ -1,0 +1,9 @@
+patching file framed.c (read from load.c)
+Creating regular file framed.ext4
+bfb966c3ef9621cae430648d68bf1ade7f33c208e5553ecf13c80b2a6e9d2fa9  load.c
+178660b10f9ed91fe409445f146257d05c3a4e7f52ca05fe0c85079ad45654a7  load.patch
+cc5b190ff544141d102179bd8883a486ea31d94a2789df667ef007a8d5396bcc  framed.c
+4cfa0df42cc9d1b900aaecc28aff108f11eb981ad58ba8f80712395967ba77db  /tmp/tmp.S1Rh12dDtz/init
+dbac288c29ba568459550a2da9e7ae0ded6b1fc728ee9fad3044c44e62d6ac14  /tmp/tmp.S1Rh12dDtz/busybox
+abc8e0dab568e2c751aa44b3bf8cb5f2a363eaf4793524743829515702d27096  framed.ext4
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz

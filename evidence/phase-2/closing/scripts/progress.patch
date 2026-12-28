@@ -1,0 +1,50 @@
+--- load.c
++++ wide.c
+@@ -62,6 +62,26 @@
+     }
+ }
+ 
++// One shared, locked page stays at the same guest physical address even
++// when the child exercises copy-on-write on a different, private mapping.
++static volatile uint64_t *progress;
++static unsigned forks;
++
++static void watch_progress(void)
++{
++    progress = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
++                    MAP_ANONYMOUS | MAP_SHARED, -1, 0);
++    check(progress != MAP_FAILED && !mlock((void *)progress, 4096), "progress");
++    *progress = 0;
++    int fd = open("/proc/self/pagemap", O_RDONLY);
++    uint64_t entry;
++    check(fd >= 0 && pread(fd, &entry, 8, (uintptr_t)progress / 4096 * 8) == 8, "pagemap");
++    close(fd);
++    uint64_t pfn = entry & ((UINT64_C(1) << 55) - 1);
++    check((entry >> 63) && pfn && pfn < 512 * 256, "progress page");
++    dprintf(1, "PROGRESS %llu\n", (unsigned long long)pfn * 4096);
++}
++
+ static void work(unsigned n)
+ {
+     exchange(tcp, n);
+@@ -80,7 +100,12 @@
+         }
+         int status;
+         check(waitpid(pid, &status, 0) == pid && status == 0 && !arena[4096], "fork COW");
++        if (n)
++            forks++;
+     }
++    // Publish only completed loops. In particular, the child has exited
++    // and the parent has checked its page after MADV_DONTNEED and fork.
++    *progress = ((uint64_t)forks << 32) | n;
+ }
+ 
+ static void end_guest(char command)
+@@ -115,6 +140,7 @@
+     check(disk >= 0, "open pattern");
+     arena = mmap(NULL, 65536, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+     check(arena != MAP_FAILED, "mmap");
++    watch_progress();
+     connect_peers();
+     timer = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);
+     const struct itimerspec tick = {.it_interval.tv_nsec=1000000, .it_value.tv_nsec=1000000};

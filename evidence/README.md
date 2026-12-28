@@ -36,6 +36,8 @@ the [summary](phase-2/data/summary.txt) without a VM.
 
 | Claim | Conditions | Raw evidence | Reproduce in Ubuntu |
 |---|---|---|---|
+| 910 of 1,000 returns undo a completed fork and mapping drop | 512 MiB, one CPU, 0 to 300 ms delay | [Wide](phase-2/closing/logs/wide-framed.log) and [method](phase-2/closing/README.md) | `bash run.sh wide` |
+| Private clock page checked after processor restore | Two distinct fast-path refusals and 20 two-CPU recoveries | [Clock controls](phase-2/closing/clock.md) | `python3 scripts/clock.py` |
 | 1,000 verified returns, 41 full checks | Seed 1374496523, one CPU, Unix and loopback TCP | [Load](phase-2/logs/load.log) | `bash run.sh load` |
 | Ten returns with two processors | Same seed, same read-only disk | [Two CPUs](phase-2/logs/two.log) | `bash run.sh two` |
 | 20 recoveries per shutdown path | SysRq, forced reboot, triple fault and poweroff | [All four runs](phase-2/README.md) | `bash run.sh CASE` for panic, reboot, triple and power |

@@ -1,0 +1,106 @@
+--- load.c
++++ wide.c
+@@ -11,6 +11,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <sys/ioctl.h>
++#include <sys/klog.h>
+ #include <sys/mman.h>
+ #include <sys/mount.h>
+ #include <sys/socket.h>
+@@ -24,7 +25,7 @@
+ static void check(int ok, const char *name)
+ {
+     if (!ok) {
+-        dprintf(2, "COUNTER ERROR %s errno=%d\n", name, errno);
++        dprintf(2, "\nCOUNTER ERROR %s errno=%d\n", name, errno);
+         _exit(1);
+     }
+ }
+@@ -62,6 +63,26 @@
+     }
+ }
+ 
++// One shared, locked page stays at the same guest physical address even
++// when the child exercises copy-on-write on a different, private mapping.
++static volatile uint64_t *progress;
++static unsigned forks;
++
++static void watch_progress(void)
++{
++    progress = mmap(NULL, 4096, PROT_READ | PROT_WRITE,
++                    MAP_ANONYMOUS | MAP_SHARED, -1, 0);
++    check(progress != MAP_FAILED && !mlock((void *)progress, 4096), "progress");
++    *progress = 0;
++    int fd = open("/proc/self/pagemap", O_RDONLY);
++    uint64_t entry;
++    check(fd >= 0 && pread(fd, &entry, 8, (uintptr_t)progress / 4096 * 8) == 8, "pagemap");
++    close(fd);
++    uint64_t pfn = entry & ((UINT64_C(1) << 55) - 1);
++    check((entry >> 63) && pfn && pfn < 512 * 256, "progress page");
++    dprintf(1, "\nPROGRESS %llu\n", (unsigned long long)pfn * 4096);
++}
++
+ static void work(unsigned n)
+ {
+     exchange(tcp, n);
+@@ -80,7 +101,12 @@
+         }
+         int status;
+         check(waitpid(pid, &status, 0) == pid && status == 0 && !arena[4096], "fork COW");
++        if (n)
++            forks++;
+     }
++    // Publish only completed loops. In particular, the child has exited
++    // and the parent has checked its page after MADV_DONTNEED and fork.
++    *progress = ((uint64_t)forks << 32) | n;
+ }
+ 
+ static void end_guest(char command)
+@@ -101,11 +127,12 @@
+ 
+ int main(void)
+ {
++    check(klogctl(8, NULL, 5) == 0, "console log level");
+     struct utsname u;
+     struct statvfs root;
+     struct termios mode;
+     check(!uname(&u), "uname");
+-    dprintf(1, "GUEST uname -r %s\n", u.release);
++    dprintf(1, "\nGUEST uname -r %s\n", u.release);
+     check(!statvfs("/", &root) && (root.f_flag & ST_RDONLY), "read-only");
+     check(!mount("proc", "/proc", "proc", 0, NULL), "proc");
+     check(!tcgetattr(0, &mode), "console");
+@@ -115,12 +142,13 @@
+     check(disk >= 0, "open pattern");
+     arena = mmap(NULL, 65536, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+     check(arena != MAP_FAILED, "mmap");
++    watch_progress();
+     connect_peers();
+     timer = timerfd_create(CLOCK_MONOTONIC, TFD_NONBLOCK);
+     const struct itimerspec tick = {.it_interval.tv_nsec=1000000, .it_value.tv_nsec=1000000};
+     check(!timerfd_settime(timer, 0, &tick, NULL), "arm timer");
+     work(0);
+-    dprintf(1, "READY unix tcp direct timer fork pid=%d\n", getpid());
++    dprintf(1, "\nREADY unix tcp direct timer fork pid=%d\n", getpid());
+     unsigned n = 0;
+     int busy = 0;
+     uint64_t ticks = 0;
+@@ -136,7 +164,7 @@
+             if (op == 'w') {
+                 busy = 1;
+                 work(0);
+-                dprintf(1, "BUSY %u\n", n);
++                dprintf(1, "\nBUSY %u\n", n);
+             } else {
+                 uint32_t nonce;
+                 check(op == 'q', "opcode");
+@@ -145,7 +173,7 @@
+                 exchange(tcp, nonce);
+                 exchange(local, nonce);
+                 work(++n);
+-                dprintf(1, "BOTH %u %u %llu\n", nonce, n, (unsigned long long)ticks);
++                dprintf(1, "\nBOTH %u %u %llu\n", nonce, n, (unsigned long long)ticks);
+             }
+         }
+         if (busy) {

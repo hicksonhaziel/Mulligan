@@ -4,11 +4,14 @@ set -euo pipefail
 cd ~/phase0
 test "$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)" = tsc
 test -z "$(pgrep -x rewind_lab || true)"
+source ../phase2/host.sh
+host_start
 date -u
 uname -r
 sha256sum ../phase2/{virtax_vmm,carry,save_cost} guest/{vmlinuz,root.ext4}
 sudo -n timeout 120 ../phase2/virtax_vmm --ignored --nocapture --test-threads=1 \
     vm::arch::x86_64::state::tests::on_kvm
+sudo -n timeout 120 ../phase2/virtax_vmm --ignored --nocapture --test-threads=1 vm::vcpu::settle_tests::
 test -e /sys/module/virtax_host
 test ! -e /sys/module/virtax_host/parameters/fail_writebacks
 test -c /dev/vhost-net
@@ -18,7 +21,7 @@ if ip link show "$tap" >/dev/null 2>&1 || ip -4 route show | grep -q '^10\.99\.0
     exit 1
 fi
 sudo -n ip tuntap add dev "$tap" mode tap multi_queue vnet_hdr
-trap 'sudo -n ip link del "$tap"' EXIT
+trap 'sudo -n ip link del "$tap"; host_finish || exit 1' EXIT
 sudo -n ip addr add 10.99.0.1/24 dev "$tap"
 sudo -n ip link set "$tap" up
 boot=(VIRTAX_TRY_KERNEL="$PWD/guest/vmlinuz" VIRTAX_TRY_ROOT="$PWD/guest/root.ext4" VIRTAX_TRY_TAP="$tap")

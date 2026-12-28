@@ -38,11 +38,16 @@ use [probe.sh](scripts/probe.sh) instead of the Linux guest.
 | 10. Omit the forced flush | [tlb](logs/probe.log) counts zero on entry versus one with the change enabled |
 | Extra control, reuse the saved TSC offset | [t3](logs/t3.log) fails the host time bound on rewind two |
 
+For the wider delay window, completed forks, console fragments and
+two additional KVM tests, see the [separate load experiment](closing/README.md).
+The [clock-page experiments](closing/clock.md) check the writable layer
+after processor restore.
+
 ## Reproduce
 
 Follow the [lab instructions](../../docs/lab.md#run-under-load). Run the
 table cases one by one. In Ubuntu run `bash probe.sh` and
-[`bash regress.sh`](scripts/regress.sh). The [regression](logs/regress.log)
+[`bash regress.sh`](scripts/regress.sh) with [host.sh](closing/scripts/host.sh) in `~/phase2`. The current launcher adds two settle tests to the archived run. The [regression](logs/regress.log)
 uses four KVM state tests and a separate Ubuntu 6.8.0-147-generic guest
 with a temporary tap for idle and busy save and the network carry case.
 The four KVM tests, both save cases and all three carry cases pass.

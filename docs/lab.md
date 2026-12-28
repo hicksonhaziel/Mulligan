@@ -162,6 +162,13 @@ sudo env VIRTAX_TRY_KERNEL="$PWD/guest/vmlinuz" VIRTAX_TRY_ROOT="$PWD/guest/root
 
 ## Run under load
 
+For the [wider interruption window and console checks](../evidence/phase-2/closing/README.md#reproduce),
+use the revision and scripts linked there with the same build commands
+below. The earlier short-delay experiment uses its own launcher and image.
+Both regression runs use the separate guest from the original KVM suite.
+The current regression launcher also needs [host.sh](../evidence/phase-2/closing/scripts/host.sh)
+in `~/phase2`.
+
 Keep the stock module and the TSC preflight from the counter lab. The
 [preflight log](../evidence/phase-2/logs/preflight.log) identifies the module
 and release guest kernel. Keep the counter image in `~/phase1`. Build from

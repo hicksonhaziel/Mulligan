@@ -1,0 +1,23 @@
+sample  kernel 0, cuts 0
+10 ordered rounds, 2 full, 8 past fork and mapping drop
+fall  kernel 20, cuts 0
+fall  20 recoveries, one hash
+panic  kernel 540, cuts 0
+panic  20 recoveries, one hash
+wide  kernel 0, cuts 0
+1000 ordered rounds, 41 full, 910 past fork and mapping drop
+fast rounds, median / nearest-rank p99, microseconds except pages
+rewind 21454 49188
+answered 85922 113027
+pages 277 310
+pause 234 425
+quiesce 855 1284
+validate 426 1470
+release 17907 44158
+hash 25 80
+devices 681 1041
+processor 386 600
+check 262 496
+clocks 51 119
+resume 513 882
+291 crate tests, 4 KVM, 2 settle, 2 save, 3 carry

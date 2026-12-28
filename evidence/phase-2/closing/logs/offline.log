@@ -1,0 +1,28 @@
+test_bad_progress (__main__.Transcript.test_bad_progress) ... ok
+test_cuts_and_warnings (__main__.Transcript.test_cuts_and_warnings) ... ok
+test_extra_kernel_line (__main__.Transcript.test_extra_kernel_line) ... ok
+test_host (__main__.Transcript.test_host) ... ok
+test_missing_round (__main__.Transcript.test_missing_round) ... ok
+test_one_digit (__main__.Transcript.test_one_digit) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.031s
+
+OK
+[  0.23] kauditd_printk_skb: 5 callbacks suppressed
+patching file framed.c (read from load.c)
+cc5b190ff544141d102179bd8883a486ea31d94a2789df667ef007a8d5396bcc  framed.c
+    const REAL: &str = "[    3.898302] init (81) used greateBOTH 3325934478 2 71";
+rustc 1.100.1 (20ddd0171 2026-11-25)
+
+running 7 tests
+test tests::a_rewind_can_cut_the_stack_message_at_any_byte ... ok
+test tests::an_interruption_never_manufactures_a_wrong_nonce ... ok
+test tests::an_unterminated_reply_is_not_an_answer ... ok
+test tests::errors_in_fragments_and_after_a_cut_are_fatal ... ok
+test tests::only_a_complete_decimal_reply_can_be_wrong ... ok
+test tests::the_reply_on_line_1825_survives_either_boundary ... ok
+test tests::the_timeout_keeps_the_last_four_kib_including_cuts ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

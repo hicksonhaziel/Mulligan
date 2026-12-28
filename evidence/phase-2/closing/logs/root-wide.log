@@ -1,0 +1,7 @@
+patching file wide.c (read from load.c)
+Creating regular file wide.ext4
+fe924b98105d562592f372d4513b91f61423a99e77db608841299c29ea4f36c1  wide.c
+a5354ddb7ad94b19659fdffbf47eeef2539b27644b31593ce63527a297c3dc33  /tmp/tmp.PRqcHKGW0W/init
+dbac288c29ba568459550a2da9e7ae0ded6b1fc728ee9fad3044c44e62d6ac14  /tmp/tmp.PRqcHKGW0W/busybox
+1ecf4699bf82ec95549a7526526a2ce8cccf2518d9ebee321cbc8d753dab1107  wide.ext4
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
