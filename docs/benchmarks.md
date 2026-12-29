@@ -12,8 +12,8 @@ identifies the source revisions, kernels, commands and sample counts.
 | Guest reads saved value | 771.036 | 10800.170 |
 | Read after running, per-run difference | 556.124 | 491.907 |
 
-The [runner](../evidence/phase-0/scripts/rollback.ts) captures a synced file
-once. Before each replacement it changes the value, syncs it and reads it back.
+The [runner](../evidence/phase-0/scripts/rollback.ts) captures a file in
+`/tmp` once. Before each replacement it changes the value, syncs it and reads it back.
 It starts timing before an explicit stop, waits for that stop, and calls the
 unchanged example, including its own stop. Each new machine must have a new ID
 and return the saved value. The [live attempt](../evidence/phase-0/logs/rollback-live-error.log)
@@ -39,7 +39,8 @@ and [23 ms with a rewind in place](../evidence/phase-6/logs/compare/rewind.log).
 These are medians of 30 runs each in one boot. **About 28 times faster
 for this check.**
 
-This nested lab used one CPU, 1 GiB of RAM, Alpine and one small file.
+This nested lab used one CPU, 1 GiB of RAM, Alpine and one small file
+in `/tmp`, which virtax keeps in RAM. No disk contents were compared.
 The first three rewinds took 207 to 238 ms. The maximum was 238 ms.
 The timing includes the checked SDK read and excludes setup and marking.
 Replacement can restore any saved point on another compatible server

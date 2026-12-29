@@ -366,6 +366,11 @@ The [host checks](logs/compare/checks.log) compare the Ubuntu boot ID
 before and after, with zero new kernel warnings and empty module inventory
 between arms and after deletion.
 
+The checked file is `/tmp/mulligan`. Virtax [mounts `/tmp` in RAM](https://github.com/hicksonhaziel/virtax/blob/47855fb74/guest/init/src/disks.rs#L498-L499),
+so both arms bring back a file in memory. This comparison does not
+exercise the disk. The [pytest loop](#live-pytest-loop) and the
+[disk trials](../phase-3/README.md) do.
+
 | Through the checked SDK read | Nearest-rank p50 | p99 (maximum) | Pool segments before / 10 / 20 / 30 / after |
 |---|---:|---:|---|
 | [Replacement](logs/compare/replacement.log) | 649.009 ms | 815.308 ms | 23 / 28 / 28 / 28 / 23 |
@@ -475,6 +480,34 @@ the second mark fails before another disk order and the count stays
 at two. These are test excerpts without build output or trailing spaces.
 The [rule](../../docs/state.md#writable-storage) protects worker recovery.
 
+### A lost connection after a mark
+
+The storage process keeps one scratch map per disk session. A new
+session starts with an empty one. A guest that rejoined after its mark
+would read the disk from before the mark, and its writes would reach
+the real volume. From [47855fb74](https://github.com/hicksonhaziel/virtax/commit/47855fb74)
+a marked block refuses every new session. Run this from the fork.
+
+```sh
+cargo +1.100 test --locked --offline -p virtax-vmm --lib attachment -- --nocapture --test-threads=1
+```
+
+The [test](https://github.com/hicksonhaziel/virtax/blob/47855fb74/worker/vmm/src/vm/virtio/vhost_user/attachment.rs)
+drives a real ring over the storage server's own socket. The server
+hangs up and is back at once. The attach replies and the backing volume
+are stand-ins, the volume counts its writes. No KVM guest runs.
+
+| Link lost | [Guard removed](logs/guards/attachment-before.log) | [Guard in place](logs/guards/attachment-after.log) |
+|---|---|---|
+| While a job runs | Rejoins, 1 write to the volume | Refused, 0 writes |
+| While parked | Rejoins, 1 write | Refused, 0 writes |
+| After unmark, with a driver reset | Rejoins, 1 write | Refused, 0 writes |
+| A link opened before the mark, taken later | Rejoins, 1 write | Refused, 0 writes |
+| Block never marked | Rejoins, 1 write | Rejoins, 1 write |
+
+Give a build with the guard removed its own target directory. Cargo
+can otherwise reuse that binary for the real source.
+
 ### Restart and capture
 
 One run each on a fresh overlay of the [installed lab](#installed-trial).
@@ -505,7 +538,7 @@ listens at 30.315, adopts the mark and hears from init. Attempt 20
 returns the original boot ID at 30.464, 2,026 ms after polling began.
 The dirty value survives. Both rewinds return the marked value. After
 unmark, a machine from the new point has the same boot ID and the
-synced pre-mark file. This checks a pre-mark write only. Writes to the
+pre-mark file. That file is in `/tmp`, which is RAM. Writes to the
 disposable layer do not become durable on unmark.
 
 The [second case](logs/continuity/refusal.log) uses the accompanying

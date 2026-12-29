@@ -1,0 +1,17 @@
+# virtax 47855fb74
+
+running 6 tests
+test storage::tests::a_lease_lets_go_of_the_attachment_it_was_answered_and_takes_superseded_as_done ... ok
+test vm::virtio::vhost_user::attachment::broken_while_parked ... Parked attached=1 resumed=false base_writes=0
+ok
+test vm::virtio::vhost_user::attachment::broken_while_running ... Running attached=1 resumed=false base_writes=0
+ok
+test vm::virtio::vhost_user::attachment::cannot_take_a_link_opened_before_mark ... Ready attached=2 resumed=false base_writes=0
+ok
+test vm::virtio::vhost_user::attachment::driver_reset_after_unmark ... Reset attached=1 resumed=false base_writes=0
+ok
+test vm::virtio::vhost_user::attachment::ordinary_can_rejoin ... Ordinary attached=2 resumed=true base_writes=1
+ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 384 filtered out; finished in 0.10s
+
