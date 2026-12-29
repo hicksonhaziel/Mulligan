@@ -29,3 +29,25 @@ in a private copy of DIR. Absolute paths and symlinks can still point
 outside the copy. The [process tests](../pytest-mulligan/tests/test_plugin.py)
 use a local SQLite file in this directory and intentionally reuse one
 copy to detect a missing return. This harness does not exercise VM state.
+
+## Inside a disposable VM
+
+With `--mulligan-listen /tmp/session.sock` the same plugin opens
+the session fixtures, lists the collected nodes in `/tmp/session.ready`
+and waits for one [order](../pytest-mulligan/mulligan/session.py).
+Mark here. Each job starts a short command that asks this Python process
+for one item or an ordered prefix and a victim. Indices start at one.
+The process runs pytest's normal protocol, including reporting hooks.
+The last item releases its non-session fixtures. Each trial ends with
+the captured stdout and one line of JSON verdicts. A cut or missing
+verdict is a broken trial. The caller checks the index, node ID and
+outcome, including setup and teardown errors.
+
+The next return discards the job and brings back the waiting Python
+process. After unmark the [launcher](../evidence/phase-6/scripts/live/boot.sh)
+sends `stop` there, waits for session teardown and records completion.
+The controller owns results across returns. A guest JUnit file cannot
+accumulate them. This mode refuses tracing and coverage. With `-x`,
+a failure ends the current order. The controller decides whether to
+send any more orders. [Process controls](../pytest-mulligan/tests/test_session.py)
+exercise this socket without a VM.

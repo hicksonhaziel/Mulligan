@@ -523,3 +523,31 @@ local Unix listener. This uses processes and test memory.
 ```sh
 PYTHONPATH=pytest-mulligan python evidence/phase-6/scripts/stream.py "$PWD/target/x86_64-unknown-linux-musl/release"
 ```
+
+### Prepared pytest session
+
+The [guest payload](scripts/live/bundle.py) needs a local standalone
+CPython 3.13.14 environment with pytest 9.2.0 and the static agent.
+On x86-64 Fedora, plain QEMU with KVM, one processor, 1 GiB, guest
+kernel 6.18.66, Alpine 3.24, no network or rewind. Run once from the
+repository root with the same kernel and unpacked image as `dry.py`.
+
+```sh
+python evidence/phase-6/scripts/live/bundle.py "$tmp/jobs.tgz"
+PYTHONPATH=pytest-mulligan python evidence/phase-6/scripts/live/dry.py "$kernel" "$alpine" "$tmp/jobs.tgz"
+(cd pytest-mulligan && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q)
+```
+
+The [plain guest](logs/session/qemu.log) runs 13 alone, 12 then 13,
+all 100 with the writer last, and a teardown control. The first payload
+missed pytest's `py.py`. An early checker also read position 42 after
+moving 12 to the end. It now finds item 42 by index. The [socket
+tests](logs/session/process.log) independently check the actual packets.
+[Item 7](scripts/live/cases.py) expects success from a failing command.
+Item 99 fails by design. Item 42 prints 270,000 bytes. Even items
+otherwise print nothing. The controller checks both the expected
+failures and all retained output bytes, including the omitted count.
+
+On the isolated install put `jobs.tgz` in a fresh LAB_DIR and copy
+`loop.py`, the `mulligan` package and `mulligan-host` next to `ops`.
+Run `bun try/installed.ts loop` after the inventory checks above.

@@ -58,10 +58,10 @@ async function action(vm: OciMachine, op: string) {
   check(code === 0, label + " failed");
 }
 
-async function create(role: string, commands = false) {
+async function create(role: string, commands = false, app = "/mulligan-agent serve") {
   trace("image", role);
   const from = await client.image.oci("docker.io/library/alpine:3.24");
-  const boot = "if grep -q 'mulligan.commands=3' /proc/cmdline; then exec /mulligan-agent serve; fi; exec /bin/sleep 3600";
+  const boot = `if grep -q 'mulligan.commands=3' /proc/cmdline; then exec ${app}; fi; exec /bin/sleep 3600`;
   trace("create", role);
   const vm = await machine.create({
     name: "return-" + role, from, cpus: 1, memory: GiB(1),
@@ -199,9 +199,35 @@ async function compare(trial: "continuity" | "refusal" | "rewind") {
   } else await usage(client, "rewind-after");
 }
 
+async function session() {
+  const initial = await usage(client, "loop-before", 32);
+  const witness = await create("neighbour");
+  const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
+  await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
+  const vm = await create("loop", true, "/bin/sh /opt/work/boot.sh");
+  trace("upload pytest");
+  await machine.fs.write(vm, "/jobs.tgz", await readFile(root + "/jobs.tgz"));
+  await exec(vm, "cd / && tar -xzf /jobs.tgz && sync && test -x /mulligan-agent && test -f /opt/work/boot.sh");
+  await selected(vm, "commands");
+  await neighbour();
+  await action(vm, "loop");
+  await exec(vm, 'timeout 15 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done');
+  console.log("session teardown verified");
+  await kernel(vm);
+  await neighbour();
+  await remove(vm);
+  await action(vm, "release");
+  await neighbour();
+  await kernel(witness);
+  await remove(witness);
+  check(await usage(client, "loop-after") === initial, "pool did not return to baseline");
+}
+
 try {
   trace("begin", mode);
-  if (mode === "prepare") {
+  if (mode === "loop") {
+    await session();
+  } else if (mode === "prepare") {
     const witness = await create("neighbour");
     const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
     await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });

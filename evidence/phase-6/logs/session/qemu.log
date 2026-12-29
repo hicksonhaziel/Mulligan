@@ -1,0 +1,4 @@
+QEMU items 1 expected failures []
+QEMU items 2 expected failures [13]
+QEMU items 100 expected failures [7, 99]
+session teardown complete

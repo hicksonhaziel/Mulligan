@@ -46,6 +46,10 @@ case "$1" in
     orders)
         exec timeout 900 ./rewind /run/virtax/vmm "$id"
         ;;
+    loop)
+        test -S "$dir/$id.run"
+        timeout 900 python3 -u loop.py "$dir/$id.run"
+        ;;
     run)
         test -S "$dir/$id.run"
         seq 1 100 >names

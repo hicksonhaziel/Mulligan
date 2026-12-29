@@ -1,4 +1,4 @@
-"""A Linux process fork substitutes for a return to the session mark."""
+"""Prepare one pytest session for VM returns or a process-only control."""
 
 import json
 import os
@@ -19,6 +19,9 @@ def pytest_addoption(parser):
         "--mulligan-fork",
         action="store_true",
         help="fork each item after session setup",
+    )
+    group.addoption(
+        "--mulligan-listen", type=Path, help="wait for one trial in a disposable guest"
     )
     group.addoption(
         "--mulligan-tree", type=Path, help="copy this working directory for each item"
@@ -121,10 +124,19 @@ def _publish(item, index, packet):
 @pytest.hookimpl(tryfirst=True)
 def pytest_runtestloop(session):
     options = session.config.option
-    if not options.mulligan_fork or options.collectonly:
+    if options.collectonly or not (options.mulligan_fork or options.mulligan_listen):
         return None
     if session.testsfailed and not options.continue_on_collection_errors:
         raise session.Interrupted("collection failed before the mark")
+    if options.mulligan_listen:
+        from .session import listen
+
+        if options.mulligan_fork or options.mulligan_tree:
+            raise pytest.UsageError("select only one isolation method")
+        if sys.gettrace() or getattr(options, "cov_source", None):
+            raise pytest.UsageError("VM mode cannot combine coverage or tracing")
+        _prepare(session)
+        return listen(session, options.mulligan_listen)
     if sys.platform != "linux" or not hasattr(os, "pidfd_open"):
         raise pytest.UsageError("fork mode needs Linux with pidfds")
     if sys.gettrace() or getattr(options, "cov_source", None):

@@ -381,6 +381,7 @@ fn guest(service: bool) {
     }
     if service {
         match book.job().expect("published command").2 {
+            Task::Stop if std::env::var_os("MULLIGAN_SESSION").is_some() => return,
             Task::Stop => hang(),
             Task::Command => {}
             _ => panic!("expected command or stop"),
