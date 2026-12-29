@@ -14,8 +14,9 @@ root = Path(__file__).resolve().parents[2]
 scripts = root / "evidence/phase-6/scripts/live"
 
 
+@pytest.mark.parametrize("last", [False, True])
 @pytest.mark.parametrize("order", [[7], [13], [12, 13], [42], [99], []])
-def test_packet(tmp_path, order, monkeypatch):
+def test_packet(tmp_path, order, last, monkeypatch):
     monkeypatch.syspath_prepend(str(scripts))
     import loop
 
@@ -49,7 +50,8 @@ def test_packet(tmp_path, order, monkeypatch):
             with socket.socket(socket.AF_UNIX) as peer:
                 peer.settimeout(10)
                 peer.connect(str(tmp_path / "session.sock"))
-                peer.sendall(loop.order(order).encode() if order else b"stop")
+                request = json.dumps({"tests": order, "last": last}).encode()
+                peer.sendall(request if order else b"stop")
                 peer.shutdown(socket.SHUT_WR)
                 output = peer.makefile("rb").read()
             assert proc.wait(timeout=10) == 0
@@ -58,7 +60,13 @@ def test_packet(tmp_path, order, monkeypatch):
                 proc.kill()
     assert len(json.loads((tmp_path / "session.ready").read_text())) == 100
     assert (tmp_path / "teardown").exists() == (not order)
-    if order:
+    if last and order:
+        (event,) = json.loads(output.rpartition(b"\n")[2])
+        assert event["index"] == order[-1]
+        assert event["outcome"] == (
+            "failed" if order in ([7], [12, 13], [99]) else "passed"
+        )
+    elif order:
         loop.check(order, output[-262144:], max(0, len(output) - 262144))
     else:
         assert output == b"stopped"

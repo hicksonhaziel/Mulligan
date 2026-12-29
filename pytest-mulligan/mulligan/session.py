@@ -8,7 +8,7 @@ import pytest
 from _pytest.runner import runtestprotocol
 
 
-def run(session, indices):
+def run(session, indices, last=False):
     if not indices or any(
         type(n) is not int or not 1 <= n <= len(session.items) for n in indices
     ):
@@ -42,6 +42,10 @@ def run(session, indices):
         )
         if session.shouldfail or session.shouldstop:
             break
+    # A long prefix would push its own verdicts out of the notebook. The
+    # caller still checks that the final event belongs to the victim.
+    if last:
+        result = result[-1:]
     # The notebook keeps the tail. A missing or cut verdict is a failed
     # trial, even when a test intentionally produces more than 256 KiB.
     return output + b"\n" + json.dumps(result, separators=(",", ":")).encode()
@@ -63,7 +67,7 @@ def listen(session, path):
                 return True
             request = json.loads(order)
             os.environ["MULLIGAN_SCHEDULE"] = str(request.get("schedule", 0))
-            conn.sendall(run(session, request["tests"]))
+            conn.sendall(run(session, request["tests"], request.get("last") is True))
             # This execution is discarded on return. Teardown only runs
             # when the host ends the batch at the original listener.
             os._exit(0)

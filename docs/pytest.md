@@ -39,7 +39,8 @@ Mark here. Each job starts a short command that asks this Python process
 for one item or an ordered prefix and a victim. Indices start at one.
 The process runs pytest's normal protocol, including reporting hooks.
 The last item releases its non-session fixtures. Each trial ends with
-the captured stdout and one line of JSON verdicts. A cut or missing
+the captured stdout and one line of JSON verdicts. A long prefix can set
+`"last": true` to receive only the victim's verdict. A cut or missing
 verdict is a broken trial. The caller checks the index, node ID and
 outcome, including setup and teardown errors.
 
