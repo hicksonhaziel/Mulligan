@@ -1,6 +1,6 @@
 // Run beside the SDK examples in an isolated, single-node install.
 import { ready, trace } from "./ready.js";
-import { usage } from "./pool.js";
+import { boot as bootDisk, copies, removeUnused, usage } from "./pool.js";
 import { spawn } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
@@ -20,9 +20,9 @@ const bounded = () => ({ signal: AbortSignal.timeout(120_000) });
 const waiting = () => ({ ...bounded(), wait: true as const });
 const check = (ok: boolean, why: string) => { if (!ok) throw new Error(why); };
 
-async function exec(vm: OciMachine, command: string, signal?: AbortSignal) {
+async function exec(vm: OciMachine, command: string, signal?: AbortSignal, timeout = 20) {
   trace("exec", command);
-  const answer = await machine.exec(vm, ["sh", "-ec", command], { timeout: 20, ...(signal ? { signal } : {}) });
+  const answer = await machine.exec(vm, ["sh", "-ec", command], { timeout, ...(signal ? { signal } : {}) });
   trace("exec returned", answer.code);
   check(answer.code === 0, "guest command failed");
   return new TextDecoder().decode(answer.output);
@@ -41,16 +41,17 @@ async function stop(vm: OciMachine) {
   check("arrived" in result && result.arrived.phase === "stopped", "stop did not settle");
 }
 
-function ssh(id: MachineId, op: string) {
+function ssh(id: MachineId, op: string, more: MachineId[] = []) {
+  check(more.every(name => /^mch_[a-zA-Z0-9_-]+$/.test(name)), "unexpected fork ID");
   check(/^mch_[a-zA-Z0-9_-]+$/.test(id), "unexpected machine ID");
-  return spawn("ssh", ["-o", "BatchMode=yes", "phase0-lab", "sudo", "-n", "~/p6/ops", op, id],
+  return spawn("ssh", ["-o", "BatchMode=yes", "phase0-lab", "sudo", "-n", "~/p6/ops", op, id, ...more],
     { stdio: ["pipe", "pipe", "inherit"] });
 }
 
-async function action(vm: OciMachine, op: string) {
-  const label = op.startsWith("refusal-") ? "refusal" : op;
+async function action(vm: OciMachine, op: string, more: MachineId[] = []) {
+  const label = op.split("-pnt_")[0]!;
   trace("action", label);
-  const child = ssh(vm.id, op);
+  const child = ssh(vm.id, op, more);
   child.stdin.end();
   child.stdout.pipe(process.stdout, { end: false });
   const code = await new Promise(resolve => child.on("close", resolve));
@@ -199,6 +200,127 @@ async function compare(trial: "continuity" | "refusal" | "rewind") {
   } else await usage(client, "rewind-after");
 }
 
+async function preparePoint() {
+  const first = await usage(client, "point-before", 96);
+  await writeFile(root + "/baseline", String(first), { flag: "wx" });
+  const witness = await create("neighbour");
+  const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
+  await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
+  const vm = await create("source", true, "/bin/sh /opt/work/orm.sh");
+  trace("upload ORM payload");
+  await machine.fs.write(vm, "/jobs.tgz", await readFile(root + "/orm.tgz"));
+  await exec(vm, "cd / && tar -xzf /jobs.tgz && sync && test -x /mulligan-agent && test -f /opt/work/orm.sh", undefined, 120);
+  await selected(vm, "source");
+  await exec(vm, 'timeout 110 sh -c "until test -s /tmp/session.ready; do sleep 0.05; done" && sync', undefined, 120);
+  const list = await exec(vm, "cat /tmp/session.ready");
+  check(JSON.parse(list).length === 513, "unexpected pytest collection");
+  const boot = await exec(vm, "cat /proc/sys/kernel/random/boot_id");
+  await writeFile(root + "/source.status", JSON.stringify([list, boot]), { flag: "wx" });
+  await kernel(vm);
+  trace("capture prepared source");
+  const point = await machine.capture(vm, {}, waiting());
+  check(point.ready && point.of === vm.id, "expected the prepared point");
+  await writeFile(root + "/source.point", point.id, { flag: "wx" });
+  await stop(vm);
+  await action(vm, "release");
+  await neighbour();
+  console.log("prepared point ready, source stopped");
+  await usage(client, "point-held");
+}
+
+async function disconnect(vm: OciMachine) {
+  const host = ssh(vm.id, "disconnect");
+  const end = new Promise(resolve => host.on("close", resolve));
+  const lines = createInterface({ input: host.stdout })[Symbol.asyncIterator]();
+  try {
+    check((await lines.next()).value === "waiting for witness", "controller failed to start");
+    await exec(vm, 'timeout 10 sh -c "until test -f /tmp/running; do sleep 0.05; done"');
+    trace("guest started item 505");
+    host.stdin.end("running\n");
+    for (const expected of ["controller ended before result", "abandoned run", "probe refused"]) {
+      const line = (await lines.next()).value as string;
+      check(line === expected, "missing " + expected);
+      console.log(line);
+    }
+    check(await end === 0, "disconnect control failed");
+  } finally {
+    host.stdin.end();
+  }
+}
+
+async function forks(trial: string, count: number) {
+  const source = await find("source");
+  const id = await readFile(root + "/source.point", "utf8");
+  const point = (await client.point.list({ of: source })).find(p => p.id === id);
+  if (!point?.ready || point.kind !== "oci" || !/^pnt_[a-zA-Z0-9_-]+$/.test(id))
+    throw new Error("missing prepared point");
+  const initial = await usage(client, trial + "-before", count * 6);
+  const [nodes, boot] = JSON.parse(await readFile(root + "/source.status", "utf8"));
+  const machines: OciMachine[] = [];
+  const begin = performance.now();
+  await action(source, (trial === "space" ? "small-" : "follow-") + id);
+  for await (const from of copies(count, () => client.image.point(point, bounded()))) {
+    const i = machines.length;
+    trace("restore", i + 1);
+    const fork = await machine.create({ name: "return-" + trial + "-" + (i + 1), from, devices: [] });
+    check(!machines.some(vm => vm.id === fork.id) && fork.id !== source.id, "reused machine");
+    check(bootDisk(fork) === from.disk, "different boot disk");
+    machines.push(fork);
+    await machine.until(fork, "running", bounded());
+    check(await exec(fork, "cat /proc/sys/kernel/random/boot_id") === boot, "fresh boot instead of resume");
+    check(await exec(fork, "cat /tmp/session.ready") === nodes, "different collection on fork");
+    await kernel(fork);
+  }
+  await action(source, "forget-" + id);
+  console.log("restored", count, "forks with same boot and collection in ms", (performance.now()-begin).toFixed(1));
+  await neighbour();
+  if (trial === "orphan") {
+    const fork = machines[0]!;
+    const disk = bootDisk(fork);
+    await exec(fork, 'echo disposable > /opt/work/orphan && sync && test "$(cat /opt/work/orphan)" = disposable');
+    await stop(fork);
+    const removed = await machine.remove(fork);
+    check(removed.removed === fork.id, "wrong fork deleted");
+    await action(fork,"release");
+    check(await usage(client, "orphan-retained") > initial, "retained disk not detected");
+    console.log("pool caught retained boot disk");
+    await removeUnused(client,disk);
+  } else {
+    for (const vm of machines) await exec(vm, "touch /tmp/begin");
+    if (trial === "disconnect") await disconnect(machines[0]!);
+    else await action(machines[0]!, trial, machines.slice(1).map(vm => vm.id));
+    console.log("through controller exit ms", (performance.now()-begin).toFixed(1));
+    for (const vm of machines) {
+      if (trial !== "disconnect") {
+        await exec(vm, 'timeout 60 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done', undefined, 70);
+        await kernel(vm);
+      }
+      await remove(vm);
+      await action(vm,"release");
+    }
+  }
+  await neighbour();
+  check(await usage(client, trial + "-after") === initial, "pool did not return to prepared baseline");
+}
+
+async function retire() {
+  const source = await find("source");
+  const id = await readFile(root + "/source.point", "utf8");
+  const point = (await client.point.list({ of: source })).find(p => p.id === id);
+  if (!point) throw new Error("missing source point");
+  trace("delete prepared point");
+  await client.point.remove(point);
+  check(source.phase === "stopped", "expected stopped source");
+  const removed = await machine.remove(source, { disks: "boot" });
+  check(removed.removed === source.id,"unexpected deletion");
+  await neighbour();
+  const witness = await find("neighbour");
+  await kernel(witness);
+  await remove(witness);
+  const first = Number(await readFile(root + "/baseline", "utf8"));
+  check(await usage(client, "point-after") === first, "pool did not return to initial baseline");
+}
+
 async function session() {
   const initial = await usage(client, "loop-before", 32);
   const witness = await create("neighbour");
@@ -225,7 +347,13 @@ async function session() {
 
 try {
   trace("begin", mode);
-  if (mode === "loop") {
+  if (mode === "seed") {
+    await preparePoint();
+  } else if (mode && ["hunt", "one", "eight", "longone", "longeight", "space", "shared", "disconnect", "orphan"].includes(mode)) {
+    await forks(mode, mode === "hunt" || mode === "shared" ? 2 : mode.endsWith("eight") ? 8 : 1);
+  } else if (mode === "retire") {
+    await retire();
+  } else if (mode === "loop") {
     await session();
   } else if (mode === "prepare") {
     const witness = await create("neighbour");

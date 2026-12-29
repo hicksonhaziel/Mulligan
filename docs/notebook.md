@@ -165,6 +165,39 @@ and reserves it for deletion. A stopped controller cannot reopen the run.
 The [socket tests](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders/run/tests.rs)
 substitute a fake machine for KVM.
 
+## Restoring a prepared session
+
+On the isolated worker, set the stopped parent to `source` in the same
+directory. Prepare the database and collect the tests in that guest.
+Have the application wait **before** starting the agent. Capture a
+normal point and stop the parent. The point contains no notebook.
+
+Write `fork` and an optional page limit to a file named for the point
+before creating any copies. The [worker](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/bin/src/work.rs#L11013-L11022)
+links this setting under each new machine ID before opening its disks.
+Leave the file unchanged. Remove the point name once all selected
+copies are running. Each machine keeps its own link until cleanup.
+This switch applies to every restore of the point on that worker while
+the file is present. Use a dedicated point.
+
+Call [image.point](https://github.com/hicksonhaziel/virtax/blob/144ec78e8/sdk/typescript/src/internal/things.ts#L253-L267)
+once per fork. Its return value identifies a writable copy of the
+boot disk. Sharing that value asks two machines to use the same disk.
+The [VMM](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/vmm/src/orders.rs#L828-L875)
+gives each restored fork a fresh notebook and run socket. Check the
+boot ID and collection, then signal each guest to start its agent.
+Each controller takes its own mark after the restore has settled.
+The [example](../evidence/phase-6/scripts/installed.ts) uses a file
+in the guest for that signal and checks the same ordinary neighbour
+before and after the batch.
+
+The [run socket name](https://github.com/hicksonhaziel/virtax/blob/f17049d87/worker/vmm/src/orders/run.rs)
+belongs to the held run. Unmark or stop removes it even when the
+controller has yet to send its first order. On controller loss the
+machine stays reserved until stop. Remove the machine setting after
+the VM has stopped and the socket is gone. Delete the boot disk with
+the disposable machine.
+
 ## Two processors
 
 In the [paired guest](../agent/src/paired.rs) the agent runs on CPU 0.

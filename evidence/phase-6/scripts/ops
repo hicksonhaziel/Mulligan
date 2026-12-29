@@ -6,7 +6,7 @@ id=$2
 [[ $id =~ ^mch_[a-zA-Z0-9_-]+$ ]]
 dir=/run/virtax/rewind
 case "$1" in
-    commands|manual)
+    commands|manual|source)
         test ! -e "$dir/$id"
         echo "$1" > "$dir/$id"
         ;;
@@ -45,6 +45,54 @@ case "$1" in
         ;;
     orders)
         exec timeout 900 ./rewind /run/virtax/vmm "$id"
+        ;;
+    follow-pnt_*|small-pnt_*|forget-pnt_*)
+        point=${1#*-}
+        [[ $point =~ ^pnt_[a-zA-Z0-9_-]+$ ]]
+        if [[ $1 == forget-* ]]; then
+            grep -Eq '^fork( 128)?$' "$dir/$point"
+            rm -- "$dir/$point"
+        else
+            set -C
+            if [[ $1 == small-* ]]; then echo 'fork 128'; else echo fork; fi >"$dir/$point"
+        fi
+        ;;
+    disconnect)
+        test -S "$dir/$id.run"
+        timeout 120 python3 -u disconnect.py "$dir/$id.run"
+        for i in {1..100}; do
+            if find /run/virtax/vmm -name '*.log' -type f -exec grep -hF "controller disconnected or spoke out of turn" {} + | grep -F "the local run ended" >/dev/null; then
+                echo "abandoned run"
+                echo probe | timeout 20 ./rewind /run/virtax/vmm "$id" | grep -Fx "probe refused"
+                exit 0
+            fi
+            sleep 0.05
+        done
+        exit 1
+        ;;
+    shared|hunt|one|eight|longone|longeight|space)
+        trial=$1
+        shift
+        paths=()
+        for name in "$@"; do
+            [[ $name =~ ^mch_[a-zA-Z0-9_-]+$ ]]
+            test -S "$dir/$name.run"
+            paths+=("$dir/$name.run")
+        done
+        if [[ $trial == shared ]]; then
+            MULLIGAN_LEFT="${paths[0]}" MULLIGAN_RIGHT="${paths[1]}" \
+                timeout 180 ./test-pair --ignored --exact commands::lab::two_forks_refuse_one_book_then_run_separately --nocapture | tee shared.log
+            grep -F 'second controller refused the first notebook' shared.log
+            grep -F '"index":501,"nodeid":"planted.py::test_database","outcome":"passed"' shared.log
+            grep -F '"index":502,"nodeid":"planted.py::test_pair","outcome":"passed"' shared.log
+        elif [[ $trial == hunt ]]; then
+            timeout 900 python3 -u hunt.py "${paths[@]}"
+        else
+            timeout 900 python3 -u compare.py "$trial" "${paths[@]}"
+        fi
+        # One trial at a time in the lab. Keep the VMM stream before
+        # deletion. A throwaway VMM log disappears with its machine.
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$trial.raw"
         ;;
     loop)
         test -S "$dir/$id.run"

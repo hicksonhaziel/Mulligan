@@ -3,7 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Client } from "virtax";
-import { inventory, removeUnused, usage } from "./pool.js";
+import { copies, inventory, removeUnused, usage } from "./pool.js";
 
 test("cleanup checks ownership twice and keeps point disks", async () => {
   const disk = (id: string) => ({ id, ready: true });
@@ -47,4 +47,17 @@ test("cleanup checks ownership twice and keeps point disks", async () => {
     else process.env.LAB_DIR = prior;
     await rm(lab, { recursive: true });
   }
+});
+
+test("each fork needs its own writable boot disk", async () => {
+  let calls = 0;
+  const disks = [];
+  for await (const from of copies(8, async () => ({ disk: "copy-" + ++calls }))) {
+    disks.push(from.disk);
+  }
+  expect(new Set(disks).size).toBe(8);
+  expect(calls).toBe(8);
+  const reused = copies(2, async () => ({ disk: "same" }));
+  await reused.next();
+  await expect(reused.next()).rejects.toThrow("reused boot disk");
 });

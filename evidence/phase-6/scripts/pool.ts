@@ -103,3 +103,14 @@ export async function removeUnused(client: Client, id: DiskId) {
   requireLab(!(await client.point.list()).some(p => Object.values(p.disks).includes(id)), "point disk");
   await client.disk.remove(id);
 }
+
+// Each resume holds a writable disk. Never reuse one for another worker.
+export async function* copies<T extends { readonly disk: string }>(count: number, copy: () => Promise<T>) {
+  const used = new Set<string>();
+  for (let i = 0; i < count; i++) {
+    const from = await copy();
+    requireLab(!used.has(from.disk), "reused boot disk");
+    used.add(from.disk);
+    yield from;
+  }
+}

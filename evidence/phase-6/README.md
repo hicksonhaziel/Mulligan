@@ -598,3 +598,51 @@ The controller [checks outcomes](scripts/live/hunt.py) and matches
 failure messages, including the skipped precursor of 513. The control
 starts a fresh Python session for each order. It does not rewind a VM
 or run the entire Tortoise suite.
+
+### Restore a prepared database session
+
+Use the [installed lab](#reproduce-on-an-isolated-install), the
+[database payload](#database-trials-in-plain-qemu) and the
+[point settings](../../docs/notebook.md#restoring-a-prepared-session).
+Build the worker and VMM at [9fbc0ca5f](https://github.com/hicksonhaziel/virtax/tree/9fbc0ca5f).
+For the stop-before-connect control use the [later VMM](https://github.com/hicksonhaziel/virtax/tree/f17049d87).
+Keep the stock host module. Use the same Alpine image, one fixed CPU
+and 1 GiB per guest, empty device list and one writable boot disk per
+fork. Stop other local runs before collecting the per-VMM records.
+
+Use a private LAB_DIR with the vetted inventory and `orm.tgz`. Copy
+[ops](scripts/ops), [loop.py](scripts/live/loop.py), [hunt.py](scripts/live/hunt.py),
+[compare.py](scripts/live/compare.py), [disconnect.py](scripts/live/disconnect.py),
+the Python package and the static host binary to the installed worker's
+`~/p6`. Also copy the musl runner test executable as `test-pair` for the
+[two-controller check](../../docs/notebook.md#adaptive-orders). Build
+it from the project root with the following command.
+
+```sh
+cargo test --locked --release --target x86_64-unknown-linux-musl -p mulligan-host --no-run
+```
+
+Copy the TypeScript scripts to the SDK as above. Run each command
+separately, with `bash audit.sh check` on the worker before and after.
+Keep stdout, stderr and the corresponding `~/p6/CASE.raw` from the
+worker when present. Check every result before continuing.
+
+```sh
+bun test try/pool.test.ts try/ready.test.ts
+bun try/inventory.ts verify
+bun try/installed.ts seed
+bun try/installed.ts hunt
+bun try/installed.ts one
+bun try/installed.ts eight
+bun try/installed.ts longone
+bun try/installed.ts longeight
+bun try/installed.ts retire
+bun try/inventory.ts verify
+```
+
+For the remaining controls use a new private LAB_DIR, the same vetted
+inventory and payload, and the later VMM on an idle worker. Repeat
+`seed`, then run `disconnect`, `shared`, `space` and `orphan`, followed
+by `retire` and inventory verification. Use the same commands as above,
+changing the argument to `installed.ts`. The source and neighbour IDs,
+point, captured collection, inventory and boot IDs stay private.

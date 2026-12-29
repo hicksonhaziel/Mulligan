@@ -86,6 +86,20 @@ class Pair:
                     (result.outcome, result.omitted, result.output[-256:])
                 )
             failed = inspect(result.output, ids)
+            # Check every trial, even those which minimization discards.
+            # Only the measured verdict goes back to the search.
+            expected = {
+                501: 404 in ids,
+                502: 14 in ids and 404 in ids,
+                503: schedule == 1,
+                507: 506 in ids,
+                510: 508 in ids and 509 in ids,
+                513: 511 in ids and 512 in ids,
+            }[ids[-1]]
+            if failed != expected:
+                raise RuntimeError(
+                    ("unexpected victim verdict", slot, engine.seq, ids, failed)
+                )
             with self.lock:
                 print(
                     json.dumps(
