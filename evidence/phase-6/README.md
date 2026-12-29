@@ -164,7 +164,7 @@ of preparing the machine. Stop at any discrepancy.
 
 On the SDK side put `mulligan-agent` and [job.sh](scripts/job.sh) in a
 fresh private directory named by `LAB_DIR`. Copy [installed.ts](scripts/installed.ts)
-to `sdk/typescript/try/`. Run Bun from `sdk/typescript` with the same
+and [pool.ts](scripts/pool.ts) to `sdk/typescript/try/`. Run Bun from `sdk/typescript` with the same
 authenticated tunnel as the [replacement measurement](../phase-0/scripts/measure.sh).
 Keep that directory for the lifetime of the run. It holds machine IDs
 and the witness boot ID.
@@ -295,3 +295,38 @@ to create databases and a default database of the same name.
 export TORTOISE_TEST_DB="asyncpg://suite@:$PGPORT/test_{}?host=$PGHOST"
 PYTHONPATH="$PWD/pytest-mulligan" "$SUITE/.venv/bin/python" evidence/phase-6/scripts/victims.py
 ```
+
+## Repeat with disk retirement
+
+Use only on a fresh disposable overlay of the stopped three-machine
+installation. Keep the backing file read-only. The [inventory](scripts/inventory.ts)
+requires all three original machines stopped. The SDK's unused filter
+[checks only machine attachments](https://github.com/hicksonhaziel/virtax/blob/ad4d441c9/control/bin/src/disk.rs#L274-L279).
+The [selection](scripts/pool.ts) also excludes point disks, frozen
+disks, pins and unhealthy disks. It saves the actual IDs privately
+under `LAB_DIR` and prints ordinals. Review the list before cleanup.
+A change in that inventory prevents cleanup. Each disk is rechecked
+before removal. Occupancy must fall within 60 seconds of deletion.
+
+Use the same authenticated SDK setup as above. Set `scripts` to this
+directory's absolute `scripts` path. In `sdk/typescript` run
+
+```bash
+cp "$scripts"/{installed,inventory,pool,pool.test}.ts try/
+python3 "$scripts/prepare.py" try/session.ts
+bun test try/pool.test.ts
+bun try/inventory.ts list
+bun try/inventory.ts clean
+bun try/session.ts forced > replacement.log
+bun try/installed.ts rewind > rewind.log
+bun try/inventory.ts verify
+python3 "$scripts/compare.py" replacement.log rewind.log
+```
+
+Stop on any error. The [generator](scripts/prepare.py) verifies the
+original timed region byte for byte. It saves the old boot disk ID
+before starting the clock and deletes that disk after logging the
+checked time. Each arm requires 72 free segments above the 64-segment
+reserve, enough for 30 replacements at two segments each plus 12 for
+setup. The measurements in `usage.log` are allocated segments of 64 MiB.
+They exclude worker cache and Ubuntu filesystem free space.

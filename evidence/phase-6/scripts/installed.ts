@@ -1,4 +1,5 @@
 // Run beside the SDK examples in an isolated, single-node install.
+import { usage } from "./pool.js";
 import { spawn } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
@@ -88,6 +89,7 @@ async function remove(vm: OciMachine) {
 }
 
 async function compare() {
+  await usage(client, "rewind-before", 72);
   const vm = await create("manual");
   await selected(vm, "manual");
   await exec(vm, "echo marked > /tmp/mulligan && sync");
@@ -110,6 +112,7 @@ async function compare() {
     await exec(vm, 'test "$(cat /tmp/mulligan)" = marked');
     const checked_us = us(start);
     console.log(JSON.stringify({ run, returned_us, checked_us, response }));
+    if (run % 10 === 0) await usage(client, "rewind-" + run);
   }
   console.log(await order("unmark"));
   child.stdin.end();
@@ -117,6 +120,7 @@ async function compare() {
   await kernel(vm);
   await remove(vm);
   await action(vm, "release");
+  await usage(client, "rewind-after");
 }
 
 try {
