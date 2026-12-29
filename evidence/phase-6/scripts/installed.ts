@@ -2,7 +2,7 @@
 import { ready, trace } from "./ready.js";
 import { boot as bootDisk, copies, removeUnused, usage } from "./pool.js";
 import { spawn } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
 import { connect, GiB, VirtaxError, type OciMachine, type MachineId } from "virtax";
 
@@ -70,7 +70,7 @@ async function create(role: string, commands = false, app = "/mulligan-agent ser
     name: "return-" + role, from, cpus: 1, memory: GiB(1),
     most: { cpus: 1, memory: GiB(1) }, devices: [],
     command: commands ? ["/bin/sh"] : ["/bin/sleep"],
-    args: commands ? ["-ec", boot] : ["3600"],
+    args: commands ? ["-ec", boot] : ["21600"],
   });
   await writeFile(root + "/" + role + ".id", vm.id, { mode: 0o600, flag: "wx" });
   await machine.until(vm, "running", bounded());
@@ -205,9 +205,7 @@ async function compare(trial: "continuity" | "refusal" | "rewind") {
 async function preparePoint(app: string, count: number) {
   const first = await usage(client, "point-before", 96);
   await writeFile(root + "/baseline", String(first), { flag: "wx" });
-  const witness = await create("neighbour");
-  const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
-  await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
+  await witnessed();
   const vm = await create("source", true, "/bin/sh /opt/work/" + app);
   trace("upload ORM payload");
   await machine.fs.write(vm, "/jobs.tgz", await readFile(root + "/orm.tgz"));
@@ -228,6 +226,21 @@ async function preparePoint(app: string, count: number) {
   await neighbour();
   console.log("prepared point ready, source stopped");
   await usage(client, "point-held");
+}
+
+// A neighbour sleeps for a limited time. Replace it before a long run.
+async function renew() {
+  await neighbour();
+  await remove(await find("neighbour"));
+  await rm(root + "/neighbour.id");
+  await rm(root + "/witness");
+  await witnessed();
+}
+
+async function witnessed() {
+  const witness = await create("neighbour");
+  const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
+  await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
 }
 
 async function disconnect(vm: OciMachine) {
@@ -262,6 +275,7 @@ async function prepared() {
 // The whole suite, one fork per order. A plain fork has no mark and no
 // scratch disk and runs its order in one process. Orders in one call run
 // side by side, so only a call with a single order gives a fair time.
+// In the spread arm all forks share the tests of one order.
 async function suite(arm: string, orders: string[], extra: string) {
   const { source, id, point } = await prepared();
   const initial = await usage(client, arm + "-before", orders.length * 24);
@@ -281,12 +295,16 @@ async function suite(arm: string, orders: string[], extra: string) {
   if (!plain) await action(source, "forget-" + id);
   await neighbour();
   const finished = 'test -s /tmp/finished && cat /tmp/finished || echo waiting';
+  if (arm === "spread") {
+    for (const [, vm] of machines) await exec(vm, "touch /tmp/begin");
+    await action(machines[0]![1], "spread-" + extra, machines.slice(1).map(([, vm]) => vm.id));
+  }
   const results = await Promise.allSettled(machines.map(async ([order, vm]) => {
     const began = performance.now();
     if (plain) {
       await machine.fs.write(vm, "/tmp/order", await readFile(root + "/order-" + order + ".json"));
       await exec(vm, "mv /tmp/order /tmp/plain");
-    } else {
+    } else if (arm !== "spread") {
       await exec(vm, "touch /tmp/begin");
       await action(vm, [arm, order, extra].join("-"));
     }
@@ -441,6 +459,12 @@ try {
     const [orders, extra] = process.argv.slice(3);
     check(/^(file|\d+)(,(file|\d+))*$/.test(orders ?? "") && /^\d*$/.test(extra ?? ""), "expected orders");
     await suite(mode, orders!.split(","), extra ?? "");
+  } else if (mode === "spread") {
+    const [width, extra] = process.argv.slice(3);
+    check(/^[1-8]$/.test(width ?? "") && /^(file|\d+)-\d+-\d+$/.test(extra ?? ""), "expected width and order");
+    await suite(mode, Array.from({ length: Number(width) }, (_, i) => String(i + 1)), extra!);
+  } else if (mode === "renew") {
+    await renew();
   } else if (mode === "pages") {
     await pages(Number(process.argv[3]));
   } else if (mode && ["hunt", "one", "eight", "longone", "longeight", "waitone", "waiteight", "pageone", "pageeight", "space", "shared", "disconnect", "orphan"].includes(mode)) {

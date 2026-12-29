@@ -8,8 +8,9 @@ import json
 import random
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from threading import Lock
+from threading import Event, Lock
 
 from loop import command
 from mulligan.engine import Engine
@@ -97,6 +98,47 @@ def rewind(path, names, seed, count):
     )
 
 
+def spread(paths, names, seed, count, seconds):
+    """Give the next test of one order to the next free fork.
+
+    Every job still starts at a return, except the first on each fork.
+    Stop handing out tests after so many seconds and keep what is done.
+    """
+    waiting = iter(order(names, seed)[:count])
+    lock = Lock()
+    failed = Event()
+    begin = time.monotonic()
+
+    def work(slot, path):
+        done = 0
+        with start(path, 90) as engine:
+            while not failed.is_set() and time.monotonic() - begin < seconds:
+                with lock:
+                    n = next(waiting, None)
+                if n is None:
+                    break
+                try:
+                    (event,), us = ask(engine, [n], names)
+                except BaseException:
+                    failed.set()
+                    raise
+                done += 1
+                row = [slot, engine.seq, n, event["outcome"], us]
+                with lock:
+                    print(
+                        json.dumps(
+                            [*row, event["failure"][-300:]], separators=(",", ":")
+                        ),
+                        flush=True,
+                    )
+        return done
+
+    with ThreadPoolExecutor(max_workers=len(paths)) as pool:
+        done = sum(pool.map(work, range(len(paths)), paths))
+    took = int((time.monotonic() - begin) * 1e6)
+    print("order", seed, "forks", len(paths), "items", done, "elapsed_us", took)
+
+
 def explain(path, names, seed, victim):
     items = order(names, seed)
     before = items[: items.index(victim)]
@@ -133,6 +175,9 @@ if __name__ == "__main__":
     assert len(names) == SIZE
     if mode == "order":
         print(json.dumps({"tests": order(names, rest[0])}, separators=(",", ":")))
+    elif mode == "spread":
+        seed, number, seconds, *paths = rest
+        spread(paths, names, seed, int(number), int(seconds))
     else:
         path, seed, number = rest
         if mode == "rewound":
