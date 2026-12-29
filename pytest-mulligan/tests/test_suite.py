@@ -1,0 +1,126 @@
+"""The suite on a real pytest session. A new process stands in for a return."""
+
+import json
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
+from mulligan.engine import Reply
+from mulligan.suite import Suite
+
+root = Path(__file__).resolve().parents[2]
+CASES = """
+import pytest
+state = []
+def test_leaves(): state.append(1)
+def test_quiet(): print("x" * 300000)
+def test_victim(): assert not state
+def test_broken(): assert False
+def test_skips(): pytest.skip()
+@pytest.fixture
+def clean(): assert not state
+def test_setup(clean): pass
+"""
+
+
+class Fresh:
+    def __init__(self, folder):
+        (folder / "cases.py").write_text(CASES)
+        self.folder, self.calls = folder, 0
+
+    def request(self, text):
+        self.calls += 1
+        where = self.folder / str(self.calls)
+        where.mkdir()
+        command = "-m pytest -q -p mulligan.plugin -p no:cacheprovider"
+        proc = subprocess.Popen(
+            [
+                sys.executable,
+                *command.split(),
+                "--mulligan-listen",
+                str(where / "s.sock"),
+                "cases.py",
+            ],
+            cwd=self.folder,
+            env=dict(
+                os.environ,
+                PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+                PYTHONPATH=str(root / "pytest-mulligan"),
+            ),
+            stdout=subprocess.DEVNULL,
+        )
+        end = time.monotonic() + 10
+        while not (where / "s.ready").exists():
+            assert proc.poll() is None and time.monotonic() < end
+            time.sleep(0.01)
+        self.names = json.loads((where / "s.ready").read_text())
+        with socket.socket(socket.AF_UNIX) as peer:
+            peer.connect(str(where / "s.sock"))
+            peer.sendall(text.encode())
+            peer.shutdown(socket.SHUT_WR)
+            output = peer.makefile("rb").read()
+        assert proc.wait(10) == 0
+        return Reply("pass", max(0, len(output) - 262144), output[-262144:], 1)
+
+
+def names(*short):
+    return [f"cases.py::test_{name}" for name in short]
+
+
+ALL = names("leaves", "quiet", "victim", "broken", "skips", "setup")
+
+
+def test_triage_then_why(tmp_path):
+    engine = Fresh(tmp_path)
+    suite = Suite(engine, ALL)
+    found = suite.triage(ALL)
+    assert engine.names == ALL
+    assert found.ran == 6
+    assert list(found.leaks) == names("victim", "setup")
+    assert list(found.steady) == names("broken")
+    assert engine.calls == 1 + 3
+    # In an order without the leak only the broken test is left.
+    calm = names("victim", "setup", "broken", "leaves")
+    assert suite.triage(calm).leaks == ()
+
+
+def test_why_names_the_test_before(tmp_path):
+    suite = Suite(Fresh(tmp_path), ALL)
+    finding = suite.why(ALL[2], ALL)
+    assert finding.reason == "reproduced"
+    assert list(finding.before) == names("leaves")
+
+
+class Canned:
+    def __init__(self, answer, outcome="pass"):
+        self.answer, self.outcome = answer, outcome
+
+    def request(self, text):
+        return Reply(self.outcome, 0, b"\n" + json.dumps(self.answer).encode(), 1)
+
+
+def event(name):
+    return {"nodeid": name, "outcome": "failed"}
+
+
+@pytest.mark.parametrize(
+    "answer, outcome, reason",
+    [
+        ({"ran": 5, "bad": []}, "pass", "only 5 of 6"),
+        ({"ran": 6, "bad": [event("other")]}, "pass", "do not belong"),
+        ({"ran": 6, "bad": [event(ALL[3]), event(ALL[2])]}, "pass", "do not belong"),
+        ({"ran": 6, "bad": []}, "timeout", "incomplete trial: timeout"),
+    ],
+)
+def test_a_wrong_answer_is_no_verdict(answer, outcome, reason):
+    with pytest.raises(RuntimeError, match=reason):
+        Suite(Canned(answer, outcome), ALL).triage(ALL)
+
+
+def test_a_test_may_occur_once():
+    with pytest.raises(ValueError):
+        Suite(Canned({}), ALL).failures([ALL[0], ALL[0]])

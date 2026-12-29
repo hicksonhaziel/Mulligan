@@ -1,0 +1,50 @@
+# Python client
+
+[client.py](../pytest-mulligan/mulligan/client.py) marks, rewinds and
+runs jobs on one prepared machine. It starts the two local tools, so it
+runs on the machine's own worker with their rights. Build them first,
+`mulligan-host` in this repository and the
+[rewind example](https://github.com/hicksonhaziel/virtax/blob/47855fb74/worker/vmm/examples/rewind.rs)
+in the virtax fork. [Select the machine](notebook.md#installed-command-mode)
+as `manual` for single marks or as `commands` for jobs.
+
+```python
+from mulligan.client import Machine
+
+machine = Machine("mch_...", control="./rewind", host="./mulligan-host")
+
+with machine.mark() as mark:      # manual
+    ...                           # change the guest, look at it
+    mark.rewind()                 # back to the mark
+
+with machine.run(["/bin/sh", "/job", "{test}"]) as jobs:   # commands
+    reply = jobs.request("7")     # one job, from the mark
+```
+
+The end of a `with` block unmarks. The machine keeps what it did since
+the last rewind, so rewind first to leave it clean. If an order fails,
+goes unanswered or gets a wrong reply, the call raises and the mark
+counts as lost. Throw that machine away. The [tests](../pytest-mulligan/tests/test_client.py)
+plant each of these faults.
+
+## A whole suite, the short way
+
+A return before every test is slow when tests share expensive setup.
+[Suite](../pytest-mulligan/mulligan/suite.py) runs the order once
+without a return and goes back to the mark only for its failures.
+
+```python
+from mulligan.suite import COMMAND, Suite
+
+with machine.run(COMMAND, timeout=1200) as jobs:
+    suite = Suite(jobs, names)    # the list in /tmp/session.ready
+    found = suite.triage(order)
+    for test in found.leaks:      # fail in the suite, not from the mark
+        print(test, suite.why(test, order))
+    print(found.steady)           # fail both ways
+```
+
+This needs a [session prepared with the plugin](pytest.md#inside-a-disposable-vm).
+It misses tests that pass only because an earlier one ran. Only a
+return before every test finds those. `why` first runs the victim
+alone twenty times, so ask about one test at a time.

@@ -8,7 +8,7 @@ import pytest
 from _pytest.runner import runtestprotocol
 
 
-def run(session, indices, last=False):
+def run(session, indices, last=False, bad=False):
     if not indices or any(
         type(n) is not int or not 1 <= n <= len(session.items) for n in indices
     ):
@@ -23,10 +23,10 @@ def run(session, indices, last=False):
             ["setup", "teardown"],
         ) or any(r.nodeid != item.nodeid for r in reports):
             raise pytest.UsageError("invalid pytest report")
-        bad = next((r for r in reports if r.failed), None)
+        broken = next((r for r in reports if r.failed), None)
         status = (
-            ("error" if bad.when != "call" else "failed")
-            if bad
+            ("error" if broken.when != "call" else "failed")
+            if broken
             else ("skipped" if any(r.skipped for r in reports) else "passed")
         )
         printed = reports[-1].capstdout.encode()
@@ -37,11 +37,20 @@ def run(session, indices, last=False):
                 "nodeid": item.nodeid,
                 "outcome": status,
                 "stdout": len(printed),
-                "failure": bad.longreprtext[-2048:] if bad else "",
+                "failure": broken.longreprtext[-2048:] if broken else "",
             }
         )
         if session.shouldfail or session.shouldstop:
             break
+    # A whole suite reports only what went wrong, and how much it ran.
+    if bad:
+        found = [
+            {**event, "failure": event["failure"][-300:]}
+            for event in result
+            if event["outcome"] in ("failed", "error")
+        ]
+        text = json.dumps({"ran": len(result), "bad": found}, separators=(",", ":"))
+        return b"\n" + text.encode()
     # A long prefix would push its own verdicts out of the notebook. The
     # caller still checks that the final event belongs to the victim.
     if last:
@@ -67,7 +76,8 @@ def listen(session, path):
                 return True
             request = json.loads(order)
             os.environ["MULLIGAN_SCHEDULE"] = str(request.get("schedule", 0))
-            conn.sendall(run(session, request["tests"], request.get("last") is True))
+            only = {k: request.get(k) is True for k in ("last", "bad")}
+            conn.sendall(run(session, request["tests"], **only))
             # This execution is discarded on return. Teardown only runs
             # when the host ends the batch at the original listener.
             os._exit(0)

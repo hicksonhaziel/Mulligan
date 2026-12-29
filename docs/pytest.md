@@ -41,15 +41,17 @@ The process runs pytest's normal protocol, including reporting hooks.
 The last item releases its non-session fixtures. Each trial ends with
 the captured stdout and one line of JSON verdicts. A long prefix can set
 `"last": true` to receive only the victim's verdict. A cut or missing
-verdict is a broken trial. The caller checks the index, node ID and
+verdict is a broken trial. With `"bad": true` a whole suite reports how
+many tests ran and only the failed ones. The [client](python.md#a-whole-suite-the-short-way)
+uses this to return only for those. The caller checks the index, node ID and
 outcome, including setup and teardown errors.
 
 A return before every test also repeats whatever setup a test needs
 after the mark. Module fixtures run again for each item. In the
 [Tortoise ORM suite](../evidence/phase-6/README.md#the-whole-tortoise-orm-suite)
 that means creating a database for most tests. Open expensive fixtures
-before the mark where the suite allows it, or return only when hunting
-a leak. Tests that rely on an earlier one fail in every order.
+before the mark where the suite allows it, or run the suite plain first
+and return only for its failures. Tests that rely on an earlier one fail in every order.
 
 The next return discards the job and brings back the waiting Python
 process. After unmark the [launcher](../evidence/phase-6/scripts/live/boot.sh)
