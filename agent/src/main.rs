@@ -55,7 +55,9 @@ fn execute(book: &Book, offline: bool, mut notify: impl FnMut(u8)) {
             notify(b'I');
             return;
         };
-        let (status, bytes, omitted) = command::execute(job);
+        book.start_output(epoch, seq);
+        let (status, bytes, omitted) =
+            command::execute(job, |chunk| book.append_output(seq, chunk));
         book.finish_tail(status, &bytes, omitted, || {});
         notify(b'B');
         return;

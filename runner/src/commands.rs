@@ -91,13 +91,21 @@ impl Batch<'_> {
                     let record = book.read(seq, seq)?;
                     (describe(record.status), record.output, record.omitted)
                 }
-                b'T' => ("timeout".into(), Vec::new(), 0),
-                b'F' => ("crash".into(), Vec::new(), 0),
+                b'T' | b'F' => {
+                    let (output, omitted) = book.incomplete(seq, seq);
+                    let outcome = if event[0] == b'T' { "timeout" } else { "crash" };
+                    (outcome.into(), output, omitted)
+                }
                 _ => return Err("invalid boundary".into()),
             };
             let elapsed = start.elapsed();
+            let partial = if matches!(event[0], b'T' | b'F') {
+                " incomplete"
+            } else {
+                ""
+            };
             println!(
-                "job={seq} test={name:?} result={outcome} kept={} omitted={omitted} elapsed_us={}",
+                "job={seq} test={name:?} result={outcome}{partial} kept={} omitted={omitted} elapsed_us={}",
                 output.len(),
                 elapsed.as_micros()
             );
@@ -112,10 +120,15 @@ impl Batch<'_> {
                 if outcome != "pass" {
                     writeln!(file, "<failure message=\"{outcome}\"/>")?;
                 }
-                if omitted > 0 {
+                if !partial.is_empty() || omitted > 0 {
+                    let note = if partial.is_empty() {
+                        ""
+                    } else {
+                        "incomplete output, "
+                    };
                     writeln!(
                         file,
-                        "<system-err>{omitted} leading bytes omitted</system-err>"
+                        "<system-err>{note}{omitted} leading bytes omitted</system-err>"
                     )?;
                 }
                 writeln!(file, "<system-out>{}</system-out></testcase>", xml(&output))?;

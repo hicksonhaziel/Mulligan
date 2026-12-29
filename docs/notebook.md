@@ -12,6 +12,7 @@ release/acquire publication.
 | 64 | Host epoch, published after the job |
 | 128 | Guest state, with DONE published last |
 | 192 | Result sequence, length, CRC32, epoch, exit status and omitted length |
+| 256 | Incomplete output epoch, sequence and published byte count |
 | 4096 | Sequence, task, epoch, command length, CRC32 and bytes |
 | 65536 | Ring of 256 KiB output records |
 
@@ -47,6 +48,14 @@ agent keeps the last 262,144 bytes and writes the number omitted at byte
 232. The checksum covers both counts, the retained bytes, status, epoch
 and sequence. A valid nonzero exit is
 `Failed`. A broken record or a fall is `Crashed`.
+
+During a command the agent also [streams diagnostics](../notebook/src/progress.rs)
+to two slots separate from the current result. Each chunk fits in half
+that space. If a guest falls during an append, the preceding published
+tail is intact. The host reads the last 256 KiB only after parking,
+matches both job identifiers and labels the output incomplete. It never
+uses these bytes as a verdict. A timeout and a guest crash remain
+distinct, even if the last bytes say that the test passed.
 
 Only M and B are valid guest port writes. Fall notifications come
 directly from the processor barrier. The earlier version 2 [process cases](../evidence/phase-5/logs/offline.log)

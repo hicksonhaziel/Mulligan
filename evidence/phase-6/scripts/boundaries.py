@@ -1,4 +1,4 @@
-"""Actual musl processes with inherited output pipes."""
+"""Actual musl processes with inherited pipes and interrupted jobs."""
 
 import subprocess
 import sys
@@ -23,8 +23,20 @@ def inherited(tmp):
     print("inherited pipe: pass with exact output")
 
 
+def interrupted(tmp):
+    code, item = command(
+        tmp, "head -c 280000 /dev/zero | tr '\\0' a; echo tail; sleep 5"
+    )
+    assert code == 1 and item.find("failure").get("message") == "timeout"
+    assert item.findtext("system-out") == "a" * (262144 - 5) + "tail\n", "tail lost"
+    assert (
+        item.findtext("system-err") == "incomplete output, 17861 leading bytes omitted"
+    )
+    print("timeout: exact incomplete tail with omission count")
+
+
 if __name__ == "__main__":
-    for test in (inherited,):
+    for test in (inherited, interrupted):
         if not sys.argv[1:] or test.__name__ in sys.argv[1:]:
             with tempfile.TemporaryDirectory() as directory:
                 test(Path(directory))

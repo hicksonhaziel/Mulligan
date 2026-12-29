@@ -15,6 +15,7 @@ pub const BELL: u16 = 0x5100;
 const MAGIC: u64 = u64::from_le_bytes(*b"MULLIGAN");
 const VERSION: u64 = 3;
 mod command;
+mod progress;
 pub use command::Job;
 const EPOCH: usize = 64;
 const STATE: usize = 128;

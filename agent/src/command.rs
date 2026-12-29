@@ -6,8 +6,8 @@ use std::os::unix::process::ExitStatusExt;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-pub fn execute(job: Job) -> (u64, Vec<u8>, u64) {
-    match run(job) {
+pub fn execute(job: Job, output: impl FnMut(&[u8])) -> (u64, Vec<u8>, u64) {
+    match run(job, output) {
         Ok(result) => result,
         Err(e) => (
             512 + e.raw_os_error().unwrap_or(0) as u64,
@@ -17,7 +17,7 @@ pub fn execute(job: Job) -> (u64, Vec<u8>, u64) {
     }
 }
 
-fn run(job: Job) -> io::Result<(u64, Vec<u8>, u64)> {
+fn run(job: Job, mut output: impl FnMut(&[u8])) -> io::Result<(u64, Vec<u8>, u64)> {
     // One pipe preserves the order of writes. Keep reading after the
     // notebook fills so a verbose process can finish normally.
     let (mut reader, writer) = io::pipe()?;
@@ -65,6 +65,7 @@ fn run(job: Job) -> io::Result<(u64, Vec<u8>, u64)> {
         match reader.read(&mut buf) {
             Ok(0) => break,
             Ok(n) => {
+                output(&buf[..n]);
                 let discard = (tail.len() + n).saturating_sub(LIMIT);
                 tail.drain(..discard);
                 omitted += discard as u64;
