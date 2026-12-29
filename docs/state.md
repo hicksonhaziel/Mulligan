@@ -27,6 +27,16 @@ The [lab](lab.md#run-under-load) lists the inputs.
 | TSC and KVM clock | `arch/x86_64/state.rs:424,448` still and run_on, `arch/x86_64/rewind.rs:65` clocks | Use CPU 0's live offset, restore relative offsets and subtract one elapsed tick count. Check equal changes from the mark, deadlines, TSC bounds and KVM stability. Discard the clock of the abandoned pause |
 | Guest shutdown | `vcpu.rs:78,607` fall and run, `arch/x86_64/legacy.rs` Power and Keyboard | Retain a reset or poweroff at the barrier until rewind consumes it. The [ordinary ending path](../evidence/phase-2/logs/end.log) would stop the guest |
 
+## Connections to guest init
+
+The guest queues travel back. The host ends of open streams cannot.
+A staged [vsock](https://github.com/hicksonhaziel/virtax/blob/24d5ddcf1/worker/vmm/src/vm/virtio/vsock/mod.rs)
+announces one transport reset on thaw. Both rewind orders drop the
+cached channels to init. Open a fresh call for each check. Existing
+calls may end. An ordinary pause and resume keeps its streams.
+The [activation test](../evidence/phase-6/logs/vsock-after.log) checks
+which path the device selects.
+
 ## What may differ
 
 The checker reads every saved MSR. Four have special rules.

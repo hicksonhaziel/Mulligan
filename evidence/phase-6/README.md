@@ -30,6 +30,13 @@ The [socket replay](logs/boot-option.log) on [the installed build source](https:
 also verifies that the notebook setting precedes the kernel's `--`
 separator. Otherwise it becomes an extra argument to the OCI init program.
 
+The [staged vsock test](logs/vsock-before.log) fails when the activation
+selector simply returns its input, as in the earlier device. The
+[second replay](logs/vsock-after.log) on [24d5ddcf1](https://github.com/hicksonhaziel/virtax/tree/24d5ddcf1)
+requires one reset per restored state, including two consecutive
+restores, and none on ordinary resume. These are device logic tests.
+The failure log starts at test execution to exclude local build paths.
+
 ## Repeat
 
 From the Mulligan root with the musl target installed, Rust 1.91.1
@@ -48,7 +55,7 @@ python3 evidence/phase-6/scripts/dry.py vmlinuz alpine
 cd virtax
 cargo +1.100 test --locked -p virtax-storage --lib
 cargo +1.100 test --locked -p virtax-vmm --lib --test rewind_lab
-cargo +1.100 test --locked -p virtax-vmm --lib -- --nocapture --test-threads=1 --include-ignored orders::run::tests sparse_marks_sample_only_released_pages
+cargo +1.100 test --locked -p virtax-vmm --lib -- --nocapture --test-threads=1 --include-ignored a_staged_vsock_resets_once_on_thaw orders::run::tests sparse_marks_sample_only_released_pages
 cargo +1.100 test --locked -p virtax-vmm --example rewind -- --nocapture
 ```
 
