@@ -1,0 +1,20 @@
+243 |   }
+244 |   if (cls === undefined) {
+245 |     const code = (grpc.status[error.code] ?? "unknown").toLowerCase().replaceAll("_", "-");
+246 |     return new VirtaxError({ class: "unavailable", code, proposed: true, message: error.details || code });
+247 |   }
+248 |   return new VirtaxError(failure(cls, error.details, detail));
+               ^
+VirtaxError: the machine's worker, or init in the machine, does not answer
+ failure: {
+  machine: "<machine>",
+  class: "unavailable",
+  code: "unreachable",
+  message: "the machine's worker, or init in the machine, does not answer",
+},
+
+      at failureOf (<home>/virtax/sdk/typescript/src/internal/wire.ts:248:10)
+      at #answers (<home>/virtax/sdk/typescript/src/internal/wire.ts:821:28)
+
+Bun v1.5.0 (Linux x64)
+Error: controller closed with a live mark

@@ -1,0 +1,17 @@
+Stopping virtax-worker.service - Virtax worker node...
+virtax-worker.service: Unit process 6312 (virtax-vmm) remains running after unit stopped.
+Stopped virtax-worker.service - Virtax worker node.
+virtax-worker.service: Found left-over process 6312 (virtax-vmm) in control group while starting unit. Ignoring.
+Starting virtax-worker.service - Virtax worker node...
+virtax-worker.service: Found left-over process 6312 (virtax-vmm) in control group while starting unit. Ignoring.
+Started virtax-worker.service - Virtax worker node.
+2026-12-29T13:50:17.824817Z  WARN virtax_cluster::raft::network::answering: the leader cannot bring a node up to date: it is shown as not following, and the leader keeps trying node=<worker> since=1.005856555s why=its connection was given up
+2026-12-29T13:50:18.801085Z  INFO virtax_storage::link: the worker opened the link
+2026-12-29T13:50:18.801151Z  WARN virtax_worker::work: a region held here has an own layer its record did not name, as a hold cut after its freeze leaves it: it is taken up as the host module has it, the own recorded right under it id=<machine> region=region-35 recorded=<prior-layer> own=rewind-6312-0 unsure=false
+2026-12-29T13:50:18.808757Z  INFO virtax_worker::work::runs: this worker knows which guests it holds: it answers whether it runs a machine from now on
+2026-12-29T13:50:18.810211Z  WARN virtax_cluster::raft::network::answering: a node the leader could not bring up to date answers again: it follows node=<worker> behind_for=1.991251382s
+2026-12-29T13:50:18.811374Z  INFO virtax_worker::link: ordering the storage server order=Save(MemoryLayerName("<prior-layer>"))
+2026-12-29T13:50:18.811825Z  INFO virtax_storage::orders: ordered order=Save(MemoryLayerName("<prior-layer>"))
+2026-12-29T13:50:18.814503Z  INFO virtax_worker::link: asked for a layer of memory no segment is granted to yet question=1171 refused=no such layer of memory <prior-layer>
+2026-12-29T13:50:18.826851Z  INFO virtax_worker::link: granted a segment question=1172 layer=memory layer <prior-layer> on=local at=1140850688
+2026-12-29T13:50:18.833517Z  INFO virtax_worker::link: granted a segment question=1173 layer=memory layer <prior-layer> on=local at=1207959552

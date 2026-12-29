@@ -14,6 +14,18 @@ case "$1" in
         test ! -S "$dir/$id.run"
         rm -- "$dir/$id"
         ;;
+    probe)
+        test "$(cat "$dir/$id")" = manual
+        echo probe | timeout 20 ./rewind /run/virtax/vmm "$id"
+        ;;
+    restart)
+        test "$(cat "$dir/$id")" = manual
+        old=$(systemctl show -p MainPID --value virtax-worker)
+        timeout 90 systemctl restart virtax-worker
+        new=$(systemctl show -p MainPID --value virtax-worker)
+        test "$old" -gt 0 && test "$new" -gt 0 && test "$old" != "$new" || exit 1
+        echo "worker PID changed"
+        ;;
     orders)
         exec timeout 900 ./rewind /run/virtax/vmm "$id"
         ;;

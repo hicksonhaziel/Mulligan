@@ -113,3 +113,7 @@ The [same-boot repeat](phase-6/README.md#same-boot-comparison)
 has 30 checked replacements and 30 checked rewinds. From `phase-6/`
 run `python3 scripts/compare.py logs/compare/replacement.log logs/compare/rewind.log`
 and `python3 scripts/check_pool.py logs/compare`.
+
+The [restart attempt](phase-6/README.md#worker-restart-with-a-live-mark)
+ended with an unreachable SDK call while the mark was held. No
+post-restart rewind was attempted.

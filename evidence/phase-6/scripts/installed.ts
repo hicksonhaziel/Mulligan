@@ -88,11 +88,13 @@ async function remove(vm: OciMachine) {
   check(removed.removed === vm.id, "wrong machine removed");
 }
 
-async function compare() {
-  await usage(client, "rewind-before", 72);
-  const vm = await create("manual");
+async function compare(continuity = false) {
+  if (!continuity) await usage(client, "rewind-before", 72);
+  const vm = await create(continuity ? "continuity" : "manual");
   await selected(vm, "manual");
   await exec(vm, "echo marked > /tmp/mulligan && sync");
+  const bootId = "cat /proc/sys/kernel/random/boot_id";
+  const original = continuity ? await exec(vm, bootId) : "";
   const child = ssh(vm.id, "orders");
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
   async function order(verb: string) {
@@ -104,8 +106,15 @@ async function compare() {
   console.log(await order("ready"));
   console.log(await order("mark"));
   const us = (start: bigint) => Number((process.hrtime.bigint() - start) / 1000n);
-  for (let run = 1; run <= 30; run++) {
+  for (let run = 1; run <= (continuity ? 2 : 30); run++) {
     await exec(vm, `echo dirty-${run} > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-${run}`);
+    if (continuity && run === 1) {
+      await action(vm, "probe");
+      await action(vm, "restart");
+      check(await exec(vm, bootId) === original && original.trim().length > 0, "restart lost guest");
+      await exec(vm, 'test "$(cat /tmp/mulligan)" = dirty-1');
+      console.log("same boot and dirty value after worker restart");
+    }
     const start = process.hrtime.bigint();
     const response = await order("rewind");
     const returned_us = us(start);
@@ -118,9 +127,23 @@ async function compare() {
   child.stdin.end();
   check((await lines.next()).done === true, "trailing response");
   await kernel(vm);
+  if (continuity) {
+    const point = await machine.capture(vm, {}, waiting());
+    await client.waitForReady(point);
+    console.log("capture ready after unmark");
+    const from = await client.image.point(point);
+    const fork = await machine.create({ name: "return-restored", from, devices: [] });
+    await machine.until(fork, "running", bounded());
+    check(fork.id !== vm.id && await exec(fork, bootId) === original, "point did not carry the boot");
+    await exec(fork, 'test "$(cat /tmp/mulligan)" = marked');
+    console.log("fork restored boot and synced pre-mark file");
+    await kernel(fork);
+    await remove(fork);
+    await client.point.remove(point);
+  }
   await remove(vm);
   await action(vm, "release");
-  await usage(client, "rewind-after");
+  if (!continuity) await usage(client, "rewind-after");
 }
 
 try {
@@ -152,6 +175,8 @@ try {
     await neighbour();
     await kernel(await find("neighbour"));
     await remove(await find("neighbour"));
+  } else if (mode === "continuity") {
+    await compare(true);
   } else if (mode === "rewind") {
     await compare();
   } else {

@@ -1,0 +1,7 @@
+created continuity docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile manual running
+ready cpus=1 bytes=1073741824 nets=0 boots=1
+mark ok released=0
+ready cpus=1 bytes=1073741824 nets=0 boots=1
+probe refused
+worker PID changed

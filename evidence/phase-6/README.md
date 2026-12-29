@@ -23,8 +23,8 @@ from Alpine 3.24. They exercise the command path without KVM or a rewind.
 | Changed hot byte | [Test memory](logs/socket.log) starts with 1 clock page in 16 MiB, learns from simulated releases, rejects the changed byte |
 
 No planted fault here ran in a rewinding guest. The [installed trial](#installed-trial)
-checks normal deletion and capture after unmark. Worker restart and
-interruption of a live marked machine remain untested.
+checks normal deletion and capture after unmark. The [worker restart](#worker-restart-with-a-live-mark) stopped before
+its first return. Killing the controller in a live guest remains untested.
 
 The [socket replay](logs/boot-option.log) on [the installed build source](https://github.com/hicksonhaziel/virtax/tree/98a3a8698)
 also verifies that the notebook setting precedes the kernel's `--`
@@ -387,3 +387,36 @@ Replay from this directory with
 python3 scripts/compare.py logs/compare/replacement.log logs/compare/rewind.log
 python3 scripts/check_pool.py logs/compare
 ```
+
+## Worker restart with a live mark
+
+One interrupted attempt on the same installation, build and boot as
+the [comparison](#same-boot-comparison). Use [this SDK script](scripts/installed.ts)
+and its [worker helper](scripts/ops) together. Run only in the disposable
+single-worker setup above with no other workloads. The command
+`bun try/installed.ts continuity` restarts the worker service.
+
+The [session](logs/restart/session.log) reached a mark and verified the
+dirty file. A separate pause order was refused as expected. This
+exercises the guard used by capture, without submitting a capture
+through the control plane. The worker PID changed. The SDK then
+reported [unreachable](logs/restart/session.err) during the boot ID
+and dirty file checks. The controller closed with the mark still held.
+No rewind was requested in this case. No post-restart guest verdict,
+unmark, capture, point restore or deletion was verified.
+
+The [journal](logs/restart/worker.log) shows that the VMM survived.
+The module reported a different top memory layer from the worker's
+record. The worker's [recovery path](https://github.com/hicksonhaziel/virtax/blob/ad4d441c9/worker/bin/src/work.rs#L643-L704)
+adopts the new top and retains the old one underneath. A request for
+the old layer initially found no segment. Two grants followed.
+A new worker process alone does not establish [readiness](https://github.com/hicksonhaziel/virtax/blob/ad4d441c9/worker/bin/src/work/runs.rs#L290-L301).
+The error has no timestamp precise enough to order it against
+readiness or establish why the call failed.
+
+The [host audit](logs/restart/audit.log) shows no new kernel warnings,
+one region and two layers with the machine still present. This is not a
+post-deletion inventory. The service and layer excerpts omit unrelated
+journal lines and colour codes. Machine, node, prior layer and home
+directory names are replaced with aliases. The SDK transcript contains
+no guest output from the failed call.
