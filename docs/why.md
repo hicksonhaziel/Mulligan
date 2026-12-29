@@ -4,7 +4,11 @@
 predecessors and a trial function. Each trial must start from an
 independent copy of the same state. It runs the prefix with no reset
 inside it, then returns whether the victim failed. A broken engine must
-raise an error.
+raise an error. The command wrapper reports a pytest verdict as data
+and exits successfully even for a failing test. `trial_verdict` requires
+a completed command, the requested node ID and an explicit pass, failure
+or setup/teardown error. A timeout, crash, parked machine or scratch
+limit aborts the search. A skipped victim has no verdict.
 
 First try the victim alone twenty times. A mixture points to timing.
 Consistent failures need no predecessor. If the full prefix passes,

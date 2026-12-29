@@ -126,7 +126,7 @@ impl Batch<'_> {
         }
     }
 
-    fn dispatch(mut self, book: Book, stream: UnixStream) -> Result<bool> {
+    fn dispatch(mut self, book: Book, stream: UnixStream, remote: bool) -> Result<bool> {
         // Even a blocked pipe must not hold the VMM lock. At worst this
         // queues one bounded output record per job in the supplied batch.
         let (send, replies) = mpsc::channel();
@@ -134,13 +134,19 @@ impl Batch<'_> {
         let count = self.tests.len();
         std::thread::scope(|scope| {
             let writer = scope.spawn(move || report(file, count, replies));
-            let result = self.drive(book, stream, send);
+            let result = self.drive(book, stream, send, remote);
             writer.join().map_err(|_| "report thread panicked")??;
             result
         })
     }
 
-    fn drive(&self, book: Book, mut stream: UnixStream, send: mpsc::Sender<Reply>) -> Result<bool> {
+    fn drive(
+        &self,
+        book: Book,
+        mut stream: UnixStream,
+        send: mpsc::Sender<Reply>,
+        remote: bool,
+    ) -> Result<bool> {
         let mut event = [0];
         stream.set_read_timeout(Some(Duration::from_secs(180)))?;
         stream.set_write_timeout(Some(Duration::from_secs(10)))?;
@@ -165,6 +171,7 @@ impl Batch<'_> {
             stream.read_exact(&mut event)?;
             queue.park(&book, seq)?;
             let (outcome, output, omitted) = match event[0] {
+                b'S' if remote => break,
                 b'B' => {
                     let record = book.read(seq, seq)?;
                     (describe(record.status), record.output, record.omitted)
@@ -197,6 +204,16 @@ impl Batch<'_> {
         queue.publish(&book, Task::Stop);
         queue.resume(&book, Task::Stop)?;
         stream.write_all(&0u32.to_le_bytes())?;
+        if remote {
+            let mut end = [0];
+            stream.read_exact(&mut end)?;
+            if &end != b"U" {
+                return Err("missing unmark".into());
+            }
+            if &event == b"S" {
+                return Err("scratch page limit reached".into());
+            }
+        }
         Ok(passed)
     }
 }
@@ -262,18 +279,12 @@ pub fn run(args: &[String]) -> Result<bool> {
     }
     batch.report = report.map(File::create).transpose()?;
     if let Some(path) = remote {
-        let (mut stream, _lock, book) = crate::remote::connect(path, period)?;
-        let success = batch.dispatch(book, stream.try_clone()?)?;
-        let mut end = [0];
-        stream.read_exact(&mut end)?;
-        if &end != b"U" {
-            return Err("missing unmark".into());
-        }
-        return Ok(success);
+        let (stream, _lock, book) = crate::remote::connect(path, period)?;
+        return batch.dispatch(book, stream, true);
     }
     let path = agent.ok_or("missing offline agent")?;
     let (book, stream, mut peer) = super::launch(path, true);
-    let result = batch.dispatch(book, stream);
+    let result = batch.dispatch(book, stream, false);
     let status = peer.wait()?;
     let passed = result?;
     if !status.success() {

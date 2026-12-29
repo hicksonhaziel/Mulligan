@@ -2,8 +2,7 @@ from threading import Barrier
 from unittest.mock import patch
 
 import pytest
-
-from mulligan.why import Finding, why
+from mulligan.why import Finding, trial_verdict, why
 
 ORDER = tuple(f"test_{i}" for i in range(500))
 VICTIM = "victim"
@@ -63,3 +62,36 @@ def test_confirmation_is_required():
     answers = iter([False] * 20 + [True] + [True, False] * 4 + [False, False])
     result = why(VICTIM, ["suspect"], lambda *_: next(answers))
     assert result == Finding("unstable confirmation")
+
+
+@pytest.mark.parametrize(
+    "engine", ["scratch-full", "timeout", "crash", "parked", "exit-1"]
+)
+def test_infrastructure_never_implicates_a_test(engine):
+    def trial(before, victim):
+        return trial_verdict(
+            victim,
+            engine if before else "pass",
+            {
+                "nodeid": victim,
+                "outcome": "failed" if before else "passed",
+            },
+        )
+
+    with pytest.raises(RuntimeError, match="incomplete trial"):
+        why(VICTIM, ORDER, trial)
+
+
+def test_only_the_requested_victim_counts():
+    for bad in (
+        None,
+        {},
+        {"nodeid": "another", "outcome": "failed"},
+        {"nodeid": VICTIM, "outcome": "skipped"},
+    ):
+        with pytest.raises(RuntimeError):
+            trial_verdict(VICTIM, "pass", bad)
+    for outcome in ("passed", "failed", "error"):
+        assert trial_verdict(
+            VICTIM, "pass", {"nodeid": VICTIM, "outcome": outcome}
+        ) == (outcome != "passed")

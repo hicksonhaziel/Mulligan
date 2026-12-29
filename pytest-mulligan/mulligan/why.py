@@ -10,6 +10,18 @@ Tests = tuple[str, ...]
 Trial = Callable[[Tests, str], bool]
 
 
+def trial_verdict(victim: str, engine: str, report: object) -> bool:
+    """Only a completed trial can report a pytest outcome, including failure."""
+    if engine != "pass":
+        raise RuntimeError(f"incomplete trial for {victim}: {engine}")
+    if not isinstance(report, dict) or report.get("nodeid") != victim:
+        raise RuntimeError(f"missing or misdirected trial for {victim}")
+    status = report.get("outcome")
+    if status not in ("passed", "failed", "error"):
+        raise RuntimeError(f"missing verdict for {victim}")
+    return status != "passed"
+
+
 @dataclass(frozen=True)
 class Finding:
     reason: str
@@ -70,6 +82,6 @@ def why(victim: str, before: Sequence[str], trial: Trial) -> Finding:
                 break
 
     confirms = [(fails(tests), fails(())) for _ in range(5)]
-    if not all(failed and not passed_alone for failed, passed_alone in confirms):
+    if not all(failed and not failed_alone for failed, failed_alone in confirms):
         return Finding("unstable confirmation")
     return Finding("reproduced", tests)

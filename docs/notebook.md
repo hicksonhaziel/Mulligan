@@ -126,8 +126,16 @@ Use an absolute directory accessible only to their administrator
 machine ID there. Write `commands` on one line to select a notebook
 and [scratch storage](https://github.com/hicksonhaziel/virtax/blob/9c010cd74/worker/storage/src/blocks.rs).
 Use `manual` for scratch storage with individual mark and rewind orders.
-Other machines keep their usual attachments. Each scratch attachment
-can hold 65,536 changed pages. Remove the file after stopping the VM.
+Other machines keep their usual attachments. A second field sets the maximum
+number of changed 4 KiB pages per attachment. For example, `commands 131072`
+allows 512 MiB. The default is 65,536 pages. Remove the file after
+stopping the VM.
+
+The storage server latches exhaustion until reset. The VMM checks
+the old flag and the new generation. On exhaustion it sends `S`, accepts
+only a stop and acknowledges unmark. The host discards the affected
+result and exits with status 2. Use the process status even if the
+report contains earlier successful jobs.
 
 Use direct kernel boot, one or two fixed processors, one fixed memory
 region, put-away off, one writable boot disk and no network devices.
