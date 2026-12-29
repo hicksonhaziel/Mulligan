@@ -32,14 +32,19 @@ resume. Its seven samples per condition describe pause and save only.
 
 ## Installed comparison
 
-The [completed comparison](../evidence/phase-6/README.md#same-boot-comparison)
-times the return through the same SDK file check in one boot. The
-nearest-rank median of 30 [replacements](../evidence/phase-6/logs/compare/replacement.log)
-was 649.009 ms. For 30 [rewinds](../evidence/phase-6/logs/compare/rewind.log)
-it was 22.823 ms, a ratio of 28.4 to one. The maxima were 815.308 and
-237.885 ms respectively. The ratio describes this one Alpine file check
-against immediate replacement. It says nothing about the speed of pytest
-on an already running computer.
+On the [same virtax install](../evidence/phase-6/README.md#same-boot-comparison),
+with the same image and size, going back to a known state and reading
+a file took [649 ms with virtax’s rollback example](../evidence/phase-6/logs/compare/replacement.log)
+and [23 ms with a rewind in place](../evidence/phase-6/logs/compare/rewind.log).
+These are medians of 30 runs each in one boot. **About 28 times faster
+for this check.**
+
+This nested lab used one CPU, 1 GiB of RAM, Alpine and one small file.
+The first three rewinds took 207 to 238 ms. The maximum was 238 ms.
+The timing includes the checked SDK read and excludes setup and marking.
+Replacement can restore any saved point on another compatible server
+and attach network devices. Rewind returns to the current mark on the
+same server and requires a guest without a network device.
 
 The [earlier attempt](../evidence/phase-6/README.md#replacement-interruption)
 stopped during the write before replacement 23. The 22 completed

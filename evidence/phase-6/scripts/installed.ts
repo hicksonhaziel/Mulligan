@@ -1,11 +1,18 @@
 // Run beside the SDK examples in an isolated, single-node install.
+import { ready, trace } from "./ready.js";
 import { usage } from "./pool.js";
 import { spawn } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { createInterface } from "node:readline";
-import { connect, GiB, type OciMachine, type MachineId } from "virtax";
+import { connect, GiB, VirtaxError, type OciMachine, type MachineId } from "virtax";
 
-const client = await connect();
+function failed(error: unknown): never {
+  trace("error", error instanceof VirtaxError ? error.failure.code : String(error));
+  throw error;
+}
+
+trace("connecting");
+const client = await connect().catch(failed);
 const { machine } = client;
 const root = process.env.LAB_DIR!;
 const mode = process.argv[2];
@@ -13,8 +20,10 @@ const bounded = () => ({ signal: AbortSignal.timeout(120_000) });
 const waiting = () => ({ ...bounded(), wait: true as const });
 const check = (ok: boolean, why: string) => { if (!ok) throw new Error(why); };
 
-async function exec(vm: OciMachine, command: string) {
-  const answer = await machine.exec(vm, ["sh", "-ec", command], { timeout: 20 });
+async function exec(vm: OciMachine, command: string, signal?: AbortSignal) {
+  trace("exec", command);
+  const answer = await machine.exec(vm, ["sh", "-ec", command], { timeout: 20, ...(signal ? { signal } : {}) });
+  trace("exec returned", answer.code);
   check(answer.code === 0, "guest command failed");
   return new TextDecoder().decode(answer.output);
 }
@@ -27,6 +36,7 @@ async function kernel(vm: OciMachine) {
 }
 
 async function stop(vm: OciMachine) {
+  trace("stop");
   const result = await machine.stop(vm, { force: true, wait: true, signal: AbortSignal.timeout(120_000) });
   check("arrived" in result && result.arrived.phase === "stopped", "stop did not settle");
 }
@@ -38,16 +48,20 @@ function ssh(id: MachineId, op: string) {
 }
 
 async function action(vm: OciMachine, op: string) {
+  trace("action", op);
   const child = ssh(vm.id, op);
   child.stdin.end();
   child.stdout.pipe(process.stdout, { end: false });
   const code = await new Promise(resolve => child.on("close", resolve));
+  trace("action complete", op, code);
   check(code === 0, op + " failed");
 }
 
 async function create(role: string, commands = false) {
+  trace("image", role);
   const from = await client.image.oci("docker.io/library/alpine:3.24");
   const boot = "if grep -q 'mulligan.commands=3' /proc/cmdline; then exec /mulligan-agent serve; fi; exec /bin/sleep 3600";
+  trace("create", role);
   const vm = await machine.create({
     name: "return-" + role, from, cpus: 1, memory: GiB(1),
     most: { cpus: 1, memory: GiB(1) }, devices: [],
@@ -61,6 +75,7 @@ async function create(role: string, commands = false) {
 }
 
 async function find(role: string) {
+  trace("find", role);
   const id = await readFile(root + "/" + role + ".id", "utf8");
   const vm = (await machine.list()).find(v => v.id === id && v.name === "return-" + role);
   if (!vm || vm.kind !== "oci") throw new Error("missing lab machine " + role);
@@ -70,6 +85,7 @@ async function find(role: string) {
 async function selected(vm: OciMachine, profile: string) {
   await stop(vm);
   await action(vm, profile);
+  trace("start", profile);
   await machine.start(vm, waiting());
   await machine.until(vm, "running", bounded());
   console.log("profile", profile, "running");
@@ -84,12 +100,14 @@ async function neighbour() {
 
 async function remove(vm: OciMachine) {
   await stop(vm);
+  trace("delete machine and boot disk");
   const removed = await machine.remove(vm, { disks: "boot" });
   check(removed.removed === vm.id, "wrong machine removed");
 }
 
 async function compare(continuity = false) {
   if (!continuity) await usage(client, "rewind-before", 72);
+  const initial = continuity ? await usage(client, "continuity-before", 12) : 0;
   const vm = await create(continuity ? "continuity" : "manual");
   await selected(vm, "manual");
   await exec(vm, "echo marked > /tmp/mulligan && sync");
@@ -98,9 +116,11 @@ async function compare(continuity = false) {
   const child = ssh(vm.id, "orders");
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
   async function order(verb: string) {
+    trace("order", verb);
     if (verb !== "ready") child.stdin.write(verb + "\n");
     const line = await lines.next();
     check(!line.done && line.value.startsWith(verb === "ready" ? "ready " : verb + " ok "), verb + " failed");
+    trace("reply", line.value);
     return line.value;
   }
   console.log(await order("ready"));
@@ -111,7 +131,7 @@ async function compare(continuity = false) {
     if (continuity && run === 1) {
       await action(vm, "probe");
       await action(vm, "restart");
-      check(await exec(vm, bootId) === original && original.trim().length > 0, "restart lost guest");
+      await ready(signal => exec(vm, bootId, signal), original);
       await exec(vm, 'test "$(cat /tmp/mulligan)" = dirty-1');
       console.log("same boot and dirty value after worker restart");
     }
@@ -128,31 +148,40 @@ async function compare(continuity = false) {
   check((await lines.next()).done === true, "trailing response");
   await kernel(vm);
   if (continuity) {
+    trace("capture");
     const point = await machine.capture(vm, {}, waiting());
+    trace("wait for point");
     await client.waitForReady(point);
     console.log("capture ready after unmark");
+    trace("restore point");
     const from = await client.image.point(point);
     const fork = await machine.create({ name: "return-restored", from, devices: [] });
+    trace("wait for restored guest");
     await machine.until(fork, "running", bounded());
     check(fork.id !== vm.id && await exec(fork, bootId) === original, "point did not carry the boot");
     await exec(fork, 'test "$(cat /tmp/mulligan)" = marked');
     console.log("fork restored boot and synced pre-mark file");
     await kernel(fork);
     await remove(fork);
+    trace("delete point");
     await client.point.remove(point);
   }
   await remove(vm);
   await action(vm, "release");
-  if (!continuity) await usage(client, "rewind-after");
+  if (continuity) {
+    check(await usage(client, "continuity-after") === initial, "pool did not return to baseline");
+  } else await usage(client, "rewind-after");
 }
 
 try {
+  trace("begin", mode);
   if (mode === "prepare") {
     const witness = await create("neighbour");
     const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
     await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
     const vm = await create("commands", true);
     for (const [name, dest] of [["mulligan-agent", "/mulligan-agent"], ["job.sh", "/job"]] as const) {
+      trace("install", name);
       await machine.fs.write(vm, dest, await readFile(root + "/" + name), { mode: 0o755 });
     }
     await exec(vm, "test -x /mulligan-agent && test -r /job && test -c /dev/mem && sync");
@@ -164,9 +193,12 @@ try {
   } else if (mode === "capture") {
     const vm = await find("commands");
     await kernel(vm);
+    trace("capture");
     const point = await machine.capture(vm, {}, waiting());
+    trace("wait for point");
     await client.waitForReady(point);
     console.log("capture ready after unmark");
+    trace("delete point");
     await client.point.remove(point);
     await remove(vm);
     await action(vm, "release");
@@ -182,7 +214,11 @@ try {
   } else {
     throw new Error("unknown case");
   }
+  trace("complete", mode);
+} catch (error) {
+  failed(error);
 } finally {
-  await client.close();
+  trace("close");
+  await client.close().catch(failed);
 }
 process.exit(0);

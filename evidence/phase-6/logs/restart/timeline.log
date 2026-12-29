@@ -1,0 +1,9 @@
+2026-12-29T13:47:44.613025Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/state.rows
+2026-12-29T13:47:46.426085Z  INFO virtax_program: listening at=<worker>:7403
+2026-12-29T13:50:16.593308Z  INFO virtax_guest_program: stopping
+2026-12-29T13:50:16.860733Z  INFO fjall::db: Recovering database at /var/lib/virtax/worker/state.rows
+2026-12-29T13:50:18.798294Z  INFO virtax_program: listening at=<worker>:7403
+2026-12-29T13:50:18.807535Z  INFO virtax_worker::work: found a machine running id=<machine> phase=running socket=/run/virtax/vmm/<socket>
+2026-12-29T13:50:18.808757Z  INFO virtax_worker::work::runs: this worker knows which guests it holds: it answers whether it runs a machine from now on
+2026-12-29T13:50:18.824691Z  INFO virtax_worker::inside: init began what the machine runs machine=<machine> began="<machine>" tries=1 took_ms=13
+2026-12-29T13:50:19.025230Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="save"}: virtax_storage::engine::memory: a layer of memory is whole in the pool layer=<prior-layer> bytes=126939136 runs=30 resumed_at=0 took=210.418926ms module_read_ms=61 pool_wait_ms=119 buffers_wait_ms=0

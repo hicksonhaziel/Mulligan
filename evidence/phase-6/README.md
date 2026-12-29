@@ -164,7 +164,7 @@ of preparing the machine. Stop at any discrepancy.
 
 On the SDK side put `mulligan-agent` and [job.sh](scripts/job.sh) in a
 fresh private directory named by `LAB_DIR`. Copy [installed.ts](scripts/installed.ts)
-and [pool.ts](scripts/pool.ts) to `sdk/typescript/try/`. Run Bun from `sdk/typescript` with the same
+and the helpers [pool.ts](scripts/pool.ts) and [ready.ts](scripts/ready.ts) to `sdk/typescript/try/`. Run Bun from `sdk/typescript` with the same
 authenticated tunnel as the [replacement measurement](../phase-0/scripts/measure.sh).
 Keep that directory for the lifetime of the run. It holds machine IDs
 and the witness boot ID.
@@ -312,7 +312,7 @@ Use the same authenticated SDK setup as above. Set `scripts` to this
 directory's absolute `scripts` path. In `sdk/typescript` run
 
 ```bash
-cp "$scripts"/{installed,inventory,pool,pool.test}.ts try/
+cp "$scripts"/{installed,inventory,pool,pool.test,ready,ready.test}.ts try/
 python3 "$scripts/prepare.py" try/session.ts
 bun test try/pool.test.ts
 bun try/inventory.ts list > "$LAB_DIR/list.log"
@@ -390,6 +390,8 @@ python3 scripts/check_pool.py logs/compare
 
 ## Worker restart with a live mark
 
+### Initial attempt
+
 One interrupted attempt on the same installation, build and boot as
 the [comparison](#same-boot-comparison). Use [this SDK script](scripts/installed.ts)
 and its [worker helper](scripts/ops) together. Run only in the disposable
@@ -411,8 +413,22 @@ record. The worker's [recovery path](https://github.com/hicksonhaziel/virtax/blo
 adopts the new top and retains the old one underneath. A request for
 the old layer initially found no segment. Two grants followed.
 A new worker process alone does not establish [readiness](https://github.com/hicksonhaziel/virtax/blob/ad4d441c9/worker/bin/src/work/runs.rs#L290-L301).
-The error has no timestamp precise enough to order it against
-readiness or establish why the call failed.
+The [startup timeline](logs/restart/timeline.log) shows that the
+[service](https://github.com/hicksonhaziel/virtax/blob/ad4d441c9/installer/node/systemd/virtax-worker.service)
+can return from restart before the worker listens. The last line of
+the original stdout file, “worker PID changed”, had a file modification
+time of 13:50:16 UTC. The next operation was an immediate guest exec.
+The worker started logging at 13:50:16.861, listened at 13:50:18.798
+and found the running VM at 13:50:18.808. At 13:50:18.825 it had
+an answer from guest init on its first try. This confirms init was
+reachable by then. It does not verify the dirty file.
+
+Startup took 1.94 s to reach the listener, compared with 1.81 s
+without a mark in the same boot. An early exec explains the failure
+best. The original SDK error has no timestamp of its own. The
+different top layer is the VMM's unreported mark. The worker saved
+the prior layer to the pool, 126,939,136 bytes. The timeline excerpt
+uses the same redactions as the journal and aliases the socket name.
 
 The [host audit](logs/restart/audit.log) shows no new kernel warnings,
 one region and two layers with the machine still present. This is not a
@@ -420,3 +436,15 @@ post-deletion inventory. The service and layer excerpts omit unrelated
 journal lines and colour codes. Machine, node, prior layer and home
 directory names are replaced with aliases. The SDK transcript contains
 no guest output from the failed call.
+
+### Readiness check
+
+[The probe](scripts/ready.ts) runs a guest command to compare the
+boot ID. Only the SDK's `unreachable` error permits a repeat. All
+calls share one 30-second deadline. Once a call succeeds, a separate
+check must still find the dirty file. A changed boot ID or any other
+error stops the trial immediately. The script records UTC events on
+stderr, leaving the existing machine-readable stdout format intact.
+Keep both streams. In the SDK checkout use
+`bun test try/ready.test.ts` for the wrong-answer, refusal, delay and
+stalled-call controls.
