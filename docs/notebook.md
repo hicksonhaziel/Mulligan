@@ -118,7 +118,7 @@ Use direct kernel boot, one or two fixed processors, one fixed memory
 region, put-away off, one writable boot disk and no network devices.
 Include the agent and all test dependencies in the guest. Run
 `mulligan-agent serve` as guest root. It requires the kernel argument
-`mulligan.commands=3` supplied by the [selected VMM](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders.rs).
+`mulligan.commands=3` supplied by the [selected VMM](https://github.com/hicksonhaziel/virtax/blob/98a3a8698/worker/vmm/src/orders.rs).
 The guest is disposable. Use trusted jobs only.
 
 The [run order](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders/run.rs)

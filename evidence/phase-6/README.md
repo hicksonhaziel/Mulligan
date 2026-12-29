@@ -7,7 +7,8 @@ on x86-64 Fedora, kernel 7.3.11-300.fc45.x86_64. One local run per
 transcript. The first [QEMU control](logs/qemu.log) uses Fedora
 7.3.11-300.fc45.x86_64 in the guest. The [second](logs/qemu-installed.log)
 uses the installed guest kernel 6.18.66 and also checks the prerequisites
-for starting the agent and observing the neighbour. Both use TCG, a
+for starting the agent and observing the neighbour. Reading the guest
+kernel log in the second control gives the same transcript. Both use TCG, a
 single processor, 1 GiB, a fresh disk snapshot per action and BusyBox
 from Alpine 3.24. They exercise the command path without KVM or a rewind.
 
@@ -24,6 +25,10 @@ from Alpine 3.24. They exercise the command path without KVM or a rewind.
 Worker restart, capture through an installed worker, deletion and actual
 guest isolation require the installed system. No offline fault here ran
 in a rewinding guest.
+
+The [socket replay](logs/boot-option.log) on [the installed build source](https://github.com/hicksonhaziel/virtax/tree/98a3a8698)
+also verifies that the notebook setting precedes the kernel's `--`
+separator. Otherwise it becomes an extra argument to the OCI init program.
 
 ## Repeat
 

@@ -1,0 +1,17 @@
+
+running 7 tests
+test orders::run::tests::each_boot_has_a_different_book ... ok
+test orders::run::tests::kill_the_controller_while_the_first_job_is_running ... host killed at epoch 1, fake machine parked, endpoint removed
+ok
+test orders::run::tests::losing_the_host_parks_the_guest ... parked after controller disconnected or spoke out of turn
+ok
+test orders::run::tests::one_rewind_per_command ... 100 parked exchanges, 100 fake rewinds, capture guard refused until unmark
+ok
+test orders::run::tests::the_kernel_setting_never_becomes_an_init_argument ... ok
+test orders::run::tests::two_bells_do_not_buy_a_second_job ... parked after invalid or duplicate bell
+ok
+test vm::rewind::hot::tests::sparse_marks_sample_only_released_pages ... 16 MiB sparse mark: 1 clock page, 12 references after 12 returns, altered byte refused
+ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 374 filtered out; finished in 0.05s
+

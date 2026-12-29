@@ -116,7 +116,7 @@ def main(kernel, alpine):
                     "lib/ld-musl-"
                 ):
                     archive.extract(member, tree, filter="data")
-        for link in ("cat", "sh", "sync", "sleep", "grep"):
+        for link in ("cat", "sh", "sync", "sleep", "grep", "dmesg"):
             (tree / "bin" / link).symlink_to("busybox")
         for d in ("dev", "proc", "sys", "tmp"):
             (tree / d).mkdir()
@@ -143,6 +143,9 @@ echo present > /tmp/witness
 id=$(cat /proc/sys/kernel/random/boot_id)
 test -n "$id" && test "$(cat /tmp/witness)" = present
 test "$id" = "$(cat /proc/sys/kernel/random/boot_id)"
+dmesg > /tmp/kernel.log
+test -s /tmp/kernel.log
+if grep -Ei 'WARNING:|BUG:|detected stalls|kernel panic|soft lockup' /tmp/kernel.log; then exit 1; fi
 echo ready"""
         boot(tmp, kernel, 1, ["/bin/sh", "-ec", preflight], "ready")
         boot(tmp, kernel, 12, ["/bin/sh", "/job", "12"], "done-12")
