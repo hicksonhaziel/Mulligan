@@ -58,12 +58,35 @@ def spread(path, names, seed):
     return {row[2]: (row[3], row[5]) for row in rows}, text
 
 
+def search(path, names, seed):
+    """The why trace: alone, the full prefix, halves, confirmations."""
+    *rows, last = path.read_text().splitlines()
+    rows = [json.loads(row) for row in rows]
+    victim = int(path.stem.rsplit("-", 1)[1])
+    before = order(names, seed)[: order(names, seed).index(victim)]
+    assert [row[0] for row in rows] == list(range(1, len(rows) + 1))
+    assert all(row[1] == 0 and row[3] == "passed" for row in rows[:20])
+    assert rows[20][1:4] == [len(before), before[:4], "failed"]
+    pair = rows[-2][2]
+    assert len(pair) == 2 and sorted(pair, key=before.index) == pair
+    assert [row[2:4] for row in rows[-10:]] == [[pair, "failed"], [[], "passed"]] * 5
+    assert f"after {len(before)} earlier tests Finding(reason='reproduced'" in last
+    assert last.endswith(f"{tuple(names[n - 1] for n in pair)}) {len(rows)}")
+    returns(path, [len(rows)])
+    total = sum(row[4] for row in rows) / 1e6
+    print(path.stem, names[victim - 1], "needs", *(names[n - 1] for n in pair))
+    print("  of", len(before), "earlier tests,", len(rows), f"trials, {total:.0f} s")
+
+
 def main(folder, *arms):
     names = json.loads((folder / "names.json").read_text())
     base, _ = plain(folder / "plain-file.json", names, "file")
     print("reference", dict(Counter(o for o, _ in base.values())))
     for arm in arms:
         kind, seed = arm.split("-")[:2]
+        if kind == "explain":
+            search(folder / (arm + ".log"), names, seed)
+            continue
         reader = {"plain": plain, "rewound": rewound, "spread": spread}[kind]
         suffix = ".json" if kind == "plain" else ".log"
         found, text = reader(folder / (arm + suffix), names, seed)

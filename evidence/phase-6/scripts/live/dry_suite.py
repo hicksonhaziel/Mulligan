@@ -10,7 +10,11 @@ from suite import check, order
 
 def main(kernel, alpine, bundle, seed, target, collected):
     names = json.loads(Path(collected).read_text())
-    wanted = order(names, seed)
+    # An order name, or test numbers such as 182+164+169 or 169+.
+    if "+" in seed:
+        wanted = [int(n) for n in seed.split("+") if n]
+    else:
+        wanted = order(names, seed)
     text = json.dumps({"tests": wanted}, separators=(",", ":"))
     raw = boot(
         Path(kernel),
