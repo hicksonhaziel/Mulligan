@@ -150,11 +150,28 @@ fn offline() {
         // missing bell actually expires, even when SIGKILL closes the child.
         let got = rx.read(&mut bell);
         drop(tx);
+        // A live return would discard background children too. Wait for
+        // a successful agent before removing the rest of its group.
         if got.is_err() {
-            // SAFETY: this unreaped pid cannot be reused yet.
+            // SAFETY: the unreaped child still owns this process ID.
             unsafe {
                 libc::kill(-pid, libc::SIGKILL);
                 libc::kill(pid, libc::SIGKILL);
+            }
+        } else {
+            // SAFETY: WNOWAIT pins the group leader until waitpid below.
+            unsafe {
+                let mut info = std::mem::zeroed();
+                assert_eq!(
+                    libc::waitid(
+                        libc::P_PID,
+                        pid as _,
+                        &mut info,
+                        libc::WEXITED | libc::WNOWAIT
+                    ),
+                    0
+                );
+                libc::kill(-pid, libc::SIGKILL);
             }
         }
         let mut status = 0;

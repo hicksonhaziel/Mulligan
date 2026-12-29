@@ -1,8 +1,10 @@
 use mulligan_notebook::{Job, LIMIT};
 use std::collections::VecDeque;
 use std::io::{self, Read};
+use std::os::fd::AsRawFd;
 use std::os::unix::process::ExitStatusExt;
 use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
 
 pub fn execute(job: Job) -> (u64, Vec<u8>, u64) {
     match run(job) {
@@ -31,7 +33,35 @@ fn run(job: Job) -> io::Result<(u64, Vec<u8>, u64)> {
     let mut tail = VecDeque::new();
     let mut omitted = 0;
     let mut buf = [0; 16384];
+    let mut drain_until = None;
+    let mut pipe = libc::pollfd {
+        fd: reader.as_raw_fd(),
+        events: libc::POLLIN,
+        revents: 0,
+    };
     loop {
+        // Reap the foreground command even if a descendant keeps writing.
+        if let Some(end) = drain_until {
+            if Instant::now() >= end {
+                break;
+            }
+        } else if child.try_wait()?.is_some() {
+            drain_until = Some(Instant::now() + Duration::from_millis(20));
+        }
+        // SAFETY: the sole reader owns this live pipe and pollfd.
+        match unsafe { libc::poll(&mut pipe, 1, 5) } {
+            0 => continue,
+            -1 => {
+                let e = io::Error::last_os_error();
+                if e.kind() == io::ErrorKind::Interrupted {
+                    continue;
+                }
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(e);
+            }
+            _ => {}
+        }
         match reader.read(&mut buf) {
             Ok(0) => break,
             Ok(n) => {

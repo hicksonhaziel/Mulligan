@@ -36,6 +36,12 @@ output and error share a pipe. Exit codes are 0 through 255, a signal is
 if available. Only zero passes. [JUnit output](../runner/src/commands.rs)
 escapes XML and replaces illegal characters. The notebook keeps raw bytes.
 
+The foreground process determines completion. If descendants inherit the
+pipe, the agent drains it for at most 20 ms after observing exit. A return
+discards background processes. The offline harness removes the process
+group. A single result bell arriving between deadline and park counts
+as a timeout. Invalid or duplicate bells still abort the batch.
+
 A job can finish successfully with no output. For longer output the
 agent keeps the last 262,144 bytes and writes the number omitted at byte
 232. The checksum covers both counts, the retained bytes, status, epoch
