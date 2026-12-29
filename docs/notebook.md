@@ -103,9 +103,42 @@ the processors. A stale or damaged record counts as a crash. The
 [tests](../evidence/phase-4/logs/unit-drained.log) use the same agent
 and host binaries as the [plain QEMU checks](../evidence/phase-4/logs/drained.log).
 
-The local socket belongs to the experimental driver. No public orders API,
-network transport or external vsock stream is involved. The guest has
-no job isolation beyond the disposable VM and runs trusted commands.
+## Installed command mode
+
+Set `VIRTAX_REWIND_DIR` on both the worker and the storage server.
+Use an absolute directory accessible only to their administrator
+(mode 0700). With the machine stopped, place a file named for its exact
+machine ID there. Write `commands` on one line to select a notebook
+and [scratch storage](https://github.com/hicksonhaziel/virtax/blob/9c010cd74/worker/storage/src/blocks.rs).
+Use `manual` for scratch storage with individual mark and rewind orders.
+Other machines keep their usual attachments. Each scratch attachment
+can hold 65,536 changed pages. Remove the file after stopping the VM.
+
+Use direct kernel boot, one or two fixed processors, one fixed memory
+region, put-away off, one writable boot disk and no network devices.
+Include the agent and all test dependencies in the guest. Run
+`mulligan-agent serve` as guest root. It requires the kernel argument
+`mulligan.commands=3` supplied by the [selected VMM](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders.rs).
+The guest is disposable. Use trusted jobs only.
+
+The [run order](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders/run.rs)
+accepts one local controller per boot. The host opens the VMM's
+size-sealed file through the socket peer's process ID, takes an exclusive
+lock and checks that the book is unused. Run on the same host, as root,
+with the same process namespace. For example,
+
+```bash
+mulligan-host run --socket "$VIRTAX_REWIND_DIR/$machine.run" --dir /tmp \
+  --each names --timeout 60 --report result.xml -- /bin/sh /job '{test}'
+```
+
+`--prove N` requests a full reference and a proof every N jobs.
+The host reads the result and publishes the next job while the processors
+are parked. A zero deadline ends the batch. Success requires the unmark
+acknowledgement. If the controller disappears, the VMM parks the machine
+and reserves it for deletion. A stopped controller cannot reopen the run.
+The [socket tests](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders/run/tests.rs)
+substitute a fake machine for KVM.
 
 ## Two processors
 

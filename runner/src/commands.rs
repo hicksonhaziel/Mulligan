@@ -140,6 +140,8 @@ pub fn run(args: &[String]) -> Result<bool> {
         .ok_or("run --offline AGENT -- PROGRAM [ARG...]")?;
     let mut options = args[..sep].iter();
     let mut agent = None;
+    let mut remote = None;
+    let mut period = 0u64;
     let mut dir = "/";
     let mut timeout = 60u32;
     let mut report = None;
@@ -149,6 +151,13 @@ pub fn run(args: &[String]) -> Result<bool> {
         let value = options.next().ok_or("option requires a value")?;
         match key.as_str() {
             "--offline" => agent = Some(value),
+            "--socket" => remote = Some(value),
+            "--prove" => {
+                period = value.parse()?;
+                if period == 0 {
+                    return Err("proof period must be positive".into());
+                }
+            }
             "--dir" => dir = value,
             "--each" => {
                 tests = Some(
@@ -180,8 +189,21 @@ pub fn run(args: &[String]) -> Result<bool> {
     for name in &batch.tests {
         batch.job(name).encode()?;
     }
-    let path = agent.ok_or("--offline AGENT required")?;
+    if agent.is_some() == remote.is_some() || (agent.is_some() && period != 0) {
+        return Err("use one of --socket PATH [--prove N] or --offline AGENT".into());
+    }
     batch.report = report.map(File::create).transpose()?;
+    if let Some(path) = remote {
+        let (mut stream, _lock, book) = crate::remote::connect(path, period)?;
+        let success = batch.dispatch(book, stream.try_clone()?)?;
+        let mut end = [0];
+        stream.read_exact(&mut end)?;
+        if &end != b"U" {
+            return Err("missing unmark".into());
+        }
+        return Ok(success);
+    }
+    let path = agent.ok_or("missing offline agent")?;
     let (book, stream, mut peer) = super::launch(path, true);
     let result = batch.dispatch(book, stream);
     let status = peer.wait()?;

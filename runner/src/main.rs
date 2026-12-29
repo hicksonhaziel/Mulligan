@@ -1,6 +1,7 @@
 //! The host owns deadlines and the job queue. The peer sends one event
 //! per parked boundary and must wait for the deadline reply before resuming.
 mod commands;
+mod remote;
 use mulligan_notebook::{Book, DONE, READY, Task, WRITING};
 use std::io::{Read, Write};
 use std::os::fd::AsRawFd;

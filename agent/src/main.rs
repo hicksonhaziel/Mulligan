@@ -182,7 +182,7 @@ fn offline() {
     }
 }
 
-fn settle() {
+fn settle(quiet: bool) {
     let end = Instant::now() + Duration::from_secs(30);
     loop {
         // SAFETY: called inside the private guest before its mark.
@@ -203,7 +203,9 @@ fn settle() {
             .parse::<u32>()
             .unwrap();
         if dirty == 0 && run <= 1 {
-            println!("SETTLED dirty_kib={dirty} running={run}");
+            if !quiet {
+                println!("SETTLED dirty_kib={dirty} running={run}");
+            }
             return;
         }
         assert!(Instant::now() < end, "guest did not settle");
@@ -211,21 +213,30 @@ fn settle() {
     }
 }
 
-fn guest() {
+fn guest(service: bool) {
     let cmd = fs::read_to_string("/proc/cmdline").unwrap();
-    assert!(
-        cmd.split_whitespace()
-            .any(|s| s == "mulligan.disposable=phase4")
-    );
-    assert_eq!(
-        fs::read_to_string("/.mulligan-lab").unwrap(),
-        "notebook-v1\n"
-    );
+    if service {
+        assert!(
+            cmd.split_whitespace().any(|s| s == "mulligan.commands=3"),
+            "start with the commands profile"
+        );
+    } else {
+        assert!(
+            cmd.split_whitespace()
+                .any(|s| s == "mulligan.disposable=phase4")
+        );
+        assert_eq!(
+            fs::read_to_string("/.mulligan-lab").unwrap(),
+            "notebook-v1\n"
+        );
+    }
     let dry = cmd
         .split_whitespace()
         .find_map(|s| s.strip_prefix("mulligan.dry="))
         .map(|v| Task::decode(v.parse().unwrap()).unwrap());
-    let address = if dry.is_some() {
+    let qemu = service && cmd.split_whitespace().any(|s| s == "mulligan.qemu=1");
+    assert!(!service || dry.is_none());
+    let address = if dry.is_some() || qemu {
         // Plain QEMU assigns the shared-memory BAR. Its address is firmware-specific.
         let pci = fs::read_dir("/sys/bus/pci/devices")
             .unwrap()
@@ -256,6 +267,16 @@ fn guest() {
     if dry.is_some() {
         book.init()
     }
+    if service {
+        let until = Instant::now() + Duration::from_secs(180);
+        while !book.valid() {
+            assert!(
+                Instant::now() < until,
+                "controller did not initialize a version 3 notebook"
+            );
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
     assert!(book.valid(), "notebook signature");
     // SAFETY: enable only the single reserved guest port, never inherited by a job.
     assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
@@ -267,7 +288,7 @@ fn guest() {
     } else {
         Vec::new()
     };
-    settle();
+    settle(service);
     let paired = cmd
         .split_whitespace()
         .any(|a| a == "mulligan.paired=1")
@@ -275,12 +296,14 @@ fn guest() {
     let seen = book.epoch();
     assert_eq!(seen, 0);
     book.ready();
-    println!("AGENT ready gpa={address:#x} seen={seen}");
-    // Pending tty bytes belong to guest RAM and would be emitted again
-    // on every return. Drain the boot messages before asking for the mark.
-    std::io::stdout().flush().unwrap();
-    // SAFETY: fd 1 is the guest console inherited from PID 1.
-    assert_eq!(unsafe { libc::tcdrain(1) }, 0);
+    if !service {
+        println!("AGENT ready gpa={address:#x} seen={seen}");
+        // Pending tty bytes belong to guest RAM and would be emitted again
+        // on every return. Drain the boot messages before asking for the mark.
+        std::io::stdout().flush().unwrap();
+        // SAFETY: fd 1 is the guest console inherited from PID 1.
+        assert_eq!(unsafe { libc::tcdrain(1) }, 0);
+    }
     ring(b'M');
     if let Some(t) = dry {
         let seq = cmd
@@ -337,11 +360,28 @@ fn guest() {
         // SAFETY: inherited guest console.
         assert_eq!(unsafe { libc::tcdrain(1) }, 0);
     }
+    if service {
+        match book.job().expect("published command").2 {
+            Task::Stop => hang(),
+            Task::Command => {}
+            _ => panic!("expected command or stop"),
+        }
+    }
     execute(&book, false, |b| {
         // SAFETY: the child has already exited, and the monitor owns this port.
         assert_eq!(unsafe { libc::ioperm(BELL.into(), 1, 1) }, 0);
         ring(b);
     });
+    if qemu {
+        let (epoch, seq, _) = book.job().unwrap();
+        let result = book.read(epoch, seq).unwrap();
+        println!(
+            "QEMU command seq={seq} status={} omitted={} output={}",
+            result.status,
+            result.omitted,
+            String::from_utf8_lossy(&result.output)
+        );
+    }
     if dry == Some(Task::Stop) {
         println!("DRY stopped");
         hang();
@@ -396,7 +436,14 @@ fn init() -> ! {
             0
         );
     }
-    let status = Command::new("/init").arg("guest").status().unwrap();
+    let service = fs::read_to_string("/proc/cmdline")
+        .unwrap()
+        .split_whitespace()
+        .any(|s| s == "mulligan.commands=3");
+    let status = Command::new("/init")
+        .arg(if service { "serve" } else { "guest" })
+        .status()
+        .unwrap();
     println!("AGENT exit={status} signal={:?}", status.signal());
     hang()
 }
@@ -408,7 +455,8 @@ fn main() {
             a[2].parse().unwrap(),
             Task::decode(a[3].parse().unwrap()).unwrap(),
         ),
-        Some("guest") => guest(),
+        Some("guest") => guest(false),
+        Some("serve") => guest(true),
         None => init(),
         _ => panic!("unknown mode"),
     }
