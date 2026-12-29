@@ -117,7 +117,7 @@ the worker adopted the memory layer. The marked guest lost its boot
 device. The [ordinary neighbour rejoined](../evidence/phase-6/logs/forks/stop/recovery.log)
 after 3.205 seconds.
 
-**A marked disk never rejoins.** The [block](https://github.com/hicksonhaziel/virtax/blob/47855fb74/worker/vmm/src/vm/virtio/vhost_user.rs#L457-L475)
+**A marked disk never rejoins.** The [block](https://github.com/hicksonhaziel/virtax/blob/a7f950580/worker/vmm/src/vm/virtio/vhost_user.rs#L457-L475)
 is pinned to its session before the mark order leaves, and unmark does
 not release it. If the connection breaks, the device stays lost, its
 requests wait and the machine has to be thrown away. A new session would

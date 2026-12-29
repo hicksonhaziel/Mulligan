@@ -1,4 +1,4 @@
-# The guard in Join::may_open is replaced by a no-op. Everything else is 47855fb74.
+# The guard in Join::may_open is replaced by a no-op. Everything else is a7f950580.
 
 running 6 tests
 test storage::tests::a_lease_lets_go_of_the_attachment_it_was_answered_and_takes_superseded_as_done ... ok

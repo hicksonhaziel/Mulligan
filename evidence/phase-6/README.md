@@ -366,7 +366,7 @@ The [host checks](logs/compare/checks.log) compare the Ubuntu boot ID
 before and after, with zero new kernel warnings and empty module inventory
 between arms and after deletion.
 
-The checked file is `/tmp/mulligan`. Virtax [mounts `/tmp` in RAM](https://github.com/hicksonhaziel/virtax/blob/47855fb74/guest/init/src/disks.rs#L498-L499),
+The checked file is `/tmp/mulligan`. Virtax [mounts `/tmp` in RAM](https://github.com/hicksonhaziel/virtax/blob/a7f950580/guest/init/src/disks.rs#L498-L499),
 so both arms bring back a file in memory. This comparison does not
 exercise the disk. The [pytest loop](#live-pytest-loop) and the
 [disk trials](../phase-3/README.md) do.
@@ -485,14 +485,14 @@ The [rule](../../docs/state.md#writable-storage) protects worker recovery.
 The storage process keeps one scratch map per disk session. A new
 session starts with an empty one. A guest that rejoined after its mark
 would read the disk from before the mark, and its writes would reach
-the real volume. From [47855fb74](https://github.com/hicksonhaziel/virtax/commit/47855fb74)
+the real volume. From [a7f950580](https://github.com/hicksonhaziel/virtax/commit/a7f950580)
 a marked block refuses every new session. Run this from the fork.
 
 ```sh
 cargo +1.100 test --locked --offline -p virtax-vmm --lib attachment -- --nocapture --test-threads=1
 ```
 
-The [test](https://github.com/hicksonhaziel/virtax/blob/47855fb74/worker/vmm/src/vm/virtio/vhost_user/attachment.rs)
+The [test](https://github.com/hicksonhaziel/virtax/blob/a7f950580/worker/vmm/src/vm/virtio/vhost_user/attachment.rs)
 drives a real ring over the storage server's own socket. The server
 hangs up and is back at once. The attach replies and the backing volume
 are stand-ins, the volume counts its writes. No KVM guest runs.
@@ -875,7 +875,7 @@ lines by file. Compare their timestamps in UTC.
 **Forks help tests that wait. They barely help tests that touch new
 memory, and neither does plain virtax on this lab.** The setup is that
 of [one fork against eight](#one-fork-against-eight) with
-[virtax 47855fb74](https://github.com/hicksonhaziel/virtax/tree/47855fb74),
+[virtax a7f950580](https://github.com/hicksonhaziel/virtax/tree/a7f950580),
 package timers stopped, the needrestart exclusion and the stricter
 [host audit](scripts/audit.sh). Each case ran alone.
 
@@ -943,7 +943,7 @@ and number of returns.
 
 All 2,579 tests of [Tortoise ORM](https://github.com/tortoise/tortoise-orm/tree/a09273419)
 outside its benchmarks, from one prepared point without a network,
-virtax 47855fb74 on the [same nested setup](#when-do-more-forks-pay).
+virtax a7f950580 on the [same nested setup](#when-do-more-forks-pay).
 The [session](scripts/live/suite.sh) keeps PostgreSQL on the boot disk.
 The [orders](scripts/live/suite.py) shuffle modules, then classes, then
 tests, as pytest-randomly does. The reference is file order in one

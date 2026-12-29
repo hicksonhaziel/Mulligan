@@ -4,7 +4,7 @@
 runs jobs on one prepared machine. It starts the two local tools, so it
 runs on the machine's own worker with their rights. Build them first,
 `mulligan-host` in this repository and the
-[rewind example](https://github.com/hicksonhaziel/virtax/blob/47855fb74/worker/vmm/examples/rewind.rs)
+[rewind example](https://github.com/hicksonhaziel/virtax/blob/a7f950580/worker/vmm/examples/rewind.rs)
 in the virtax fork. [Select the machine](notebook.md#installed-command-mode)
 as `manual` for single marks or as `commands` for jobs.
 
