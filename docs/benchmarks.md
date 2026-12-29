@@ -138,6 +138,11 @@ the guest reply gives 69.456, 61.767 and 8.842 ms. The latter has a
 rounds with the same delay seed on the nested lab. That experimental build
 defaults to full release.
 
+The [optimized load test](../evidence/phase-5/README.md#time-to-the-next-answer)
+measures a 9.639 ms median through the reply with rotating retention.
+The [paired control](../evidence/phase-5/logs/speed-pair.log) finds no
+consistent post-rewind penalty for held ranges at a single mark.
+
 ## Write size and reuse
 
 In the [two-processor experiment](../evidence/phase-5/README.md#scaling-the-write-set),

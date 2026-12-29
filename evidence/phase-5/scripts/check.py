@@ -603,3 +603,7 @@ if __name__ == "__main__":
     preflight("3")
     for method in ("all", "runs", "hot"):
         curve(method)
+    book("default", "hot", 10000)
+    compare_delay()
+    load_case("speed-hot", 120)
+    load_case("speed-pair", 240)

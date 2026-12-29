@@ -78,6 +78,20 @@ class Archive(unittest.TestCase):
                 2,
             )
 
+    def test_paired_release(self):
+        self.reject(
+            "speed-pair",
+            [
+                ("PAIR run=2 policy=Runs", "PAIR run=2 policy=All"),
+                ("run=2 delay_us=7533", "run=2 delay_us=7534"),
+                ("nonce=2227825642", "nonce=1418431533"),
+                ("run=2 kept=0 calls=106", "run=2 kept=0 calls=1"),
+            ],
+            check.load_case,
+            "speed-pair",
+            240,
+        )
+
     def reject(self, log, mutations, verify, *args):
         original = check.read
         text = original(log)

@@ -162,6 +162,12 @@ result from the very next job.
 
 ## Retaining frequently written pages
 
+New marks [default to hot pages](https://github.com/hicksonhaziel/virtax/blob/a124be43ed527ef82bfc73d491628013defcab97/worker/vmm/src/vm/rewind/hot.rs)
+in builds with the rewind feature. [The driver](../evidence/phase-5/logs/default.log)
+leaves this setting alone for 10,000 jobs. A caller with a mutable mark
+can select `Policy::All` or `Policy::Runs` through `Mark::set_policy`.
+Changing the policy clears the history.
+
 A mark keeps the original bytes and a [history](https://github.com/hicksonhaziel/virtax/blob/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b/worker/vmm/src/vm/rewind/hot.rs)
 of private pages. One byte per page tracks the last eight returns. A
 page held on at least three qualifies. If too many qualify, the most

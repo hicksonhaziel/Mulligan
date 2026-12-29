@@ -84,6 +84,38 @@ returns without full hashes, rewind takes 3.242 ms at the median and
 5.461 ms at p99. After the first two jobs, 272 to 291 private pages
 stay hot. No return drops the entire set to retrain it.
 
+The [second 10,000](logs/default.log) runs on the later build after
+[another preflight](logs/preflight3.log). The driver leaves the mark's
+default policy in place. This transcript also retains all 10,010
+result and boundary pairs for replay. There are 111 full proofs.
+The 9,899 other times give 3.123 / 4.925 ms. The retained set ranges
+from 261 to 270 after the first two ordinary jobs.
+
+## Time to the next answer
+
+The optimized [one-processor load](../../docs/lab.md#run-under-load)
+uses 512 MiB and one boot per policy. Each sees the same 120 requested
+delays below 8 ms, seed 1374496523. The 114 ordinary samples include
+the initial learning period. Each time ends when the guest answers a
+fresh challenge through two sockets and a direct disk read.
+
+| Policy | Rewind p50 / p99, ms | Through reply p50 / p99, ms |
+|---|---:|---:|
+| [Full release](logs/speed-all.log) | 20.307 / 24.802 | 62.100 / 72.090 |
+| [Held ranges](logs/speed-runs.log) | 3.966 / 6.940 | 48.955 / 61.924 |
+| [Hot pages](logs/speed-hot.log) | 3.567 / 7.331 | 9.639 / 14.829 |
+
+Do held ranges delay the reply **after** rewind? Across the two
+separate boots, the median difference at matching delays is +4.758 ms.
+The [paired test](logs/speed-pair.log) alternates policies on one mark.
+Each pair has the same requested delay but different nonces. The order
+reverses each pair. Of 120 pairs, 109 have no full proof in either
+half. Here held ranges are slower in 50 of 109, with a median paired
+difference of −0.264 ms. The earlier penalty does not persist in this
+control. The data cannot identify the source of the inter-boot
+variation. The [host diagnostics](logs/kernel3.log) and clock check
+cover this last visit.
+
 ## Scaling the write set
 
 ![Rewind time at five write sizes](data/curve.svg)
@@ -182,6 +214,11 @@ bash run.sh curve hot 85  # first build, original transcript above
 # Repeat the preflight at the later revision, using the same guest image.
 cd ~/phase5-default
 bash run.sh curve hot 85
+bash run.sh notebook hot 10000
+bash run.sh speed-all
+bash run.sh speed-runs
+bash run.sh speed-hot
+bash run.sh speed-pair
 ```
 
 From the record directory, replay with Python 3.10 or newer.

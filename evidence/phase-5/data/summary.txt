@@ -36,3 +36,12 @@ hot pages=1000 n=20 release=1.109/2.159 rewind_all=5.947/8.519 fast=20 rewind_fa
 hot pages=10000 n=20 release=6.413/10.982 rewind_all=20.328/36.468 fast=20 rewind_fast=20.328/36.468
 hot largest rewind_us=89425,86964,89120,93224,1260373 (last full)
 hot pages=100000 n=5 release=74.466/77.800 rewind_all=89.425/1260.373 fast=4 rewind_fast=89.272/93.224
+default ordinary=10000 total=10010 full=111 retained_max=270 fast=9899 rewind_ms=3.123/4.925
+default after training min=261 max=270
+speed-all n=120 fast=114 retained_max=0 release=17.974/22.011 rewind=20.307/24.802 post=40.192/50.683 cycle=62.100/72.090
+speed-runs n=120 fast=114 retained_max=0 release=1.432/2.209 rewind=3.966/6.940 post=44.480/58.512 cycle=48.955/61.924
+same delays, post runs minus all ms=4.758/17.280 runs slower=86/114
+speed-hot n=120 fast=114 retained_max=236 release=0.488/1.148 rewind=3.567/7.331 post=5.887/8.332 cycle=9.639/14.829
+pair-all n=109 released_median=179 rewind=20.211/24.711 post=40.886/51.608 cycle=63.500/75.452
+pair-runs n=109 released_median=178 rewind=3.512/5.532 post=40.879/52.027 cycle=44.346/56.029
+paired post runs minus all ms=-0.264/10.396 runs slower=50/109

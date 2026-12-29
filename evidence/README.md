@@ -83,3 +83,7 @@ machine and commands. Replay from `phase-5/` with `python3 scripts/check.py`.
 | 50 PostgreSQL checks per policy | One CPU, 2,315 private pages in common on full release | [Release](phase-5/logs/disk-all.log), [hot](phase-5/logs/disk-hot.log) | `bash run.sh disk-all`, `bash run.sh disk-hot` |
 | 1,024 pages put away twice | Isolated mapping, 1,008 retained | [Eviction](phase-5/logs/pressure.log) | `bash run.sh pressure` |
 | 10,000 jobs and ten controls in order | Two processors, 111 full checks | [All boundaries](phase-5/logs/soak.log) | `bash run.sh notebook hot 10000` |
+| Default policy, 3.123 / 4.925 ms p50 / p99 | 9,899 timed returns of 10,000 jobs on the later build | [Default](phase-5/logs/default.log) | `bash run.sh notebook hot 10000` |
+| [Rewind curve](phase-5/data/curve.svg) | Two CPUs, 768 MiB, 0 to 100,000 extra pages | [Full release](phase-5/logs/curve-all.log), [held](phase-5/logs/curve-runs.log), [hot](phase-5/logs/curve-hot.log) | [Cases and revisions](phase-5/README.md#reproduce) |
+| Median time through reply 62.100 to 9.639 ms | One CPU, 114 timings per policy | [Full release](phase-5/logs/speed-all.log), [hot](phase-5/logs/speed-hot.log) | `bash run.sh speed-all`, `bash run.sh speed-hot` |
+| 109 pairs without full hashes | Full release and held ranges alternate on one mark | [Both orders](phase-5/logs/speed-pair.log) | `bash run.sh speed-pair` |
