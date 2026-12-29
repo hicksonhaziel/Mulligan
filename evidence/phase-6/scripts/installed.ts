@@ -1,0 +1,159 @@
+// Run beside the SDK examples in an isolated, single-node install.
+import { spawn } from "node:child_process";
+import { readFile, writeFile } from "node:fs/promises";
+import { createInterface } from "node:readline";
+import { connect, GiB, type OciMachine, type MachineId } from "virtax";
+
+const client = await connect();
+const { machine } = client;
+const root = process.env.LAB_DIR!;
+const mode = process.argv[2];
+const bounded = () => ({ signal: AbortSignal.timeout(120_000) });
+const waiting = () => ({ ...bounded(), wait: true as const });
+const check = (ok: boolean, why: string) => { if (!ok) throw new Error(why); };
+
+async function exec(vm: OciMachine, command: string) {
+  const answer = await machine.exec(vm, ["sh", "-ec", command], { timeout: 20 });
+  check(answer.code === 0, "guest command failed");
+  return new TextDecoder().decode(answer.output);
+}
+
+async function kernel(vm: OciMachine) {
+  const lines = await exec(vm, "dmesg");
+  check(lines.length > 0, "guest log missing");
+  check(!/WARNING:|BUG:|detected stalls|kernel panic|soft lockup/i.test(lines), "check guest kernel log");
+  console.log("guest kernel checked");
+}
+
+async function stop(vm: OciMachine) {
+  const result = await machine.stop(vm, { force: true, wait: true, signal: AbortSignal.timeout(120_000) });
+  check("arrived" in result && result.arrived.phase === "stopped", "stop did not settle");
+}
+
+function ssh(id: MachineId, op: string) {
+  check(/^mch_[a-zA-Z0-9_-]+$/.test(id), "unexpected machine ID");
+  return spawn("ssh", ["-o", "BatchMode=yes", "phase0-lab", "sudo", "-n", "~/p6/ops", op, id],
+    { stdio: ["pipe", "pipe", "inherit"] });
+}
+
+async function action(vm: OciMachine, op: string) {
+  const child = ssh(vm.id, op);
+  child.stdin.end();
+  child.stdout.pipe(process.stdout, { end: false });
+  const code = await new Promise(resolve => child.on("close", resolve));
+  check(code === 0, op + " failed");
+}
+
+async function create(role: string, commands = false) {
+  const from = await client.image.oci("docker.io/library/alpine:3.24");
+  const boot = "if grep -q 'mulligan.commands=3' /proc/cmdline; then exec /mulligan-agent serve; fi; exec /bin/sleep 3600";
+  const vm = await machine.create({
+    name: "return-" + role, from, cpus: 1, memory: GiB(1),
+    most: { cpus: 1, memory: GiB(1) }, devices: [],
+    command: commands ? ["/bin/sh"] : ["/bin/sleep"],
+    args: commands ? ["-ec", boot] : ["3600"],
+  });
+  await writeFile(root + "/" + role + ".id", vm.id, { mode: 0o600, flag: "wx" });
+  await machine.until(vm, "running", bounded());
+  console.log("created", role, from.reference, "1 CPU 1 GiB");
+  return vm;
+}
+
+async function find(role: string) {
+  const id = await readFile(root + "/" + role + ".id", "utf8");
+  const vm = (await machine.list()).find(v => v.id === id && v.name === "return-" + role);
+  if (!vm || vm.kind !== "oci") throw new Error("missing lab machine " + role);
+  return vm;
+}
+
+async function selected(vm: OciMachine, profile: string) {
+  await stop(vm);
+  await action(vm, profile);
+  await machine.start(vm, waiting());
+  await machine.until(vm, "running", bounded());
+  console.log("profile", profile, "running");
+}
+
+async function neighbour() {
+  const vm = await find("neighbour");
+  const token = await exec(vm, 'test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id');
+  check(token === await readFile(root + "/witness", "utf8"), "neighbour changed");
+  console.log("neighbour same boot and marker");
+}
+
+async function remove(vm: OciMachine) {
+  await stop(vm);
+  const removed = await machine.remove(vm, { disks: "boot" });
+  check(removed.removed === vm.id, "wrong machine removed");
+}
+
+async function compare() {
+  const vm = await create("manual");
+  await selected(vm, "manual");
+  await exec(vm, "echo marked > /tmp/mulligan && sync");
+  const child = ssh(vm.id, "orders");
+  const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  async function order(verb: string) {
+    if (verb !== "ready") child.stdin.write(verb + "\n");
+    const line = await lines.next();
+    check(!line.done && line.value.startsWith(verb === "ready" ? "ready " : verb + " ok "), verb + " failed");
+    return line.value;
+  }
+  console.log(await order("ready"));
+  console.log(await order("mark"));
+  const us = (start: bigint) => Number((process.hrtime.bigint() - start) / 1000n);
+  for (let run = 1; run <= 30; run++) {
+    await exec(vm, `echo dirty-${run} > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-${run}`);
+    const start = process.hrtime.bigint();
+    const response = await order("rewind");
+    const returned_us = us(start);
+    await exec(vm, 'test "$(cat /tmp/mulligan)" = marked');
+    const checked_us = us(start);
+    console.log(JSON.stringify({ run, returned_us, checked_us, response }));
+  }
+  console.log(await order("unmark"));
+  child.stdin.end();
+  check((await lines.next()).done === true, "trailing response");
+  await kernel(vm);
+  await remove(vm);
+  await action(vm, "release");
+}
+
+try {
+  if (mode === "prepare") {
+    const witness = await create("neighbour");
+    const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
+    await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
+    const vm = await create("commands", true);
+    for (const [name, dest] of [["mulligan-agent", "/mulligan-agent"], ["job.sh", "/job"]] as const) {
+      await machine.fs.write(vm, dest, await readFile(root + "/" + name), { mode: 0o755 });
+    }
+    await exec(vm, "test -x /mulligan-agent && test -r /job && test -c /dev/mem && sync");
+    await selected(vm, "commands");
+    await neighbour();
+  } else if (mode === "commands") {
+    await action(await find("commands"), "run");
+    await neighbour();
+  } else if (mode === "capture") {
+    const vm = await find("commands");
+    await kernel(vm);
+    const point = await machine.capture(vm, {}, waiting());
+    await client.waitForReady(point);
+    console.log("capture ready after unmark");
+    await client.point.remove(point);
+    await remove(vm);
+    await action(vm, "release");
+    await neighbour();
+  } else if (mode === "finish") {
+    await neighbour();
+    await kernel(await find("neighbour"));
+    await remove(await find("neighbour"));
+  } else if (mode === "rewind") {
+    await compare();
+  } else {
+    throw new Error("unknown case");
+  }
+} finally {
+  await client.close();
+}
+process.exit(0);

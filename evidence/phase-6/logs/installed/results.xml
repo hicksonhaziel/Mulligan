@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="mulligan" tests="100">
+<testcase classname="command" name="1" time="0.295823">
+<system-out>done-1
+</system-out></testcase>
+<testcase classname="command" name="2" time="0.160406">
+<system-out>done-2
+</system-out></testcase>
+<testcase classname="command" name="3" time="0.161439">
+<system-out>done-3
+</system-out></testcase>
+<testcase classname="command" name="4" time="0.162963">
+<system-out>done-4
+</system-out></testcase>
+<testcase classname="command" name="5" time="0.028160">
+<system-out>done-5
+</system-out></testcase>
+<testcase classname="command" name="6" time="0.017526">
+<system-out>done-6
+</system-out></testcase>
+<testcase classname="command" name="7" time="0.017883">
+<system-out>done-7
+</system-out></testcase>
+<testcase classname="command" name="8" time="0.016592">
+<system-out>done-8
+</system-out></testcase>
+<testcase classname="command" name="9" time="0.015232">
+<system-out>done-9
+</system-out></testcase>
+<testcase classname="command" name="10" time="0.016867">
+<system-out>done-10
+</system-out></testcase>
+<testcase classname="command" name="11" time="0.014275">
+<system-out>done-11
+</system-out></testcase>
+<testcase classname="command" name="12" time="0.014069">
+<system-out>done-12
+</system-out></testcase>
+<testcase classname="command" name="13" time="0.013994">
+<system-out>done-13
+</system-out></testcase>
+<testcase classname="command" name="14" time="0.013355">
+<system-out>done-14
+</system-out></testcase>
+<testcase classname="command" name="15" time="0.013794">
+<system-out>done-15
+</system-out></testcase>
+<testcase classname="command" name="16" time="0.012780">
+<system-out>done-16
+</system-out></testcase>
+<testcase classname="command" name="17" time="0.012941">
+<system-out>done-17
+</system-out></testcase>
+<testcase classname="command" name="18" time="0.012751">
+<system-out>done-18
+</system-out></testcase>
+<testcase classname="command" name="19" time="0.014194">
+<system-out>done-19
+</system-out></testcase>
+<testcase classname="command" name="20" time="0.013849">
+<system-out>done-20
+</system-out></testcase>
+<testcase classname="command" name="21" time="0.013920">
+<system-out>done-21
+</system-out></testcase>
+<testcase classname="command" name="22" time="0.013072">
+<system-out>done-22
+</system-out></testcase>
+<testcase classname="command" name="23" time="0.013970">
+<system-out>done-23
+</system-out></testcase>
+<testcase classname="command" name="24" time="0.013061">
+<system-out>done-24
+</system-out></testcase>
+<testcase classname="command" name="25" time="0.010918">
+<system-out>done-25
+</system-out></testcase>
+<testcase classname="command" name="26" time="0.012650">
+<system-out>done-26
+</system-out></testcase>
+<testcase classname="command" name="27" time="0.012777">
+<system-out>done-27
+</system-out></testcase>
+<testcase classname="command" name="28" time="0.013930">
+<system-out>done-28
+</system-out></testcase>
+<testcase classname="command" name="29" time="0.012723">
+<system-out>done-29
+</system-out></testcase>
+<testcase classname="command" name="30" time="0.015351">
+<system-out>done-30
+</system-out></testcase>
+<testcase classname="command" name="31" time="0.014951">
+<system-out>done-31
+</system-out></testcase>
+<testcase classname="command" name="32" time="0.013756">
+<system-out>done-32
+</system-out></testcase>
+<testcase classname="command" name="33" time="0.015062">
+<system-out>done-33
+</system-out></testcase>
+<testcase classname="command" name="34" time="0.014126">
+<system-out>done-34
+</system-out></testcase>
+<testcase classname="command" name="35" time="0.013672">
+<system-out>done-35
+</system-out></testcase>
+<testcase classname="command" name="36" time="0.013659">
+<system-out>done-36
+</system-out></testcase>
+<testcase classname="command" name="37" time="0.010897">
+<system-out>done-37
+</system-out></testcase>
+<testcase classname="command" name="38" time="0.010032">
+<system-out>done-38
+</system-out></testcase>
+<testcase classname="command" name="39" time="0.010226">
+<system-out>done-39
+</system-out></testcase>
+<testcase classname="command" name="40" time="0.009945">
+<system-out>done-40
+</system-out></testcase>
+<testcase classname="command" name="41" time="0.011677">
+<system-out>done-41
+</system-out></testcase>
+<testcase classname="command" name="42" time="0.028201">
+<system-out>done-42
+</system-out></testcase>
+<testcase classname="command" name="43" time="0.015197">
+<system-out>done-43
+</system-out></testcase>
+<testcase classname="command" name="44" time="0.014111">
+<system-out>done-44
+</system-out></testcase>
+<testcase classname="command" name="45" time="0.012950">
+<system-out>done-45
+</system-out></testcase>
+<testcase classname="command" name="46" time="0.012104">
+<system-out>done-46
+</system-out></testcase>
+<testcase classname="command" name="47" time="0.012945">
+<system-out>done-47
+</system-out></testcase>
+<testcase classname="command" name="48" time="0.016238">
+<system-out>done-48
+</system-out></testcase>
+<testcase classname="command" name="49" time="0.015716">
+<system-out>done-49
+</system-out></testcase>
+<testcase classname="command" name="50" time="0.011004">
+<system-out>done-50
+</system-out></testcase>
+<testcase classname="command" name="51" time="0.010708">
+<system-out>done-51
+</system-out></testcase>
+<testcase classname="command" name="52" time="0.011280">
+<system-out>done-52
+</system-out></testcase>
+<testcase classname="command" name="53" time="0.011195">
+<system-out>done-53
+</system-out></testcase>
+<testcase classname="command" name="54" time="0.011110">
+<system-out>done-54
+</system-out></testcase>
+<testcase classname="command" name="55" time="0.014788">
+<system-out>done-55
+</system-out></testcase>
+<testcase classname="command" name="56" time="0.013777">
+<system-out>done-56
+</system-out></testcase>
+<testcase classname="command" name="57" time="0.015411">
+<system-out>done-57
+</system-out></testcase>
+<testcase classname="command" name="58" time="0.015051">
+<system-out>done-58
+</system-out></testcase>
+<testcase classname="command" name="59" time="0.013981">
+<system-out>done-59
+</system-out></testcase>
+<testcase classname="command" name="60" time="0.013674">
+<system-out>done-60
+</system-out></testcase>
+<testcase classname="command" name="61" time="0.014205">
+<system-out>done-61
+</system-out></testcase>
+<testcase classname="command" name="62" time="0.012626">
+<system-out>done-62
+</system-out></testcase>
+<testcase classname="command" name="63" time="0.015247">
+<system-out>done-63
+</system-out></testcase>
+<testcase classname="command" name="64" time="0.013472">
+<system-out>done-64
+</system-out></testcase>
+<testcase classname="command" name="65" time="0.018165">
+<system-out>done-65
+</system-out></testcase>
+<testcase classname="command" name="66" time="0.017459">
+<system-out>done-66
+</system-out></testcase>
+<testcase classname="command" name="67" time="0.014419">
+<system-out>done-67
+</system-out></testcase>
+<testcase classname="command" name="68" time="0.013292">
+<system-out>done-68
+</system-out></testcase>
+<testcase classname="command" name="69" time="0.015082">
+<system-out>done-69
+</system-out></testcase>
+<testcase classname="command" name="70" time="0.015105">
+<system-out>done-70
+</system-out></testcase>
+<testcase classname="command" name="71" time="0.017162">
+<system-out>done-71
+</system-out></testcase>
+<testcase classname="command" name="72" time="0.018403">
+<system-out>done-72
+</system-out></testcase>
+<testcase classname="command" name="73" time="0.016339">
+<system-out>done-73
+</system-out></testcase>
+<testcase classname="command" name="74" time="0.016068">
+<system-out>done-74
+</system-out></testcase>
+<testcase classname="command" name="75" time="0.015934">
+<system-out>done-75
+</system-out></testcase>
+<testcase classname="command" name="76" time="0.017475">
+<system-out>done-76
+</system-out></testcase>
+<testcase classname="command" name="77" time="0.015920">
+<system-out>done-77
+</system-out></testcase>
+<testcase classname="command" name="78" time="0.013873">
+<system-out>done-78
+</system-out></testcase>
+<testcase classname="command" name="79" time="0.014870">
+<system-out>done-79
+</system-out></testcase>
+<testcase classname="command" name="80" time="0.013504">
+<system-out>done-80
+</system-out></testcase>
+<testcase classname="command" name="81" time="0.012560">
+<system-out>done-81
+</system-out></testcase>
+<testcase classname="command" name="82" time="0.014455">
+<system-out>done-82
+</system-out></testcase>
+<testcase classname="command" name="83" time="0.016532">
+<system-out>done-83
+</system-out></testcase>
+<testcase classname="command" name="84" time="0.013395">
+<system-out>done-84
+</system-out></testcase>
+<testcase classname="command" name="85" time="0.013570">
+<system-out>done-85
+</system-out></testcase>
+<testcase classname="command" name="86" time="0.013109">
+<system-out>done-86
+</system-out></testcase>
+<testcase classname="command" name="87" time="0.013172">
+<system-out>done-87
+</system-out></testcase>
+<testcase classname="command" name="88" time="0.012877">
+<system-out>done-88
+</system-out></testcase>
+<testcase classname="command" name="89" time="0.013330">
+<system-out>done-89
+</system-out></testcase>
+<testcase classname="command" name="90" time="0.011812">
+<system-out>done-90
+</system-out></testcase>
+<testcase classname="command" name="91" time="0.025078">
+<system-out>done-91
+</system-out></testcase>
+<testcase classname="command" name="92" time="0.016290">
+<system-out>done-92
+</system-out></testcase>
+<testcase classname="command" name="93" time="0.010742">
+<system-out>done-93
+</system-out></testcase>
+<testcase classname="command" name="94" time="0.027021">
+<system-out>done-94
+</system-out></testcase>
+<testcase classname="command" name="95" time="0.024994">
+<system-out>done-95
+</system-out></testcase>
+<testcase classname="command" name="96" time="0.016641">
+<system-out>done-96
+</system-out></testcase>
+<testcase classname="command" name="97" time="0.011514">
+<system-out>done-97
+</system-out></testcase>
+<testcase classname="command" name="98" time="0.011138">
+<system-out>done-98
+</system-out></testcase>
+<testcase classname="command" name="99" time="0.011590">
+<system-out>done-99
+</system-out></testcase>
+<testcase classname="command" name="100" time="0.012278">
+<system-out>done-100
+</system-out></testcase>
+</testsuite>

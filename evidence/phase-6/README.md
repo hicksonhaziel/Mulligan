@@ -22,9 +22,9 @@ from Alpine 3.24. They exercise the command path without KVM or a rewind.
 | Missing complement, intermittent victim | [Fake trials](logs/pytest.log) find one in 49 calls and a pair in 81. Omitting complements leaves 500 suspects. A mixed outcome alone names none |
 | Changed hot byte | [Test memory](logs/socket.log) starts with 1 clock page in 16 MiB, learns from simulated releases, rejects the changed byte |
 
-Worker restart, capture through an installed worker, deletion and actual
-guest isolation require the installed system. No offline fault here ran
-in a rewinding guest.
+No planted fault here ran in a rewinding guest. The [installed trial](#installed-trial)
+checks normal deletion and capture after unmark. Worker restart and
+interruption of a live marked machine remain untested.
 
 The [socket replay](logs/boot-option.log) on [the installed build source](https://github.com/hicksonhaziel/virtax/tree/98a3a8698)
 also verifies that the notebook setting precedes the kernel's `--`
@@ -98,3 +98,82 @@ directory left from failed setup also blocked collection. The first
 Psycopg screen included COPY and ran past a 360-second limit. A second
 invocation sharing the running suite's cache saw its in-progress flag.
 The recorded runs use independent caches and the selections above.
+
+## Installed trial
+
+One run of [100 commands](logs/installed/commands.log) on one machine,
+[100 VMM rewind records](logs/installed/jobs.raw) and all [100 JUnit
+replies](logs/installed/results.xml) agree, including the last job.
+The [ordinary neighbour](logs/installed/prepare.log) keeps its boot ID
+and marker across the batch and [capture and removal](logs/installed/capture.log).
+The [module inventory](logs/installed/inventory.log) goes from two
+regions and three layers after unmark to one of each with just the
+neighbour, then zero of each [after removing it](logs/installed/finish.log).
+No new host kernel warnings. Capture reached ready. There is no test
+of restoring that point here. The scratch attachment is temporary.
+
+Replay the three records and the inventory with
+`python3 scripts/check_installed.py` from this directory. The program
+requires the integer microseconds and the six-place JUnit seconds
+to describe a common duration. One truncates and the other rounds.
+[Example](logs/installed/round.log) from the two expressions in
+[the runner](../../runner/src/commands.rs). The VMM record contains
+the `job rewound` lines from its own log, selected before deleting the
+machine. The SDK logs are stdout. A boot ID and machine IDs stay local.
+
+### Reproduce on an isolated install
+
+Use a disposable overlay of the [one-node install](../phase-0/README.md).
+The SDK and release builds run on the 8 vCPU, 32 GiB outer machine
+(6.18.0-boxd6). The worker runs inside Ubuntu (7.0.0-56-generic, TSC,
+installed virtax_host, put-away off). A test machine inside that worker
+uses the [6.18.66 guest kernel](logs/qemu-installed.log), one fixed CPU,
+1 GiB, Alpine 3.24 and no network. The controller and API stay at
+release 0.1.25. Use [the worker and storage at 9bd508889](https://github.com/hicksonhaziel/virtax/tree/9bd508889)
+with [the VMM at 24d5ddcf1](https://github.com/hicksonhaziel/virtax/tree/24d5ddcf1)
+and the static runner and agent from `c1e2880`.
+
+Build from the fork root with the [lab tools](../../docs/lab.md),
+bpf-linker 0.13.0 and Go 1.27.5.
+
+```bash
+cargo build --locked --release -p virtax-worker
+# Build the VMM from the second checkout.
+cargo build --locked --release -p virtax-vmm --features rewind --bin virtax-vmm --example rewind
+```
+
+Use a fresh boot with no running guests. Stop the worker, its idle VMMs
+and the storage service. Install both binaries side by side. Set
+[`VIRTAX_REWIND_DIR`](../../docs/notebook.md#installed-command-mode) to
+`/run/virtax/rewind` on both services and create it with mode 0700.
+Keep the installed API connection private. Use `phase0-lab` as the SSH
+alias for this disposable server with noninteractive sudo.
+
+Place [ops](scripts/ops), [audit.sh](scripts/audit.sh), the release
+example `rewind` and `mulligan-host` in `~/p6` on the worker. Run
+`bash audit.sh begin` there before starting storage and the worker.
+Run `bash audit.sh check` before and after each case. Check the guest
+console and host log at each boundary. Start commands within 180 seconds
+of preparing the machine. Stop at any discrepancy.
+
+On the SDK side put `mulligan-agent` and [job.sh](scripts/job.sh) in a
+fresh private directory named by `LAB_DIR`. Copy [installed.ts](scripts/installed.ts)
+to `sdk/typescript/try/`. Run Bun from `sdk/typescript` with the same
+authenticated tunnel as the [replacement measurement](../phase-0/scripts/measure.sh).
+Keep that directory for the lifetime of the run. It holds machine IDs
+and the witness boot ID.
+
+```bash
+bun try/installed.ts prepare
+bun try/installed.ts commands
+bun try/installed.ts capture
+bun try/installed.ts finish
+```
+
+The ordinary neighbour must retain its boot ID and marker. Each job
+requires an absent file, writes its own identifier, syncs, reads it back
+and returns an exact string. The host checks all 100 JUnit cases after
+the last rewind. Capture must succeed after unmark. Removing the point
+and machine should leave just the neighbour in the module. Check
+`sudo ./rewind inventory 1 1` then `sudo ./rewind inventory 0 0`
+after removing the neighbour.

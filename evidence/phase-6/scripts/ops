@@ -1,0 +1,37 @@
+#!/bin/bash
+# Inside the disposable installed server, beside the two runners.
+set -euo pipefail
+cd "$(dirname "$0")"
+id=$2
+[[ $id =~ ^mch_[a-zA-Z0-9_-]+$ ]]
+dir=/run/virtax/rewind
+case "$1" in
+    commands|manual)
+        test ! -e "$dir/$id"
+        echo "$1" > "$dir/$id"
+        ;;
+    release)
+        test ! -S "$dir/$id.run"
+        rm -- "$dir/$id"
+        ;;
+    orders)
+        exec timeout 900 ./rewind /run/virtax/vmm "$id"
+        ;;
+    run)
+        test -S "$dir/$id.run"
+        seq 1 100 >names
+        timeout 600 ./mulligan-host run --socket "$dir/$id.run" --each names \
+            --timeout 30 --dir /tmp --report results.xml -- /bin/sh /job '{test}'
+        python3 - <<'PY'
+from xml.etree import ElementTree as ET
+items = ET.parse("results.xml").findall("testcase")
+assert len(items) == 100
+for i, item in enumerate(items, 1):
+    assert item.get("name") == str(i)
+    assert item.find("failure") is None
+    assert item.findtext("system-out") == f"done-{i}\n"
+print("100 exact replies, unmark acknowledged")
+PY
+        ;;
+    *) exit 2 ;;
+esac

@@ -1,0 +1,52 @@
+before-install
+New host warnings 0
+Tue Dec 29 03:47:50 UTC 2026
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
+after-install
+New host warnings 0
+Tue Dec 29 03:55:06 UTC 2026
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
+preparing
+New host warnings 0
+Tue Dec 29 03:55:22 UTC 2026
+in_memory=109760512 room=0 put_away=0
+regions=1 layers=1
+prepared
+New host warnings 0
+Tue Dec 29 03:55:35 UTC 2026
+in_memory=219222016 room=0 put_away=0
+regions=2 layers=2
+in_memory=219222016 room=0 put_away=0
+regions=2 layers=2
+unmarked
+New host warnings 0
+Tue Dec 29 03:55:46 UTC 2026
+in_memory=221896704 room=0 put_away=0
+regions=2 layers=3
+in_memory=221896704 room=0 put_away=0
+regions=2 layers=3
+after-capture-and-delete
+New host warnings 0
+Tue Dec 29 03:55:57 UTC 2026
+in_memory=109899776 room=0 put_away=0
+regions=1 layers=1
+neighbour-only
+New host warnings 0
+Tue Dec 29 03:56:01 UTC 2026
+in_memory=109899776 room=0 put_away=0
+regions=1 layers=1
+in_memory=109899776 room=0 put_away=0
+regions=1 layers=1
+empty
+New host warnings 0
+Tue Dec 29 03:56:06 UTC 2026
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
