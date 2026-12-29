@@ -791,7 +791,8 @@ before the 2,000-job timer finished. The eight-fork extension did not run.
 | 16:19:57.755 | Last [completed rewind](logs/forks/stop/longone.raw), number 72. The [controller trace](logs/forks/stop/longone.log) ends with item 73. |
 | 16:19:57.807 | [Storage stops](logs/forks/stop/storage.log). The [VMMs](logs/forks/stop/vmm.log) lose the marked disk link at .807711 and the neighbour's at .811507. |
 | 16:19:57.831 | The VMM ends the run with `lost devices: ["boot"]`. The driver reports a short read and exits with an error by .916. |
-| 16:20:00.962 | The [worker](logs/forks/stop/worker.log) adopts the memory layer. At 16:20:01.006 it reports lost boot devices on both machines. At 16:20:41.624 it still reports the marked one lost. |
+| 16:20:00.962 | The [worker](logs/forks/stop/worker.log) adopts the memory layer. At 16:20:01.006 it reports both boot devices unavailable. |
+| 16:20:01.017 | The [ordinary neighbour rejoins](logs/forks/stop/recovery.log) on try six after 3,205 ms. At 16:20:41.624 only the marked machine still has a lost boot device. The neighbour's init answers four milliseconds later. |
 
 A reply establishes the result of one job. The [runner](../../runner/src/commands.rs)
 can send it while the VMM is [waiting for the next order](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/vmm/src/orders/run.rs#L260-L278).
@@ -802,8 +803,8 @@ thaw, before the VMM could resume execution. There is no evidence
 that item 74 ran. The [worker-only restart](#restart-and-capture)
 kept storage running.
 
-No wrong item value was observed. The neighbour's contents after
-the failure are unknown. The [host audit](logs/forks/stop/longone.after)
+No wrong item value was observed. The neighbour resumed, but its
+witness file was not read again. The [host audit](logs/forks/stop/longone.after)
 also stopped. The [new lines](logs/forks/stop/host.log) include
 systemd detecting KVM after reexecution and a warning about suppressed
 audit callbacks. The [initial module inventory](logs/forks/stop/longone.before)

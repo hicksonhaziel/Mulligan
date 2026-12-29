@@ -113,8 +113,9 @@ kept storage running. The storage process owns the
 If the boot device is lost during thaw, the VMM ends the run before
 resuming the guest. A job reply alone cannot establish that the
 rewind completed. When [both services restarted](../evidence/phase-6/README.md#storage-stopped-during-a-rewind),
-the worker adopted the memory layer but reported the boot device
-lost on both the marked guest and its neighbour.
+the worker adopted the memory layer. The marked guest lost its boot
+device. The [ordinary neighbour rejoined](../evidence/phase-6/logs/forks/stop/recovery.log)
+after 3.205 seconds.
 
 ## State outside the mark
 

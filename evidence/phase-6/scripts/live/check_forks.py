@@ -149,8 +149,18 @@ def storage_stop(root):
     worker = (root / "worker.log").read_text()
     for machine in ("marked", "neighbour"):
         assert f'id=mch_{machine} lost=["boot"]' in worker
+    joined, resumed, duration, init = (root / "recovery.log").read_text().splitlines()
+    assert "joined to the storage server volume=dsk_neighbour " in joined
+    assert "goes on device=boot" in resumed
+    assert "joined again device=boot tries=6 took_ms=3205" in duration
+    assert "init began what the machine runs machine=mch_neighbour " in init
+    latest = worker.splitlines()[-1]
+    assert 'id=mch_marked lost=["boot"]' in latest
+    assert joined < resumed < duration < latest < init
     assert "Stop and inspect" in path.with_suffix(".after").read_text()
-    print("STOP: 73 replies, 72 rewinds, both boot devices reported lost")
+    print(
+        "STOP: 73 replies, 72 rewinds, neighbour rejoined in 3.205 s, marked disk lost"
+    )
 
 
 if __name__ == "__main__":

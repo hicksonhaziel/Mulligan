@@ -1,0 +1,4 @@
+2026-12-29T16:20:01.016484Z  INFO virtax_vmm::vm::virtio::vhost_user: a block is joined to the storage server volume=dsk_neighbour took_us=54
+2026-12-29T16:20:01.016698Z  INFO virtax_vmm::vm::virtio: a device whose link broke goes on device=boot
+2026-12-29T16:20:01.016706Z  INFO virtax_vmm::vm: a device whose link broke is joined again device=boot tries=6 took_ms=3205
+2026-12-29T16:20:41.628033Z  INFO virtax_worker::inside: init began what the machine runs machine=mch_neighbour began="mch_neighbour" tries=1 took_ms=3
