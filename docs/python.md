@@ -44,6 +44,17 @@ with machine.run(COMMAND, timeout=1200) as jobs:
     print(found.steady)           # fail both ways
 ```
 
+As one command, with a copy of the guest's `/tmp/session.ready`:
+
+```bash
+python -m mulligan.suite mch_... names.json --order order.json \
+  --why 'tests/test_a.py::test_b' --host ./mulligan-host
+```
+
+On [all 2,579 Tortoise ORM tests](../evidence/phase-6/README.md#plain-once-then-only-the-failures)
+in one shuffled order this took 194 seconds and split 29 failures into
+14 leaks and 15 that also fail from the mark.
+
 This needs a [session prepared with the plugin](pytest.md#inside-a-disposable-vm).
 It misses tests that pass only because an earlier one ran. Only a
 return before every test finds those. `why` first runs the victim

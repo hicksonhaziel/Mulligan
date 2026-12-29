@@ -5,11 +5,15 @@ tests that failed. A test that fails in the suite and passes from the
 mark depends on an earlier one. `why` finds which.
 """
 
+import argparse
 import json
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from threading import Lock
 
+from mulligan.client import Machine
 from mulligan.why import Finding, trial_verdict, why
 
 # The guest command for Machine.run. The path is the session's socket.
@@ -73,3 +77,41 @@ class Suite:
         """Which tests before the victim in this order make it fail?"""
         tests = tuple(tests)
         return why(victim, tests[: tests.index(victim)], self.fails)
+
+
+def main(args=None):
+    parser = argparse.ArgumentParser(
+        prog="python -m mulligan.suite",
+        description="Run a suite plain, then each failure again from the mark.",
+    )
+    parser.add_argument("machine")
+    parser.add_argument("names", type=Path, help="copy of /tmp/session.ready")
+    parser.add_argument("--order", type=Path, help="JSON list of node IDs to run")
+    parser.add_argument("--why", metavar="TEST", help="then explain this failure")
+    parser.add_argument("--host", default="mulligan-host")
+    parser.add_argument("--timeout", type=int, default=1200)
+    args = parser.parse_args(args)
+    names = json.loads(args.names.read_text())
+    order = json.loads(args.order.read_text()) if args.order else names
+    machine = Machine(args.machine, host=args.host)
+    with machine.run(COMMAND, timeout=args.timeout) as engine:
+        suite = Suite(engine, names)
+        begin = time.monotonic()
+        found = suite.triage(order)
+        took = time.monotonic() - begin
+        for test in found.leaks:
+            print("passes from the mark:", test)
+        for test in found.steady:
+            print("fails both ways:", test)
+        bad = len(found.leaks) + len(found.steady)
+        print(f"{found.ran} tests, {bad} failed, ", end="")
+        print(f"{len(found.leaks)} pass from the mark, {took:.1f} s", flush=True)
+        if args.why:
+            finding = suite.why(args.why, order)
+            print(f"{args.why}: {finding.reason}")
+            for test in finding.before:
+                print("  after", test)
+
+
+if __name__ == "__main__":
+    main()

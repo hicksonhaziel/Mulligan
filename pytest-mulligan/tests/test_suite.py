@@ -1,5 +1,6 @@
 """The suite on a real pytest session. A new process stands in for a return."""
 
+import contextlib
 import json
 import os
 import socket
@@ -10,7 +11,7 @@ from pathlib import Path
 
 import pytest
 from mulligan.engine import Reply
-from mulligan.suite import Suite
+from mulligan.suite import Suite, main
 
 root = Path(__file__).resolve().parents[2]
 CASES = """
@@ -124,3 +125,25 @@ def test_a_wrong_answer_is_no_verdict(answer, outcome, reason):
 def test_a_test_may_occur_once():
     with pytest.raises(ValueError):
         Suite(Canned({}), ALL).failures([ALL[0], ALL[0]])
+
+
+def test_command(tmp_path, monkeypatch, capsys):
+    engine = Fresh(tmp_path)
+    asked = []
+
+    def run(machine, command, timeout):
+        asked.append((machine.id, command[-1], timeout))
+        return contextlib.nullcontext(engine)
+
+    monkeypatch.setattr("mulligan.suite.Machine.run", run)
+    (tmp_path / "names").write_text(json.dumps(ALL))
+    main(["mch_1", str(tmp_path / "names"), "--why", ALL[2]])
+    assert asked == [("mch_1", "{test}", 1200)]
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[:3] == [
+        f"passes from the mark: {ALL[2]}",
+        f"passes from the mark: {ALL[5]}",
+        f"fails both ways: {ALL[3]}",
+    ]
+    assert lines[3].startswith("6 tests, 3 failed, 2 pass from the mark, ")
+    assert lines[4:] == [f"{ALL[2]}: reproduced", f"  after {ALL[0]}"]
