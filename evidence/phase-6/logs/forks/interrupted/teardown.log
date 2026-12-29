@@ -1,0 +1,90 @@
+neighbour same boot and marker
+return-eight-1 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:52.871115263 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 8.67s
+
+
+guest kernel checked
+return-eight-2 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:51.738461331 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 8.10s
+
+
+guest kernel checked
+return-eight-3 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:52.401386395 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 7.42s
+
+
+guest kernel checked
+return-eight-4 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:56.444972742 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 6.95s
+
+
+guest kernel checked
+return-eight-5 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:54.612819394 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 6.14s
+
+
+guest kernel checked
+return-eight-6 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:58.186914255 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 5.74s
+
+
+guest kernel checked
+return-eight-7 Tue Dec 29 16:16:04 UTC 2026
+done
+mtime=2026-12-29 16:15:54.949098922 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 4.79s
+
+
+guest kernel checked
+return-eight-8 Tue Dec 29 16:16:05 UTC 2026
+done
+mtime=2026-12-29 16:15:56.309798278 +0000
+re the fixture yields.
+See https://docs.pytest.org/en/stable/deprecations.html#dynamic-fixture-request-during-teardown
+  item._request.getfixturevalue(name)
+
+no tests ran in 3.91s
+
+
+guest kernel checked
+neighbour same boot and marker

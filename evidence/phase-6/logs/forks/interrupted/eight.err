@@ -1,0 +1,89 @@
+2026-12-29T16:14:39.062Z connecting
+2026-12-29T16:14:40.102Z begin eight
+2026-12-29T16:14:40.103Z find source
+{"stage":"eight-before","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T16:14:40.114Z action follow
+2026-12-29T16:14:40.393Z action complete follow 0
+2026-12-29T16:14:40.404Z restore 1
+2026-12-29T16:14:40.494Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:40.934Z exec returned 0
+2026-12-29T16:14:40.934Z exec cat /tmp/session.ready
+2026-12-29T16:14:40.962Z exec returned 0
+2026-12-29T16:14:40.962Z exec dmesg
+2026-12-29T16:14:40.986Z exec returned 0
+2026-12-29T16:14:40.996Z restore 2
+2026-12-29T16:14:41.066Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:41.535Z exec returned 0
+2026-12-29T16:14:41.535Z exec cat /tmp/session.ready
+2026-12-29T16:14:41.573Z exec returned 0
+2026-12-29T16:14:41.574Z exec dmesg
+2026-12-29T16:14:41.610Z exec returned 0
+2026-12-29T16:14:41.622Z restore 3
+2026-12-29T16:14:41.678Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:42.251Z exec returned 0
+2026-12-29T16:14:42.251Z exec cat /tmp/session.ready
+2026-12-29T16:14:42.280Z exec returned 0
+2026-12-29T16:14:42.280Z exec dmesg
+2026-12-29T16:14:42.324Z exec returned 0
+2026-12-29T16:14:42.334Z restore 4
+2026-12-29T16:14:42.397Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:42.941Z exec returned 0
+2026-12-29T16:14:42.941Z exec cat /tmp/session.ready
+2026-12-29T16:14:42.979Z exec returned 0
+2026-12-29T16:14:42.979Z exec dmesg
+2026-12-29T16:14:43.032Z exec returned 0
+2026-12-29T16:14:43.043Z restore 5
+2026-12-29T16:14:43.108Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:43.614Z exec returned 0
+2026-12-29T16:14:43.614Z exec cat /tmp/session.ready
+2026-12-29T16:14:43.656Z exec returned 0
+2026-12-29T16:14:43.656Z exec dmesg
+2026-12-29T16:14:43.698Z exec returned 0
+2026-12-29T16:14:43.714Z restore 6
+2026-12-29T16:14:43.799Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:44.400Z exec returned 0
+2026-12-29T16:14:44.400Z exec cat /tmp/session.ready
+2026-12-29T16:14:44.427Z exec returned 0
+2026-12-29T16:14:44.428Z exec dmesg
+2026-12-29T16:14:44.470Z exec returned 0
+2026-12-29T16:14:44.482Z restore 7
+2026-12-29T16:14:44.574Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:45.166Z exec returned 0
+2026-12-29T16:14:45.166Z exec cat /tmp/session.ready
+2026-12-29T16:14:45.205Z exec returned 0
+2026-12-29T16:14:45.205Z exec dmesg
+2026-12-29T16:14:45.246Z exec returned 0
+2026-12-29T16:14:45.261Z restore 8
+2026-12-29T16:14:45.339Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:45.919Z exec returned 0
+2026-12-29T16:14:45.919Z exec cat /tmp/session.ready
+2026-12-29T16:14:45.974Z exec returned 0
+2026-12-29T16:14:45.974Z exec dmesg
+2026-12-29T16:14:46.012Z exec returned 0
+2026-12-29T16:14:46.012Z action forget
+2026-12-29T16:14:46.280Z action complete forget 0
+2026-12-29T16:14:46.280Z find neighbour
+2026-12-29T16:14:46.283Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:14:46.297Z exec returned 0
+2026-12-29T16:14:46.297Z exec touch /tmp/begin
+2026-12-29T16:14:46.322Z exec returned 0
+2026-12-29T16:14:46.322Z exec touch /tmp/begin
+2026-12-29T16:14:46.345Z exec returned 0
+2026-12-29T16:14:46.345Z exec touch /tmp/begin
+2026-12-29T16:14:46.361Z exec returned 0
+2026-12-29T16:14:46.361Z exec touch /tmp/begin
+2026-12-29T16:14:46.394Z exec returned 0
+2026-12-29T16:14:46.394Z exec touch /tmp/begin
+2026-12-29T16:14:46.429Z exec returned 0
+2026-12-29T16:14:46.429Z exec touch /tmp/begin
+2026-12-29T16:14:46.440Z exec returned 0
+2026-12-29T16:14:46.440Z exec touch /tmp/begin
+2026-12-29T16:14:46.463Z exec returned 0
+2026-12-29T16:14:46.463Z exec touch /tmp/begin
+2026-12-29T16:14:46.483Z exec returned 0
+2026-12-29T16:14:46.483Z action eight
+2026-12-29T16:15:36.652Z action complete eight 0
+2026-12-29T16:15:36.652Z exec timeout 15 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done
+2026-12-29T16:15:52.597Z exec returned 143
+2026-12-29T16:15:52.597Z error Error: guest command failed
+2026-12-29T16:15:52.597Z close

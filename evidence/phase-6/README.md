@@ -718,3 +718,64 @@ host with the static controller in MULLIGAN_HOST, use
 These are test excerpts. The SDK failure traces end before the local
 stack paths. The worker excerpt strips colour and aliases the generated
 machine ID and socket name.
+
+### One fork against eight
+
+**One finished sooner.** One run per arm from the [same point](logs/forks/seed.err)
+on the [nested installation](#restore-a-prepared-database-session),
+Mulligan 286836f and virtax 9fbc0ca5f. Each run starts fresh forks,
+one CPU and 1 GiB apiece, on a seven-vCPU worker inside an eight-vCPU
+host. The [controller](scripts/live/compare.py) gives the next free
+fork the next item in order, one per job. These are the same 500
+[planted prefix items](scripts/live/planted.py) in each arm. Most do
+little work. Item 404 drops the guest database.
+
+| From a prepared point | [One](logs/forks/one.log) | [Eight](logs/forks/eight.log) |
+|---|---:|---:|
+| Set up forks and check boot and collection | 1.291 s | 6.812 s |
+| Controller start through unmark, including cold jobs | 28.868 s | 53.979 s |
+| From setup through controller exit | 30.515 s | 61.396 s |
+| Item 404, controller elapsed | 3.100 s | 18.218 s |
+| Checked jobs and VMM returns | [500](logs/forks/one.raw) | [500](logs/forks/eight.raw) |
+
+The outer interval also includes the neighbour check, guest start
+signals and remote driver launch. Both timers exclude session teardown
+and deletion. The database drop was the last job to report on eight.
+An [automatic package upgrade](logs/forks/stop/system.log) started as
+the single controller finished and overlapped the eight-fork run.
+The earlier attempt also favoured one. These observations do not
+isolate the cost of contention, cold pages or background work.
+
+The [one-fork trace](logs/forks/one.err) and [eight-fork trace](logs/forks/eight.err)
+include teardown, deletion and the same witness and pool checks.
+The [host after one](logs/forks/one.after) and [after eight](logs/forks/eight.after)
+holds only the witness. The pool is back at 42 segments with the
+prepared point and witness retained. Each arm has one unmark per
+controller. The raw files concatenate the selected VMM lines by file
+without IDs. The [replay](scripts/live/check_forks.py) checks each
+sequence, the multiset of lengths across forks, the unique job numbers
+and the trial verdicts. It cannot bind a particular VMM log to a slot.
+From this directory run `python3 scripts/live/check_forks.py logs/forks`.
+
+#### Earlier teardown timeout
+
+[One](logs/forks/interrupted/one.log) and [eight](logs/forks/interrupted/eight.log)
+returned all 500 jobs each. The [first teardown check](logs/forks/interrupted/eight.err)
+ended with exit 143 at 16:15:52.597 UTC. The [file on the first guest](logs/forks/interrupted/teardown.log)
+has a modification time of 16:15:52.871 by its own clock. The guest
+and host clocks can differ. All eight guests subsequently had the exact
+marker and [passed inspection](logs/forks/interrupted/retire-width.log).
+Their original boot IDs and collections matched. The terminal's
+`no tests ran` comes from the final stop request at the restored
+listener. It has no prior reports in its timeline. The output also
+includes a pytest fixture deprecation warning. The controller keeps
+the actual trial results outside the guest.
+
+With the [plain QEMU payload](#prepared-pytest-session), substitute
+`teardown.py` for `dry.py`. A marker delayed by 18 seconds
+[reproduces 143](logs/forks/interrupted/teardown-control.log).
+The longer check still refuses a wrong value. The repeat starts both
+arms from zero with up to 60 seconds for the teardown marker only.
+The first wait on eight took 19.322 seconds. Job deadlines and the
+timed intervals stay the same. The failed SDK trace omits the local
+stack after close.

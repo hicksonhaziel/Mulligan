@@ -194,3 +194,16 @@ includes a full proof. The next three rounds take 922.976, 246.571
 and 130.929 ms through verification. From round 5 onward, excluding
 full proofs, the median is 92.9 ms and the maximum is 117.3 ms. The
 first rounds include the cost of learning which pages to keep.
+
+## Parallel pytest jobs
+
+[One fork finished 500 jobs in 28.868 seconds](../evidence/phase-6/logs/forks/one.log)
+and [eight took 53.979 seconds](../evidence/phase-6/logs/forks/eight.log).
+Each time covers controller start, cold marks, checked items and
+unmark. Including restore and launch, the respective times were
+30.515 and 61.396 seconds. Both exclude teardown and removal.
+The [experiment](../evidence/phase-6/README.md#one-fork-against-eight)
+uses one run per arm on a nested seven-vCPU worker and one CPU per
+fork. Most jobs are short pytest items. One drops a disposable
+database. A [host package upgrade](../evidence/phase-6/logs/forks/stop/system.log)
+overlaps the eight-fork arm. This setup shows no parallel speedup.
