@@ -121,6 +121,7 @@ def main(kernel, alpine):
         for d in ("dev", "proc", "sys", "tmp"):
             (tree / d).mkdir()
         shutil.copy(BIN, tree / "init")
+        shutil.copy(BIN, tree / "mulligan-agent")
         shutil.copy(JOB, tree / "job")
         subprocess.run(
             [
@@ -136,6 +137,14 @@ def main(kernel, alpine):
             ],
             check=True,
         )
+        preflight = """grep -q 'mulligan.commands=3' /proc/cmdline
+test -x /mulligan-agent && test -r /job && test -c /dev/mem && sync
+echo present > /tmp/witness
+id=$(cat /proc/sys/kernel/random/boot_id)
+test -n "$id" && test "$(cat /tmp/witness)" = present
+test "$id" = "$(cat /proc/sys/kernel/random/boot_id)"
+echo ready"""
+        boot(tmp, kernel, 1, ["/bin/sh", "-ec", preflight], "ready")
         boot(tmp, kernel, 12, ["/bin/sh", "/job", "12"], "done-12")
         boot(tmp, kernel, 13, ["/bin/sh", "-ec", "sleep 1; echo awake"], "awake")
         check = """echo marked > /tmp/mulligan && sync
