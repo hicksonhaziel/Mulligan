@@ -148,8 +148,10 @@ mulligan-host run --socket "$VIRTAX_REWIND_DIR/$machine.run" --dir /tmp \
 ```
 
 `--prove N` requests a full reference and a proof every N jobs.
-The host reads the result and publishes the next job while the processors
-are parked. A zero deadline ends the batch. Success requires the unmark
+The host copies the result and publishes the next job while the processors
+are parked. A separate thread writes stdout and JUnit in order. With a
+blocked reader the queue can grow to one result per job in the input
+list, up to 256 KiB of output each. A zero deadline ends the batch. Success requires the unmark
 acknowledgement. If the controller disappears, the VMM parks the machine
 and reserves it for deletion. A stopped controller cannot reopen the run.
 The [socket tests](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders/run/tests.rs)

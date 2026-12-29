@@ -5,6 +5,7 @@ use std::error::Error;
 use std::fs::{self, File};
 use std::io::{Read, Write};
 use std::os::unix::net::UnixStream;
+use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -36,6 +37,76 @@ fn describe(code: u64) -> String {
     }
 }
 
+struct Reply {
+    seq: u64,
+    name: String,
+    outcome: String,
+    partial: &'static str,
+    output: Vec<u8>,
+    omitted: u64,
+    elapsed: Duration,
+}
+
+fn report(
+    mut file: Option<File>,
+    count: usize,
+    replies: mpsc::Receiver<Reply>,
+) -> std::io::Result<()> {
+    if let Some(file) = &mut file {
+        writeln!(
+            file,
+            "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"mulligan\" tests=\"{}\">",
+            count
+        )?;
+    }
+    for Reply {
+        seq,
+        name,
+        outcome,
+        partial,
+        output,
+        omitted,
+        elapsed,
+    } in replies
+    {
+        writeln!(
+            std::io::stdout(),
+            "job={seq} test={name:?} result={outcome}{partial} kept={} omitted={omitted} elapsed_us={}",
+            output.len(),
+            elapsed.as_micros()
+        )?;
+        if let Some(file) = &mut file {
+            writeln!(
+                file,
+                "<testcase classname=\"command\" name=\"{}\" time=\"{:.6}\">",
+                xml(name.as_bytes()),
+                elapsed.as_secs_f64()
+            )?;
+            if outcome != "pass" {
+                writeln!(file, "<failure message=\"{outcome}\"/>")?;
+            }
+            if !partial.is_empty() || omitted > 0 {
+                let note = if partial.is_empty() {
+                    ""
+                } else {
+                    "incomplete output, "
+                };
+                writeln!(
+                    file,
+                    "<system-err>{note}{omitted} leading bytes omitted</system-err>"
+                )?;
+            }
+            writeln!(file, "<system-out>{}</system-out></testcase>", xml(&output))?;
+        } else {
+            std::io::stdout().write_all(&output)?;
+        }
+    }
+    if let Some(file) = &mut file {
+        writeln!(file, "</testsuite>")?;
+    }
+    Ok(())
+}
+
 struct Batch<'a> {
     tests: Vec<String>,
     argv: &'a [String],
@@ -55,20 +126,27 @@ impl Batch<'_> {
         }
     }
 
-    fn dispatch(mut self, book: Book, mut stream: UnixStream) -> Result<bool> {
+    fn dispatch(mut self, book: Book, stream: UnixStream) -> Result<bool> {
+        // Even a blocked pipe must not hold the VMM lock. At worst this
+        // queues one bounded output record per job in the supplied batch.
+        let (send, replies) = mpsc::channel();
+        let file = self.report.take();
+        let count = self.tests.len();
+        std::thread::scope(|scope| {
+            let writer = scope.spawn(move || report(file, count, replies));
+            let result = self.drive(book, stream, send);
+            writer.join().map_err(|_| "report thread panicked")??;
+            result
+        })
+    }
+
+    fn drive(&self, book: Book, mut stream: UnixStream, send: mpsc::Sender<Reply>) -> Result<bool> {
         let mut event = [0];
         stream.set_read_timeout(Some(Duration::from_secs(180)))?;
         stream.set_write_timeout(Some(Duration::from_secs(10)))?;
         stream.read_exact(&mut event)?;
         if event != *b"M" || (book.state(), book.epoch()) != (READY, 0) {
             return Err("missing fresh mark".into());
-        }
-        if let Some(file) = &mut self.report {
-            writeln!(
-                file,
-                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"mulligan\" tests=\"{}\">",
-                self.tests.len()
-            )?;
         }
         let mut queue = Queue {
             epoch: 0,
@@ -104,44 +182,21 @@ impl Batch<'_> {
             } else {
                 ""
             };
-            println!(
-                "job={seq} test={name:?} result={outcome}{partial} kept={} omitted={omitted} elapsed_us={}",
-                output.len(),
-                elapsed.as_micros()
-            );
             passed &= outcome == "pass";
-            if let Some(file) = &mut self.report {
-                writeln!(
-                    file,
-                    "<testcase classname=\"command\" name=\"{}\" time=\"{:.6}\">",
-                    xml(name.as_bytes()),
-                    elapsed.as_secs_f64()
-                )?;
-                if outcome != "pass" {
-                    writeln!(file, "<failure message=\"{outcome}\"/>")?;
-                }
-                if !partial.is_empty() || omitted > 0 {
-                    let note = if partial.is_empty() {
-                        ""
-                    } else {
-                        "incomplete output, "
-                    };
-                    writeln!(
-                        file,
-                        "<system-err>{note}{omitted} leading bytes omitted</system-err>"
-                    )?;
-                }
-                writeln!(file, "<system-out>{}</system-out></testcase>", xml(&output))?;
-            } else {
-                std::io::stdout().write_all(&output)?;
-            }
+            // A writer error is returned on join. Finish the protocol either way.
+            let _ = send.send(Reply {
+                seq,
+                name: name.clone(),
+                outcome,
+                partial,
+                output,
+                omitted,
+                elapsed,
+            });
         }
         queue.publish(&book, Task::Stop);
         queue.resume(&book, Task::Stop)?;
         stream.write_all(&0u32.to_le_bytes())?;
-        if let Some(file) = &mut self.report {
-            writeln!(file, "</testsuite>")?;
-        }
         Ok(passed)
     }
 }

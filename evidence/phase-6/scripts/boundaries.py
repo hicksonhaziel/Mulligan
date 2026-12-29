@@ -1,8 +1,9 @@
-"""Actual musl processes with inherited pipes and interrupted jobs."""
+"""Actual musl processes with inherited pipes, lost jobs and blocked stdout."""
 
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -35,8 +36,27 @@ def interrupted(tmp):
     print("timeout: exact incomplete tail with omission count")
 
 
+def blocked(tmp):
+    names = tmp / "names"
+    names.write_text("first\nsecond\nthird\n")
+    program = "echo {test} >>done; head -c 65536 /dev/zero"
+    args = [*RUN, "--dir", tmp, "--each", names, "--", "sh", "-c", program]
+    with subprocess.Popen(args, stdout=subprocess.PIPE, pipesize=4096) as child:
+        done = tmp / "done"
+        until = time.monotonic() + 5
+        while time.monotonic() < until:
+            if done.exists() and done.read_bytes() == names.read_bytes():
+                break
+            time.sleep(0.02)
+        progress = done.read_text().splitlines() if done.exists() else []
+        print("completed before reading stdout", progress)
+        output = child.communicate(timeout=8)[0]
+        assert child.returncode == 0 and output.count(b"\0") == 3 * 65536
+        assert progress == names.read_text().splitlines(), "stdout blocked dispatch"
+
+
 if __name__ == "__main__":
-    for test in (inherited, interrupted):
+    for test in (inherited, interrupted, blocked):
         if not sys.argv[1:] or test.__name__ in sys.argv[1:]:
             with tempfile.TemporaryDirectory() as directory:
                 test(Path(directory))
