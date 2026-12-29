@@ -196,3 +196,12 @@ finite list for a host JUnit report. In a guest, `mulligan-agent request
 SOCKET TEXT` sends one request to a prepared session and copies its reply
 to stdout. The [process check](../evidence/phase-6/logs/stream.log) covers
 binary framing, truncation, silence, failure and the session socket.
+
+The [two-controller check](../runner/src/commands.rs) accepts two real
+run sockets in `MULLIGAN_LEFT` and `MULLIGAN_RIGHT`. In the test build
+only, the second controller tries to claim the first file through a
+separate open before claiming its own. It requires the exclusive lock
+to refuse the duplicate. Both controllers then have to run a distinct
+item and receive unmark. This tests a mistaken controller assignment,
+without mapping a shared page into two guests. Run the ignored test
+only on two prepared disposable forks.

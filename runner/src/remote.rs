@@ -7,7 +7,7 @@ use std::os::fd::AsRawFd;
 use std::os::unix::net::UnixStream;
 use std::time::Duration;
 
-fn claim(file: &File) -> io::Result<Book> {
+pub(super) fn claim(file: &File) -> io::Result<Book> {
     let fd = file.as_raw_fd();
     // SAFETY: these calls take integer arguments and a live descriptor.
     let seals = unsafe { libc::fcntl(fd, libc::F_GET_SEALS) };
@@ -29,6 +29,12 @@ fn claim(file: &File) -> io::Result<Book> {
 }
 
 pub fn connect(path: &str, period: u64) -> io::Result<(UnixStream, File, Book)> {
+    let (peer, file) = open(path, period)?;
+    let book = claim(&file)?;
+    Ok((peer, file, book))
+}
+
+pub(super) fn open(path: &str, period: u64) -> io::Result<(UnixStream, File)> {
     let mut peer = UnixStream::connect(path)?;
     let mut cred = std::mem::MaybeUninit::<libc::ucred>::uninit();
     let size = std::mem::size_of::<libc::ucred>() as libc::socklen_t;
@@ -59,8 +65,7 @@ pub fn connect(path: &str, period: u64) -> io::Result<(UnixStream, File, Book)> 
         .read(true)
         .write(true)
         .open(format!("/proc/{pid}/fd/{fd}"))?;
-    let book = claim(&file)?;
-    Ok((peer, file, book))
+    Ok((peer, file))
 }
 
 #[cfg(test)]

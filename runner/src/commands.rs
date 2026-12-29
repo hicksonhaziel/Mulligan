@@ -320,3 +320,49 @@ pub fn run(args: &[String]) -> Result<bool> {
     }
     Ok(passed)
 }
+
+#[cfg(test)]
+mod lab {
+    use super::*;
+    use std::os::fd::AsRawFd;
+
+    #[test]
+    #[ignore = "requires two disposable forks waiting for a local controller"]
+    fn two_forks_refuse_one_book_then_run_separately() -> Result<()> {
+        let left = std::env::var("MULLIGAN_LEFT")?;
+        let right = std::env::var("MULLIGAN_RIGHT")?;
+        assert_ne!(left, right);
+        let (a, first, book) = crate::remote::connect(&left, 0)?;
+        let (b, second) = crate::remote::open(&right, 0)?;
+        // Offer the first notebook to the second controller before
+        // publishing anything. Reopening gives an independent file lock.
+        let wrong = fs::OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(format!("/proc/self/fd/{}", first.as_raw_fd()))?;
+        let error = crate::remote::claim(&wrong)
+            .err()
+            .ok_or("duplicate accepted")?;
+        assert_eq!(error.to_string(), "notebook already in use");
+        println!("second controller refused the first notebook");
+        let other = crate::remote::claim(&second)?;
+        for (stream, memory, item) in [(a, book, 501), (b, other, 502)] {
+            let argv = [
+                "/mulligan-agent".into(),
+                "request".into(),
+                "/tmp/session.sock".into(),
+                "{test}".into(),
+            ];
+            let batch = Batch {
+                tests: Some(vec![format!(r#"{{"tests":[{item}]}}"#)]),
+                argv: &argv,
+                dir: "/",
+                timeout: 30000,
+                report: None,
+            };
+            assert!(batch.dispatch(memory, stream, true)?);
+            println!();
+        }
+        Ok(())
+    }
+}
