@@ -1,6 +1,7 @@
 """Build the guest payload from a local CPython 3.13 venv and system libraries."""
 
 import hashlib
+import os
 import shutil
 import subprocess
 import sys
@@ -61,10 +62,74 @@ def bundle(tree):
     libraries(tree, [opt / "python/bin/python3.13", *opt.rglob("*.so")])
 
 
+def database(tree, checkout, pg):
+    revision = subprocess.check_output(
+        ["git", "-C", checkout, "rev-parse", "HEAD"], text=True
+    ).strip()
+    assert revision == "a09273419a66e92aff1a98156e465b13536c4cb1"
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            checkout,
+            "diff",
+            "--exit-code",
+            "HEAD",
+            "--",
+            "conftest.py",
+            "pyproject.toml",
+            "tests",
+            "tortoise",
+        ],
+        check=True,
+    )
+    opt = tree / "opt"
+    # Only tracked source is needed for the three reduced orders.
+    payload = subprocess.check_output(
+        [
+            "git",
+            "-C",
+            checkout,
+            "archive",
+            "HEAD",
+            "conftest.py",
+            "pyproject.toml",
+            "tests",
+            "tortoise",
+        ]
+    )
+    (opt / "orm").mkdir()
+    subprocess.run(["tar", "-xf", "-", "-C", opt / "orm"], input=payload, check=True)
+    copy(Path(sys.prefix) / "lib/python3.13/site-packages", opt / "site")
+    for name in ["orm.sh", "db.py"]:
+        copy(here / name, opt / "work" / name)
+    copy(here / "planted.py", opt / "orm/planted.py")
+    for rel in [
+        "share/pgsql",
+        "lib64/pgsql",
+        "bin/pg_ctl",
+        "bin/initdb",
+        "bin/postgres",
+        "bin/psql",
+        "bin/createdb",
+    ]:
+        copy(pg / rel, opt / "pg" / rel)
+    for lib in (pg / "lib64").glob("libpq.so*"):
+        copy(lib, tree / "lib64" / lib.name)
+    copy(Path("/usr/share/zoneinfo"), tree / "usr/share/zoneinfo")
+    os.environ["LD_LIBRARY_PATH"] = str(pg.resolve() / "lib64")
+    libraries(
+        tree, list((opt / "pg/bin").iterdir()) + [opt / "pg/lib64/pgsql/plpgsql.so"]
+    )
+    print("Tortoise", revision, flush=True)
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         tree = Path(tmp)
         bundle(tree)
+        if len(sys.argv) > 2:
+            database(tree, Path(sys.argv[2]), Path(sys.argv[3]))
         dest = Path(sys.argv[1]).resolve()
         subprocess.run(
             [
@@ -73,13 +138,16 @@ if __name__ == "__main__":
                 "--mtime=@0",
                 "--owner=0",
                 "--group=0",
-                "-czf",
+                "-I",
+                "gzip -1",
+                "-cf",
                 dest,
                 "-C",
                 tree,
                 "opt",
                 "lib64",
                 "mulligan-agent",
+                *(["usr"] if (tree / "usr").exists() else []),
             ],
             check=True,
         )

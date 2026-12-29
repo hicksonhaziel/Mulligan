@@ -85,7 +85,7 @@ reboot -f
         p = subprocess.run(
             cmd,
             check=False,
-            timeout=240,
+            timeout=420,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
         )

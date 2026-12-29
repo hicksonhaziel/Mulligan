@@ -571,3 +571,30 @@ pool. The [module](logs/session/checks.log) returns to zero and the
 [protected inventory](logs/session/postloop.log) is unchanged.
 To check both streams from this directory run
 `python3 scripts/live/replay.py logs/session`.
+
+### Database trials in plain QEMU
+
+The [second payload](scripts/live/bundle.py) uses the same Fedora
+build host and [plain guest](#prepared-pytest-session), PostgreSQL 18.3
+from Fedora, the test environment at [Tortoise ORM a09273419](https://github.com/tortoise/tortoise-orm/tree/a09273419)
+and a Unix socket inside the guest. It has no network device.
+Use the pinned checkout's CPython environment with pytest-asyncio
+1.5.0 and asyncpg 0.32.0. PG is the extracted PostgreSQL `usr` directory
+with server, client and private libraries. From the project root run
+
+```sh
+scripts=evidence/phase-6/scripts/live
+"$SUITE/.venv/bin/python" "$scripts/bundle.py" "$tmp/orm.tgz" "$SUITE" "$PG"
+PYTHONPATH=pytest-mulligan "$SUITE/.venv/bin/python" "$scripts/dry_orm.py" "$kernel" "$alpine" "$tmp/orm.tgz"
+```
+
+One [control](logs/session/postgres.log) exercises the entire 500-item
+planted prefix, the [planted failures](scripts/live/planted.py) and the
+[three reduced orders](scripts/live/orm.sh). Item 501 checks a separate
+disposable database, 502 depends on two earlier items, and 503 forces
+both schedules of a reader and writer. Items 504 and 505 write 4 MiB and
+wait respectively. The eight real tests occupy positions 506 to 513.
+The controller [checks outcomes](scripts/live/hunt.py) and matches
+failure messages, including the skipped precursor of 513. The control
+starts a fresh Python session for each order. It does not rewind a VM
+or run the entire Tortoise suite.
