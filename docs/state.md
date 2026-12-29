@@ -107,6 +107,15 @@ freezes would leave a missing middle layer in that record. Supporting
 another mark would require recording each freeze with the worker.
 See the [socket test](../evidence/phase-6/README.md#second-mark).
 
+The [worker restart](../evidence/phase-6/README.md#restart-and-capture)
+kept storage running. The storage process owns the
+[scratch map for each attachment](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/storage/src/blocks.rs#L651-L675).
+If the boot device is lost during thaw, the VMM ends the run before
+resuming the guest. A job reply alone cannot establish that the
+rewind completed. When [both services restarted](../evidence/phase-6/README.md#storage-stopped-during-a-rewind),
+the worker adopted the memory layer but reported the boot device
+lost on both the marked guest and its neighbour.
+
 ## State outside the mark
 
 | State | Owner and lifetime | Check |

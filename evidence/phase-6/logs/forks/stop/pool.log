@@ -1,0 +1,16 @@
+{"stage":"verify","size":256,"used":23,"kept":64,"available":169}
+{"stage":"point-before","size":256,"used":23,"kept":64,"available":169}
+{"stage":"point-held","size":256,"used":42,"kept":64,"available":150}
+{"stage":"hunt-before","size":256,"used":42,"kept":64,"available":150}
+{"stage":"retired-first","size":256,"used":42,"kept":64,"available":150}
+{"stage":"hunt-before","size":256,"used":42,"kept":64,"available":150}
+{"stage":"hunt-after","size":256,"used":42,"kept":64,"available":150}
+{"stage":"one-before","size":256,"used":42,"kept":64,"available":150}
+{"stage":"one-after","size":256,"used":42,"kept":64,"available":150}
+{"stage":"eight-before","size":256,"used":42,"kept":64,"available":150}
+{"stage":"after-interrupted-width","size":256,"used":42,"kept":64,"available":150}
+{"stage":"one-before","size":256,"used":42,"kept":64,"available":150}
+{"stage":"one-after","size":256,"used":42,"kept":64,"available":150}
+{"stage":"eight-before","size":256,"used":42,"kept":64,"available":150}
+{"stage":"eight-after","size":256,"used":42,"kept":64,"available":150}
+{"stage":"longone-before","size":256,"used":42,"kept":64,"available":150}

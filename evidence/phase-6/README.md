@@ -604,7 +604,7 @@ or run the entire Tortoise suite.
 Use the [installed lab](#reproduce-on-an-isolated-install), the
 [database payload](#database-trials-in-plain-qemu) and the
 [point settings](../../docs/notebook.md#restoring-a-prepared-session).
-Build the worker and VMM at [9fbc0ca5f](https://github.com/hicksonhaziel/virtax/tree/9fbc0ca5f).
+Build storage, the worker and the VMM at [9fbc0ca5f](https://github.com/hicksonhaziel/virtax/tree/9fbc0ca5f).
 For the stop-before-connect control use the [later VMM](https://github.com/hicksonhaziel/virtax/tree/f17049d87).
 Keep the stock host module. Use the same Alpine image, one fixed CPU
 and 1 GiB per guest, empty device list and one writable boot disk per
@@ -634,18 +634,14 @@ bun try/installed.ts seed
 bun try/installed.ts hunt
 bun try/installed.ts one
 bun try/installed.ts eight
-bun try/installed.ts longone
-bun try/installed.ts longeight
-bun try/installed.ts retire
-bun try/inventory.ts verify
 ```
 
-For the remaining controls use a new private LAB_DIR, the same vetted
-inventory and payload, and the later VMM on an idle worker. Repeat
-`seed`, then run `disconnect`, `shared`, `space` and `orphan`, followed
-by `retire` and inventory verification. Use the same commands as above,
-changing the argument to `installed.ts`. The source and neighbour IDs,
-point, captured collection, inventory and boot IDs stay private.
+On a healthy installation, use `bun try/installed.ts retire` to remove
+the point, source and witness. Follow it with `bun try/inventory.ts verify`.
+This installation [stopped during an additional run](#storage-stopped-during-a-rewind)
+of `bun try/installed.ts longone` before retirement. The live controls
+`disconnect`, `shared`, `space` and `orphan` have not run. The source
+and neighbour IDs, point, collection, inventory and boot IDs stay private.
 
 ### What broke the later test?
 
@@ -779,3 +775,47 @@ arms from zero with up to 60 seconds for the teardown marker only.
 The first wait on eight took 19.322 seconds. Job deadlines and the
 timed intervals stay the same. The failed SDK trace omits the local
 stack after close.
+
+### Storage stopped during a rewind
+
+**Stopped after 73 checked replies and 72 completed rewinds.** An
+additional run tried four passes over the same 500 items to spread
+the cold returns over more jobs. The only attempt at `longone` used the
+[same nested setup and builds](#one-fork-against-eight). It ended
+before the 2,000-job timer finished. The eight-fork extension did not run.
+
+| UTC, 29 December 2026 | Observation |
+|---|---|
+| 16:18:03.378 | [Automatic package upgrade starts](logs/forks/stop/system.log). The [upgrade log](logs/forks/stop/upgrade.log) lists both storage and worker for restart. |
+| 16:19:50.412 | After checking boot, collection, kernel and the neighbour, the [driver](logs/forks/stop/longone.err) starts the controller. |
+| 16:19:57.755 | Last [completed rewind](logs/forks/stop/longone.raw), number 72. The [controller trace](logs/forks/stop/longone.log) ends with item 73. |
+| 16:19:57.807 | [Storage stops](logs/forks/stop/storage.log). The [VMMs](logs/forks/stop/vmm.log) lose the marked disk link at .807711 and the neighbour's at .811507. |
+| 16:19:57.831 | The VMM ends the run with `lost devices: ["boot"]`. The driver reports a short read and exits with an error by .916. |
+| 16:20:00.962 | The [worker](logs/forks/stop/worker.log) adopts the memory layer. At 16:20:01.006 it reports lost boot devices on both machines. At 16:20:41.624 it still reports the marked one lost. |
+
+A reply establishes the result of one job. The [runner](../../runner/src/commands.rs)
+can send it while the VMM is [waiting for the next order](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/vmm/src/orders/run.rs#L260-L278).
+The VMM [publishes the result before restarting devices](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/vmm/src/vm/rewind.rs#L638-L648).
+It [counts a rewind](https://github.com/hicksonhaziel/virtax/blob/9fbc0ca5f/worker/vmm/src/orders/run.rs#L161-L174)
+only after that call succeeds. Here the boot device failed during
+thaw, before the VMM could resume execution. There is no evidence
+that item 74 ran. The [worker-only restart](#restart-and-capture)
+kept storage running.
+
+No wrong item value was observed. The neighbour's contents after
+the failure are unknown. The [host audit](logs/forks/stop/longone.after)
+also stopped. The [new lines](logs/forks/stop/host.log) include
+systemd detecting KVM after reexecution and a warning about suppressed
+audit callbacks. The [initial module inventory](logs/forks/stop/longone.before)
+had one region and one layer. The [last reading](logs/forks/stop/module.log)
+had two regions and four layers. The [pool](logs/forks/stop/pool.log)
+held 42 segments before the run. There is no closing reading, unmark
+or verified deletion. No retry was made.
+
+Run `python3 scripts/live/check_forks.py logs/forks` to check where
+the trace ends. The failure coincided with host maintenance. The
+commands above do not schedule that event. The public excerpts omit
+host names, terminal colours in service logs, framework stack frames
+and local paths. Machine and disk identifiers use marked and neighbour
+aliases, and the recorded layer uses `previous`. The VMM excerpt groups
+lines by file. Compare their timestamps in UTC.

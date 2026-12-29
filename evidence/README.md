@@ -124,3 +124,10 @@ second guest keeps running after the VMM refuses capture.
 The [live pytest loop](phase-6/README.md#live-pytest-loop) matches all
 three permutations and catches the deliberately omitted boundary.
 Run `python3 scripts/live/replay.py logs/session` from `phase-6/`.
+
+[Two restored guests](phase-6/README.md#what-broke-the-later-test)
+ran 272 trials, including three reduced Tortoise orders. For 500
+independent items, [one fork finished before eight](phase-6/README.md#one-fork-against-eight).
+A [longer attempt](phase-6/README.md#storage-stopped-during-a-rewind)
+stopped when storage restarted. Run `python3 scripts/live/check_forks.py logs/forks`
+from `phase-6/` to check the completed runs and the interrupted trace.

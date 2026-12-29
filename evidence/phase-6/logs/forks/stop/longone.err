@@ -1,0 +1,30 @@
+2026-12-29T16:19:47.847Z connecting
+2026-12-29T16:19:48.900Z begin longone
+2026-12-29T16:19:48.901Z find source
+{"stage":"longone-before","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T16:19:48.913Z action follow
+2026-12-29T16:19:49.219Z action complete follow 0
+2026-12-29T16:19:49.234Z restore 1
+2026-12-29T16:19:49.402Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:19:50.033Z exec returned 0
+2026-12-29T16:19:50.033Z exec cat /tmp/session.ready
+2026-12-29T16:19:50.067Z exec returned 0
+2026-12-29T16:19:50.068Z exec dmesg
+2026-12-29T16:19:50.105Z exec returned 0
+2026-12-29T16:19:50.105Z action forget
+2026-12-29T16:19:50.363Z action complete forget 0
+2026-12-29T16:19:50.364Z find neighbour
+2026-12-29T16:19:50.367Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T16:19:50.386Z exec returned 0
+2026-12-29T16:19:50.387Z exec touch /tmp/begin
+2026-12-29T16:19:50.412Z exec returned 0
+2026-12-29T16:19:50.412Z action longone
+  File "<runner>/compare.py", line 83, in <module>
+  File "<runner>/compare.py", line 40, in width
+  File "<runner>/compare.py", line 29, in work
+  File "<runner>/mulligan/engine.py", line 63, in request
+  File "<runner>/mulligan/engine.py", line 54, in _fail
+RuntimeError: failed to fill whole buffer
+2026-12-29T16:19:57.916Z action complete longone 1
+2026-12-29T16:19:57.916Z error Error: longone failed
+2026-12-29T16:19:57.916Z close

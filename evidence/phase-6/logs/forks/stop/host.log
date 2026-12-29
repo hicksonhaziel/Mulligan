@@ -1,0 +1,2 @@
+[ 2335.275537] systemd[1]: Detected virtualization kvm.
+[ 2342.528001] kauditd_printk_skb: 27 callbacks suppressed

@@ -1,4 +1,4 @@
-"""Check the complete returned orders independently of the running VMs."""
+"""Check completed orders and the recorded stop independently of the VMs."""
 
 import json
 import re
@@ -128,6 +128,31 @@ def width(path, count, interrupted=False):
     return elapsed
 
 
+def storage_stop(root):
+    path = root / "longone.log"
+    lines = path.read_text().splitlines()
+    assert lines[0] == "guest kernel checked"
+    assert lines[1].startswith("restored 1 forks with same boot and collection ")
+    assert lines[2] == "neighbour same boot and marker"
+    assert len(lines[3:]) == 73
+    for n, line in enumerate(lines[3:], 1):
+        slot, seq, item, us = map(int, line.split())
+        assert (slot, seq, item) == (0, n, n) and us > 0
+    returns(path, [72])
+    trace = path.with_suffix(".err").read_text()
+    assert "RuntimeError: failed to fill whole buffer" in trace
+    assert "error Error: longone failed" in trace and "longone-after" not in trace
+    assert (
+        'the local run ended error=lost devices: ["boot"]'
+        in (root / "vmm.log").read_text()
+    )
+    worker = (root / "worker.log").read_text()
+    for machine in ("marked", "neighbour"):
+        assert f'id=mch_{machine} lost=["boot"]' in worker
+    assert "Stop and inspect" in path.with_suffix(".after").read_text()
+    print("STOP: 73 replies, 72 rewinds, both boot devices reported lost")
+
+
 if __name__ == "__main__":
     root = Path(sys.argv[1])
     hunt(root / "hunt.log")
@@ -139,3 +164,4 @@ if __name__ == "__main__":
     a = width(root / "one.log", 1)
     b = width(root / "eight.log", 8)
     print("500 jobs, one / eight", round(a / b, 3))
+    storage_stop(root / "stop")

@@ -1,0 +1,4 @@
+2026-12-29T16:20:00.962346Z  WARN virtax_worker::work: a region held here has an own layer its record did not name, as a hold cut after its freeze leaves it: it is taken up as the host module has it, the own recorded right under it id=mch_marked region=region-25 recorded=previous own=rewind-26744-0 unsure=false
+2026-12-29T16:20:01.006137Z ERROR virtax_worker::work: its block boot cannot be had back from the storage server: the machine gets no answer from it id=mch_marked lost=["boot"]
+2026-12-29T16:20:01.006352Z ERROR virtax_worker::work: its block boot cannot be had back from the storage server: the machine gets no answer from it id=mch_neighbour lost=["boot"]
+2026-12-29T16:20:41.624360Z ERROR virtax_worker::work: its block boot cannot be had back from the storage server: the machine gets no answer from it id=mch_marked lost=["boot"]
