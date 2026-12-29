@@ -315,12 +315,13 @@ directory's absolute `scripts` path. In `sdk/typescript` run
 cp "$scripts"/{installed,inventory,pool,pool.test}.ts try/
 python3 "$scripts/prepare.py" try/session.ts
 bun test try/pool.test.ts
-bun try/inventory.ts list
-bun try/inventory.ts clean
+bun try/inventory.ts list > "$LAB_DIR/list.log"
+bun try/inventory.ts clean > "$LAB_DIR/clean.log"
 bun try/session.ts forced > replacement.log
 bun try/installed.ts rewind > rewind.log
-bun try/inventory.ts verify
+bun try/inventory.ts verify > "$LAB_DIR/verify.log"
 python3 "$scripts/compare.py" replacement.log rewind.log
+python3 "$scripts/check_pool.py" "$LAB_DIR"
 ```
 
 Stop on any error. The [generator](scripts/prepare.py) verifies the
@@ -330,3 +331,20 @@ checked time. Each arm requires 72 free segments above the 64-segment
 reserve, enough for 30 replacements at two segments each plus 12 for
 setup. The measurements in `usage.log` are allocated segments of 64 MiB.
 They exclude worker cache and Ubuntu filesystem free space.
+
+### Reclamation result
+
+One fresh overlay of the installation above, before replacing the
+stock worker. Ubuntu 24.04.5 kernel 7.0.0-56-generic in QEMU/KVM
+on 6.18.0-boxd6. There were no running test VMs. SDK scripts at
+`91a44c2`, installed virtax 0.1.25. The [inventory](logs/compare/list.log)
+found 61 eligible disks. [Removing them](logs/compare/clean.log)
+left all three machines and six protected disks in place. The first
+[pool reading](logs/compare/usage.log) after removal fell from 143 to
+23 allocated segments, freeing 7.5 GiB. This backs the disk retention
+explanation for the earlier interruption. The SDK did not report the
+origin of each disk. The total does not establish an exact allocation
+per replacement.
+
+Run `python3 scripts/check_pool.py logs/compare --cleanup-only` here
+to check the list, the protected counts and the drop in occupancy.

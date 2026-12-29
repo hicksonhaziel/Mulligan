@@ -1,0 +1,3 @@
+{"stage":"list","size":256,"used":143,"kept":64,"available":49}
+{"stage":"clean","size":256,"used":143,"kept":64,"available":49}
+{"stage":"reclaimed","size":256,"used":23,"kept":64,"available":169}
