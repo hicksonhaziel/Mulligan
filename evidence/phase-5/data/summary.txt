@@ -12,3 +12,27 @@ disk-hot n=50 fast=47 common=2241 retained_max=2588 rewind=9.910/12.726 verified
 pressure 1024 pages evicted twice, skipped page detected, 5 full checks
 soak ordinary=10000 total=10010 full=111 retained_max=291 fast=9899 rewind_ms=3.242/5.461
 soak after training min=272 max=291
+curve-all ordinary=85 total=95 full=12 retained_max=0 fast=83 rewind_ms=33.598/116.393
+all case_s=597.19 guest_delta_s=0.000000,0.068462,0.753676,7.281351,75.046106
+all pages=0 n=20 release=26.157/47.332 rewind_all=29.888/996.555 fast=19 rewind_fast=29.768/50.857
+all pages=100 n=20 release=26.458/58.365 rewind_all=29.845/62.909 fast=20 rewind_fast=29.845/62.909
+all pages=1000 n=20 release=28.670/38.263 rewind_all=32.291/42.100 fast=20 rewind_fast=32.291/42.100
+all pages=10000 n=20 release=31.366/61.878 rewind_all=34.935/69.907 fast=20 rewind_fast=34.935/69.907
+all largest rewind_us=97716,85078,82882,116393,1288390 (last full)
+all pages=100000 n=5 release=81.616/108.049 rewind_all=97.716/1288.390 fast=4 rewind_fast=91.397/116.393
+curve-runs ordinary=85 total=95 full=12 retained_max=0 fast=83 rewind_ms=6.373/103.559
+runs case_s=612.61 guest_delta_s=0.000000,0.072965,0.731944,7.355743,75.254862
+runs pages=0 n=20 release=2.255/5.530 rewind_all=5.657/987.434 fast=19 rewind_fast=5.568/10.504
+runs pages=100 n=20 release=2.374/2.899 rewind_all=5.850/16.911 fast=20 rewind_fast=5.850/16.911
+runs pages=1000 n=20 release=3.353/7.085 rewind_all=6.423/10.976 fast=20 rewind_fast=6.423/10.976
+runs pages=10000 n=20 release=10.403/26.261 rewind_all=13.642/31.443 fast=20 rewind_fast=13.642/31.443
+runs largest rewind_us=84167,80489,84751,103559,1332972 (last full)
+runs pages=100000 n=5 release=81.049/99.726 rewind_all=84.751/1332.972 fast=4 rewind_fast=84.459/103.559
+curve-hot ordinary=85 total=95 full=12 retained_max=12096 fast=83 rewind_ms=5.690/93.224
+hot case_s=407.59 guest_delta_s=0.000000,0.000587,0.015235,0.129685,67.603224
+hot pages=0 n=20 release=0.464/2.339 rewind_all=3.562/969.707 fast=19 rewind_fast=3.498/8.873
+hot pages=100 n=20 release=0.570/1.422 rewind_all=4.204/5.756 fast=20 rewind_fast=4.204/5.756
+hot pages=1000 n=20 release=1.109/2.159 rewind_all=5.947/8.519 fast=20 rewind_fast=5.947/8.519
+hot pages=10000 n=20 release=6.413/10.982 rewind_all=20.328/36.468 fast=20 rewind_fast=20.328/36.468
+hot largest rewind_us=89425,86964,89120,93224,1260373 (last full)
+hot pages=100000 n=5 release=74.466/77.800 rewind_all=89.425/1260.373 fast=4 rewind_fast=89.272/93.224

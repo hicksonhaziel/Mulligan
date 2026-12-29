@@ -1,0 +1,12 @@
+   Compiling virtax-vmm v0.0.0 (~/Mulligan/virtax/worker/vmm)
+    Finished `test` profile [unoptimized] target(s) in 7.41s
+     Running tests/rewind_lab.rs (target/debug/build/virtax-vmm/9d6290a45d2afe8c/out/rewind_lab-9d6290a45d2afe8c)
+
+running 1 test
+KERNEL run=95 TOUCHED seq=95 pages=0
+KERNEL run=96 TOUCHED seq=96 pages=0
+CONSOLE kernel=2 cuts=0
+test reader::tests::stop_output_belongs_to_the_next_sequence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+

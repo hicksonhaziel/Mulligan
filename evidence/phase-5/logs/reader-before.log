@@ -1,0 +1,24 @@
+   Compiling virtax-vmm v0.0.0 (~/Mulligan/virtax/worker/vmm)
+    Finished `test` profile [unoptimized] target(s) in 3.92s
+     Running tests/rewind_lab.rs (target/debug/build/virtax-vmm/9d6290a45d2afe8c/out/rewind_lab-9d6290a45d2afe8c)
+
+running 1 test
+KERNEL run=95 TOUCHED seq=95 pages=0
+KERNEL run=95 TOUCHED seq=96 pages=0
+CONSOLE kernel=2 cuts=0
+
+thread 'reader::tests::stop_output_belongs_to_the_next_sequence' (704413) panicked at worker/vmm/tests/support/reader.rs:161:9:
+assertion `left == right` failed
+  left: Some(95)
+ right: Some(96)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test reader::tests::stop_output_belongs_to_the_next_sequence ... FAILED
+
+failures:
+
+failures:
+    reader::tests::stop_output_belongs_to_the_next_sequence
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p virtax-vmm --test rewind_lab`

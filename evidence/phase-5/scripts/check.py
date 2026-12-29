@@ -43,9 +43,22 @@ def host(name, case, cpus=None):
     require(one(text, "CASE (.+)") == case, name)
     require(one(text, "Clock source after=(.*)") == "tsc", name)
     before, after = one(text, r"Host warning/error lines before=(\d+) after=(\d+)")
-    require(before == after and not rows(text, "HOST .*"), name)
+    # The lab's existing host monitor permits this precise timer diagnostic.
+    warnings = rows(text, "HOST (.*)")
+    require(int(after) - int(before) == len(warnings), "host warning count")
+    for warning in warnings:
+        require(
+            re.fullmatch(r"\[ *\d+\.\d+\] hrtimer: interrupt took \d+ ns", warning),
+            "host warning",
+        )
+        print(f"{name} host {warning}")
+    build = (
+        "default-build"
+        if name.startswith("speed-") or name in ("default", "curve-hot")
+        else "build"
+    )
     for file in ("rewind_lab", "virtax_vmm"):
-        require(digest(text, file) == digest(read("build"), file), file)
+        require(digest(text, file) == digest(read(build), file), file)
     require(
         digest(text, "../phase1/vmlinuz")
         == digest(read("preflight"), "../phase1/vmlinuz"),
@@ -75,6 +88,14 @@ def book(name, policy, n, curve=False):
         digest(text, "mulligan-host") == digest(read("dry"), "mulligan-host"), "host"
     )
     one(text, "POLICY " + policy.capitalize() + " cpus=2")
+    if name in ("default", "curve-hot"):
+        one(text, "Using the mark's default release policy")
+        build = read("default-build")
+        for test in (
+            "new_marks_learn_independently",
+            "incomplete_release_refuses_the_return",
+        ):
+            one(build, "test vm::rewind::hot::tests::" + test + " ... ok")
     one(text, "KERNEL run=0 PAIRED agent=0 busy=1 mapped=2")
     one(text, "KERNEL run=0 AGENT ready gpa=0xe0200000 seen=0")
     size = (768 if curve else 512) << 20
@@ -166,7 +187,7 @@ def book(name, policy, n, curve=False):
 def load_case(name, count, cpus=1):
     import ast
 
-    case = name.removesuffix("-repeat")
+    case = name
     text = host(name, case, cpus)
     if case.startswith("speed-"):
         require(
@@ -178,6 +199,18 @@ def load_case(name, count, cpus=1):
     one(text, f"LOAD seed={seed} rounds={count} full_every=25")
     one(text, "MARK hash=[0-9a-f]{64}")
     wide = name == "wide"
+    paired = name == "speed-pair"
+    if paired:
+        require(
+            rows(text, r"PAIR run=(\d+) policy=(\w+)")
+            == [
+                (str(k), "All" if k % 4 in (0, 1) else "Runs")
+                for k in range(1, count + 1)
+            ],
+            "policy order",
+        )
+    previous = None
+    groups = []
     answers = rows(text, r"BOTH (\d+) \d+ \d+")
     speeds = rows(
         text,
@@ -209,14 +242,24 @@ def load_case(name, count, cpus=1):
         seed ^= (seed << 5) & 0xFFFFFFFF
         full = n == 1 or n % 25 == 0 or n == count
         label = f"{name} round {n}"
+        if not paired or n % 2 == 1:
+            delay = seed % (300000 if wide else 8000)
         require(
             answers[n] == str(seed)
-            and check[:3] == (str(n), str(seed % (300000 if wide else 8000)), str(seed))
+            and check[:3] == (str(n), str(delay), str(seed))
             and check[4] == str(full).lower(),
             label,
         )
         run, kept, calls, rewind, answered = map(int, speed[:5])
-        require(calls == 1 if case == "speed-all" else calls <= int(check[3]), label)
+        full_range = case == "speed-all" or (paired and n % 4 in (0, 1))
+        require(calls == 1 if full_range else calls <= int(check[3]), label)
+        if paired:
+            require(kept == 0 and (full_range or calls > 1), label)
+            sample = (rewind, answered - rewind, answered, int(check[3]))
+            if n % 2:
+                previous = None if full else sample
+            elif not full and previous is not None:
+                groups.append((sample, previous) if full_range else (previous, sample))
         steps = ast.literal_eval(speed[5])
         require(
             [k for k, _ in steps]
@@ -256,6 +299,18 @@ def load_case(name, count, cpus=1):
         )
         print(f"wide completed forks beyond mark in {crossed}/{count} returns")
     rewind, answer, after, keep, release = zip(*fast, strict=True)
+    if paired:
+        require(len(groups) == 109, "matched returns")
+        for i, method in enumerate(("all", "runs")):
+            before, post, cycle, pages = zip(*(item[i] for item in groups), strict=True)
+            print(
+                f"pair-{method} n={len(post)} released_median={median(pages)} rewind={measured(before)} post={measured(post)} cycle={measured(cycle)}"
+            )
+        diff = [r[1] - a[1] for a, r in groups]
+        print(
+            f"paired post runs minus all ms={measured(diff)} runs slower={sum(t > 0 for t in diff)}/{len(diff)}"
+        )
+        return
     require((max(keep) > 0) == (case not in ("speed-runs", "speed-all")), name)
     print(
         f"{name} n={count} fast={len(fast)} retained_max={max(keep)} release={measured(release)} rewind={measured(rewind)} post={measured(after)} cycle={measured(answer)}"
@@ -263,9 +318,9 @@ def load_case(name, count, cpus=1):
     return after
 
 
-def compare_delay(suffix=""):
-    all_pages = load_case("speed-all" + suffix, 120)
-    runs = load_case("speed-runs" + suffix, 120)
+def compare_delay():
+    all_pages = load_case("speed-all", 120)
+    runs = load_case("speed-runs", 120)
     delta = [b - a for a, b in zip(all_pages, runs, strict=True)]
     print(
         f"same delays, post runs minus all ms={measured(delta)} runs slower={sum(t > 0 for t in delta)}/{len(delta)}"
@@ -473,6 +528,71 @@ def disk(name):
     )
 
 
+def curve(policy, name=None):
+    text = book(name or "curve-" + policy, policy, 85, True)
+    samples = rows(
+        text,
+        r"BOUNDARY job=(\d+) .* full=(true|false) released=(\d+) .* kept=(\d+) .* rewind_us=(\d+) release_us=(\d+)",
+    )
+    touches = rows(text, r"KERNEL run=(\d+) TOUCHED seq=(\d+) pages=(\d+)")
+    # The last host exchange publishes Stop as job 96. Output from that
+    # command is visible only if the console drains before teardown.
+    if touches[-1:] == [("96", "96", "0")]:
+        require(
+            text.index("BOUNDARY job=95 ")
+            < text.index("KERNEL run=96 TOUCHED seq=96 pages=0"),
+            "Stop before last job",
+        )
+        touches.pop()
+    require(len(touches) == len(samples) == 95, "curve width")
+    counts = (
+        [0] * 20 + [100] * 20 + [1000] * 20 + [10000] * 20 + [100000] * 5 + [0] * 10
+    )
+    for n, (touch, sample, count) in enumerate(
+        zip(touches, samples, counts, strict=True), 1
+    ):
+        require(
+            tuple(map(int, touch)) == (n, n, count) and int(sample[0]) == n,
+            "curve guest",
+        )
+        require(int(sample[2]) + int(sample[3]) >= count, "working set")
+    # This kernel emits a diagnostic on child exit. Guest time is rebased
+    # at the mark, so compare within a boot and only within guest execution.
+    times = [
+        (int(i), float(t))
+        for i, t in rows(
+            text,
+            r"KERNEL run=(\d+) \[\s*(\d+\.\d+)\] init \(\d+\) used greatest stack depth: .*",
+        )
+        if int(i) <= 85
+    ]
+    require([i for i, _ in times] == list(range(1, 86)), "guest timestamp series")
+    zero = median(t for i, t in times if i <= 20)
+    clock = [
+        median(t for i, t in times if counts[i - 1] == n) - zero
+        for n in sorted(set(counts))
+    ]
+    elapsed = one(text, r"test result: ok\. .*finished in (\d+\.\d+)s")
+    print(
+        f"{policy} case_s={elapsed} guest_delta_s="
+        + ",".join(f"{value:.6f}" for value in clock)
+    )
+    for size in sorted(set(counts)):
+        same = [
+            row for row, n in zip(samples[:85], counts[:85], strict=True) if n == size
+        ]
+        fast = [row for row in same if row[1] == "false"]
+        if size == 100000:
+            print(
+                f"{policy} largest rewind_us="
+                + ",".join(r[4] for r in same)
+                + " (last full)"
+            )
+        print(
+            f"{policy} pages={size} n={len(same)} release={measured(int(r[5]) for r in same)} rewind_all={measured(int(r[4]) for r in same)} fast={len(fast)} rewind_fast={measured(int(r[4]) for r in fast)}"
+        )
+
+
 if __name__ == "__main__":
     correctness()
     preflight("2")
@@ -480,3 +600,6 @@ if __name__ == "__main__":
     disk("disk-hot")
     pressure()
     book("soak", "hot", 10000)
+    preflight("3")
+    for method in ("all", "runs", "hot"):
+        curve(method)

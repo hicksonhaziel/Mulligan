@@ -1,0 +1,12 @@
+Mon Dec 28 23:39:53 UTC 2026
+7.3.11-300.fc45.x86_64
+QEMU emulator version 11.1.4 (qemu-11.1.4-1.fc45)
+c174378065f8d9d88394d4ae2a77853e029cd355fe6617648e28f74419f0e9f7  notebook.ext4
+55ab4cdce90e775929e026bd124233b9bbab1dec8d1304614976453a2e1fd852  vmlinuz
+DRY task=6 ok=True
+SETTLED dirty_kib=0 running=1
+PAIRED agent=0 busy=1 mapped=2
+AGENT ready gpa=0xfe400000 seen=0
+TOUCHED seq=96 pages=0
+DRY stopped
+c174378065f8d9d88394d4ae2a77853e029cd355fe6617648e28f74419f0e9f7  notebook.ext4

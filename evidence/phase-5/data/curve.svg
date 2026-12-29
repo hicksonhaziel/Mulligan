@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 466" role="img" aria-labelledby="title">
+<title id="title">Rewind duration by number of extra pages written</title>
+<rect width="940" height="466" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="14" fill="#243550">
+<text x="34" y="37" font-size="22" font-weight="bold">Rewind time in milliseconds</text>
+<text x="34" y="64">Two processors · 768 MiB · Log scale · Excludes full RAM hashes</text>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="492" cy="32" r="5"/></g>
+<text x="505" y="37">Full release</text>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(632 32) rotate(0)"/></g>
+<text x="645" y="37">Held ranges</text>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(772 32) rotate(45)"/></g>
+<text x="785" y="37">Hot pages</text>
+<text x="82" y="101" font-size="17" font-weight="bold">Median</text>
+<path d="M70,350.0h373" stroke="#d5dee8"/>
+<text x="61" y="355.0" text-anchor="end">1</text>
+<path d="M70,302.7h373" stroke="#d5dee8"/>
+<text x="61" y="307.7" text-anchor="end">3</text>
+<path d="M70,250.9h373" stroke="#d5dee8"/>
+<text x="61" y="255.9" text-anchor="end">10</text>
+<path d="M70,203.6h373" stroke="#d5dee8"/>
+<text x="61" y="208.6" text-anchor="end">30</text>
+<path d="M70,151.8h373" stroke="#d5dee8"/>
+<text x="61" y="156.8" text-anchor="end">100</text>
+<path d="M70,122.0h373" stroke="#d5dee8"/>
+<text x="61" y="127.0" text-anchor="end">200</text>
+<text x="82" y="378" text-anchor="middle">0</text>
+<text x="168" y="378" text-anchor="middle">100</text>
+<text x="254" y="378" text-anchor="middle">1,000</text>
+<text x="340" y="378" text-anchor="middle">10,000</text>
+<text x="426" y="378" text-anchor="middle">100,000</text>
+<polyline points="82,204.0 168,203.9 254,200.5 340,197.1 426,155.7" stroke="#5b608d" fill="none" stroke-width="2.5"/>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="82" cy="204.0" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="168" cy="203.9" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="254" cy="200.5" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="340" cy="197.1" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="426" cy="155.7" r="5"/></g>
+<polyline points="82,276.1 168,274.0 254,270.0 340,237.5 426,159.1" stroke="#bd4b16" fill="none" stroke-width="2.5"/>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(82 276.1) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(168 274.0) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(254 270.0) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(340 237.5) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(426 159.1) rotate(0)"/></g>
+<polyline points="82,296.1 168,288.2 254,273.3 340,220.4 426,156.7" stroke="#007766" fill="none" stroke-width="2.5"/>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(82 296.1) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(168 288.2) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(254 273.3) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(340 220.4) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(426 156.7) rotate(45)"/></g>
+<text x="538" y="101" font-size="17" font-weight="bold">99th percentile</text>
+<path d="M526,350.0h373" stroke="#d5dee8"/>
+<text x="517" y="355.0" text-anchor="end">1</text>
+<path d="M526,302.7h373" stroke="#d5dee8"/>
+<text x="517" y="307.7" text-anchor="end">3</text>
+<path d="M526,250.9h373" stroke="#d5dee8"/>
+<text x="517" y="255.9" text-anchor="end">10</text>
+<path d="M526,203.6h373" stroke="#d5dee8"/>
+<text x="517" y="208.6" text-anchor="end">30</text>
+<path d="M526,151.8h373" stroke="#d5dee8"/>
+<text x="517" y="156.8" text-anchor="end">100</text>
+<path d="M526,122.0h373" stroke="#d5dee8"/>
+<text x="517" y="127.0" text-anchor="end">200</text>
+<text x="538" y="378" text-anchor="middle">0</text>
+<text x="624" y="378" text-anchor="middle">100</text>
+<text x="710" y="378" text-anchor="middle">1,000</text>
+<text x="796" y="378" text-anchor="middle">10,000</text>
+<text x="882" y="378" text-anchor="middle">100,000</text>
+<polyline points="538,180.9 624,171.8 710,189.1 796,167.2 882,145.3" stroke="#5b608d" fill="none" stroke-width="2.5"/>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="538" cy="180.9" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="624" cy="171.8" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="710" cy="189.1" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="796" cy="167.2" r="5"/></g>
+<g stroke="#5b608d" stroke-width="2.5" fill="white"><circle cx="882" cy="145.3" r="5"/></g>
+<polyline points="538,248.8 624,228.3 710,246.9 796,201.6 882,150.3" stroke="#bd4b16" fill="none" stroke-width="2.5"/>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(538 248.8) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(624 228.3) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(710 246.9) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(796 201.6) rotate(0)"/></g>
+<g stroke="#bd4b16" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(882 150.3) rotate(0)"/></g>
+<polyline points="538,256.1 624,274.7 710,257.8 796,195.2 882,154.8" stroke="#007766" fill="none" stroke-width="2.5"/>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(538 256.1) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(624 274.7) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(710 257.8) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(796 195.2) rotate(45)"/></g>
+<g stroke="#007766" stroke-width="2.5" fill="white"><rect x="-4.5" y="-4.5" width="9" height="9" transform="translate(882 154.8) rotate(45)"/></g>
+<text x="470" y="411" text-anchor="middle" font-weight="bold">Extra 4 KiB pages written per job</text>
+<text x="470" y="445" text-anchor="middle">19, 20, 20, 20 and 4 timed returns per policy. At these counts p99 is the sample maximum.</text>
+</g></svg>

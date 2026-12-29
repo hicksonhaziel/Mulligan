@@ -1,0 +1,38 @@
+Mon Dec 28 23:55:28 UTC 2026
+6.18.0-boxd6
+rustc 1.100.1 (20ddd0171 2026-11-25)
+0.17.1
+    Finished `release` profile [optimized] target(s) in 2m 34s
+aa359a8810799383e95a65f8fbe718f3b323537f96ddcd082e8a487920aa6b1f  rewind_lab
+33235557d84b067bc47ddea9f3edc17d92c1e8b9c4599f1cceaac145e49ae807  virtax_vmm
+
+running 5 tests
+test vm::rewind::hot::tests::high_frequent_pages_beat_low_intermittent_pages ... ok
+test vm::rewind::hot::tests::hot_faults_must_be_visible_before_resume ... caught 2 skipped copy: restore: retained page 2 offset 0x0 expected 0x2, read 0xff, allowed {}
+caught 3 neighbour: restore: retained page 2 offset 0x0 expected 0x2, read 0x3, allowed {}
+caught 9 half page table: restore: retained page 2 offset 0x800 expected 0x2, read 0x80, allowed {}
+caught 4 late reference
+caught 5 evicted but private: restore: unexpected page 0 identical but private, allowed {}
+caught 6 unlisted: restore: unexpected page 38 identical but private, allowed {}
+caught 8: device active before memory restore
+caught 10: hot set exceeds cap
+ok
+test vm::rewind::hot::tests::incomplete_release_refuses_the_return ... ok
+test vm::rewind::hot::tests::learning_does_not_drop_the_entire_set ... ok
+test vm::rewind::hot::tests::new_marks_learn_independently ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 369 filtered out; finished in 0.01s
+
+
+running 1 test
+KERNEL run=95 TOUCHED seq=95 pages=0
+KERNEL run=96 TOUCHED seq=96 pages=0
+CONSOLE kernel=2 cuts=0
+test reader::tests::stop_output_belongs_to_the_next_sequence ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+aa359a8810799383e95a65f8fbe718f3b323537f96ddcd082e8a487920aa6b1f  rewind_lab
+33235557d84b067bc47ddea9f3edc17d92c1e8b9c4599f1cceaac145e49ae807  virtax_vmm
+5ab0e218c52ff5d4631138769851aab25949c6ebeabbd4bb026145b42431f9ef  run.sh
+Mon Dec 28 23:55:28 UTC 2026

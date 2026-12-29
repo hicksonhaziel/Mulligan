@@ -307,4 +307,6 @@ and `~/phase1/vmlinuz`. Put both test binaries, `mulligan-host`,
 `~/phase5`. This lab requires an isolated host with an empty module.
 Run the [cases](../evidence/phase-5/README.md#reproduce) one at a time.
 Every writable image lives in its own temporary directory. Keep the
-original and the resulting copies separate.
+original and the resulting copies separate. For the later VMM build,
+repeat the build steps and use a sibling directory `~/phase5-default`.
+The launcher uses its own directory. Reuse the guest image unchanged.

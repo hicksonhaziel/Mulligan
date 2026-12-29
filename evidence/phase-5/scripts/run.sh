@@ -1,7 +1,7 @@
 #!/bin/bash
 # One case at a time on the isolated, otherwise empty Ubuntu host.
 set -euo pipefail
-cd ~/phase5
+cd -- "$(dirname -- "$0")"
 test "$(uname -r)" = 7.0.0-56-generic
 test "$(cat /sys/devices/system/clocksource/clocksource0/current_clocksource)" = tsc
 test -e /sys/module/virtax_host
@@ -44,7 +44,7 @@ case "$1" in
     fi ;;
   disk-all|disk-hot) root=../phase3/template.ext4 ;;
   wide|fall) root=../phase2/framed.ext4 ;;
-  two|speed-all|speed-runs|speed-hot) root=../phase2/load.ext4 ;;
+  two|speed-all|speed-runs|speed-hot|speed-pair) root=../phase2/load.ext4 ;;
   *) exit 2 ;;
 esac
 test -f "$root" && test ! -L "$root"

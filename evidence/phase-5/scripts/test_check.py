@@ -54,6 +54,30 @@ class Archive(unittest.TestCase):
             check.pressure,
         )
 
+    def test_stop_output(self):
+        name = "curve-hot-before"
+        text = check.read(name)
+        self.assertIn("KERNEL run=95 TOUCHED seq=96 pages=0", text)
+        with (
+            redirect_stdout(StringIO()),
+            self.assertRaisesRegex(ValueError, "curve width"),
+        ):
+            check.curve("hot", name)
+        with redirect_stdout(StringIO()):
+            self.reject(
+                name,
+                [
+                    ("hrtimer: interrupt took", "kvm: interrupt took"),
+                    ("hrtimer: interrupt took", "hrtimer: interrupt took WARNING"),
+                    ("hrtimer: interrupt took", "virtax_host: interrupt took"),
+                    ("before=9 after=10", "before=9 after=9"),
+                ],
+                check.host,
+                name,
+                "curve hot 85",
+                2,
+            )
+
     def reject(self, log, mutations, verify, *args):
         original = check.read
         text = original(log)

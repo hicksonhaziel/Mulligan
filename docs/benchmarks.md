@@ -135,5 +135,27 @@ rewind takes 20.930 ms with a full walk, 5.155 ms releasing held runs
 and 3.989 ms keeping frequently written pages in place. Timing through
 the guest reply gives 69.456, 61.767 and 8.842 ms. The latter has a
 57.852 ms p99 including relearning. Each measurement covers 114 fast
-rounds with the same delay seed on the nested lab. The experimental
-policies are off by default.
+rounds with the same delay seed on the nested lab. That experimental build
+defaults to full release.
+
+## Write size and reuse
+
+In the [two-processor experiment](../evidence/phase-5/README.md#scaling-the-write-set),
+the guest changes a block of memory before starting a child.
+[The logs](../evidence/phase-5/data/summary.txt) show two different costs.
+At 10,000 extra pages, restoring retained bytes takes enough work to
+raise median rewind from 13.642 ms for held ranges to 20.328 ms for hot
+pages. The guest can reuse those mappings.
+
+The kernel reports its uptime at child exit. Relative to each boot's
+zero-extra-page median, the median child exit moves 7.356 seconds later
+with held ranges and 0.130 seconds later with retention. These are guest
+clock differences. They exclude the host's time restoring the VM.
+At 100,000 pages the corresponding differences are 75.255 and 67.603
+seconds. A mark in this configuration can retain at most 12,288 pages.
+Most of the large working set still faults back in.
+
+The cases run separately on a nested host. The hot curve uses a later
+boot and the corrected console reader. Each size follows the previous
+one in the same guest. This includes learning time and gives few tail
+observations. It does not predict the performance of arbitrary test suites.

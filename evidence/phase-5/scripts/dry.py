@@ -58,7 +58,7 @@ def one(n, answer, seq=0):
         )
         if (
             seq
-            and f"TOUCHED seq={seq} pages={dict(zip([1, 21, 41, 61, 81], [0, 100, 1000, 10000, 100000], strict=True))[seq]}"
+            and f"TOUCHED seq={seq} pages={dict(zip([1, 21, 41, 61, 81, 96], [0, 100, 1000, 10000, 100000, 0], strict=True))[seq]}"
             not in text
         ):
             passed = False

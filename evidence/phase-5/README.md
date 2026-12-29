@@ -21,7 +21,7 @@ rounds hash all RAM twice. Every return checks retained bytes, ownership,
 devices and processor state. These are built-in jobs on a nested VM.
 
 The [kernel log](logs/kernel1.log) includes the boot-time module taint
-and tracing-clock choice. The kernel warning count stays constant
+and tracing-clock choice. The first visit’s kernel warning count stays constant
 across the cases. The TSC check runs before testing.
 
 ## What the tests catch
@@ -84,16 +84,73 @@ returns without full hashes, rewind takes 3.242 ms at the median and
 5.461 ms at p99. After the first two jobs, 272 to 291 private pages
 stay hot. No return drops the entire set to retrain it.
 
+## Scaling the write set
+
+![Rewind time at five write sizes](data/curve.svg)
+
+Each case boots once with two processors and 768 MiB. Before the mark
+the guest touches a 100,000-page allocation. After each return it reads
+and changes one byte per requested page, runs a child, then reports the
+result. Zero means no extra writes. The guest still does its usual work.
+Each policy learns through the same increasing sequence of sizes.
+
+| Extra 4 KiB pages | Timed / total | [Full release](logs/curve-all.log) | [Held ranges](logs/curve-runs.log) | [Hot pages](logs/curve-hot.log) |
+|---:|---:|---:|---:|---:|
+| 0 | 19 / 20 | 29.768 / 50.857 | 5.568 / 10.504 | 3.498 / 8.873 |
+| 100 | 20 / 20 | 29.845 / 62.909 | 5.850 / 16.911 | 4.204 / 5.756 |
+| 1,000 | 20 / 20 | 32.291 / 42.100 | 6.423 / 10.976 | 5.947 / 8.519 |
+| 10,000 | 20 / 20 | 34.935 / 69.907 | 13.642 / 31.443 | 20.328 / 36.468 |
+| 100,000 | 4 / 5 | 91.397 / 116.393 | 84.459 / 103.559 | 89.272 / 93.224 |
+
+Rewind p50 / p99 in ms. In these small groups p99 is the maximum.
+The [summary](data/summary.txt) also gives the release step, all-sample
+quantiles including full RAM checks, and each of the five largest
+measurements. The full checks on jobs 1 and 85 are excluded above.
+Ten additional controls follow the measurements.
+
+The full cases including boot, checks and controls took 597.19, 612.61
+and 407.59 seconds respectively. The [benchmark notes](../../docs/benchmarks.md#write-size-and-reuse)
+explain why a faster individual rewind can still cost time overall.
+
+## Why the hot curve ran twice
+
+The [first run](logs/curve-hot-before.log) has 95 correct results.
+The reader then prints `KERNEL run=95 TOUCHED seq=96 pages=0` after the
+final boundary. Sequence 96 is the host's Stop command. It has no result
+to trigger another boundary. The last drain reused the previous label.
+
+- [Plain QEMU](logs/stop-control.log) prints the same sequence and page
+  count for Stop. Run `python3 -c 'import dry; dry.one(6, b"DRY stopped", 96)'`
+  in the plain guest directory with the current [dry.py](scripts/dry.py).
+- Feeding just those two lines to the reader reproduces the
+  [wrong label](logs/reader-before.log). The [reader change](https://github.com/hicksonhaziel/virtax/commit/5db947c6d)
+  advances the label before the next job can start. The [same test](logs/reader-after.log)
+  now shows 95 then 96. Run `cargo test --locked -p virtax-vmm --test rewind_lab stop_output_belongs -- --nocapture`.
+- The host also logged one [4,767,461 ns timer interrupt](logs/kernel2.log).
+  [Linux](https://codebrowser.dev/linux/linux/kernel/time/hrtimer.c.html#1925)
+  emits this when repeated timer reprogramming runs late. The cause on
+  this host is unknown. The [existing monitor](../phase-2/closing/scripts/host.sh)
+  permits that diagnostic. Replay now checks its exact format and count.
+  It still [rejects the original transcript](scripts/test_check.py) on
+  the extra mislabeled line.
+
+Only the fresh run from zero contributes to the curve. Capture replaces
+the local home directory prefix in Rust test output with `~/`.
+
 ## Reproduce
 
 The [process loop](logs/offline.log) and [format tests](logs/unit.log)
 use Mulligan `2f573ca` on x86-64 Linux 7.3.11, Rust 1.91.1.
 Use Mulligan `41fa768` and
 [Virtax `e41d7bd03`](https://github.com/hicksonhaziel/virtax/tree/e41d7bd03d1c6707a2cc5eddebea8e086fb90b9b)
-for the paired guest and [optimized tests](logs/build.log). The
+for the paired guest and [optimized tests](logs/build.log) through the
+first hot curve. For the accepted hot curve and default tests, build
+[Virtax `a124be43e`](https://github.com/hicksonhaziel/virtax/tree/a124be43ed527ef82bfc73d491628013defcab97)
+with the same flags. The [release binary checksums](logs/default-build.log)
+match on the build machine and the test host. The
 [lab commands](../../docs/lab.md#measure-retained-pages) cover building,
 dry runs, placement and the TSC check. Reuse the same binaries across
-cases. The [outer VM](logs/dry.log) runs Linux 6.18.0-boxd6 with 8 vCPUs
+cases on each revision. The [outer VM](logs/dry.log) runs Linux 6.18.0-boxd6 with 8 vCPUs
 and 32 GiB. The [KVM host](logs/preflight.log) is a nested Ubuntu VM
 with 7 vCPUs, 24 GiB, Linux 7.0.0-56-generic and the stock module.
 The inner guest runs Linux 6.18.66. Notebook jobs use 512 MiB and two
@@ -118,6 +175,13 @@ bash run.sh disk-all
 bash run.sh disk-hot
 bash run.sh pressure
 bash run.sh notebook hot 10000
+bash run.sh curve all 85
+bash run.sh curve runs 85
+bash run.sh curve hot 85  # first build, original transcript above
+
+# Repeat the preflight at the later revision, using the same guest image.
+cd ~/phase5-default
+bash run.sh curve hot 85
 ```
 
 From the record directory, replay with Python 3.10 or newer.
@@ -125,6 +189,7 @@ From the record directory, replay with Python 3.10 or newer.
 ```bash
 python3 scripts/test_check.py
 python3 scripts/check.py | diff - data/summary.txt
+python3 scripts/plot.py | diff - data/curve.svg
 ```
 
 The capture filter masks machine addresses and also matches the dotted

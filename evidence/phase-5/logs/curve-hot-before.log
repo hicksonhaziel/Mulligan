@@ -1,0 +1,827 @@
+Mon Dec 28 23:30:29 UTC 2026
+7.0.0-56-generic
+59804b90f05cf63e46d60433441c864e4240b7d4259dc137376d4e2f0d5831c5  virtax_vmm
+b0fb20b58d4a45532ce8b8b08580333c159dfa28cecbeec5ce8e1e15d4fc9cf2  rewind_lab
+d1a02e667fabaf6ee01e8c4871abf90d6c251328e0430efa22126302744703f5  mulligan-host
+083012a21897a720f8431fe8e37fca999cd57e200e3073668d339a76a21eae30  ../phase1/vmlinuz
+CASE curve hot 85
+2198719282b1ccb92fe2505c63d12776123fe2919186c011ee575adee62d6207  notebook.ext4
+
+running 1 test
+test the_same_process_returns_to_its_mark ... KERNEL run=0 [    0.000000] Linux version 6.18.66 (virtax@virtax) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Mon Nov 30 11:54:05 UTC 2026
+KERNEL run=0 [    0.000000] Command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase4 init=/init panic=-1 reboot=k mulligan.paired=1 mulligan.curve=1
+KERNEL run=0 [    0.000000] BIOS-provided physical RAM map:
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x00000000000fffff] reserved
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000002fffffff] usable
+KERNEL run=0 [    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000e00fffff] reserved
+KERNEL run=0 [    0.000000] NX (Execute Disable) protection: active
+KERNEL run=0 [    0.000000] APIC: Static calls initialized
+KERNEL run=0 [    0.000000] DMI not present or invalid.
+KERNEL run=0 [    0.000000] Hypervisor detected: KVM
+KERNEL run=0 [    0.000000] last_pfn = 0x30000 max_arch_pfn = 0x10000000000
+KERNEL run=0 [    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+KERNEL run=0 [    0.000001] kvm-clock: using sched offset of 3083176254 cycles
+KERNEL run=0 [    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+KERNEL run=0 [    0.000005] tsc: Detected 3249.998 MHz processor
+KERNEL run=0 [    0.005475] last_pfn = 0x30000 max_arch_pfn = 0x10000000000
+KERNEL run=0 [    0.006425] MTRR map: 0 entries (0 fixed + 0 variable; max 16), built from 8 variable MTRRs
+KERNEL run=0 [    0.006454] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+KERNEL run=0 [    0.011440] Using GB pages for direct mapping
+KERNEL run=0 [    0.011616] ACPI: Early table checksum verification disabled
+KERNEL run=0 [    0.011620] ACPI: RSDP 0x00000000000E0000 000024 (v02 VIRTAX)
+KERNEL run=0 [    0.011623] ACPI: XSDT 0x00000000000E1080 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.011628] ACPI: FACP 0x00000000000E0ED0 000114 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.011631] ACPI: DSDT 0x00000000000E0100 000DD0 (v06 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.011633] ACPI: APIC 0x00000000000E0FF0 000048 (v05 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.011634] ACPI: MCFG 0x00000000000E1040 00003C (v01 VIRTAX VIRTAXVM 00000001 RVAT 01000000)
+KERNEL run=0 [    0.011635] ACPI: Reserving FACP table memory at [mem 0xe0ed0-0xe0fe3]
+KERNEL run=0 [    0.011637] ACPI: Reserving DSDT table memory at [mem 0xe0100-0xe0ecf]
+KERNEL run=0 [    0.011637] ACPI: Reserving APIC table memory at [mem 0xe0ff0-0xe1037]
+KERNEL run=0 [    0.011638] ACPI: Reserving MCFG table memory at [mem 0xe1040-0xe107b]
+KERNEL run=0 [    0.013876] No NUMA configuration found
+KERNEL run=0 [    0.013877] Faking a node at [mem 0x0000000000000000-0x000000002fffffff]
+KERNEL run=0 [    0.013880] NODE_DATA(0) allocated [mem 0x2fffb740-0x2fffffff]
+KERNEL run=0 [    0.074301] Zone ranges:
+KERNEL run=0 [    0.074303]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+KERNEL run=0 [    0.074307]   DMA32    [mem 0x0000000001000000-0x000000002fffffff]
+KERNEL run=0 [    0.074308]   Normal   empty
+KERNEL run=0 [    0.074309]   Device   empty
+KERNEL run=0 [    0.074309] Movable zone start for each node
+KERNEL run=0 [    0.074310] Early memory node ranges
+KERNEL run=0 [    0.074310]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+KERNEL run=0 [    0.074312]   node   0: [mem 0x0000000000100000-0x000000002fffffff]
+KERNEL run=0 [    0.074313] Initmem setup node 0 [mem 0x0000000000001000-0x000000002fffffff]
+KERNEL run=0 [    0.074933] On node 0, zone DMA: 1 pages in unavailable ranges
+KERNEL run=0 [    0.087154] On node 0, zone DMA: 97 pages in unavailable ranges
+KERNEL run=0 [    0.604642] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+KERNEL run=0 [    0.604650] ACPI: Using ACPI (MADT) for SMP configuration information
+KERNEL run=0 [    0.604652] TSC deadline timer available
+KERNEL run=0 [    0.604656] CPU topo: Max. logical packages:   1
+KERNEL run=0 [    0.604657] CPU topo: Max. logical dies:       1
+KERNEL run=0 [    0.604657] CPU topo: Max. dies per package:   1
+KERNEL run=0 [    0.604660] CPU topo: Max. threads per core:   1
+KERNEL run=0 [    0.604661] CPU topo: Num. cores per package:     2
+KERNEL run=0 [    0.604661] CPU topo: Num. threads per package:   2
+KERNEL run=0 [    0.604662] CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+KERNEL run=0 [    0.604783] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+KERNEL run=0 [    0.604920] kvm-guest: KVM setup pv remote TLB flush
+KERNEL run=0 [    0.605004] kvm-guest: setup PV sched yield
+KERNEL run=0 [    0.605011] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+KERNEL run=0 [    0.605013] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+KERNEL run=0 [    0.605015] [mem 0x30000000-0xdfffffff] available for PCI devices
+KERNEL run=0 [    0.605016] Booting paravirtualized kernel on KVM
+KERNEL run=0 [    0.605018] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+KERNEL run=0 [    0.611719] setup_percpu: NR_CPUS:64 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+KERNEL run=0 [    0.693005] percpu: Embedded 54 pages/cpu s182616 r8192 d30376 u1048576
+KERNEL run=0 [    0.693485] Kernel command line: console=ttyS0 root=/dev/vda rw mulligan.disposable=phase4 init=/init panic=-1 reboot=k mulligan.paired=1 mulligan.curve=1
+KERNEL run=0 [    0.693603] random: crng init done
+KERNEL run=0 [    0.693604] printk: log buffer data + meta data: 262144 + 917504 = 1179648 bytes
+KERNEL run=0 [    0.728016] Dentry cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+KERNEL run=0 [    0.758403] Inode-cache hash table entries: 65536 (order: 7, 524288 bytes, linear)
+KERNEL run=0 [    0.759353] Fallback order for Node 0: 0 
+KERNEL run=0 [    0.759357] Built 1 zonelists, mobility grouping on.  Total pages: 196510
+KERNEL run=0 [    0.759358] Policy zone: DMA32
+KERNEL run=0 [    0.759360] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+KERNEL run=0 [    0.760063] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+KERNEL run=0 [    0.761629] Dynamic Preempt: voluntary
+KERNEL run=0 [    0.762009] rcu: Preemptible hierarchical RCU implementation.
+KERNEL run=0 [    0.762010] rcu: 	RCU event tracing is enabled.
+KERNEL run=0 [    0.762011] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.
+KERNEL run=0 [    0.762012] 	Trampoline variant of Tasks RCU enabled.
+KERNEL run=0 [    0.762013] 	Tracing variant of Tasks RCU enabled.
+KERNEL run=0 [    0.762013] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+KERNEL run=0 [    0.762014] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+KERNEL run=0 [    0.762019] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+KERNEL run=0 [    0.762021] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+KERNEL run=0 [    0.766951] NR_IRQS: 4352, nr_irqs: 424, preallocated irqs: 0
+KERNEL run=0 [    0.768441] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+KERNEL run=0 [    0.768494] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+KERNEL run=0 [    0.770679] Console: colour dummy device 80x25
+KERNEL run=0 [    0.770933] printk: legacy console [ttyS0] enabled
+KERNEL run=0 [    1.218524] ACPI: Core revision 20250807
+KERNEL run=0 [    1.222057] APIC: Switch to symmetric I/O mode setup
+KERNEL run=0 [    1.229530] x2apic enabled
+KERNEL run=0 [    1.234996] APIC: Switched APIC routing to: physical x2apic
+KERNEL run=0 [    1.239399] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+KERNEL run=0 [    1.245440] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+KERNEL run=0 [    1.252802] kvm-guest: setup PV IPIs
+KERNEL run=0 [    1.256734] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+KERNEL run=0 [    1.265230] Calibrating delay loop (skipped) preset value.. 6499.99 BogoMIPS (lpj=3249998)
+KERNEL run=0 [    1.266224] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+KERNEL run=0 [    1.266224] Last level iTLB entries: 4KB 512, 2MB 255, 4MB 127
+KERNEL run=0 [    1.266224] Last level dTLB entries: 4KB 512, 2MB 255, 4MB 127, 1GB 0
+KERNEL run=0 [    1.266224] mitigations: Enabled attack vectors: user_kernel, user_user, SMT mitigations: auto
+KERNEL run=0 [    1.266224] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+KERNEL run=0 [    1.266224] Transient Scheduler Attacks: Vulnerable: No microcode
+KERNEL run=0 [    1.266224] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+KERNEL run=0 [    1.266224] Speculative Return Stack Overflow: Mitigation: Safe RET
+KERNEL run=0 [    1.266224] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+KERNEL run=0 [    1.266224] Spectre V2 : Enabling IBPB for BPF
+KERNEL run=0 [    1.266224] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+KERNEL run=0 [    1.266224] active return thunk: srso_alias_return_thunk
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+KERNEL run=0 [    1.266224] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+KERNEL run=0 [    1.266224] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+KERNEL run=0 [    1.266224] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+KERNEL run=0 [    1.266224] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+KERNEL run=0 [    1.266224] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+KERNEL run=0 [    1.266224] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+KERNEL run=0 [    1.266224] x86/fpu: Enabled xstate features 0x2e7, context size is 2440 bytes, using 'compacted' format.
+KERNEL run=0 [    1.266224] Freeing SMP alternatives memory: 64K
+KERNEL run=0 [    1.266224] pid_max: default: 32768 minimum: 301
+KERNEL run=0 [    1.266224] LSM: initializing lsm=capability,selinux
+KERNEL run=0 [    1.266224] SELinux:  Initializing.
+KERNEL run=0 [    1.266224] VFS: Disk quotas dquot_6.6.0
+KERNEL run=0 [    1.266224] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+KERNEL run=0 [    1.266224] Mount-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+KERNEL run=0 [    1.266224] Mountpoint-cache hash table entries: 2048 (order: 2, 16384 bytes, linear)
+KERNEL run=0 [    1.266224] smpboot: CPU0: AMD 19/11 (family: 0x19, model: 0x11, stepping: 0x1)
+KERNEL run=0 [    1.281288] Performance Events: Fam17h+ core perfctr, AMD PMU driver.
+KERNEL run=0 [    1.282291] ... version:                   0
+KERNEL run=0 [    1.283254] ... bit width:                 48
+KERNEL run=0 [    1.284263] ... generic counters:          6
+KERNEL run=0 [    1.285254] ... generic bitmap:            000000000000003f
+KERNEL run=0 [    1.286259] ... fixed-purpose counters:    0
+KERNEL run=0 [    1.287256] ... fixed-purpose bitmap:      0000000000000000
+KERNEL run=0 [    1.288339] ... value mask:                0000ffffffffffff
+KERNEL run=0 [    1.289250] ... max period:                00007fffffffffff
+KERNEL run=0 [    1.290249] ... global_ctrl mask:          000000000000003f
+KERNEL run=0 [    1.292392] signal: max sigframe size: 3376
+KERNEL run=0 [    1.294952] rcu: Hierarchical SRCU implementation.
+KERNEL run=0 [    1.295331] rcu: 	Max phase no-delay instances is 400.
+KERNEL run=0 [    1.299652] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+KERNEL run=0 [    1.309955] smp: Bringing up secondary CPUs ...
+KERNEL run=0 [    1.316944] smpboot: x86: Booting SMP configuration:
+KERNEL run=0 [    1.317255] .... node  #0, CPUs:      #1
+KERNEL run=0 [    1.328375] smp: Brought up 1 node, 2 CPUs
+KERNEL run=0 [    1.330255] smpboot: Total of 2 processors activated (12999.99 BogoMIPS)
+KERNEL run=0 [    1.333412] Memory: 719236K/786040K available (22187K kernel code, 3220K rwdata, 8548K rodata, 3180K init, 1044K bss, 63080K reserved, 0K cma-reserved)
+KERNEL run=0 [    1.339278] devtmpfs: initialized
+KERNEL run=0 [    1.340855] x86/mm: Memory block size: 128MB
+KERNEL run=0 [    1.352809] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+KERNEL run=0 [    1.355550] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+KERNEL run=0 [    1.358252] PM: RTC time: 23:30:35, date: 2026-12-28
+KERNEL run=0 [    1.461811] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+KERNEL run=0 [    1.462443] audit: initializing netlink subsys (disabled)
+KERNEL run=0 [    1.466268] audit: type=2000 audit(1798500634.650:1): state=initialized audit_enabled=0 res=1
+KERNEL run=0 [    1.466789] thermal_sys: Registered thermal governor 'step_wise'
+KERNEL run=0 [    1.467270] cpuidle: using governor menu
+KERNEL run=0 [    1.490787] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+KERNEL run=0 [    1.553607] PCI: ECAM [mem 0xe0000000-0xe00fffff] (base 0xe0000000) for domain 0000 [bus 00-00]
+KERNEL run=0 [    1.567652] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+KERNEL run=0 [    1.584326] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+KERNEL run=0 [    1.591252] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+KERNEL run=0 [    1.599256] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+KERNEL run=0 [    1.606252] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+KERNEL run=0 [    1.629902] ACPI: Added _OSI(Module Device)
+KERNEL run=0 [    1.635251] ACPI: Added _OSI(Processor Device)
+KERNEL run=0 [    1.641256] ACPI: Added _OSI(Processor Aggregator Device)
+KERNEL run=0 [    1.650991] ACPI: 1 ACPI AML tables successfully acquired and loaded
+KERNEL run=0 [    1.661615] ACPI: Interpreter enabled
+KERNEL run=0 [    1.666274] ACPI: PM: (supports S0 S5)
+KERNEL run=0 [    1.672259] ACPI: Using IOAPIC for interrupt routing
+KERNEL run=0 [    1.677619] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+KERNEL run=0 [    1.688252] PCI: Using E820 reservations for host bridge windows
+KERNEL run=0 [    1.705259] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00])
+KERNEL run=0 [    1.712261] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+KERNEL run=0 [    1.722271] acpi PNP0A08:00: _OSC: OS requested [PME PCIeCapability LTR]
+KERNEL run=0 [    1.730330] acpi PNP0A08:00: _OSC: platform willing to grant [PME PCIeCapability LTR]
+KERNEL run=0 [    1.739255] acpi PNP0A08:00: _OSC: platform retains control of PCIe features (AE_NOT_FOUND)
+KERNEL run=0 [    1.748938] acpiphp: Slot [1] registered
+KERNEL run=0 [    1.753345] acpiphp: Slot [2] registered
+KERNEL run=0 [    1.758343] acpiphp: Slot [3] registered
+KERNEL run=0 [    1.763565] acpiphp: Slot [4] registered
+KERNEL run=0 [    1.768340] acpiphp: Slot [5] registered
+KERNEL run=0 [    1.773359] acpiphp: Slot [6] registered
+KERNEL run=0 [    1.778660] acpiphp: Slot [7] registered
+KERNEL run=0 [    1.782351] acpiphp: Slot [8] registered
+KERNEL run=0 [    1.787334] acpiphp: Slot [9] registered
+KERNEL run=0 [    1.792342] acpiphp: Slot [10] registered
+KERNEL run=0 [    1.797639] acpiphp: Slot [11] registered
+KERNEL run=0 [    1.802496] acpiphp: Slot [12] registered
+KERNEL run=0 [    1.807345] acpiphp: Slot [13] registered
+KERNEL run=0 [    1.811367] acpiphp: Slot [14] registered
+KERNEL run=0 [    1.816603] acpiphp: Slot [15] registered
+KERNEL run=0 [    1.821335] acpiphp: Slot [16] registered
+KERNEL run=0 [    1.826349] acpiphp: Slot [17] registered
+KERNEL run=0 [    1.831362] acpiphp: Slot [18] registered
+KERNEL run=0 [    1.837814] acpiphp: Slot [19] registered
+KERNEL run=0 [    1.844366] acpiphp: Slot [20] registered
+KERNEL run=0 [    1.850362] acpiphp: Slot [21] registered
+KERNEL run=0 [    1.857032] acpiphp: Slot [22] registered
+KERNEL run=0 [    1.863369] acpiphp: Slot [23] registered
+KERNEL run=0 [    1.869362] acpiphp: Slot [24] registered
+KERNEL run=0 [    1.875358] acpiphp: Slot [25] registered
+KERNEL run=0 [    1.882595] acpiphp: Slot [26] registered
+KERNEL run=0 [    1.888363] acpiphp: Slot [27] registered
+KERNEL run=0 [    1.894404] acpiphp: Slot [28] registered
+KERNEL run=0 [    1.900381] acpiphp: Slot [29] registered
+KERNEL run=0 [    1.906651] acpiphp: Slot [30] registered
+KERNEL run=0 [    1.912370] acpiphp: Slot [31] registered
+KERNEL run=0 [    1.918384] PCI host bridge to bus 0000:00
+KERNEL run=0 [    1.925282] pci_bus 0000:00: root bus resource [mem 0xc0000000-0xdfffffff window]
+KERNEL run=0 [    1.935261] pci_bus 0000:00: root bus resource [mem 0x100000000-0x10ffffffff window]
+KERNEL run=0 [    1.946263] pci_bus 0000:00: root bus resource [bus 00]
+KERNEL run=0 [    1.955537] pci 0000:00:01.0: [1af4:1042] type 00 class 0x018000 PCIe Root Complex Integrated Endpoint
+KERNEL run=0 [    1.970271] pci 0000:00:01.0: BAR 0 [mem 0xc0000000-0xc0007fff 64bit]
+KERNEL run=0 [    1.982224] pci 0000:00:02.0: [1af4:1053] type 00 class 0x078000 PCIe Root Complex Integrated Endpoint
+KERNEL run=0 [    1.995251] pci 0000:00:02.0: BAR 0 [mem 0xc0008000-0xc000ffff 64bit]
+KERNEL run=0 [    2.008667] pci 0000:00:03.0: [1af4:1045] type 00 class 0x050000 PCIe Root Complex Integrated Endpoint
+KERNEL run=0 [    2.021672] pci 0000:00:03.0: BAR 0 [mem 0xc0010000-0xc0017fff 64bit]
+KERNEL run=0 [    2.046141] iommu: Default domain type: Translated
+KERNEL run=0 [    2.053258] iommu: DMA domain TLB invalidation policy: lazy mode
+KERNEL run=0 [    2.065835] SCSI subsystem initialized
+KERNEL run=0 [    2.074600] ACPI: bus type USB registered
+KERNEL run=0 [    2.075276] usbcore: registered new interface driver usbfs
+KERNEL run=0 [    2.076262] usbcore: registered new interface driver hub
+KERNEL run=0 [    2.077931] usbcore: registered new device driver usb
+KERNEL run=0 [    2.078977] pps_core: LinuxPPS API ver. 1 registered
+KERNEL run=0 [    2.079248] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+KERNEL run=0 [    2.080262] PTP clock support registered
+KERNEL run=0 [    2.082406] Advanced Linux Sound Architecture Driver Initialized.
+KERNEL run=0 [    2.091834] NetLabel: Initializing
+KERNEL run=0 [    2.095249] NetLabel:  domain hash size = 128
+KERNEL run=0 [    2.100249] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+KERNEL run=0 [    2.107276] NetLabel:  unlabeled traffic allowed by default
+KERNEL run=0 [    2.116917] PCI: Using ACPI for IRQ routing
+KERNEL run=0 [    2.121675] vgaarb: loaded
+KERNEL run=0 [    2.125413] clocksource: Switched to clocksource kvm-clock
+KERNEL run=0 [    2.159848] pnp: PnP ACPI init
+KERNEL run=0 [    2.164210] system 00:01: [mem 0xe0000000-0xe00fffff] has been reserved
+KERNEL run=0 [    2.172391] system 00:01: [mem 0xe0100000-0xe010000f] has been reserved
+KERNEL run=0 [    2.180634] system 00:01: [mem 0xe0101000-0xe01013ff] has been reserved
+KERNEL run=0 [    2.189142] pnp: PnP ACPI: found 2 devices
+KERNEL run=0 [    2.233930] NET: Registered PF_INET protocol family
+KERNEL run=0 [    2.251710] IP idents hash table entries: 16384 (order: 5, 131072 bytes, linear)
+KERNEL run=0 [    2.265141] tcp_listen_portaddr_hash hash table entries: 512 (order: 1, 8192 bytes, linear)
+KERNEL run=0 [    2.276950] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+KERNEL run=0 [    2.290299] TCP established hash table entries: 8192 (order: 4, 65536 bytes, linear)
+KERNEL run=0 [    2.307828] TCP bind hash table entries: 8192 (order: 6, 262144 bytes, linear)
+KERNEL run=0 [    2.307873] kwatchdog (40) used greatest stack depth: 15536 bytes left
+KERNEL run=0 [    2.329160] TCP: Hash tables configured (established 8192 bind 8192)
+KERNEL run=0 [    2.343850] UDP hash table entries: 512 (order: 3, 32768 bytes, linear)
+KERNEL run=0 [    2.350929] UDP-Lite hash table entries: 512 (order: 3, 32768 bytes, linear)
+KERNEL run=0 [    2.360638] NET: Registered PF_UNIX/PF_LOCAL protocol family
+KERNEL run=0 [    2.370515] RPC: Registered named UNIX socket transport module.
+KERNEL run=0 [    2.378522] RPC: Registered udp transport module.
+KERNEL run=0 [    2.384597] RPC: Registered tcp transport module.
+KERNEL run=0 [    2.390678] RPC: Registered tcp-with-tls transport module.
+KERNEL run=0 [    2.397718] RPC: Registered tcp NFSv4.1 backchannel transport module.
+KERNEL run=0 [    2.408894] NET: Registered PF_XDP protocol family
+KERNEL run=0 [    2.415556] pci_bus 0000:00: resource 4 [mem 0xc0000000-0xdfffffff window]
+KERNEL run=0 [    2.424391] pci_bus 0000:00: resource 5 [mem 0x100000000-0x10ffffffff window]
+KERNEL run=0 [    2.434017] PCI: CLS 0 bytes, default 64
+KERNEL run=0 [    2.439469] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2ed8c9a3417, max_idle_ns: 440795293746 ns
+KERNEL run=0 [    2.453266] platform rtc_cmos: registered platform RTC device (no PNP device found)
+KERNEL run=0 [    2.472147] Initialise system trusted keyrings
+KERNEL run=0 [    2.478539] workingset: timestamp_bits=40 max_order=18 bucket_order=0
+KERNEL run=0 [    2.494397] NFS: Registering the id_resolver key type
+KERNEL run=0 [    2.498838] Key type id_resolver registered
+KERNEL run=0 [    2.502540] Key type id_legacy registered
+KERNEL run=0 [    2.506219] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+KERNEL run=0 [    2.512242] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+KERNEL run=0 [    2.519382] fuse: init (API version 7.45)
+KERNEL run=0 [    2.523410] 9p: Installing v9fs 9p2000 file system support
+KERNEL run=0 [    2.546068] NET: Registered PF_ALG protocol family
+KERNEL run=0 [    2.552037] Key type asymmetric registered
+KERNEL run=0 [    2.557033] Asymmetric key parser 'x509' registered
+KERNEL run=0 [    2.563217] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 248)
+KERNEL run=0 [    2.575236] io scheduler mq-deadline registered
+KERNEL run=0 [    2.579037] io scheduler kyber registered
+KERNEL run=0 [    2.592301] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+KERNEL run=0 [    2.603604] ACPI: button: Power Button [PWRB]
+KERNEL run=0 [    2.613509] virtio-pci 0000:00:01.0: enabling device (0000 -> 0002)
+KERNEL run=0 [    2.622616] virtio-pci 0000:00:02.0: enabling device (0000 -> 0002)
+KERNEL run=0 [    2.631550] virtio-pci 0000:00:03.0: enabling device (0000 -> 0002)
+KERNEL run=0 [    2.651935] Free page reporting enabled
+KERNEL run=0 [    2.659703] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+KERNEL run=0 [    2.669335] 00:00: ttyS0 at I/O 0x3f8 (irq = 25, base_baud = 115200) is a 16550A
+KERNEL run=0 [    2.683921] Non-volatile memory driver v1.3
+KERNEL run=0 [    2.687832] Linux agpgart interface v0.103
+KERNEL run=0 [    2.691583] ACPI: bus type drm_connector registered
+KERNEL run=0 [    2.745194] loop: module loaded
+KERNEL run=0 [    2.749119] virtio_blk virtio0: 1/0/0 default/read/poll queues
+KERNEL run=0 [    2.764913] virtio_blk virtio0: [vda] 786432 512-byte logical blocks (403 MB/384 MiB)
+KERNEL run=0 [    2.903479] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+KERNEL run=0 [    2.913354] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+KERNEL run=0 [    2.932232] tun: Universal TUN/TAP device driver, 1.6
+KERNEL run=0 [    2.940656] e100: Intel(R) PRO/100 Network Driver
+KERNEL run=0 [    2.946689] e100: Copyright(c) 1999-2006 Intel Corporation
+KERNEL run=0 [    2.954894] e1000: Intel(R) PRO/1000 Network Driver
+KERNEL run=0 [    2.960890] e1000: Copyright (c) 1999-2006 Intel Corporation.
+KERNEL run=0 [    2.968845] e1000e: Intel(R) PRO/1000 Network Driver
+KERNEL run=0 [    2.975486] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+KERNEL run=0 [    2.983267] sky2: driver version 1.30
+KERNEL run=0 [    2.991579] usbcore: registered new interface driver usblp
+KERNEL run=0 [    2.998909] usbcore: registered new interface driver usb-storage
+KERNEL run=0 [    3.006940] i8042: PNP: No PS/2 controller found.
+KERNEL run=0 [    3.015406] rtc_cmos rtc_cmos: probe with driver rtc_cmos failed with error -22
+KERNEL run=0 [    3.028353] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+KERNEL run=0 [    3.042645] amd_pstate: The CPPC feature is supported but currently disabled by the BIOS.
+KERNEL run=0 [    3.042645] Please enable it if your BIOS has the CPPC option.
+KERNEL run=0 [    3.053899] amd_pstate: the _CPC object is not present in SBIOS or ACPI disabled
+KERNEL run=0 [    3.061825] hid: raw HID events driver (C) Jiri Kosina
+KERNEL run=0 [    3.068444] usbcore: registered new interface driver usbhid
+KERNEL run=0 [    3.073526] usbhid: USB HID core driver
+KERNEL run=0 [    3.079958] GACT probability NOT on
+KERNEL run=0 [    3.083450] Mirror/redirect action on
+KERNEL run=0 [    3.088921] netem: version 1.3
+KERNEL run=0 [    3.091488] u32 classifier
+KERNEL run=0 [    3.093766]     input device check on
+KERNEL run=0 [    3.096799]     Actions configured
+KERNEL run=0 [    3.105914] xt_time: kernel timezone is -0000
+KERNEL run=0 [    3.109386] IPVS: Registered protocols (TCP, UDP, SCTP)
+KERNEL run=0 [    3.113644] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+KERNEL run=0 [    3.122501] IPVS: ipvs loaded.
+KERNEL run=0 [    3.125183] IPVS: [rr] scheduler registered.
+KERNEL run=0 [    3.128932] IPVS: [wrr] scheduler registered.
+KERNEL run=0 [    3.132680] IPVS: [lc] scheduler registered.
+KERNEL run=0 [    3.136534] IPVS: [wlc] scheduler registered.
+KERNEL run=0 [    3.140226] IPVS: [sh] scheduler registered.
+KERNEL run=0 [    3.143633] IPVS: [mh] scheduler registered.
+KERNEL run=0 [    3.147052] IPVS: [sed] scheduler registered.
+KERNEL run=0 [    3.150793] IPVS: [nq] scheduler registered.
+KERNEL run=0 [    3.154915] ipip: IPv4 and MPLS over IPv4 tunneling driver
+KERNEL run=0 [    3.160050] Initializing XFRM netlink socket
+KERNEL run=0 [    3.163446] IPsec XFRM device driver
+KERNEL run=0 [    3.166450] NET: Registered PF_INET6 protocol family
+KERNEL run=0 [    3.187959] Segment Routing with IPv6
+KERNEL run=0 [    3.191117] In-situ OAM (IOAM) with IPv6
+KERNEL run=0 [    3.196427] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+KERNEL run=0 [    3.202570] NET: Registered PF_PACKET protocol family
+KERNEL run=0 [    3.206657] NET: Registered PF_KEY protocol family
+KERNEL run=0 [    3.210385] Bridge firewalling registered
+KERNEL run=0 [    3.214297] 8021q: 802.1Q VLAN Support v1.8
+KERNEL run=0 [    3.217700] 9pnet: Installing 9P2000 support
+KERNEL run=0 [    3.221338] Key type dns_resolver registered
+KERNEL run=0 [    3.226539] NET: Registered PF_VSOCK protocol family
+KERNEL run=0 [    3.295539] IPI shorthand broadcast: enabled
+KERNEL run=0 [    3.322242] sched_clock: Marking stable (2825107289, 496730786)->(3837406799, -515568724)
+KERNEL run=0 [    3.330250] registered taskstats version 1
+KERNEL run=0 [    3.334303] Loading compiled-in X.509 certificates
+KERNEL run=0 [    3.376196] Demotion targets for Node 0: null
+KERNEL run=0 [    3.381361] PM:   Magic number: 6:63:556
+KERNEL run=0 [    3.384605] netconsole: network logging started
+KERNEL run=0 [    3.388944] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+KERNEL run=0 [    3.398527] kworker/u8:0 (55) used greatest stack depth: 15008 bytes left
+KERNEL run=0 [    3.407535] kworker/u8:0 (56) used greatest stack depth: 14232 bytes left
+KERNEL run=0 [    3.411175] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+KERNEL run=0 [    3.424141] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+KERNEL run=0 [    3.432278] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+KERNEL run=0 [    3.441926] ALSA device list:
+KERNEL run=0 [    3.442672] cfg80211: failed to load regulatory.db
+KERNEL run=0 [    3.446692]   No soundcards found.
+KERNEL run=0 [    3.461475] check access for rdinit=/init failed: -2, ignoring
+KERNEL run=0 [    3.465807] md: Waiting for all devices to be available before autodetect
+KERNEL run=0 [    3.471127] md: If you don't use raid, use raid=noautodetect
+KERNEL run=0 [    3.475534] md: Autodetecting RAID arrays.
+KERNEL run=0 [    3.479344] md: autorun ...
+KERNEL run=0 [    3.481942] md: ... autorun DONE.
+KERNEL run=0 [    3.856896] EXT4-fs (vda): mounted filesystem 5e57e8b0-e461-41e2-ad62-625749f26bd3 r/w with ordered data mode. Quota mode: none.
+KERNEL run=0 [    3.862331] VFS: Mounted root (ext4 filesystem) on device 253:0.
+KERNEL run=0 [    3.866919] devtmpfs: mounted
+KERNEL run=0 [    3.869185] Freeing unused kernel image (initmem) memory: 3180K
+KERNEL run=0 [    3.871834] Write protecting the kernel read-only data: 32768k
+KERNEL run=0 [    3.875465] Freeing unused kernel image (text/rodata gap) memory: 340K
+KERNEL run=0 [    3.879248] Freeing unused kernel image (rodata/data gap) memory: 1692K
+KERNEL run=0 [    3.932436] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+KERNEL run=0 [    3.936217] Run /init as init process
+KERNEL run=0 SETTLED dirty_kib=0 running=1
+KERNEL run=0 PAIRED agent=0 busy=1 mapped=2
+KERNEL run=0 AGENT ready gpa=0xe0200000 seen=0
+POLICY Hot cpus=2
+NOTEBOOK mark=923b94ab72f562d7e85314e830c10202859ee0ca2703bf4fe9701ee853129ad5 ms=120000
+LAYER name=lab-base-84613 runs=39 size=805306368 notebook=0xe0200000 outside=true
+LAYER name=rewind-84613-0 runs=25 size=805306368 notebook=0xe0200000 outside=true
+KERNEL run=1 TOUCHED seq=1 pages=0
+KERNEL run=1 [   24.410220] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=1 epoch=1 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=1 event=B full=true released=288 next_ms=120000 kept=0 limit=512 calls=167 rewind_us=1008179 release_us=3137
+KERNEL run=2 TOUCHED seq=2 pages=0
+KERNEL run=2 [   24.165534] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=2 epoch=2 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=2 event=B full=false released=278 next_ms=120000 kept=0 limit=512 calls=161 rewind_us=6762 release_us=2857
+KERNEL run=3 TOUCHED seq=3 pages=0
+KERNEL run=3 [   24.160642] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=3 epoch=3 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=3 event=B full=false released=8 next_ms=120000 kept=271 limit=512 calls=6 rewind_us=5588 release_us=726
+KERNEL run=4 TOUCHED seq=4 pages=0
+KERNEL run=4 [   24.047632] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=4 epoch=4 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=4 event=B full=false released=11 next_ms=120000 kept=273 limit=512 calls=6 rewind_us=5013 release_us=663
+KERNEL run=5 TOUCHED seq=5 pages=0
+KERNEL run=5 [   24.045606] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=5 epoch=5 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=5 event=B full=false released=11 next_ms=120000 kept=273 limit=512 calls=5 rewind_us=16245 release_us=565
+KERNEL run=6 TOUCHED seq=6 pages=0
+KERNEL run=6 [   24.045034] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=6 epoch=6 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=6 event=B full=false released=6 next_ms=120000 kept=278 limit=512 calls=5 rewind_us=7078 release_us=1453
+KERNEL run=7 TOUCHED seq=7 pages=0
+KERNEL run=7 [   24.045080] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=7 epoch=7 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=7 event=B full=false released=5 next_ms=120000 kept=276 limit=512 calls=4 rewind_us=4492 release_us=440
+KERNEL run=8 TOUCHED seq=8 pages=0
+KERNEL run=8 [   24.045642] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=8 epoch=8 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=8 event=B full=false released=5 next_ms=120000 kept=277 limit=512 calls=3 rewind_us=4463 release_us=532
+KERNEL run=9 TOUCHED seq=9 pages=0
+KERNEL run=9 [   24.045234] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=9 epoch=9 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=9 event=B full=false released=5 next_ms=120000 kept=277 limit=512 calls=4 rewind_us=4701 release_us=368
+KERNEL run=10 TOUCHED seq=10 pages=0
+KERNEL run=10 [   24.044215] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=10 epoch=10 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=10 event=B full=false released=5 next_ms=120000 kept=275 limit=512 calls=5 rewind_us=4030 release_us=518
+KERNEL run=11 TOUCHED seq=11 pages=0
+KERNEL run=11 [   24.044699] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=11 epoch=11 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=11 event=B full=false released=5 next_ms=120000 kept=272 limit=512 calls=5 rewind_us=4414 release_us=785
+KERNEL run=12 TOUCHED seq=12 pages=0
+KERNEL run=12 [   24.044077] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=12 epoch=12 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=12 event=B full=false released=5 next_ms=120000 kept=272 limit=512 calls=5 rewind_us=3872 release_us=717
+KERNEL run=13 TOUCHED seq=13 pages=0
+KERNEL run=13 [   24.044542] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=13 epoch=13 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=13 event=B full=false released=5 next_ms=120000 kept=272 limit=512 calls=4 rewind_us=4160 release_us=663
+KERNEL run=14 TOUCHED seq=14 pages=0
+KERNEL run=14 [   24.045138] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=14 epoch=14 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=14 event=B full=false released=5 next_ms=120000 kept=272 limit=512 calls=4 rewind_us=4022 release_us=561
+KERNEL run=15 TOUCHED seq=15 pages=0
+KERNEL run=15 [   24.043571] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=15 epoch=15 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=15 event=B full=false released=5 next_ms=120000 kept=273 limit=512 calls=3 rewind_us=4051 release_us=587
+KERNEL run=16 TOUCHED seq=16 pages=0
+KERNEL run=16 [   24.043302] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=16 epoch=16 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=16 event=B full=false released=6 next_ms=120000 kept=273 limit=512 calls=6 rewind_us=4586 release_us=694
+KERNEL run=17 TOUCHED seq=17 pages=0
+KERNEL run=17 [   24.044314] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=17 epoch=17 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=17 event=B full=false released=5 next_ms=120000 kept=273 limit=512 calls=5 rewind_us=4114 release_us=450
+KERNEL run=18 TOUCHED seq=18 pages=0
+KERNEL run=18 [   24.045175] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=18 epoch=18 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=18 event=B full=false released=5 next_ms=120000 kept=273 limit=512 calls=5 rewind_us=3350 release_us=379
+KERNEL run=19 TOUCHED seq=19 pages=0
+KERNEL run=19 [   24.044202] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=19 epoch=19 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=19 event=B full=false released=5 next_ms=120000 kept=273 limit=512 calls=3 rewind_us=3039 release_us=307
+KERNEL run=20 TOUCHED seq=20 pages=0
+KERNEL run=20 [   24.044621] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=20 epoch=20 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=20 event=B full=false released=8 next_ms=120000 kept=273 limit=512 calls=8 rewind_us=3401 release_us=485
+KERNEL run=21 TOUCHED seq=21 pages=100
+KERNEL run=21 [   24.113677] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=21 epoch=21 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=21 event=B full=false released=108 next_ms=120000 kept=273 limit=512 calls=12 rewind_us=3944 release_us=997
+KERNEL run=22 TOUCHED seq=22 pages=100
+KERNEL run=22 [   24.115582] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=22 epoch=22 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=22 event=B full=false released=109 next_ms=120000 kept=273 limit=512 calls=13 rewind_us=4368 release_us=1116
+KERNEL run=23 TOUCHED seq=23 pages=100
+KERNEL run=23 [   24.142599] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=23 epoch=23 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=23 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=2 rewind_us=5134 release_us=542
+KERNEL run=24 TOUCHED seq=24 pages=100
+KERNEL run=24 [   24.044140] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=24 epoch=24 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=24 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=1 rewind_us=3799 release_us=463
+KERNEL run=25 TOUCHED seq=25 pages=100
+KERNEL run=25 [   24.044014] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=25 epoch=25 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=25 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=1 rewind_us=3652 release_us=378
+KERNEL run=26 TOUCHED seq=26 pages=100
+KERNEL run=26 [   24.043320] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=26 epoch=26 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=26 event=B full=false released=7 next_ms=120000 kept=376 limit=512 calls=3 rewind_us=4338 release_us=450
+KERNEL run=27 TOUCHED seq=27 pages=100
+KERNEL run=27 [   24.045333] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=27 epoch=27 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=27 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=5 rewind_us=3674 release_us=401
+KERNEL run=28 TOUCHED seq=28 pages=100
+KERNEL run=28 [   24.044644] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=28 epoch=28 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=28 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=2 rewind_us=3327 release_us=348
+KERNEL run=29 TOUCHED seq=29 pages=100
+KERNEL run=29 [   24.042659] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=29 epoch=29 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=29 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=1 rewind_us=3209 release_us=350
+KERNEL run=30 TOUCHED seq=30 pages=100
+KERNEL run=30 [   24.046195] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=30 epoch=30 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=30 event=B full=false released=10 next_ms=120000 kept=376 limit=512 calls=7 rewind_us=3924 release_us=636
+KERNEL run=31 TOUCHED seq=31 pages=100
+KERNEL run=31 [   24.043656] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=31 epoch=31 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=31 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=1 rewind_us=3241 release_us=330
+KERNEL run=32 TOUCHED seq=32 pages=100
+KERNEL run=32 [   24.042887] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=32 epoch=32 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=32 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=4 rewind_us=3606 release_us=489
+KERNEL run=33 TOUCHED seq=33 pages=100
+KERNEL run=33 [   24.043203] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=33 epoch=33 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=33 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=1 rewind_us=2918 release_us=301
+KERNEL run=34 TOUCHED seq=34 pages=100
+KERNEL run=34 [   24.043051] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=34 epoch=34 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=34 event=B full=false released=7 next_ms=120000 kept=376 limit=512 calls=2 rewind_us=2981 release_us=326
+KERNEL run=35 TOUCHED seq=35 pages=100
+KERNEL run=35 [   24.043097] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=35 epoch=35 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=35 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=4 rewind_us=3454 release_us=387
+KERNEL run=36 TOUCHED seq=36 pages=100
+KERNEL run=36 [   24.045715] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=36 epoch=36 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=36 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=3 rewind_us=3664 release_us=464
+KERNEL run=37 TOUCHED seq=37 pages=100
+KERNEL run=37 [   24.044231] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=37 epoch=37 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=37 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=5 rewind_us=3465 release_us=394
+KERNEL run=38 TOUCHED seq=38 pages=100
+KERNEL run=38 [   24.042337] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=38 epoch=38 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=38 event=B full=false released=7 next_ms=120000 kept=376 limit=512 calls=5 rewind_us=3045 release_us=297
+KERNEL run=39 TOUCHED seq=39 pages=100
+KERNEL run=39 [   24.043396] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=39 epoch=39 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=39 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=6 rewind_us=3281 release_us=405
+KERNEL run=40 TOUCHED seq=40 pages=100
+KERNEL run=40 [   24.045280] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=40 epoch=40 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=40 event=B full=false released=6 next_ms=120000 kept=376 limit=512 calls=5 rewind_us=3836 release_us=517
+KERNEL run=41 TOUCHED seq=41 pages=1000
+KERNEL run=41 [   24.813059] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=41 epoch=41 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=41 event=B full=false released=947 next_ms=120000 kept=377 limit=2048 calls=42 rewind_us=6964 release_us=2051
+KERNEL run=42 TOUCHED seq=42 pages=1000
+KERNEL run=42 [   24.775449] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=42 epoch=42 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=42 event=B full=false released=933 next_ms=120000 kept=377 limit=2048 calls=32 rewind_us=7731 release_us=2409
+KERNEL run=43 TOUCHED seq=43 pages=1000
+KERNEL run=43 [   24.803931] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=43 epoch=43 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=43 event=B full=false released=35 next_ms=120000 kept=1289 limit=2048 calls=18 rewind_us=7809 release_us=1805
+KERNEL run=44 TOUCHED seq=44 pages=1000
+KERNEL run=44 [   24.059669] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=44 epoch=44 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=44 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=6910 release_us=1299
+KERNEL run=45 TOUCHED seq=45 pages=1000
+KERNEL run=45 [   24.064896] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=45 epoch=45 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=45 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=7317 release_us=1266
+KERNEL run=46 TOUCHED seq=46 pages=1000
+KERNEL run=46 [   24.063533] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=46 epoch=46 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=46 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=10384 release_us=1356
+KERNEL run=47 TOUCHED seq=47 pages=1000
+KERNEL run=47 [   24.065367] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=47 epoch=47 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=47 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=7659 release_us=1326
+KERNEL run=48 TOUCHED seq=48 pages=1000
+KERNEL run=48 [   24.067394] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=48 epoch=48 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=48 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=8081 release_us=1315
+KERNEL run=49 TOUCHED seq=49 pages=1000
+KERNEL run=49 [   24.067368] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=49 epoch=49 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=49 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=7787 release_us=1225
+KERNEL run=50 TOUCHED seq=50 pages=1000
+KERNEL run=50 [   24.070912] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=50 epoch=50 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=50 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=7516 release_us=1215
+KERNEL run=51 TOUCHED seq=51 pages=1000
+KERNEL run=51 [   24.066442] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=51 epoch=51 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=51 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=8587 release_us=1402
+KERNEL run=52 TOUCHED seq=52 pages=1000
+KERNEL run=52 [   24.066032] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=52 epoch=52 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=52 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=8113 release_us=1376
+KERNEL run=53 TOUCHED seq=53 pages=1000
+KERNEL run=53 [   24.066472] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=53 epoch=53 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=53 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=15500 release_us=1351
+KERNEL run=54 TOUCHED seq=54 pages=1000
+KERNEL run=54 [   24.068628] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=54 epoch=54 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=54 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=11663 release_us=1373
+KERNEL run=55 TOUCHED seq=55 pages=1000
+KERNEL run=55 [   24.066995] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=55 epoch=55 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=55 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=8529 release_us=1304
+KERNEL run=56 TOUCHED seq=56 pages=1000
+KERNEL run=56 [   24.064257] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=56 epoch=56 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=56 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=6127 release_us=1013
+KERNEL run=57 TOUCHED seq=57 pages=1000
+KERNEL run=57 [   24.063572] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=57 epoch=57 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=57 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=6255 release_us=1102
+KERNEL run=58 TOUCHED seq=58 pages=1000
+KERNEL run=58 [   24.067575] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=58 epoch=58 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=58 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=7702 release_us=1198
+KERNEL run=59 TOUCHED seq=59 pages=1000
+KERNEL run=59 [   24.067491] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=59 epoch=59 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=59 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=7541 release_us=1143
+KERNEL run=60 TOUCHED seq=60 pages=1000
+KERNEL run=60 [   24.066610] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=60 epoch=60 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=60 event=B full=false released=21 next_ms=120000 kept=1289 limit=2048 calls=1 rewind_us=6569 release_us=1122
+KERNEL run=61 TOUCHED seq=61 pages=10000
+KERNEL run=61 [   32.065665] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=61 epoch=61 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=61 event=B full=false released=9083 next_ms=120000 kept=1289 limit=12288 calls=50 rewind_us=18664 release_us=10122
+KERNEL run=62 TOUCHED seq=62 pages=10000
+KERNEL run=62 [   31.859357] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=62 epoch=62 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=62 event=B full=false released=9083 next_ms=120000 kept=1289 limit=12288 calls=50 rewind_us=30729 release_us=11437
+KERNEL run=63 TOUCHED seq=63 pages=10000
+KERNEL run=63 [   32.517987] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=63 epoch=63 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=63 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=32077 release_us=6180
+KERNEL run=64 TOUCHED seq=64 pages=10000
+KERNEL run=64 [   24.233263] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=64 epoch=64 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=64 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=55818 release_us=9099
+KERNEL run=65 TOUCHED seq=65 pages=10000
+KERNEL run=65 [   24.245084] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=65 epoch=65 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=65 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=53500 release_us=9509
+KERNEL run=66 TOUCHED seq=66 pages=10000
+KERNEL run=66 [   24.216314] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=66 epoch=66 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=66 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=2 rewind_us=27863 release_us=7681
+KERNEL run=67 TOUCHED seq=67 pages=10000
+KERNEL run=67 [   24.223142] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=67 epoch=67 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=67 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=41365 release_us=9217
+KERNEL run=68 TOUCHED seq=68 pages=10000
+KERNEL run=68 [   24.253356] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=68 epoch=68 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=68 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=40541 release_us=9845
+KERNEL run=69 TOUCHED seq=69 pages=10000
+KERNEL run=69 [   24.249453] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=69 epoch=69 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=69 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=43511 release_us=9330
+KERNEL run=70 TOUCHED seq=70 pages=10000
+KERNEL run=70 [   24.219563] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=70 epoch=70 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=70 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=1 rewind_us=27163 release_us=7760
+KERNEL run=71 TOUCHED seq=71 pages=10000
+KERNEL run=71 [   24.199019] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=71 epoch=71 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=71 event=B full=false released=163 next_ms=120000 kept=10209 limit=12288 calls=11 rewind_us=29940 release_us=11152
+KERNEL run=72 TOUCHED seq=72 pages=10000
+KERNEL run=72 [   24.198913] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=72 epoch=72 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=72 event=B full=false released=163 next_ms=120000 kept=10207 limit=12288 calls=13 rewind_us=33269 release_us=7186
+KERNEL run=73 TOUCHED seq=73 pages=10000
+KERNEL run=73 [   24.205485] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=73 epoch=73 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=73 event=B full=false released=162 next_ms=120000 kept=10202 limit=12288 calls=1 rewind_us=23281 release_us=6862
+KERNEL run=74 TOUCHED seq=74 pages=10000
+KERNEL run=74 [   24.200899] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=74 epoch=74 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=74 event=B full=false released=137 next_ms=120000 kept=10227 limit=12288 calls=11 rewind_us=29421 release_us=8252
+KERNEL run=75 TOUCHED seq=75 pages=10000
+KERNEL run=75 [   24.176235] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=75 epoch=75 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=75 event=B full=false released=162 next_ms=120000 kept=10200 limit=12288 calls=109 rewind_us=58133 release_us=13705
+KERNEL run=76 TOUCHED seq=76 pages=10000
+KERNEL run=76 [   24.120357] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=76 epoch=76 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=76 event=B full=false released=162 next_ms=120000 kept=10157 limit=12288 calls=12 rewind_us=21934 release_us=6394
+KERNEL run=77 TOUCHED seq=77 pages=10000
+KERNEL run=77 [   24.213909] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=77 epoch=77 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=77 event=B full=false released=162 next_ms=120000 kept=10158 limit=12288 calls=1 rewind_us=43120 release_us=8222
+KERNEL run=78 TOUCHED seq=78 pages=10000
+KERNEL run=78 [   24.241569] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=78 epoch=78 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=78 event=B full=false released=162 next_ms=120000 kept=10158 limit=12288 calls=1 rewind_us=59426 release_us=10174
+KERNEL run=79 TOUCHED seq=79 pages=10000
+KERNEL run=79 [   24.240401] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=79 epoch=79 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=79 event=B full=false released=162 next_ms=120000 kept=10158 limit=12288 calls=1 rewind_us=29192 release_us=6805
+KERNEL run=80 TOUCHED seq=80 pages=10000
+KERNEL run=80 [   24.217567] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=80 epoch=80 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=80 event=B full=false released=162 next_ms=120000 kept=10158 limit=12288 calls=1 rewind_us=44995 release_us=8103
+KERNEL run=81 TOUCHED seq=81 pages=100000
+KERNEL run=81 [  108.022970] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=81 epoch=81 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=81 event=B full=false released=90415 next_ms=120000 kept=10201 limit=12288 calls=39 rewind_us=104362 release_us=88154
+KERNEL run=82 TOUCHED seq=82 pages=100000
+KERNEL run=82 [   99.981257] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=82 epoch=82 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=82 event=B full=false released=90413 next_ms=120000 kept=10201 limit=12288 calls=38 rewind_us=118382 release_us=99893
+KERNEL run=83 TOUCHED seq=83 pages=100000
+KERNEL run=83 [  102.376482] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=83 epoch=83 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=83 event=B full=false released=88517 next_ms=120000 kept=12096 limit=12288 calls=29 rewind_us=107722 release_us=89704
+KERNEL run=84 TOUCHED seq=84 pages=100000
+KERNEL run=84 [  101.204555] init (65) used greatest stack depth: 13248 bytes left
+RESULT seq=84 epoch=84 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=84 event=B full=false released=88539 next_ms=120000 kept=12096 limit=12288 calls=47 rewind_us=98146 release_us=83083
+KERNEL run=85 TOUCHED seq=85 pages=100000
+KERNEL run=85 [  101.013139] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=85 epoch=85 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=85 event=B full=true released=88518 next_ms=120000 kept=12096 limit=12288 calls=30 rewind_us=1324481 release_us=91031
+KERNEL run=86 TOUCHED seq=86 pages=0
+KERNEL run=86 [   24.097086] sysrq: Trigger a crash
+KERNEL run=86 [   24.101889] Kernel panic - not syncing: sysrq triggered crash
+KERNEL run=86 [   24.108731] CPU: 0 UID: 0 PID: 64 Comm: init Not tainted 6.18.66 #1 PREEMPT(voluntary) 
+KERNEL run=86 [   24.116159] Call Trace:
+KERNEL run=86 [   24.120895]  <TASK>
+KERNEL run=86 [   24.124028]  vpanic+0x30b/0x360
+KERNEL run=86 [   24.132089]  panic+0x5e/0x60
+KERNEL run=86 [   24.134899]  sysrq_handle_crash+0x15/0x20
+KERNEL run=86 [   24.140733]  __handle_sysrq+0xba/0x170
+KERNEL run=86 [   24.144354]  write_sysrq_trigger+0x54/0x70
+KERNEL run=86 [   24.147970]  proc_reg_write+0x54/0xa0
+KERNEL run=86 [   24.153553]  vfs_write+0xf6/0x450
+KERNEL run=86 [   24.158194]  ? srso_alias_return_thunk+0x5/0xfbef5
+KERNEL run=86 [   24.162981]  ? do_fcntl+0x3e3/0x6c0
+KERNEL run=86 [   24.166576]  ksys_write+0x68/0xe0
+KERNEL run=86 [   24.169666]  do_syscall_64+0xa4/0x300
+KERNEL run=86 [   24.175621]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+KERNEL run=86 [   24.181120] RIP: 0033:0x7f4dabb835ed
+KERNEL run=86 [   24.185063] Code: 0f 05 48 83 f8 da 75 08 4c 89 c0 48 89 d6 0f 05 c3 48 89 f8 4d 89 c2 48 89 f7 4d 89 c8 48 89 d6 4c 8b 4c 24 08 48 89 ca 0f 05 <c3> e9 e1 ff ff ff 64 48 8b 04 25 00 00 00 00 48 8b 0f 48 8b 50 08
+KERNEL run=86 [   24.201067] RSP: 002b:00007ffed2bbc4b8 EFLAGS: 00000246 ORIG_RAX: 0000000000000001
+KERNEL run=86 [   24.207898] RAX: ffffffffffffffda RBX: 0000000000000001 RCX: 00007f4dabb835ed
+KERNEL run=86 [   24.214791] RDX: 0000000000000001 RSI: 00007f4dabb10494 RDI: 0000000000000003
+KERNEL run=86 [   24.221961] RBP: 00007ffed2bbc6c0 R08: 0000000000000000 R09: 0000000000000000
+KERNEL run=86 [   24.228490] R10: 0000000000000000 R11: 0000000000000246 R12: 00007f4dabb84d6d
+KERNEL run=86 [   24.234917] R13: 7fffffffffffffff R14: 00007f4dabb10494 R15: 0000000000000003
+KERNEL run=86 [   24.241074]  </TASK>
+KERNEL run=86 [   24.247555] Kernel Offset: 0x3bc00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+RESULT seq=86 epoch=86 task=Panic event=F state=2 verdict=Crashed
+BOUNDARY job=86 event=F full=true released=210 next_ms=120000 kept=11907 limit=12288 calls=22 rewind_us=1040452 release_us=8519
+KERNEL run=87 TOUCHED seq=87 pages=0
+KERNEL run=87 [   24.046702] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=87 epoch=87 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=87 event=B full=true released=187 next_ms=3000 kept=11720 limit=12288 calls=1 rewind_us=1018898 release_us=7061
+KERNEL run=88 TOUCHED seq=88 pages=0
+KERNEL run=88 [   24.045123] init (64) used greatest stack depth: 13248 bytes left
+KERNEL run=88 [   24.061038] init (62) used greatest stack depth: 13000 bytes left
+KERNEL run=88 AGENT exit=signal: 9 (SIGKILL) signal=Some(9)
+RESULT seq=88 epoch=88 task=Kill event=T state=4 verdict=Timeout
+BOUNDARY job=88 event=T full=true released=1778 next_ms=120000 kept=7866 limit=12288 calls=64 rewind_us=1025354 release_us=7857
+KERNEL run=89 TOUCHED seq=89 pages=0
+KERNEL run=89 [   24.051236] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=89 epoch=89 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=89 event=B full=true released=123 next_ms=3000 kept=7743 limit=8192 calls=1 rewind_us=994483 release_us=4614
+KERNEL run=90 TOUCHED seq=90 pages=0
+KERNEL run=90 [   24.044013] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=90 epoch=90 task=Silent event=T state=3 verdict=Timeout
+BOUNDARY job=90 event=T full=true released=122 next_ms=120000 kept=7623 limit=8192 calls=2 rewind_us=1018535 release_us=4770
+KERNEL run=91 TOUCHED seq=91 pages=0
+KERNEL run=91 [   24.043603] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=91 epoch=91 task=Echo event=B state=3 verdict=Passed
+BOUNDARY job=91 event=B full=true released=120 next_ms=120000 kept=7504 limit=8192 calls=1 rewind_us=1007463 release_us=5918
+KERNEL run=92 TOUCHED seq=92 pages=0
+KERNEL run=92 [   24.042269] init (64) used greatest stack depth: 13432 bytes left
+RESULT seq=92 epoch=92 task=Fail event=B state=3 verdict=Failed
+OUTPUT seq=92 status=1 kept=24 omitted=0
+BOUNDARY job=92 event=B full=true released=118 next_ms=120000 kept=7386 limit=8192 calls=1 rewind_us=1004796 release_us=4424
+KERNEL run=93 TOUCHED seq=93 pages=0
+KERNEL run=93 [   24.043291] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=93 epoch=93 task=Empty event=B state=3 verdict=Passed
+OUTPUT seq=93 status=0 kept=0 omitted=0
+BOUNDARY job=93 event=B full=true released=116 next_ms=120000 kept=7270 limit=8192 calls=1 rewind_us=1001858 release_us=4396
+KERNEL run=94 TOUCHED seq=94 pages=0
+KERNEL run=94 [   24.045717] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=94 epoch=94 task=Long event=B state=3 verdict=Passed
+OUTPUT seq=94 status=0 kept=4096 omitted=6
+BOUNDARY job=94 event=B full=true released=118 next_ms=120000 kept=7156 limit=8192 calls=3 rewind_us=1009646 release_us=5187
+KERNEL run=95 TOUCHED seq=95 pages=0
+KERNEL run=95 [   24.045102] init (64) used greatest stack depth: 13248 bytes left
+RESULT seq=95 epoch=95 task=BadBell event=I state=3 verdict=Invalid
+JOBS ordinary=85 records=95 offline=false
+BOUNDARY job=95 event=I full=true released=112 next_ms=0 kept=7044 limit=8192 calls=1 rewind_us=1000514 release_us=5111
+LAYER name=lab-base-84613 runs=39 size=805306368 notebook=0xe0200000 outside=true
+LAYER name=rewind-84613-0 runs=222 size=805306368 notebook=0xe0200000 outside=true
+NOTEBOOK done jobs=95 panics=1
+KERNEL run=95 TOUCHED seq=96 pages=0
+CONSOLE kernel=606 cuts=0
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 474.27s
+
+14d83643dd2a85809a6251bc47e1cd2d61b60a1a96ae7f95d10cf456c2501d84  volume.aIOVXQe0/root.ext4
+Mon Dec 28 23:38:25 UTC 2026
+Clock source after=tsc
+Host warning/error lines before=9 after=10
+HOST [ 2041.379778] hrtimer: interrupt took 4767461 ns
