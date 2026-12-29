@@ -1,0 +1,16 @@
+running 1 test
+test orders::run::tests::stopping_removes_the_name_before_the_watcher_exits ... FAILED
+
+failures:
+
+---- orders::run::tests::stopping_removes_the_name_before_the_watcher_exits stdout ----
+
+thread 'orders::run::tests::stopping_removes_the_name_before_the_watcher_exits' (269116) panicked at worker/vmm/src/orders/run/tests.rs:309:5:
+stopped machine left a run socket
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    orders::run::tests::stopping_removes_the_name_before_the_watcher_exits
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 384 filtered out; finished in 0.00s

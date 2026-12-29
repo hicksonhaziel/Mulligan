@@ -1,0 +1,3 @@
+2026-12-29T15:50:37.244476Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+2026-12-29T15:50:37.263698Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_ID virtax.raft.position=1179}: virtax_worker::vmm: a vmm is ended pid=2465 socket=/run/virtax/vmm/vmm.name.sock
+2026-12-29T15:50:37.264916Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_ID virtax.raft.position=1179}: virtax_worker::work: a region is given up id=mch_ID region=region-4 outcome=Done

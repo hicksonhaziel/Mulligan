@@ -1,0 +1,18 @@
+running 9 tests
+test orders::run::tests::a_bell_right_after_the_deadline_is_a_timeout ... late result timed out, next result accepted, unmark complete
+ok
+test orders::run::tests::each_boot_has_a_different_book ... ok
+test orders::run::tests::kill_the_controller_while_the_first_job_is_running ... host killed at epoch 1, fake machine parked, endpoint removed
+ok
+test orders::run::tests::losing_the_host_parks_the_guest ... parked after controller disconnected or spoke out of turn
+ok
+test orders::run::tests::one_rewind_per_command ... 100 parked exchanges, 100 fake rewinds, capture guard refused until unmark
+ok
+test orders::run::tests::scratch_exhaustion_stops_the_batch_and_unmarks ... scratch full, no verdict, unmarked, controller exit 2
+ok
+test orders::run::tests::stopping_removes_the_name_before_the_watcher_exits ... ok
+test orders::run::tests::the_kernel_setting_never_becomes_an_init_argument ... ok
+test orders::run::tests::two_bells_do_not_buy_a_second_job ... parked after invalid or duplicate bell
+ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 376 filtered out; finished in 0.16s

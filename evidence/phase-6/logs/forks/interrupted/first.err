@@ -1,0 +1,16 @@
+2026-12-29T15:49:34.053Z connecting
+2026-12-29T15:49:35.092Z begin hunt
+2026-12-29T15:49:35.093Z find source
+{"stage":"hunt-before","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T15:49:35.112Z action follow
+2026-12-29T15:49:35.359Z action complete follow 0
+2026-12-29T15:49:35.359Z restore 1
+2026-12-29T15:49:35.492Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:49:36.084Z exec returned 0
+2026-12-29T15:49:36.084Z exec cat /tmp/session.ready
+2026-12-29T15:49:36.118Z exec returned 0
+2026-12-29T15:49:36.119Z exec dmesg
+2026-12-29T15:49:36.156Z exec returned 0
+2026-12-29T15:49:36.156Z restore 2
+2026-12-29T15:49:36.163Z error devices-do-not-line-up
+2026-12-29T15:49:36.163Z close

@@ -646,3 +646,75 @@ inventory and payload, and the later VMM on an idle worker. Repeat
 by `retire` and inventory verification. Use the same commands as above,
 changing the argument to `installed.ts`. The source and neighbour IDs,
 point, captured collection, inventory and boot IDs stay private.
+
+### What broke the later test?
+
+One [prepared point](logs/forks/seed.err), two [restored guests](logs/forks/hunt.err),
+[272 trials](logs/forks/hunt.log) and [272 VMM returns](logs/forks/hunt.raw).
+Use the [restore commands](#restore-a-prepared-database-session) through
+`hunt`. The active worker and VMM are 9fbc0ca5f. The agent and host
+are from e90f8ec. The live driver is in 286836f. The search ran before
+the later changes to the width cases and their final teardown wait.
+The [source](logs/forks/seed.log) contains PostgreSQL 18.3, the 505
+planted items and eight tests from Tortoise ORM a09273419. The test
+code, Python state and database all live inside the guest.
+
+| Victim | Earlier items sufficient to reproduce it, in order | Trials |
+|---|---|---:|
+| 501, missing database | 404 drops the disposable database | 49 |
+| 502, Python state | 14 then 404 | 81 |
+| 503, reader and writer | Race or timing, 10 passes and 10 failures alone | 20 |
+| 507, `init_creates_migrations_package` | `migrate_accepts_dotted_target` | 31 |
+| 510, `explain_costs` | `explain_format_yaml` then `schema` | 35 |
+| 513, `rows_affected_update` | `rows_affected_select_sqlite` then `execute_pypika_empty_result` | 35 |
+| 502 with 404 omitted | Failure does not reproduce | 21 |
+
+Trial lines give the search step, fork slot, job sequence, one-based
+items, schedule, victim failure and elapsed microseconds. Item 404 is
+parameter 403. Both planted searches start with 500 earlier items.
+The [driver](scripts/live/hunt.py) checks item names and failure messages
+before returning a verdict. The [search](../../pytest-mulligan/mulligan/why.py)
+gets only the verdict. For each reproduced failure it checks the
+reduced order and the victim alone five more times each. The first split in each planted
+search runs its halves on separate machines. The host checks 137 and 135 jobs,
+both unmarks, teardown, the witness and the pool. The [module](logs/forks/hunt.after)
+holds just the neighbour afterwards.
+
+The schedules are forced, so the split is no estimate of a natural
+race rate. The [three Tortoise orders](#three-real-orders) start with
+known short prefixes. This verifies those causes in restored machines.
+It does not rediscover them from entire shuffled suites or establish
+uniqueness. The third order includes a skipped precursor and fails in
+setup. The real examples involve Python state. The database drop is
+deliberately planted.
+
+### Two setup failures before the first job
+
+The [first restore attempt](logs/forks/interrupted/first.err) passed the
+boot, collection and kernel checks on the first copy. The second create
+returned `devices-do-not-line-up` for boot. Reusing one `image.point`
+result asks for the same writable disk twice. No controller ran.
+The [offline reproduction](logs/forks/interrupted/disk-before.log)
+lifts the copy out of the loop in [copies](scripts/pool.ts).
+[Inside the loop](logs/forks/interrupted/disk-after.log) the test
+requires eight different disks and refuses a duplicate. Run
+`bun test try/pool.test.ts` from the SDK checkout.
+
+Removing that unused fork exposed another problem. The [worker](logs/forks/interrupted/worker.log)
+ended the VMM and gave up its region before [cleanup](logs/forks/interrupted/retire-first.err)
+found a socket path still present. The watcher can still be waiting
+for a controller when the process ends. This leaves a name with no
+listener. The stopped fork's name was moved aside only after checking
+the VMM exit and the absence of a bound socket. The [witness and pool](logs/forks/interrupted/retire-check.err)
+matched before the next run.
+
+[Before](logs/forks/interrupted/socket-before.log) and
+[after](logs/forks/interrupted/socket-after.log), a controller holds
+a handshake open while the run ends. The name must already be free
+for the next run. Apply the new test to 9fbc0ca5f using the old
+`socket.path` field, then repeat on f17049d87. On the Fedora build
+host with the static controller in MULLIGAN_HOST, use
+`cargo +1.100 test --offline --locked -p virtax-vmm --lib orders::run:: -- --include-ignored --nocapture --test-threads=1`.
+These are test excerpts. The SDK failure traces end before the local
+stack paths. The worker excerpt strips colour and aliases the generated
+machine ID and socket name.

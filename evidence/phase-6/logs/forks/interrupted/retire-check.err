@@ -1,0 +1,5 @@
+2026-12-29T15:51:24.755Z connecting
+2026-12-29T15:51:25.803Z find neighbour
+2026-12-29T15:51:25.808Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:51:25.826Z exec returned 0
+{"stage":"retired-first","size":256,"used":42,"kept":64,"available":150}
