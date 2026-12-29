@@ -1,0 +1,25 @@
+# Reproducing a failure
+
+[why](../pytest-mulligan/mulligan/why.py) takes a victim, its ordered
+predecessors and a trial function. Each trial must start from an
+independent copy of the same state. It runs the prefix with no reset
+inside it, then returns whether the victim failed. A broken engine must
+raise an error.
+
+First try the victim alone twenty times. A mixture points to timing.
+Consistent failures need no predecessor. If the full prefix passes,
+report that the failure did not reproduce.
+
+Try both halves at once. If either still triggers the failure, continue
+with that half. Otherwise remove chunks of the prefix, increasing the
+granularity until removing any one remaining test stops the failure.
+This is the complement step of delta debugging. It preserves order and
+can find a locally minimal group. Another group may be smaller.
+
+Require five failing trials with the proposed prefix and five passing
+ones without it. Withhold the names if any confirmation disagrees.
+The [tests](../pytest-mulligan/tests/test_why.py) use a simulated engine.
+They include a pair in opposite halves and disable the complement step
+to check that the test detects the missing reduction.
+
+Run from `pytest-mulligan` with `python -m pytest tests/test_why.py -s`.
