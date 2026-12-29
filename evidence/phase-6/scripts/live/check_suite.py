@@ -1,8 +1,9 @@
 """List every test whose result differs from the file-order reference.
 
-Reads names.json, plain-ORDER.json (all verdicts of one process) and
-rewound-ORDER.log (one job per test). It shares no code with the runner
-except the published order function.
+Reads names.json, plain-ORDER.json (all verdicts of one process),
+rewound-ORDER.log (one job per test) and spread-ORDER.log (the same,
+shared between forks). It shares no code with the runner except the
+published order function.
 """
 
 import json
@@ -11,6 +12,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from check_forks import returns
 from suite import order
 
 
@@ -21,22 +23,39 @@ def plain(path, names, seed):
     return {e["index"]: (e["outcome"], e["failure"]) for e in events}, None
 
 
+def note(rows, total):
+    times = sorted(row[-2] / 1000 for row in rows)
+    p50, p99 = (times[-(-len(times) * p // 100) - 1] for p in (50, 99))
+    return f"{total / 1e6:.1f} s, per test p50 {p50:.0f} p99 {p99:.0f} max {times[-1]:.0f} ms"
+
+
 def rewound(path, names, seed):
     *rows, last = path.read_text().splitlines()
     rows = [json.loads(row) for row in rows]
     done = [row[1] for row in rows]
     assert done == order(names, seed)[: len(done)], "wrong order"
     assert [row[0] for row in rows] == list(range(1, len(rows) + 1))
-    total = int(
-        re.fullmatch(rf"order {seed} items {len(rows)} elapsed_us (\d+)", last)[1]
-    )
-    raw = re.sub(rb"\x1b\[[0-9;]*m", b"", path.with_suffix(".raw").read_bytes())
-    jobs = [int(n) for n in re.findall(rb"job rewound job=(\d+) full=false", raw)]
-    assert jobs == list(range(1, len(rows) + 1)), "a rewind is missing"
-    times = sorted(row[3] / 1000 for row in rows)
-    rank = lambda p: times[-(-len(times) * p // 100) - 1]
-    note = f"{total / 1e6:.1f} s, per test p50 {rank(50):.0f} p99 {rank(99):.0f} max {times[-1]:.0f} ms"
-    return {row[1]: (row[2], row[4]) for row in rows}, note
+    total = re.fullmatch(rf"order {seed} items {len(rows)} elapsed_us (\d+)", last)[1]
+    returns(path, [len(rows)])
+    return {row[1]: (row[2], row[4]) for row in rows}, note(rows, int(total))
+
+
+def spread(path, names, seed):
+    *rows, last = path.read_text().splitlines()
+    rows = [json.loads(row) for row in rows]
+    jobs = Counter()
+    for slot, seq, *_ in rows:
+        jobs[slot] += 1
+        assert jobs[slot] == seq, "a reply is missing"
+    # Tests are handed out in order, so what is done is a prefix.
+    done = {row[2] for row in rows}
+    assert len(done) == len(rows) and done == set(order(names, seed)[: len(rows)])
+    total = re.fullmatch(
+        rf"order {seed} forks {len(jobs)} items {len(rows)} elapsed_us (\d+)", last
+    )[1]
+    returns(path, jobs.values())
+    text = f"{len(jobs)} forks, {note(rows, int(total))}"
+    return {row[2]: (row[3], row[5]) for row in rows}, text
 
 
 def main(folder, *arms):
@@ -45,16 +64,16 @@ def main(folder, *arms):
     print("reference", dict(Counter(o for o, _ in base.values())))
     for arm in arms:
         kind, seed = arm.split("-")[:2]
-        reader = plain if kind == "plain" else rewound
+        reader = {"plain": plain, "rewound": rewound, "spread": spread}[kind]
         suffix = ".json" if kind == "plain" else ".log"
-        found, note = reader(folder / (arm + suffix), names, seed)
+        found, text = reader(folder / (arm + suffix), names, seed)
         bad = [n for n in found if found[n][0] != base[n][0]]
         print(
             arm,
             dict(Counter(o for o, _ in found.values())),
             "differ",
             len(bad),
-            note or "",
+            text or "",
         )
         for n in sorted(bad):
             reason = found[n][1] or base[n][1]

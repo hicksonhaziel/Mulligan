@@ -71,6 +71,7 @@ case "$1" in
     spread-*)
         [[ $1 =~ ^spread-(file|[0-9]+)-([0-9]+)-([0-9]+)$ ]]
         name=$1
+        order=("${BASH_REMATCH[@]:1}")
         shift
         paths=()
         for id in "$@"; do
@@ -78,7 +79,7 @@ case "$1" in
             test -S "$dir/$id.run"
             paths+=("$dir/$id.run")
         done
-        timeout 9000 python3 -u suite.py spread "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${paths[@]}" >"$name.log"
+        timeout 9000 python3 -u suite.py spread "${order[@]}" "${paths[@]}" >"$name.log"
         tail -n 1 "$name.log"
         # Whole files one after another. Job 1 starts each fork's lines.
         find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$name.raw"
