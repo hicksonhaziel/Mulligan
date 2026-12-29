@@ -1,6 +1,7 @@
 """The client against a stand-in for the control tool, with its faults."""
 
 import sys
+import time
 
 import pytest
 from mulligan.client import Machine
@@ -26,6 +27,8 @@ for line in sys.stdin:
     print(verb, "ok released=7", flush=True)
 if marked:
     sys.exit("controller closed with a live mark")
+if fault == "stays":
+    time.sleep(8)
 if fault == "late":
     sys.exit("late failure")
 """
@@ -74,6 +77,14 @@ def test_faults_are_never_a_return(machine, fault, reason):
     assert returned == (fault in ("refuse-unmark", "late"))
     # A lost mark gets no further orders.
     assert sent().count("unmark") == returned
+
+
+def test_a_tool_that_does_not_end_is_killed(machine):
+    vm, _ = machine("stays")
+    begin = time.monotonic()
+    with pytest.raises(RuntimeError, match="did not end"), vm.mark(timeout=1):
+        pass
+    assert time.monotonic() - begin < 6
 
 
 def test_own_error_still_unmarks(machine):

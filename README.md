@@ -24,8 +24,9 @@ and shuffled them.
 * **So run plain and rewind only for the failures.** One command ran all
   2,579 tests and tried its 29 failures again from the mark, in
   [122 seconds on one machine](evidence/phase-6/README.md#a-higher-limit-for-hot-pages).
-  14 passed there. An earlier test had broken them.
-* **`why` names that earlier test.** For one failure with 2,099 tests
+  14 no longer fail there, one of them a test that is normally skipped.
+  An earlier test broke them, or timing did.
+* **`why` tells which, and names the earlier test.** For one failure with 2,099 tests
   before it, it found the [two that cause it](evidence/phase-6/README.md#one-failure-from-its-full-history)
   in 55 tries and 469 seconds.
 
@@ -39,10 +40,11 @@ earlier test caused from those that stay, and names the earlier test.
 | [Replace the machine from a saved point](evidence/phase-6/README.md#the-final-build-on-a-clean-install), virtax's own way, until a file reads back | 641 ms | 867 ms | 30 |
 | [Rewind the same machine](evidence/phase-6/README.md#the-final-build-on-a-clean-install), until the same file reads back | 23 ms | 216 ms | 30 |
 | [A small command job](evidence/phase-6/README.md#installed-trial) including its rewind, after the first five | 14 ms | 28 ms | 95 |
-| [The rewind alone](evidence/phase-5/README.md), inside the monitor | 3.2 ms | 5.9 ms (p99) | 989 |
 
 The first three rewinds of a mark are slow, about 200 ms here. The
-monitor is still learning which pages to keep.
+monitor is still learning which pages to keep. Most of the 23 ms is not
+the rewind. In [another guest](evidence/phase-5/README.md), timed inside
+the monitor, a rewind alone took 3.2 ms.
 
 All of this ran in a **nested lab**, a virtual machine inside a virtual
 machine inside a virtual machine. New pages are slow to come by there,
@@ -129,6 +131,11 @@ monitor and storage server are in [our fork](https://github.com/hicksonhaziel/vi
 * More machines help tests that wait. In our lab they gave
   [1.55 times the work on eight machines](evidence/phase-6/README.md#when-do-more-forks-pay)
   for tests that touch new memory, and nothing for tiny ones.
+
+**What the checks cover**
+
+* `--prove` does not look at the disk. [Separate full reads](evidence/phase-3/README.md)
+  checked that the disk comes back.
 
 **When something breaks**
 

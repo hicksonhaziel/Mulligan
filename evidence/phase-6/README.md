@@ -1043,8 +1043,9 @@ Another machine [answered 20 jobs through it](logs/client/run.log).
 
 `Suite` then ran seed 17 in one prepared guest. The
 [plain order](logs/client/triage-17-198.log) took 67 seconds and 29
-tests failed. Each ran once more from the mark. 14 passed there, so an
-earlier test had broken them, and 15 failed again. All of it took 193.6
+tests failed. Each ran once more from the mark. 15 failed again. 13
+passed and one was skipped, as it is in file order. One retry cannot
+tell an earlier test from timing. `why` can, with its 20 runs alone. All of it took 193.6
 seconds. The same tests failed in an earlier plain run on another
 machine, and the answers from the mark match the run that returned
 before every test. [The check](scripts/live/check_client.py) compares

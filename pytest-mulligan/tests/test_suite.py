@@ -141,9 +141,32 @@ def test_command(tmp_path, monkeypatch, capsys):
     assert asked == [("mch_1", "{test}", 1200)]
     lines = capsys.readouterr().out.splitlines()
     assert lines[:3] == [
-        f"passes from the mark: {ALL[2]}",
-        f"passes from the mark: {ALL[5]}",
+        f"no failure from the mark: {ALL[2]}",
+        f"no failure from the mark: {ALL[5]}",
         f"fails both ways: {ALL[3]}",
     ]
-    assert lines[3].startswith("6 tests, 3 failed, 2 pass from the mark, ")
+    assert lines[3].startswith("6 tests, 3 failed, 2 not from the mark, ")
     assert lines[4:] == [f"{ALL[2]}: reproduced", f"  after {ALL[0]}"]
+
+
+def test_the_victim_is_not_its_own_suspect():
+    class Passes:
+        def request(self, text):
+            tests = json.loads(text)["tests"]
+            asked.append(tests)
+            answer = [{"nodeid": ALL[tests[-1] - 1], "outcome": "passed"}]
+            return Reply("pass", 0, b"\n" + json.dumps(answer).encode(), 1)
+
+    asked = []
+    finding = Suite(Passes(), ALL).why(ALL[2], ALL)
+    assert finding.before == ()
+    assert all(tests.count(3) == 1 for tests in asked)
+    assert [1, 2, 3] in asked
+
+
+def test_a_skip_from_the_mark_is_no_failure():
+    answer = [{"nodeid": ALL[4], "outcome": "skipped"}]
+    assert Suite(Canned(answer), ALL).fails((), ALL[4]) is False
+    # A skip of some other test is still a wrong answer.
+    with pytest.raises(RuntimeError, match="misdirected"):
+        Suite(Canned(answer), ALL).fails((), ALL[3])

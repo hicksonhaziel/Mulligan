@@ -39,7 +39,7 @@ from mulligan.suite import COMMAND, Suite
 with machine.run(COMMAND, timeout=1200) as jobs:
     suite = Suite(jobs, names)    # the list in /tmp/session.ready
     found = suite.triage(order)
-    for test in found.leaks:      # fail in the suite, not from the mark
+    for test in found.leaks:      # fail only in the suite, by a leak or timing
         print(test, suite.why(test, order))
     print(found.steady)           # fail both ways
 ```
@@ -53,7 +53,8 @@ python -m mulligan.suite mch_... names.json --order order.json \
 
 On [all 2,579 Tortoise ORM tests](../evidence/phase-6/logs/limit/new/command-17-198.log)
 in one shuffled order this took 122 seconds. It split 29 failures into
-14 leaks and 15 that also fail from the mark.
+14 that no longer fail from the mark, one of them normally skipped, and
+15 that fail there too.
 
 This needs a [session prepared with the plugin](pytest.md#inside-a-disposable-vm).
 It misses tests that pass only because an earlier one ran. Only a

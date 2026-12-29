@@ -1,8 +1,8 @@
 """A whole pytest suite on one prepared session.
 
 Run it plain first, which is fast, and return to the mark only for the
-tests that failed. A test that fails in the suite and passes from the
-mark depends on an earlier one. `why` finds which.
+tests that failed. A test that fails in the suite but not from the mark
+was broken by an earlier test or by timing. `why` finds out, and which.
 """
 
 import argparse
@@ -100,12 +100,12 @@ def main(args=None):
         found = suite.triage(order)
         took = time.monotonic() - begin
         for test in found.leaks:
-            print("passes from the mark:", test)
+            print("no failure from the mark:", test)
         for test in found.steady:
             print("fails both ways:", test)
         bad = len(found.leaks) + len(found.steady)
         print(f"{found.ran} tests, {bad} failed, ", end="")
-        print(f"{len(found.leaks)} pass from the mark, {took:.1f} s", flush=True)
+        print(f"{len(found.leaks)} not from the mark, {took:.1f} s", flush=True)
         if args.why:
             finding = suite.why(args.why, order)
             print(f"{args.why}: {finding.reason}")
