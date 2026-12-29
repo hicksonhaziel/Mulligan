@@ -989,9 +989,15 @@ QEMU it passes. After a return on this lab it took 35.6 and 27.6
 seconds, so its failure says nothing about the suite.
 
 **This is far slower than a plain run.** 72 seconds become 48 to 55
-minutes on six forks. The [first 100 tests of seed 17](logs/suite/rewound-17-100.log)
-on a single fork took 307 seconds, which would be about 2.2 hours for
-an order. Six forks were about 2.5 times faster than that estimate.
+minutes on six forks. About 60 percent of the tests create a database
+again after the return, and they take 95 percent of the time. On a
+single fork such a test took 3.3 seconds in the
+[first 100 tests of seed 17](logs/suite/rewound-17-100.log), a quick
+one 0.2. That makes about 1.5 hours for an order on one fork, so six
+were 1.6 to 1.8 times faster. An earlier version of this page scaled
+those 100 tests by their number, though 92 of them are slow ones, and
+said 2.5 times.
+
 Two costs add up. The mark precedes the module fixtures, so nearly
 every database test creates its database again. And each test touches
 several thousand pages which the [nested host](#when-do-more-forks-pay)
