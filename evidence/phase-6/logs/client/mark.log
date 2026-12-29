@@ -1,0 +1,8 @@
+created client docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile manual running
+ready client
+mark ok client
+{"run":1,"returned_us":9890,"checked_us":155410,"response":"rewind ok released=720"}
+{"run":2,"returned_us":9298,"checked_us":160667,"response":"rewind ok released=854"}
+unmark ok client
+guest kernel checked

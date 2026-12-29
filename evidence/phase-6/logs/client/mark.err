@@ -1,0 +1,40 @@
+2026-12-29T20:31:45.243Z connecting
+2026-12-29T20:31:46.279Z begin client
+{"stage":"client-before","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T20:31:46.282Z image client
+2026-12-29T20:31:46.988Z create client
+2026-12-29T20:31:52.467Z stop
+2026-12-29T20:31:52.594Z action manual
+2026-12-29T20:31:52.881Z action complete manual 0
+2026-12-29T20:31:52.881Z start manual
+2026-12-29T20:31:58.554Z exec echo marked > /tmp/mulligan && sync
+2026-12-29T20:31:58.599Z exec returned 0
+2026-12-29T20:31:58.599Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T20:31:58.615Z exec returned 0
+2026-12-29T20:31:58.618Z order ready
+2026-12-29T20:31:58.927Z reply ready client
+2026-12-29T20:31:58.927Z order mark
+2026-12-29T20:31:58.978Z reply mark ok client
+2026-12-29T20:31:58.978Z exec echo dirty-1 > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-1
+2026-12-29T20:31:59.326Z exec returned 0
+2026-12-29T20:31:59.326Z order rewind
+2026-12-29T20:31:59.335Z reply rewind ok released=720
+2026-12-29T20:31:59.336Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T20:31:59.481Z exec returned 0
+2026-12-29T20:31:59.481Z exec echo dirty-2 > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-2
+2026-12-29T20:31:59.527Z exec returned 0
+2026-12-29T20:31:59.527Z order rewind
+2026-12-29T20:31:59.537Z reply rewind ok released=854
+2026-12-29T20:31:59.537Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T20:31:59.688Z exec returned 0
+2026-12-29T20:31:59.688Z order unmark
+2026-12-29T20:31:59.695Z reply unmark ok client
+2026-12-29T20:31:59.706Z exec dmesg
+2026-12-29T20:31:59.753Z exec returned 0
+2026-12-29T20:31:59.753Z stop
+2026-12-29T20:31:59.874Z delete machine and boot disk
+2026-12-29T20:31:59.884Z action release
+2026-12-29T20:32:00.130Z action complete release 0
+{"stage":"client-after","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T20:32:00.132Z complete client
+2026-12-29T20:32:00.132Z close

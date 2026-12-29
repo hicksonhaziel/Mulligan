@@ -1,0 +1,15 @@
+2026-12-29T20:39:29.087Z connecting
+2026-12-29T20:39:30.132Z begin retire
+2026-12-29T20:39:30.132Z find source
+2026-12-29T20:39:30.138Z delete prepared point
+2026-12-29T20:39:30.154Z find neighbour
+2026-12-29T20:39:30.156Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T20:39:30.168Z exec returned 0
+2026-12-29T20:39:30.169Z find neighbour
+2026-12-29T20:39:30.173Z exec dmesg
+2026-12-29T20:39:30.182Z exec returned 0
+2026-12-29T20:39:30.183Z stop
+2026-12-29T20:39:30.306Z delete machine and boot disk
+{"stage":"point-after","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T20:39:30.319Z complete retire
+2026-12-29T20:39:30.319Z close

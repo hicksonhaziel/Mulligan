@@ -1032,3 +1032,25 @@ From this directory
 `PYTHONPATH=../../pytest-mulligan python3 scripts/live/check_suite.py logs/suite plain-17 plain-29 rewound-17-100 explain-17-169 spread-17 spread-29`
 lists every test that differs, with its error, and checks the order,
 the job numbers and the number of returns.
+
+### Plain once, then only the failures
+
+A small [Python client](../../docs/python.md) marks, rewinds and runs
+jobs. On an installed machine it [marked, rewound twice and unmarked](logs/client/mark.log).
+Another machine [answered 20 jobs through it](logs/client/run.log).
+
+`Suite` then ran seed 17 in one prepared guest. The
+[plain order](logs/client/triage-17-198.log) took 67 seconds and 29
+tests failed. Each ran once more from the mark. 14 passed there, so an
+earlier test had broken them, and 15 failed again. All of it took 193.6
+seconds. The same tests failed in an earlier plain run on another
+machine, and the answers from the mark match the run that returned
+before every test. [The check](scripts/live/check_client.py) compares
+them and counts [every return](logs/client/triage-17-198.raw).
+
+`why` then searched the 285 tests before `test_init_creates_migrations_package`
+and named `test_makemigrations_writes_file`, in 49 trials and 149 seconds.
+
+This finds tests that an earlier one breaks. It cannot see tests that
+pass only because of an earlier one. The return before every test
+[found those](#the-whole-tortoise-orm-suite).
