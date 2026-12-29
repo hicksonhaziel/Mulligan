@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// Store one byte on each of 20,000 new 4 KiB pages at an agreed time.
+// Store one byte on each of 20,000 new 4 KiB pages. The argument is the
+// second to start at, or 0 for at once: a return takes a marked guest's
+// clock back, so such a guest cannot wait for the host's time.
 #define _GNU_SOURCE
 #include <errno.h>
 #include <inttypes.h>
@@ -26,10 +28,14 @@ int main(int argc, char **argv)
     struct timespec at = {.tv_sec = strtoll(argv[1], NULL, 10)};
     unsigned char *mem = mmap(NULL, PAGES * SIZE, PROT_READ | PROT_WRITE,
                               MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
-    check(mem != MAP_FAILED && !madvise(mem, PAGES * SIZE, MADV_NOHUGEPAGE));
-    check(ns() < at.tv_sec * INT64_C(1000000000)); // a late start is no result
-    while (clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &at, NULL) == EINTR)
-        ;
+    check(mem != MAP_FAILED);
+    // A kernel without huge pages refuses this with EINVAL.
+    check(!madvise(mem, PAGES * SIZE, MADV_NOHUGEPAGE) || errno == EINVAL);
+    if (at.tv_sec) {
+        check(ns() < at.tv_sec * INT64_C(1000000000)); // a late start is no result
+        while (clock_nanosleep(CLOCK_REALTIME, TIMER_ABSTIME, &at, NULL) == EINTR)
+            ;
+    }
     for (int pass = 1; pass <= 2; pass++) {
         int64_t start = ns();
         for (int i = 0; i < PAGES; i++)

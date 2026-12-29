@@ -24,8 +24,10 @@ async function exec(vm: OciMachine, command: string, signal?: AbortSignal, timeo
   trace("exec", command);
   const answer = await machine.exec(vm, ["sh", "-ec", command], { timeout, ...(signal ? { signal } : {}) });
   trace("exec returned", answer.code);
+  const output = new TextDecoder().decode(answer.output);
+  if (answer.code !== 0) trace("guest said", output.slice(-400));
   check(answer.code === 0, "guest command failed");
-  return new TextDecoder().decode(answer.output);
+  return output;
 }
 
 async function kernel(vm: OciMachine) {
@@ -320,7 +322,7 @@ async function pages(count: number) {
   }
   await action(machines[0]!, "faults");
   const at = Math.floor(Date.now() / 1000) + 5;
-  const lines = await Promise.all(machines.map(vm => exec(vm, "/pages " + at)));
+  const lines = await Promise.all(machines.map(vm => exec(vm, "/pages " + at, undefined, 100)));
   await action(machines[0]!, "faults");
   const rows = lines.map(text => text.trim().split("\n").map(line => line.split(" ").map(BigInt)));
   for (const pass of [0, 1]) {
@@ -368,6 +370,8 @@ async function forks(trial: string, count: number) {
     console.log("pool caught retained boot disk");
     await removeUnused(client,disk);
   } else {
+    if (trial.startsWith("page")) for (const vm of machines)
+      await machine.fs.write(vm, "/opt/work/pages", await readFile(root + "/pages"), { mode: 0o755 });
     for (const vm of machines) await exec(vm, "touch /tmp/begin");
     if (trial === "disconnect") await disconnect(machines[0]!);
     else await action(machines[0]!, trial, machines.slice(1).map(vm => vm.id));
@@ -432,14 +436,14 @@ try {
   if (mode === "seed") {
     await preparePoint("orm.sh", 577);
   } else if (mode === "suiteseed") {
-    await preparePoint("suite.sh", 2494);
+    await preparePoint("suite.sh", 2579);
   } else if (mode === "plain" || mode === "rewound" || mode === "explain") {
     const [orders, extra] = process.argv.slice(3);
     check(/^(file|\d+)(,(file|\d+))*$/.test(orders ?? "") && /^\d*$/.test(extra ?? ""), "expected orders");
     await suite(mode, orders!.split(","), extra ?? "");
   } else if (mode === "pages") {
     await pages(Number(process.argv[3]));
-  } else if (mode && ["hunt", "one", "eight", "longone", "longeight", "waitone", "waiteight", "space", "shared", "disconnect", "orphan"].includes(mode)) {
+  } else if (mode && ["hunt", "one", "eight", "longone", "longeight", "waitone", "waiteight", "pageone", "pageeight", "space", "shared", "disconnect", "orphan"].includes(mode)) {
     await forks(mode, mode === "hunt" || mode === "shared" ? 2 : mode.endsWith("eight") ? 8 : 1);
   } else if (mode === "retire") {
     await retire();

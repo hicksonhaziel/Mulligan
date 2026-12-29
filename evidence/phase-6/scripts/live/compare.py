@@ -3,10 +3,13 @@
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from threading import Event, Lock
+from contextlib import ExitStack
+from pathlib import Path
+from threading import Barrier, Event, Lock
 
 from hunt import index, inspect, names, start
 from loop import order
+from mulligan.engine import Engine
 from mulligan.why import why
 
 
@@ -48,6 +51,51 @@ def width(paths, items, first=1, size=500):
     )
 
 
+def pages(paths):
+    # The stock control's program as a job. Every round follows a return,
+    # so pages are new again until the VMM learns to keep the hot ones.
+    # A return also takes the guest's clock back. The host therefore
+    # releases all jobs together and only durations come from the guests.
+    program = ["/opt/work/pages", "{test}"]
+    host = Path.cwd() / "mulligan-host"
+    with ExitStack() as stack:
+        engines = [
+            stack.enter_context(Engine(host, ["--socket", p], program, timeout=90))
+            for p in paths
+        ]
+        ready = Barrier(len(paths))
+
+        def store(engine):
+            ready.wait(60)
+            sent = time.monotonic_ns()
+            result = engine.request("0")
+            return sent, time.monotonic_ns(), result
+
+        with ThreadPoolExecutor(max_workers=len(paths)) as pool:
+            for number in range(1, 7):
+                rows = list(pool.map(store, engines))
+                for *_, result in rows:
+                    assert result.outcome == "pass", result.output
+                lines = [r.output.split(b"\n")[0].split() for *_, r in rows]
+                each = [round((int(r[2]) - int(r[1])) / 1e6, 1) for r in lines]
+                sent, back = [r[0] for r in rows], [r[1] for r in rows]
+                print(
+                    "round",
+                    number,
+                    "forks",
+                    len(paths),
+                    "slowest_ms",
+                    max(each),
+                    "host_ms",
+                    round((max(back) - min(sent)) / 1e6, 1),
+                    "sent_apart_ms",
+                    round((max(sent) - min(sent)) / 1e6, 1),
+                    "each_ms",
+                    each,
+                    flush=True,
+                )
+
+
 def limit(path):
     calls = 0
 
@@ -82,11 +130,15 @@ if __name__ == "__main__":
             "longeight": 8,
             "waitone": 1,
             "waiteight": 8,
+            "pageone": 1,
+            "pageeight": 8,
             "space": 1,
         }[case]
     )
     if case == "space":
         limit(sockets[0])
+    elif case.startswith("page"):
+        pages(sockets)
     elif case.startswith("wait"):
         width(sockets, 64, index["waits.py::test_wait[0]"], 64)
     else:

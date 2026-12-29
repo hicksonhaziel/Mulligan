@@ -81,7 +81,7 @@ case "$1" in
         done
         exit 1
         ;;
-    shared|hunt|one|eight|longone|longeight|waitone|waiteight|space)
+    shared|hunt|one|eight|longone|longeight|waitone|waiteight|pageone|pageeight|space)
         trial=$1
         shift
         paths=()

@@ -15,14 +15,36 @@ from loop import command
 from mulligan.engine import Engine
 from mulligan.why import trial_verdict, why
 
-SIZE = 2494
+SIZE = 2579
 
 
-def order(seed):
-    items = list(range(1, SIZE + 1))
-    if seed != "file":
-        random.Random(int(seed)).shuffle(items)
-    return items
+def order(names, seed):
+    """Shuffle modules, then classes, then tests, as pytest-randomly does.
+
+    Mixing tests of all modules would rebuild the database at almost every
+    test and split the groups in which real leftovers meet.
+    """
+    items = list(range(1, len(names) + 1))
+    if seed == "file":
+        return items
+    rng = random.Random(int(seed))
+
+    def shuffle(group, depth):
+        if depth == 3:
+            rng.shuffle(group)
+            return group
+        parts = {}
+        for n in group:
+            path = names[n - 1].split("[")[0].split("::")
+            key = path[0] if depth == 1 else tuple(path[1:-1])
+            parts.setdefault(key, []).append(n)
+        keys = list(parts)
+        rng.shuffle(keys)
+        return [n for key in keys for n in shuffle(parts[key], depth + 1)]
+
+    result = shuffle(items, 1)
+    assert sorted(result) == items
+    return result
 
 
 def check(events, indices, names):
@@ -51,7 +73,7 @@ def start(path, timeout):
 
 
 def rewind(path, names, seed, count):
-    items = order(seed)[:count]
+    items = order(names, seed)[:count]
     begin = time.monotonic_ns()
     with start(path, 90) as engine:
         for n in items:
@@ -76,7 +98,7 @@ def rewind(path, names, seed, count):
 
 
 def explain(path, names, seed, victim):
-    items = order(seed)
+    items = order(names, seed)
     before = items[: items.index(victim)]
     index = {node: i for i, node in enumerate(names, 1)}
     lock = Lock()
@@ -107,11 +129,11 @@ def explain(path, names, seed, victim):
 
 if __name__ == "__main__":
     mode, *rest = sys.argv[1:]
+    names = json.loads(Path("names.json").read_text())
+    assert len(names) == SIZE
     if mode == "order":
-        print(json.dumps({"tests": order(rest[0])}, separators=(",", ":")))
+        print(json.dumps({"tests": order(names, rest[0])}, separators=(",", ":")))
     else:
-        names = json.loads(Path("names.json").read_text())
-        assert len(names) == SIZE
         path, seed, number = rest
         if mode == "rewound":
             rewind(path, names, seed, int(number))

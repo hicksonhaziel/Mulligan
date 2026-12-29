@@ -8,8 +8,10 @@ from dry import boot
 from suite import check, order
 
 
-def main(kernel, alpine, bundle, seed, target):
-    text = json.dumps({"tests": order(seed)}, separators=(",", ":"))
+def main(kernel, alpine, bundle, seed, target, collected):
+    names = json.loads(Path(collected).read_text())
+    wanted = order(names, seed)
+    text = json.dumps({"tests": wanted}, separators=(",", ":"))
     raw = boot(
         Path(kernel),
         Path(alpine),
@@ -30,10 +32,10 @@ echo TIMES
         disk="4G",
         limit=1500,
     )
-    names = json.loads(raw.split(b"NAMES\n")[1].splitlines()[0])
+    assert names == json.loads(raw.split(b"NAMES\n")[1].splitlines()[0])
     lines = raw.split(b"RESULT\n")[1].split(b"TIMES")[0].splitlines()
-    events = check(json.loads(lines[0]), order(seed), names)
-    Path(target).write_text(json.dumps([names, events]))
+    events = check(json.loads(lines[0]), wanted, names)
+    Path(target).write_text(json.dumps(events))
     tally = {}
     for e in events:
         tally[e["outcome"]] = tally.get(e["outcome"], 0) + 1
