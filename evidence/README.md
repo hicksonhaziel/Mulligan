@@ -99,3 +99,7 @@ The [installed trial](phase-6/README.md#installed-trial) checks
 [100 exact outputs](phase-6/logs/installed/results.xml), [100 rewinds](phase-6/logs/installed/jobs.raw),
 capture after unmark and [empty module inventory](phase-6/logs/installed/inventory.log).
 Run `python3 scripts/check_installed.py` from `phase-6/`.
+
+The [replacement attempt](phase-6/README.md#replacement-interruption)
+ends at the dirty step of round 23. Run `python3 scripts/compare.py`
+from `phase-6/` to check the interruption.

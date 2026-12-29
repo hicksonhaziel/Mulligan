@@ -1,0 +1,11 @@
+10 | const now = () => process.hrtime.bigint();
+11 | const us = (start: bigint) => Number((now() - start) / 1000n);
+12 | 
+13 | async function check(vm: OciMachine, command: string) {
+14 |   const result = await machine.exec(vm, ["sh", "-ec", command], { timeout: 20 });
+15 |   if (result.code !== 0) throw new Error(`Guest check failed with status ${result.code}`);
+                                        ^
+error: Guest check failed with status 128
+      at check (<home>/virtax/sdk/typescript/try/session.ts:15:36)
+
+Bun v1.5.0 (Linux x64)

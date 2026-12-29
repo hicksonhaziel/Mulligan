@@ -30,6 +30,14 @@ Only compare a rewind to this baseline after an equivalent in-guest check.
 The [save timer](../evidence/phase-0/logs/vmm.log) uses a memfd and ends before
 resume. Its seven samples per condition describe pause and save only.
 
+## Installed comparison
+
+The [same-session attempt](../evidence/phase-6/README.md#replacement-interruption)
+stopped during the write before replacement 23. The 22 completed
+rows cannot support a speed comparison. The installed command batch
+uses its own notebook for replies. The comparison requires an SDK
+read of the saved file on both paths.
+
 ## Timing a checked in-place rewind
 
 On the [nested counter lab](../evidence/phase-1/README.md), the

@@ -177,3 +177,48 @@ the last rewind. Capture must succeed after unmark. Removing the point
 and machine should leave just the neighbour in the module. Check
 `sudo ./rewind inventory 1 1` then `sudo ./rewind inventory 0 0`
 after removing the neighbour.
+
+## Replacement interruption
+
+One attempt in the same installation and boot as the command batch.
+The [SDK transcript](logs/installed/replacement.log) contains 22
+successful replacements. On the write, sync and read before replacement
+23, [the SDK reported 128](logs/installed/replacement.err). This can
+also mean [no ordinary exit code](https://github.com/hicksonhaziel/virtax/blob/24d5ddcf1/sdk/typescript/src/internal/machines.ts#L825).
+The run stops here. Zero measured manual rewinds. No timing comparison.
+
+The [worker and storage diagnostics](logs/installed/pool.log) show
+eight earlier frozen-copy sync failures with missing paths. For a
+different layer the worker then reports 64 segments free and 64
+reserved. The storage service logs writes waiting over 40 seconds.
+The SDK call has a 20-second timeout. These observations show storage
+pressure. They cannot show that an earlier copy error caused it or
+that the guest read the wrong bytes. The [kernel check](logs/installed/post.log)
+shows zero new host kernel warnings. Its last inventory includes the
+still-present replacement case.
+
+The diagnostics include every worker and storage warning and error
+in the collected interval from 03:56:10 to 03:57:20 UTC, ordered by
+timestamp. Layer IDs have consistent aliases. File paths and the home
+directory in the SDK stack trace are withheld.
+
+Run `python3 scripts/compare.py` from this directory to verify the
+interruption. To recreate the workload, prepare the SDK commands
+[above](#reproduce-on-an-isolated-install). Use Bun 1.5.0 and set
+`trial` to the absolute path of [the replacement scripts](../phase-0/scripts/rollback.ts)
+directory. The sole change to the forced variant is the name prefix,
+to avoid the existing machines.
+
+```bash
+patch -o try/session.ts "$trial/rollback.ts" < "$trial/forced.patch"
+sed -i 's/phase0-/session-/g' try/session.ts
+bun try/session.ts forced >replacement.log
+```
+
+The other arm is `bun try/installed.ts rewind >rewind.log` after a
+complete replacement run. Its timer starts after confirming the
+dirty file. It includes the order on a persistent connection and
+the same SDK read as the replacement run. The [reader](scripts/compare.py)
+requires 30 checked rows from each file before printing percentiles
+with `python3 scripts/compare.py replacement.log rewind.log`.
+Only synthetic rewind data has exercised this reader.
