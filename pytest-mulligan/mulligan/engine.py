@@ -31,6 +31,7 @@ class Engine:
             stderr=PIPE,
         )
         self.seq = 0
+        self._all_passed = True
 
     def __enter__(self):
         return self
@@ -39,7 +40,9 @@ class Engine:
         self.proc.stdin.close()
         try:
             result = self.proc.wait(timeout=20)
-            if not exc and result != 0:
+            # The host also ends with 1 when some job did not pass. That is
+            # a result, not a lost run.
+            if not exc and result != (0 if self._all_passed else 1):
                 self._fail()
         finally:
             if self.proc.poll() is None:
@@ -68,4 +71,5 @@ class Engine:
         output = self.proc.stdout.read(int(length))
         if len(output) != int(length):
             raise RuntimeError("truncated reply")
+        self._all_passed &= outcome == "pass"
         return Reply(outcome, int(lost), output, int(elapsed))

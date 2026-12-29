@@ -2,6 +2,7 @@
 
 import sys
 import time
+from contextlib import nullcontext
 
 import pytest
 from mulligan.client import Machine
@@ -107,6 +108,31 @@ def test_run_uses_the_socket_of_this_machine(tmp_path):
     with vm.run(["/bin/true", "{test}"]) as engine:
         said = engine.request("one").output.decode()
     assert said == "run --socket /x/mch_b.run --each - --timeout 30 -- /bin/true {test}"
+
+
+@pytest.mark.parametrize(
+    "said, code, lost",
+    [
+        ("exit-1", 1, False),
+        ("crash", 1, False),
+        ("pass", 0, False),
+        ("pass", 1, True),
+        ("crash", 0, True),
+        ("crash", 2, True),
+    ],
+)
+def test_a_job_that_did_not_pass_is_no_lost_run(tmp_path, said, code, lost):
+    host = tmp_path / "host"
+    host.write_text(
+        f"#!{sys.executable}\nimport sys\n"
+        "for n, line in enumerate(sys.stdin, 1):\n"
+        f"    print(n, {said!r}, 0, 0, 5, flush=True)\n"
+        f"sys.exit({code})\n"
+    )
+    host.chmod(0o755)
+    ends = pytest.raises(RuntimeError) if lost else nullcontext()
+    with ends, Machine("mch_b", host=host).run(["/bin/true"]) as engine:
+        assert engine.request("one").outcome == said
 
 
 def test_refuses_a_path_as_an_id():
