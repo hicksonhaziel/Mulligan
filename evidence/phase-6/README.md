@@ -447,4 +447,23 @@ error stops the trial immediately. The script records UTC events on
 stderr, leaving the existing machine-readable stdout format intact.
 Keep both streams. In the SDK checkout use
 `bun test try/ready.test.ts` for the wrong-answer, refusal, delay and
-stalled-call controls.
+stalled-call controls. The [offline transcript](logs/restart/ready.log) uses
+a short deadline for the timeout cases.
+
+### Second mark
+
+In [virtax](https://github.com/hicksonhaziel/virtax/commit/beb62c294),
+run the following from the fork on Linux.
+
+```sh
+cargo +1.100 test --locked --offline -p virtax-vmm --lib vm::rewind::disk:: -- --nocapture --test-threads=1
+```
+
+The test exercises the real storage socket with a counter in place of
+the memory freeze. It starts at one layer, marks, rewinds, unmarks and
+tries another mark on the same attachment. With the initial probe
+removed from `disk::freeze`, the [negative control](logs/restart/second-before.log)
+counts three layers. With the probe [in place](logs/restart/second-after.log)
+the second mark fails before another disk order and the count stays
+at two. These are test excerpts without build output or trailing spaces.
+The [rule](../../docs/state.md#writable-storage) protects worker recovery.

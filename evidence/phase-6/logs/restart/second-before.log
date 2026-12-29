@@ -1,0 +1,16 @@
+running 2 tests
+test vm::rewind::disk::ordinary_disk_refuses_probe_and_remains_available ... ok
+test vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket ...
+thread 'vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket' (197075) panicked at worker/vmm/src/vm/rewind/disk.rs:245:5:
+assertion `left == right` failed: second mark added a memory layer
+  left: 3
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+FAILED
+
+failures:
+
+failures:
+    vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.01s

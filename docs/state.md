@@ -96,6 +96,17 @@ The [capability probe](https://github.com/hicksonhaziel/virtax/blob/905561ee5198
 precedes freeze. A [refused mark](../evidence/phase-4/logs/ordinary-resume.log)
 on an ordinary disk leaves the guest running.
 
+**One mark per disk attachment.** Unmark ends rewinds. It leaves
+the scratch writes visible to the guest and does not rearm the disk.
+A [second request](https://github.com/hicksonhaziel/virtax/blob/beb62c294/worker/vmm/src/vm/rewind/disk.rs)
+must fail before adding a memory layer. The VMM freezes memory without
+updating the worker's record. After a worker restart,
+[`take_up`](https://github.com/hicksonhaziel/virtax/blob/beb62c294/worker/bin/src/work.rs#L643-L704)
+can reconnect one new top to the recorded layer. Two unreported
+freezes would leave a missing middle layer in that record. Supporting
+another mark would require recording each freeze with the worker.
+See the [socket test](../evidence/phase-6/README.md#second-mark).
+
 ## State outside the mark
 
 | State | Owner and lifetime | Check |

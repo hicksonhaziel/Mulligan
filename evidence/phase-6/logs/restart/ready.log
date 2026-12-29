@@ -1,0 +1,28 @@
+bun test v1.3.11 (af24e281)
+
+try/ready.test.ts:
+2026-12-29T15:02:58.977Z restart exec 1
+2026-12-29T15:02:58.981Z restart exec unreachable 1
+2026-12-29T15:02:59.084Z restart exec 2
+2026-12-29T15:02:59.084Z restart exec unreachable 2
+2026-12-29T15:02:59.185Z restart exec 3
+2026-12-29T15:02:59.186Z restart exec finished tries=3 elapsed_ms=208.984
+(pass) only unreachable is repeated [211.00ms]
+2026-12-29T15:02:59.187Z restart exec 1
+2026-12-29T15:02:59.187Z restart exec finished tries=1 elapsed_ms=0.197
+2026-12-29T15:02:59.187Z restart exec 1
+2026-12-29T15:02:59.187Z restart exec finished tries=1 elapsed_ms=0.192
+2026-12-29T15:02:59.187Z restart exec 1
+2026-12-29T15:02:59.187Z restart exec finished tries=1 elapsed_ms=0.130
+(pass) wrong boot ID and other errors stop immediately [2.00ms]
+2026-12-29T15:02:59.188Z restart exec 1
+2026-12-29T15:02:59.234Z restart exec finished tries=1 elapsed_ms=45.856
+2026-12-29T15:02:59.234Z restart exec 1
+2026-12-29T15:02:59.234Z restart exec unreachable 1
+2026-12-29T15:02:59.278Z restart exec finished tries=1 elapsed_ms=44.407
+(pass) the deadline cancels a hung call and bounds repeated unavailability [91.00ms]
+
+ 3 pass
+ 0 fail
+ 9 expect() calls
+Ran 3 tests across 1 file. [650.00ms]
