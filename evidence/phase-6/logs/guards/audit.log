@@ -1,0 +1,9 @@
+Apt inactive, storage and worker start times unchanged
+refused ON=apt-daily.timer
+refused ON=apt-daily-upgrade.timer
+refused ON=apt-daily-upgrade.service
+refused STORAGE=126
+refused WORKER=231
+refused DOWN=virtax-storage.service
+refused DOWN=virtax-worker.service
+refused WORKER=

@@ -156,8 +156,15 @@ Keep the installed API connection private. Use `phase0-lab` as the SSH
 alias for this disposable server with noninteractive sudo.
 
 Place [ops](scripts/ops), [audit.sh](scripts/audit.sh), the release
-example `rewind` and `mulligan-host` in `~/p6` on the worker. Run
-`bash audit.sh begin` there before starting storage and the worker.
+example `rewind` and `mulligan-host` in `~/p6` on the worker.
+On a fresh lab or recording overlay, run
+`sudo bash quiet.sh` with [this script](scripts/quiet.sh) before the
+installation. It disables both apt timers, stops their jobs and excludes
+virtax from automatic restarts by needrestart. After starting storage
+and the worker, run `bash audit.sh begin` once in a fresh directory.
+It records kernel output and both main process start times in monotonic
+microseconds. [Offline checks](logs/guards/audit.log) substitute systemd
+responses, the clock and the inventory. Run `bash scripts/audit-test.sh`.
 Run `bash audit.sh check` before and after each case. Check the guest
 console and host log at each boundary. Start commands within 180 seconds
 of preparing the machine. Stop at any discrepancy.
@@ -486,6 +493,10 @@ bun try/inventory.ts verify
 bun try/installed.ts refusal
 bun try/inventory.ts verify
 ```
+
+This intentional worker restart predates the service guard. To replay
+that historical case use the audit script from c2d44fb. The current
+guard rejects even a deliberate change in either start time.
 
 The [restart](logs/continuity/continuity.log) uses Mulligan c2d44fb.
 In the [UTC trace](logs/continuity/continuity.err) attempt 19 is
