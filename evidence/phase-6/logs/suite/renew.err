@@ -1,0 +1,14 @@
+2026-12-29T18:19:34.848Z connecting
+2026-12-29T18:19:35.878Z begin renew
+2026-12-29T18:19:35.878Z find neighbour
+2026-12-29T18:19:35.882Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:19:35.891Z exec returned 0
+2026-12-29T18:19:35.892Z find neighbour
+2026-12-29T18:19:35.896Z stop
+2026-12-29T18:19:36.026Z delete machine and boot disk
+2026-12-29T18:19:36.037Z image neighbour
+2026-12-29T18:19:36.740Z create neighbour
+2026-12-29T18:19:42.775Z exec echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:19:42.825Z exec returned 0
+2026-12-29T18:19:42.825Z complete renew
+2026-12-29T18:19:42.825Z close

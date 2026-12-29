@@ -938,3 +938,91 @@ from before the trials were still there.
 From this directory `python3 scripts/live/check_controls.py logs/forks/controls`
 recomputes the table from the logs and checks the audits, pool counts
 and number of returns.
+
+### The whole Tortoise ORM suite
+
+All 2,579 tests of [Tortoise ORM](https://github.com/tortoise/tortoise-orm/tree/a09273419)
+outside its benchmarks, from one prepared point without a network,
+virtax 47855fb74 on the [same nested setup](#when-do-more-forks-pay).
+The [session](scripts/live/suite.sh) keeps PostgreSQL on the boot disk.
+The [orders](scripts/live/suite.py) shuffle modules, then classes, then
+tests, as pytest-randomly does. The reference is file order in one
+process.
+
+| Arm | Passed | Skipped | Failed | Errors | Differ from the reference | Time |
+|---|---:|---:|---:|---:|---:|---:|
+| [File order](logs/suite/plain-file.json), one process | 2,487 | 82 | 1 | 9 | | 84.6 s beside another guest |
+| [Seed 17](logs/suite/plain-17.json), one process | 2,469 | 81 | 16 | 13 | 19 | 72.3 s alone |
+| [Seed 29](logs/suite/plain-29.json), one process | 2,470 | 80 | 16 | 13 | 19 | 85.2 s beside another guest |
+| [Seed 17](logs/suite/spread-17.log), a return before each test | 2,474 | 82 | 14 | 9 | 13 | 3,301.4 s on six forks |
+| [Seed 29](logs/suite/spread-29.log), a return before each test | 2,474 | 82 | 14 | 9 | 13 | 2,899.4 s on six forks |
+
+The time covers the tests of one order. For the last two it runs from
+controller start through unmark. All five arms end with the same pool
+and module counts, and [everything created for them is gone](logs/suite/retire.err).
+The ten tests that fail in every arm are not findings. Nine need
+`orjson`, which this bundle does not contain, and one expects a TCP
+connection where the guest only has a Unix socket. The same three
+orders in plain QEMU give the same outcome for every test except the
+stopwatch below.
+
+**Shuffled without a return, 19 tests change in either order.** With
+seed 17, thirteen fail or stop in setup because an earlier test left
+Tortoise without its connection, nine `explain` and four
+`rows_affected` tests. Four `describe_model` tests ran before any test
+that registers the models. One CLI test misses a package directory
+after [another CLI test](#three-real-orders). The last is a stopwatch,
+`test_state_building_performance_200_models`, which wants 200 models
+within two seconds and took 6.5. Seed 29 has eighteen of the first
+kind and the CLI test.
+
+**With a return before each test, both orders give the same verdict for
+all 2,579 tests.** The connection failures and the CLI failure are gone.
+Thirteen tests still differ from the reference, the same in both
+orders. Twelve of them [fail alone in plain QEMU](logs/suite/alone-qemu.log)
+as well, ten `describe_model` tests and `test_rev_fk` and `test_rev_m2m`
+in `test_model_methods.py`. They need some earlier test that registers
+the models, and in file order one always ran. Their verdict is right.
+A return shows a hidden dependency as a steady failure where a shuffle
+shows it only sometimes. The thirteenth is the stopwatch. Alone in
+QEMU it passes. After a return on this lab it took 35.6 and 27.6
+seconds, so its failure says nothing about the suite.
+
+**This is far slower than a plain run.** 72 seconds become 48 to 55
+minutes on six forks. The [first 100 tests of seed 17](logs/suite/rewound-17-100.log)
+on a single fork took 307 seconds, which would be about 2.2 hours for
+an order. Six forks were about 2.5 times faster than that estimate.
+Two costs add up. The mark precedes the module fixtures, so nearly
+every database test creates its database again. And each test touches
+several thousand pages which the [nested host](#when-do-more-forks-pay)
+supplies at some 5,000 a second. The plan was to run two orders if one
+took longer than 15 minutes. The orders were shared between forks to
+fit the budget. Each fork takes the next test of the order, so a test
+follows a return and not its predecessor in the order.
+
+Use a return per test to check verdicts or to hunt a leak, not to save
+time on a suite like this. What a mark after the fixtures, or a host
+without nesting, would change is not measured.
+
+#### One failure, from its full history
+
+Seed 17 runs 2,099 tests before `test_explain_format_text`, which then
+fails. [The search](logs/suite/explain-17-169.log) passes it twenty
+times alone, fails it once after all 2,099 and halves from there. Four
+suspects do not split, so the search removes one part at a time. It
+names `test_explain_option_false` and then `test_schema`, five times
+with and five times without. 55 trials took 469 seconds on one fork,
+and the VMM counted [55 returns](logs/suite/explain-17-169.raw).
+
+[Plain QEMU](logs/suite/alone-qemu.log) without a mark agrees. The victim
+passes alone, after either one and after both in the other order. It
+fails only after this pair. The first test opens the database context
+that its whole module shares. `test_schema` initialises Tortoise again
+below it, so the next user finds no default connection. This is the
+leak behind a [known victim](#three-real-orders), found here from the
+other end and without a hint.
+
+From this directory
+`PYTHONPATH=../../pytest-mulligan python3 scripts/live/check_suite.py logs/suite plain-17 plain-29 rewound-17-100 explain-17-169 spread-17 spread-29`
+lists every test that differs, with its error, and checks the order,
+the job numbers and the number of returns.

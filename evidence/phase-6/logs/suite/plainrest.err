@@ -1,0 +1,109 @@
+2026-12-29T18:21:02.469Z connecting
+2026-12-29T18:21:03.503Z begin plain
+2026-12-29T18:21:03.504Z find source
+{"stage":"plain-before","size":256,"used":44,"kept":64,"available":148}
+2026-12-29T18:21:03.616Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:21:04.136Z exec returned 0
+2026-12-29T18:21:04.136Z exec cat /tmp/session.ready
+2026-12-29T18:21:04.254Z exec returned 0
+2026-12-29T18:21:04.330Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:21:04.834Z exec returned 0
+2026-12-29T18:21:04.834Z exec cat /tmp/session.ready
+2026-12-29T18:21:04.973Z exec returned 0
+2026-12-29T18:21:04.973Z find neighbour
+2026-12-29T18:21:04.976Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:21:04.992Z exec returned 0
+2026-12-29T18:21:05.021Z exec mv /tmp/order /tmp/plain
+2026-12-29T18:21:05.022Z exec mv /tmp/order /tmp/plain
+2026-12-29T18:21:05.065Z exec returned 0
+2026-12-29T18:21:05.065Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:05.067Z exec returned 0
+2026-12-29T18:21:05.067Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:05.074Z exec returned 0
+2026-12-29T18:21:05.078Z exec returned 0
+2026-12-29T18:21:10.076Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:10.078Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:10.157Z exec returned 0
+2026-12-29T18:21:10.166Z exec returned 0
+2026-12-29T18:21:15.158Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:15.166Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:15.186Z exec returned 0
+2026-12-29T18:21:15.234Z exec returned 0
+2026-12-29T18:21:20.188Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:20.222Z exec returned 0
+2026-12-29T18:21:20.234Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:20.295Z exec returned 0
+2026-12-29T18:21:25.225Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:25.245Z exec returned 0
+2026-12-29T18:21:25.295Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:25.306Z exec returned 0
+2026-12-29T18:21:30.246Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:30.255Z exec returned 0
+2026-12-29T18:21:30.306Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:30.318Z exec returned 0
+2026-12-29T18:21:35.258Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:35.318Z exec returned 0
+2026-12-29T18:21:35.318Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:35.396Z exec returned 0
+2026-12-29T18:21:40.320Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:40.332Z exec returned 0
+2026-12-29T18:21:40.396Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:40.406Z exec returned 0
+2026-12-29T18:21:45.333Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:45.347Z exec returned 0
+2026-12-29T18:21:45.406Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:45.422Z exec returned 0
+2026-12-29T18:21:50.348Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:50.358Z exec returned 0
+2026-12-29T18:21:50.422Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:50.431Z exec returned 0
+2026-12-29T18:21:55.360Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:55.391Z exec returned 0
+2026-12-29T18:21:55.431Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:21:55.443Z exec returned 0
+2026-12-29T18:22:00.392Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:00.407Z exec returned 0
+2026-12-29T18:22:00.443Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:00.456Z exec returned 0
+2026-12-29T18:22:05.409Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:05.426Z exec returned 0
+2026-12-29T18:22:05.456Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:05.624Z exec returned 0
+2026-12-29T18:22:10.426Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:10.440Z exec returned 0
+2026-12-29T18:22:10.624Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:10.632Z exec returned 0
+2026-12-29T18:22:15.441Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:15.450Z exec returned 0
+2026-12-29T18:22:15.632Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:15.642Z exec returned 0
+2026-12-29T18:22:20.452Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:20.463Z exec returned 0
+2026-12-29T18:22:20.642Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:20.652Z exec returned 0
+2026-12-29T18:22:25.464Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:25.495Z exec returned 0
+2026-12-29T18:22:25.652Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:25.660Z exec returned 0
+2026-12-29T18:22:30.496Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:30.560Z exec returned 0
+2026-12-29T18:22:30.560Z exec cat /opt/work/started /opt/work/ended
+2026-12-29T18:22:30.568Z exec returned 0
+2026-12-29T18:22:30.590Z exec dmesg
+2026-12-29T18:22:30.612Z exec returned 0
+2026-12-29T18:22:30.660Z exec test -s /tmp/finished && cat /tmp/finished || echo waiting
+2026-12-29T18:22:30.715Z exec returned 0
+2026-12-29T18:22:30.715Z exec cat /opt/work/started /opt/work/ended
+2026-12-29T18:22:30.723Z exec returned 0
+2026-12-29T18:22:30.743Z exec dmesg
+2026-12-29T18:22:30.764Z exec returned 0
+2026-12-29T18:22:30.764Z stop
+2026-12-29T18:22:31.001Z delete machine and boot disk
+2026-12-29T18:22:31.012Z stop
+2026-12-29T18:22:31.258Z delete machine and boot disk
+2026-12-29T18:22:31.267Z find neighbour
+2026-12-29T18:22:31.269Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:22:31.284Z exec returned 0
+{"stage":"plain-after","size":256,"used":44,"kept":64,"available":148}
+2026-12-29T18:22:31.286Z complete plain
+2026-12-29T18:22:31.286Z close

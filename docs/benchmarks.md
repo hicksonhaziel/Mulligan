@@ -214,3 +214,12 @@ Later controls [separate waiting from new memory](../evidence/phase-6/README.md#
 70.5 on one. Eight machines storing to new pages do 1.65 times the work
 of one on stock virtax and 1.55 times on marked forks. Page faults on
 the nested host set that limit with or without a mark.
+
+## A return before every test of a real suite
+
+One shuffled order of 2,579 Tortoise ORM tests takes
+[72 seconds in one process](../evidence/phase-6/README.md#the-whole-tortoise-orm-suite)
+and 48 to 55 minutes with a return before each test on six forks of the
+nested lab. Most tests recreate their database after the return and
+fault their pages back in. This buys verdicts that do not depend on the
+order. It does not buy time.

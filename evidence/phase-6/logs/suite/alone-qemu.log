@@ -1,0 +1,18 @@
+{"tests": [169], "outcomes": ["passed"], "failure": ""}
+{"tests": [182, 169], "outcomes": ["passed", "passed"], "failure": ""}
+{"tests": [164, 169], "outcomes": ["passed", "passed"], "failure": ""}
+{"tests": [164, 182, 169], "outcomes": ["passed", "passed", "passed"], "failure": ""}
+{"tests": [182, 164, 169], "outcomes": ["passed", "passed", "failed"], "failure": "one\"\n            )\nE           tortoise.exceptions.ConfigurationError: default_connection for the model <class 'tests.testmodels.Tournament'> cannot be None\n\ntortoise/models.py:297: ConfigurationError"}
+{"tests": [1303], "outcomes": ["passed"], "failure": ""}
+{"tests": [1904], "outcomes": ["failed"], "failure": "r,\n            match=\"You can't set backward relations through init, change related model instead\",\n        ):\nE       Failed: DID NOT RAISE ConfigurationError\n\ntests/test_model_methods.py:964: Failed"}
+{"tests": [1906], "outcomes": ["failed"], "failure": "rationError,\n            match=\"You can't set m2m relations through init, use m2m_manager instead\",\n        ):\nE       Failed: DID NOT RAISE ConfigurationError\n\ntests/test_model_methods.py:980: Failed"}
+{"tests": [2566], "outcomes": ["failed"], "failure": "ment': {'name': '...ort_er', 'abstract': False, ...}, 'None.Team': {'name': 'None.Team', 'app': None, 'table': '', 'abstract': False, ...}}.keys\n\ntests/utils/test_describe_model.py:144: AssertionError"}
+{"tests": [2567], "outcomes": ["failed"], "failure": "e, 'table': '', 'abstract': False, ...} == {'name': 'models.StraightFields', 'app': 'models', 'table': 'straightfields', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:151: AssertionError"}
+{"tests": [2568], "outcomes": ["failed"], "failure": "e, 'table': '', 'abstract': False, ...} == {'name': 'models.StraightFields', 'app': 'models', 'table': 'straightfields', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:390: AssertionError"}
+{"tests": [2569], "outcomes": ["failed"], "failure": " 'table': 'sometable', 'abstract': False, ...} == {'name': 'models.SourceFields', 'app': 'models', 'table': 'sometable', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:629: AssertionError"}
+{"tests": [2570], "outcomes": ["failed"], "failure": " 'table': 'sometable', 'abstract': False, ...} == {'name': 'models.SourceFields', 'app': 'models', 'table': 'sometable', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:868: AssertionError"}
+{"tests": [2571], "outcomes": ["failed"], "failure": ": None, 'table': '', 'abstract': False, ...} == {'name': 'models.UUIDPkModel', 'app': 'models', 'table': 'uuidpkmodel', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:1108: AssertionError"}
+{"tests": [2572], "outcomes": ["failed"], "failure": ": None, 'table': '', 'abstract': False, ...} == {'name': 'models.UUIDPkModel', 'app': 'models', 'table': 'uuidpkmodel', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:1183: AssertionError"}
+{"tests": [2573], "outcomes": ["failed"], "failure": "': None, 'table': '', 'abstract': False, ...} == {'abstract': False, 'app': 'models', 'backward_fk_fields': [], 'backward_o2o_fields': [], ...}\n\ntests/utils/test_describe_model.py:1259: AssertionError"}
+{"tests": [2574], "outcomes": ["failed"], "failure": "p': None, 'table': '', 'abstract': False, ...} == {'name': 'models.JSONFields', 'app': 'models', 'table': 'jsonfields', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:1384: AssertionError"}
+{"tests": [2575], "outcomes": ["failed"], "failure": "p': None, 'table': '', 'abstract': False, ...} == {'name': 'models.JSONFields', 'app': 'models', 'table': 'jsonfields', 'abstract': False, ...}\n\ntests/utils/test_describe_model.py:1569: AssertionError"}

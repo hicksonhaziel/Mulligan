@@ -134,3 +134,8 @@ from `phase-6/` to check the completed runs and the interrupted trace.
 The later [page and waiting controls](phase-6/README.md#when-do-more-forks-pay)
 show where the limit lies, and [four recovery trials](phase-6/README.md#four-recovery-trials)
 passed. Run `python3 scripts/live/check_controls.py logs/forks/controls`.
+
+The [whole Tortoise ORM suite](phase-6/README.md#the-whole-tortoise-orm-suite)
+changes 19 results in each of two shuffled orders. With a return before
+each test both orders agree on all 2,579 verdicts, at a much longer
+running time.

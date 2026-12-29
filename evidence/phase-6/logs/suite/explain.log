@@ -1,0 +1,4 @@
+neighbour same boot and marker
+tests/backends/test_postgres.py::test_explain_format_text after 2099 earlier tests Finding(reason='reproduced', before=('tests/backends/test_postgres.py::test_explain_option_false', 'tests/backends/test_postgres.py::test_schema')) 55
+guest kernel checked
+neighbour same boot and marker

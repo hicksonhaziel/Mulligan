@@ -1,0 +1,34 @@
+2026-12-29T18:13:07.101Z connecting
+2026-12-29T18:13:08.140Z begin suiteseed
+{"stage":"point-before","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T18:13:08.143Z image neighbour
+2026-12-29T18:13:08.858Z create neighbour
+2026-12-29T18:13:15.034Z exec echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:13:15.075Z exec returned 0
+2026-12-29T18:13:15.075Z image source
+2026-12-29T18:13:15.583Z create source
+2026-12-29T18:13:21.464Z upload ORM payload
+2026-12-29T18:13:26.010Z exec cd / && tar -xzf /jobs.tgz && sync && test -x /mulligan-agent && test -f /opt/work/suite.sh
+2026-12-29T18:13:41.927Z exec returned 0
+2026-12-29T18:13:41.928Z stop
+2026-12-29T18:13:42.122Z action source
+2026-12-29T18:13:42.379Z action complete source 0
+2026-12-29T18:13:42.379Z start source
+2026-12-29T18:13:49.282Z exec timeout 110 sh -c "until test -s /tmp/session.ready; do sleep 0.05; done" && sync
+2026-12-29T18:14:09.076Z exec returned 0
+2026-12-29T18:14:09.076Z exec cat /tmp/session.ready
+2026-12-29T18:14:09.092Z exec returned 0
+2026-12-29T18:14:09.093Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:14:09.107Z exec returned 0
+2026-12-29T18:14:09.108Z exec dmesg
+2026-12-29T18:14:09.129Z exec returned 0
+2026-12-29T18:14:09.129Z capture prepared source
+2026-12-29T18:14:10.142Z stop
+2026-12-29T18:14:10.316Z action release
+2026-12-29T18:14:10.799Z action complete release 0
+2026-12-29T18:14:10.799Z find neighbour
+2026-12-29T18:14:10.802Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:14:10.832Z exec returned 0
+{"stage":"point-held","size":256,"used":44,"kept":64,"available":148}
+2026-12-29T18:14:10.834Z complete suiteseed
+2026-12-29T18:14:10.834Z close

@@ -26,4 +26,7 @@ The [tests](../pytest-mulligan/tests/test_why.py) use a simulated engine.
 They include a pair in opposite halves and disable the complement step
 to check that the test detects the missing reduction.
 
+On a [whole shuffled Tortoise ORM order](../evidence/phase-6/README.md#the-whole-tortoise-orm-suite)
+the search reduced 2,099 earlier tests to a pair in 55 trials.
+
 Run from `pytest-mulligan` with `python -m pytest tests/test_why.py -s`.
