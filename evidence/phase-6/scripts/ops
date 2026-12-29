@@ -43,6 +43,26 @@ case "$1" in
         test "$old" -gt 0 && test "$new" -gt 0 && test "$old" != "$new" || exit 1
         echo "worker PID changed"
         ;;
+    client)
+        test "$(cat "$dir/$id")" = manual
+        exec timeout 900 python3 -u client_trial.py mark "$id"
+        ;;
+    clientrun)
+        timeout 600 python3 -u client_trial.py run "$id"
+        ;;
+    limit-tiny|limit-prove)
+        name=$1
+        shift
+        paths=()
+        for id in "$@"; do
+            [[ $id =~ ^mch_[a-zA-Z0-9_-]+$ ]]
+            test -S "$dir/$id.run"
+            paths+=("$dir/$id.run")
+        done
+        timeout 1500 python3 -u limit.py "${name#limit-}" "${paths[@]}" >"$name.log"
+        cat "$name.log"
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$name.raw"
+        ;;
     orders)
         exec timeout 900 ./rewind /run/virtax/vmm "$id"
         ;;
@@ -66,6 +86,30 @@ case "$1" in
         test -S "$dir/$id.run"
         timeout 5400 python3 -u suite.py "${BASH_REMATCH[1]}" "$dir/$id.run" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" >"$1.log"
         tail -n 1 "$1.log"
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$1.raw"
+        ;;
+    triage-*)
+        [[ $1 =~ ^triage-([0-9]+)-([0-9]+)$ ]]
+        test -S "$dir/$id.run"
+        timeout 3000 python3 -u triage.py "$id" "${BASH_REMATCH[@]:1}" >"$1.log"
+        cat "$1.log"
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$1.raw"
+        ;;
+    command-*)
+        # The same as triage, through the published command.
+        [[ $1 =~ ^command-([0-9]+)-([0-9]+)$ ]]
+        python3 - "${BASH_REMATCH[@]:1}" <<'PY'
+import json, sys
+from pathlib import Path
+from suite import order
+names = json.loads(Path("names.json").read_text())
+tests = [names[n - 1] for n in order(names, sys.argv[1])]
+Path("order.json").write_text(json.dumps(tests))
+Path("victim").write_text(names[int(sys.argv[2]) - 1])
+PY
+        timeout 3000 python3 -u -m mulligan.suite "$id" names.json --order order.json \
+            --why "$(cat victim)" --host ./mulligan-host >"$1.log"
+        cat "$1.log"
         find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$1.raw"
         ;;
     spread-*)

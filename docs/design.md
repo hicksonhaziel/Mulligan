@@ -122,7 +122,7 @@ copies only the enabled system time pages at capture. To learn a hot
 page it releases the writable page first, then reads the underlying
 frozen bytes. It can keep the writable page on a later return.
 Dropping a page from the selection also drops its reference unless
-the clock still needs it. The hot references occupy at most 64 MiB.
+the clock still needs it. The hot references occupy at most 128 MiB.
 A capture error before freeze can [return to service](../evidence/phase-2/logs/capture.log).
 If a [release fails partway through](../evidence/phase-2/logs/half.log),
 the processors stay parked. Stop the machine after a failed restore.
@@ -177,8 +177,9 @@ A mark keeps the original bytes and a [history](https://github.com/hicksonhaziel
 of private pages. One byte per page tracks the last eight returns. A
 page held on at least three qualifies. If too many qualify, the most
 frequent win, with lower addresses breaking ties. The limit rounds the
-current private count up to a power of two, capped at one sixteenth of
-RAM and 16,384 pages.
+current private count up to a power of two, capped at one eighth of
+RAM and 32,768 pages. A cap below what a test writes makes it fault the
+rest again [on every return](../evidence/phase-6/README.md#a-higher-limit-for-hot-pages).
 
 A retained page stays private even when the next job never writes it.
 A rotating sample releases up to one sixty-fourth of the candidates,

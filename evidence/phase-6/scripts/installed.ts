@@ -95,6 +95,18 @@ async function selected(vm: OciMachine, profile: string) {
   console.log("profile", profile, "running");
 }
 
+// A machine that takes one command batch, with these files inside.
+async function jobs(role: string, files: Record<string, string>) {
+  const vm = await create(role, true);
+  for (const [name, dest] of Object.entries(files)) {
+    trace("install", name);
+    await machine.fs.write(vm, dest, await readFile(root + "/" + name), { mode: 0o755 });
+  }
+  await exec(vm, "test -x /mulligan-agent && test -r /job && test -c /dev/mem && sync");
+  await selected(vm, "commands");
+  return vm;
+}
+
 async function neighbour() {
   const vm = await find("neighbour");
   const token = await exec(vm, 'test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id');
@@ -127,7 +139,7 @@ async function refusedCapture(vm: OciMachine) {
   console.log("pending point removed after worker refusal");
 }
 
-async function compare(trial: "continuity" | "refusal" | "rewind") {
+async function compare(trial: "continuity" | "refusal" | "rewind" | "client") {
   const continuity = trial === "continuity";
   const short = trial !== "rewind";
   const initial = await usage(client, trial + "-before", short ? 12 : 72);
@@ -136,7 +148,7 @@ async function compare(trial: "continuity" | "refusal" | "rewind") {
   await exec(vm, "echo marked > /tmp/mulligan && sync");
   const bootId = "cat /proc/sys/kernel/random/boot_id";
   const original = short ? await exec(vm, bootId) : "";
-  const child = ssh(vm.id, "orders");
+  const child = ssh(vm.id, trial === "client" ? "client" : "orders");
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
   async function order(verb: string) {
     trace("order", verb);
@@ -455,7 +467,7 @@ try {
     await preparePoint("orm.sh", 577);
   } else if (mode === "suiteseed") {
     await preparePoint("suite.sh", 2579);
-  } else if (mode === "plain" || mode === "rewound" || mode === "explain") {
+  } else if (mode === "plain" || mode === "rewound" || mode === "explain" || mode === "triage" || mode === "command") {
     const [orders, extra] = process.argv.slice(3);
     check(/^(file|\d+)(,(file|\d+))*$/.test(orders ?? "") && /^\d*$/.test(extra ?? ""), "expected orders");
     await suite(mode, orders!.split(","), extra ?? "");
@@ -477,17 +489,32 @@ try {
     const witness = await create("neighbour");
     const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
     await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
-    const vm = await create("commands", true);
-    for (const [name, dest] of [["mulligan-agent", "/mulligan-agent"], ["job.sh", "/job"]] as const) {
-      trace("install", name);
-      await machine.fs.write(vm, dest, await readFile(root + "/" + name), { mode: 0o755 });
-    }
-    await exec(vm, "test -x /mulligan-agent && test -r /job && test -c /dev/mem && sync");
-    await selected(vm, "commands");
+    await jobs("commands", { "mulligan-agent": "/mulligan-agent", "job.sh": "/job" });
     await neighbour();
   } else if (mode === "commands") {
     await action(await find("commands"), "run");
     await neighbour();
+  } else if (mode === "clientrun") {
+    const vm = await find("commands");
+    await action(vm, mode);
+    await kernel(vm);
+    await remove(vm);
+    await action(vm, "release");
+    await neighbour();
+  } else if (mode === "limit") {
+    const trial = process.argv[3];
+    check(trial === "tiny" || trial === "prove", "expected tiny or prove");
+    const initial = await usage(client, "limit-before", 12);
+    const machines: OciMachine[] = [];
+    for (let n = 1; n <= (trial === "tiny" ? 1 : 4); n++)
+      machines.push(await jobs(`limit-${trial}-${n}`, { "mulligan-agent": "/mulligan-agent", "job.sh": "/job", pages: "/pages" }));
+    await action(machines[0]!, "limit-" + trial, machines.slice(1).map(vm => vm.id));
+    for (const vm of machines) {
+      await kernel(vm);
+      await remove(vm);
+      await action(vm, "release");
+    }
+    check(await usage(client, "limit-after") === initial, "pool did not return to baseline");
   } else if (mode === "capture") {
     const vm = await find("commands");
     await kernel(vm);
@@ -505,7 +532,7 @@ try {
     await neighbour();
     await kernel(await find("neighbour"));
     await remove(await find("neighbour"));
-  } else if (mode === "continuity" || mode === "refusal" || mode === "rewind") {
+  } else if (mode === "continuity" || mode === "refusal" || mode === "rewind" || mode === "client") {
     await compare(mode);
   } else {
     throw new Error("unknown case");

@@ -1054,3 +1054,42 @@ and named `test_makemigrations_writes_file`, in 49 trials and 149 seconds.
 This finds tests that an earlier one breaks. It cannot see tests that
 pass only because of an earlier one. The return before every test
 [found those](#the-whole-tortoise-orm-suite).
+
+### A higher limit for hot pages
+
+The VMM keeps pages that most tests write and copies their marked bytes
+back, so the next test does not fault them again. It kept at most
+16,384. A test that creates a database here writes about 22,700, so
+some 7,000 were given back and faulted in again after every return.
+[Virtax f029a63f7](https://github.com/hicksonhaziel/virtax/commit/f029a63f7)
+raises the limit to 32,768 pages or one eighth of RAM. Both builds ran
+the same work on one server in one boot.
+
+| | [16,384 pages](logs/limit/old) | [32,768 pages](logs/limit/new) |
+|---|---:|---:|
+| First 100 tests of seed 17, one fork | 330.0 s | 121.4 s |
+| Median test with its return | 3,303 ms | 767 ms |
+| Median pages given back, from test 11 on | 7,811 | 797 |
+| Most pages kept | 15,970 | 26,750 |
+| 500 small jobs, median | 14.7 ms | 12.1 ms |
+
+All 100 verdicts are the same. The small jobs never come near either
+limit, so their difference is noise between two runs. The price is up
+to 64 MiB more memory on the host for each marked machine.
+
+**A full comparison after each of 1,000 returns found no difference.**
+Four machines did [250 each](logs/limit/new/limit-prove.log) with a job
+that writes 20,000 pages. The mark kept more than 16,384 pages in
+[987 of them](logs/limit/new/limit-prove.raw), so the new range was in use.
+One machine would have needed 37 minutes.
+
+[One command](logs/limit/new/command-17-198.log) now runs seed 17 plain
+and sorts its 29 failures in 121.9 seconds, with the same 14 and 15 as
+[before](#plain-once-then-only-the-failures).
+
+From this directory, `check_limit.py` recomputes the table.
+
+```bash
+PYTHONPATH=../../pytest-mulligan python3 scripts/live/check_limit.py \
+  logs/limit logs/suite/names.json
+```

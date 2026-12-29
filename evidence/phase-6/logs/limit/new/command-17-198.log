@@ -1,0 +1,32 @@
+passes from the mark: tests/cli/test_cli.py::test_init_creates_migrations_package
+passes from the mark: tests/test_query_api.py::test_rows_affected_update
+passes from the mark: tests/test_query_api.py::test_rows_affected_delete
+passes from the mark: tests/test_query_api.py::test_rows_affected_select_asyncpg
+passes from the mark: tests/test_query_api.py::test_rows_affected_select_driver_rowcount
+passes from the mark: tests/backends/test_postgres.py::test_explain_settings
+passes from the mark: tests/backends/test_postgres.py::test_explain_costs
+passes from the mark: tests/backends/test_postgres.py::test_explain_buffers
+passes from the mark: tests/backends/test_postgres.py::test_explain_default_verbose
+passes from the mark: tests/backends/test_postgres.py::test_explain_format_yaml
+passes from the mark: tests/backends/test_postgres.py::test_explain_format_text
+passes from the mark: tests/backends/test_postgres.py::test_explain_format_xml
+passes from the mark: tests/backends/test_postgres.py::test_explain_summary
+passes from the mark: tests/backends/test_postgres.py::test_explain_unsupported_option
+fails both ways: tests/utils/test_describe_model.py::test_describe_model_json
+fails both ways: tests/utils/test_describe_model.py::test_describe_model_uuidpk_native
+fails both ways: tests/utils/test_describe_model.py::test_describe_model_straight_native
+fails both ways: tests/utils/test_describe_model.py::test_describe_model_source
+fails both ways: tests/migrations/test_state_performance.py::test_state_building_performance_200_models
+fails both ways: tests/contrib/postgres/test_json.py::test_json_int_comparisons
+fails both ways: tests/contrib/postgres/test_json.py::test_json_defaults
+fails both ways: tests/contrib/postgres/test_json.py::test_json_in
+fails both ways: tests/contrib/postgres/test_json.py::test_date_comparisons
+fails both ways: tests/contrib/postgres/test_json.py::test_json_list
+fails both ways: tests/contrib/postgres/test_json.py::test_nested_nested
+fails both ways: tests/contrib/postgres/test_json.py::test_json_string_comparisons
+fails both ways: tests/contrib/postgres/test_json.py::test_json_float_comparisons
+fails both ways: tests/contrib/postgres/test_json.py::test_nested
+fails both ways: tests/backends/test_postgres.py::test_ssl_true
+2579 tests, 29 failed, 14 pass from the mark, 121.9 s
+tests/cli/test_cli.py::test_init_creates_migrations_package: reproduced
+  after tests/cli/test_cli.py::test_makemigrations_writes_file

@@ -51,8 +51,8 @@ python -m mulligan.suite mch_... names.json --order order.json \
   --why 'tests/test_a.py::test_b' --host ./mulligan-host
 ```
 
-On [all 2,579 Tortoise ORM tests](../evidence/phase-6/README.md#plain-once-then-only-the-failures)
-in one shuffled order this took 194 seconds and split 29 failures into
+On [all 2,579 Tortoise ORM tests](../evidence/phase-6/logs/limit/new/command-17-198.log)
+in one shuffled order this took 122 seconds. It split 29 failures into
 14 leaks and 15 that also fail from the mark.
 
 This needs a [session prepared with the plugin](pytest.md#inside-a-disposable-vm).
