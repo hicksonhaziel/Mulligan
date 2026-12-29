@@ -1,0 +1,36 @@
+created manual docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile manual running
+ready cpus=1 bytes=1073741824 nets=0 boots=1
+mark ok released=0
+{"run":1,"returned_us":9348,"checked_us":205416,"response":"rewind ok released=711"}
+{"run":2,"returned_us":9985,"checked_us":187204,"response":"rewind ok released=801"}
+{"run":3,"returned_us":11227,"checked_us":215586,"response":"rewind ok released=751"}
+{"run":4,"returned_us":7824,"checked_us":50739,"response":"rewind ok released=161"}
+{"run":5,"returned_us":9592,"checked_us":25568,"response":"rewind ok released=102"}
+{"run":6,"returned_us":7350,"checked_us":22691,"response":"rewind ok released=59"}
+{"run":7,"returned_us":7092,"checked_us":21918,"response":"rewind ok released=49"}
+{"run":8,"returned_us":6413,"checked_us":37002,"response":"rewind ok released=83"}
+{"run":9,"returned_us":8506,"checked_us":27122,"response":"rewind ok released=72"}
+{"run":10,"returned_us":6824,"checked_us":25799,"response":"rewind ok released=45"}
+{"run":11,"returned_us":8693,"checked_us":24264,"response":"rewind ok released=29"}
+{"run":12,"returned_us":6487,"checked_us":24519,"response":"rewind ok released=62"}
+{"run":13,"returned_us":7765,"checked_us":23907,"response":"rewind ok released=66"}
+{"run":14,"returned_us":7380,"checked_us":20883,"response":"rewind ok released=37"}
+{"run":15,"returned_us":7314,"checked_us":19837,"response":"rewind ok released=33"}
+{"run":16,"returned_us":7742,"checked_us":22562,"response":"rewind ok released=46"}
+{"run":17,"returned_us":8341,"checked_us":25304,"response":"rewind ok released=33"}
+{"run":18,"returned_us":7201,"checked_us":25488,"response":"rewind ok released=30"}
+{"run":19,"returned_us":6212,"checked_us":21371,"response":"rewind ok released=30"}
+{"run":20,"returned_us":6531,"checked_us":20546,"response":"rewind ok released=34"}
+{"run":21,"returned_us":7376,"checked_us":21189,"response":"rewind ok released=32"}
+{"run":22,"returned_us":7177,"checked_us":22157,"response":"rewind ok released=33"}
+{"run":23,"returned_us":6846,"checked_us":21000,"response":"rewind ok released=33"}
+{"run":24,"returned_us":6822,"checked_us":22154,"response":"rewind ok released=37"}
+{"run":25,"returned_us":6619,"checked_us":19467,"response":"rewind ok released=39"}
+{"run":26,"returned_us":6550,"checked_us":23541,"response":"rewind ok released=35"}
+{"run":27,"returned_us":6983,"checked_us":23941,"response":"rewind ok released=36"}
+{"run":28,"returned_us":6621,"checked_us":23067,"response":"rewind ok released=30"}
+{"run":29,"returned_us":7641,"checked_us":21302,"response":"rewind ok released=33"}
+{"run":30,"returned_us":6030,"checked_us":17273,"response":"rewind ok released=37"}
+unmark ok released=0
+guest kernel checked

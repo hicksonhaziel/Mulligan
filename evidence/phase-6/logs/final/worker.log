@@ -1,0 +1,14 @@
+# Excerpts of the script output. Package lists and hashes are left out.
+# sudo bash worker.sh .
+active
+active
+ready, settings in /run/virtax/rewind
+# sudo bash worker.sh --undo, then again
+active
+active
+the original build is back
+nothing to undo
+# sudo bash worker.sh .
+active
+active
+ready, settings in /run/virtax/rewind

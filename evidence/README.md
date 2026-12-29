@@ -138,4 +138,16 @@ passed. Run `python3 scripts/live/check_controls.py logs/forks/controls`.
 The [whole Tortoise ORM suite](phase-6/README.md#the-whole-tortoise-orm-suite)
 changes 19 results in each of two shuffled orders. With a return before
 each test both orders agree on all 2,579 verdicts, at a much longer
-running time.
+running time. [A higher limit for hot pages](phase-6/README.md#a-higher-limit-for-hot-pages)
+cuts that time to about a quarter with the same verdicts. A thousand
+returns above the old limit passed the full comparison. Run
+`python3 scripts/live/check_limit.py logs/limit logs/suite/names.json`.
+
+The [final build on a clean install](phase-6/README.md#the-final-build-on-a-clean-install)
+repeats the 30 replacements and 30 rewinds and follows the install page
+to a first rewind. Run `python3 scripts/compare.py logs/final/replacement.log logs/final/rewind.log`.
+
+[Plain once, then only the failures](phase-6/README.md#plain-once-then-only-the-failures)
+sorts the 29 failures of one order through the Python client. Run
+`python3 scripts/live/check_client.py logs/client logs/suite`. Both
+need `PYTHONPATH=../../pytest-mulligan`.

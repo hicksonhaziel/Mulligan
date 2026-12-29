@@ -1,0 +1,85 @@
+$ vx disk from-image docker.io/library/alpine:3.24 --name first-boot
+$ vx disk wait DISK
+│ Waiting for the disk DISK…
+The disk DISK is ready.
+$ vx machine create DISK --name first --cpus 1 --memory 1G -- sleep 3600
+$ vx machine wait MACHINE running
+│ Waiting for the machine MACHINE to be running…
+          ID: MACHINE
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  DISK
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+$ vx machine stop MACHINE
+Stopping machine MACHINE
+$ vx machine wait MACHINE stopped
+│ Waiting for the machine MACHINE to be stopped…
+          ID: MACHINE
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  DISK
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+manual
+$ vx machine start MACHINE
+Starting machine MACHINE
+$ vx machine wait MACHINE running
+│ Waiting for the machine MACHINE to be running…
+          ID: MACHINE
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  DISK
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+$ vx machine exec MACHINE -- sh -c echo before > /root/note; sync
+tool> ready cpus=1 bytes=1073741824 nets=0 boots=1
+tool> mark ok released=0
+$ vx machine exec MACHINE -- sh -c echo after > /root/note; rm -rf /etc /usr; sync
+$ vx machine exec MACHINE -- sh -c cat /root/note; ls /etc | wc -l
+after
+sh: wc: not found
+ls: /etc: No such file or directory
+broken as planned
+tool> rewind ok released=1358
+$ vx machine exec MACHINE -- sh -c cat /root/note; ls /etc | wc -l
+before
+35
+tool> unmark ok released=0
+tool ended 0
+$ vx machine stop MACHINE
+Stopping machine MACHINE
+$ vx machine wait MACHINE stopped
+│ Waiting for the machine MACHINE to be stopped…
+          ID: MACHINE
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  DISK
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+$ vx machine remove MACHINE --disks boot
+Removed the machine MACHINE.
+Removed its disks DISK.
+first rewind done

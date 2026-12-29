@@ -58,6 +58,18 @@ print(
     "1000 proved returns,", sum(k > 16384 for k in kept), "kept more than 16384 pages"
 )
 
+# Every verdict of the whole order, against the run on the old build.
+whole = {
+    name: {r[2]: r[3] for r in rows(path)}
+    for name, path in (
+        ("old", Path(sys.argv[2]).parent / "spread-17.log"),
+        ("new", logs / "new" / "spread-17.log"),
+    )
+}
+assert whole["old"] == whole["new"] and len(whole["new"]) == len(names)
+print("same verdict for", len(names), "tests of seed 17,", end=" ")
+print((logs / "new" / "spread-17.log").read_text().splitlines()[-1])
+
 # The published command must sort the failures like the trial before it.
 lines = (logs / "new" / "command-17-198.log").read_text().splitlines()
 sorted_as = {

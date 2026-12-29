@@ -989,7 +989,9 @@ QEMU it passes. After a return on this lab it took 35.6 and 27.6
 seconds, so its failure says nothing about the suite.
 
 **This is far slower than a plain run.** 72 seconds become 48 to 55
-minutes on six forks. About 60 percent of the tests create a database
+minutes on six forks. A [later build](#a-higher-limit-for-hot-pages)
+brings seed 17 down to 15 minutes. The rest of this section describes
+the earlier one. About 60 percent of the tests create a database
 again after the return, and they take 95 percent of the time. On a
 single fork such a test took 3.3 seconds in the
 [first 100 tests of seed 17](logs/suite/rewound-17-100.log), a quick
@@ -1087,9 +1089,52 @@ One machine would have needed 37 minutes.
 and sorts its 29 failures in 121.9 seconds, with the same 14 and 15 as
 [before](#plain-once-then-only-the-failures).
 
+**The whole of seed 17 with a return before every test took
+[884.8 seconds](logs/limit/new/spread-17.log) on six forks, where the
+lower limit took 3,301.4.** All 2,579 verdicts are the same as
+[in that run](logs/suite/spread-17.log). A plain run takes 72. Seed 29
+was not repeated. After this run the host audit stopped on
+[one new kernel warning](logs/limit/new/spread-17.host.log), a timer
+interrupt that took 21 ms. It names neither KVM nor the memory module.
+The server is itself a virtual machine and may have been off its
+processor, which was not checked. The audit began anew after it.
+
 From this directory, `check_limit.py` recomputes the table.
 
 ```bash
 PYTHONPATH=../../pytest-mulligan python3 scripts/live/check_limit.py \
   logs/limit logs/suite/names.json
+```
+
+### The final build on a clean install
+
+A new overlay of the untouched virtax 0.1.25 install, set up only by
+[the install page](../../docs/install.md). The programs were built
+before, from [virtax f029a63f7](https://github.com/hicksonhaziel/virtax/tree/f029a63f7).
+Same [nested setup and kernels](#reproduce-on-an-isolated-install) as
+before. [The script](../../install/worker.sh) installed them, brought
+the originals back and [installed them again](logs/final/worker.log).
+
+**The comparison again.** 30 forced replacements, then 30 rewinds, in
+one boot, timed as in the [first comparison](#same-boot-comparison).
+
+| Through the checked SDK read | p50 | p99 (maximum) | Pool segments before / 10 / 20 / 30 / after |
+|---|---:|---:|---|
+| [Replacement](logs/final/replacement.log) | 640.657 ms | 866.641 ms | 23 / 28 / 28 / 28 / 23 |
+| [Rewind](logs/final/rewind.log) | 23.067 ms | 215.586 ms | 23 / 26 / 26 / 26 / 23 |
+
+The first three rewinds took 205, 187 and 215 ms, while the VMM learned
+which pages to keep. The checked file is in memory, as before. The host
+audits [before and after each arm](logs/final/checks.log) found no new
+kernel warning.
+
+**The first rewind by hand.** [The commands of the page](scripts/first.sh)
+ran as written, with the control tool on a pipe. The guest deleted
+`/etc` and `/usr` and changed a file on its disk. After the rewind
+[all of it was back](logs/final/first.log). Machine and disk names are
+replaced in that log.
+
+```bash
+python3 scripts/compare.py logs/final/replacement.log logs/final/rewind.log
+python3 scripts/check_pool.py logs/final
 ```

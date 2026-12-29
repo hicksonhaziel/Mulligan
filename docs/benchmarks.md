@@ -36,6 +36,8 @@ On the [same virtax install](../evidence/phase-6/README.md#same-boot-comparison)
 with the same image and size, going back to a known state and reading
 a file took [649 ms with virtax’s rollback example](../evidence/phase-6/logs/compare/replacement.log)
 and [23 ms with a rewind in place](../evidence/phase-6/logs/compare/rewind.log).
+The [final build on a clean install](../evidence/phase-6/README.md#the-final-build-on-a-clean-install)
+gives 641 and 23 ms.
 These are medians of 30 runs each in one boot. **About 28 times faster
 for this check.**
 
@@ -219,7 +221,8 @@ the nested host set that limit with or without a mark.
 
 One shuffled order of 2,579 Tortoise ORM tests takes
 [72 seconds in one process](../evidence/phase-6/README.md#the-whole-tortoise-orm-suite)
-and 48 to 55 minutes with a return before each test on six forks of the
-nested lab. Most tests recreate their database after the return and
+and [15 minutes](../evidence/phase-6/README.md#a-higher-limit-for-hot-pages)
+with a return before each test on six forks of the nested lab. Before
+the VMM kept enough pages in place it took 48 to 55. Most tests recreate their database after the return and
 fault their pages back in. This buys verdicts that do not depend on the
 order. It does not buy time.
