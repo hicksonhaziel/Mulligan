@@ -1,3 +1,14 @@
 {"stage":"list","size":256,"used":143,"kept":64,"available":49}
 {"stage":"clean","size":256,"used":143,"kept":64,"available":49}
 {"stage":"reclaimed","size":256,"used":23,"kept":64,"available":169}
+{"stage":"replace-before","size":256,"used":23,"kept":64,"available":169}
+{"stage":"replace-10","size":256,"used":28,"kept":64,"available":164}
+{"stage":"replace-20","size":256,"used":28,"kept":64,"available":164}
+{"stage":"replace-30","size":256,"used":28,"kept":64,"available":164}
+{"stage":"replace-after","size":256,"used":23,"kept":64,"available":169}
+{"stage":"rewind-before","size":256,"used":23,"kept":64,"available":169}
+{"stage":"rewind-10","size":256,"used":26,"kept":64,"available":166}
+{"stage":"rewind-20","size":256,"used":26,"kept":64,"available":166}
+{"stage":"rewind-30","size":256,"used":26,"kept":64,"available":166}
+{"stage":"rewind-after","size":256,"used":23,"kept":64,"available":169}
+{"stage":"verify","size":256,"used":23,"kept":64,"available":169}

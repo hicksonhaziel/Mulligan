@@ -32,7 +32,16 @@ resume. Its seven samples per condition describe pause and save only.
 
 ## Installed comparison
 
-The [same-session attempt](../evidence/phase-6/README.md#replacement-interruption)
+The [completed comparison](../evidence/phase-6/README.md#same-boot-comparison)
+times the return through the same SDK file check in one boot. The
+nearest-rank median of 30 [replacements](../evidence/phase-6/logs/compare/replacement.log)
+was 649.009 ms. For 30 [rewinds](../evidence/phase-6/logs/compare/rewind.log)
+it was 22.823 ms, a ratio of 28.4 to one. The maxima were 815.308 and
+237.885 ms respectively. The ratio describes this one Alpine file check
+against immediate replacement. It says nothing about the speed of pytest
+on an already running computer.
+
+The [earlier attempt](../evidence/phase-6/README.md#replacement-interruption)
 stopped during the write before replacement 23. The 22 completed
 rows cannot support a speed comparison. The installed command batch
 uses its own notebook for replies. The comparison requires an SDK

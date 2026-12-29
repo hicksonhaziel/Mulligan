@@ -108,3 +108,8 @@ from `phase-6/` to check the interruption.
 include each of five failing controls and their replays. Run
 `python3 evidence/phase-6/scripts/boundaries.py` after the static build
 to exercise the three process cases.
+
+The [same-boot repeat](phase-6/README.md#same-boot-comparison)
+has 30 checked replacements and 30 checked rewinds. From `phase-6/`
+run `python3 scripts/compare.py logs/compare/replacement.log logs/compare/rewind.log`
+and `python3 scripts/check_pool.py logs/compare`.

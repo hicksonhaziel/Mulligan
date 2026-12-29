@@ -227,7 +227,7 @@ dirty file. It includes the order on a persistent connection and
 the same SDK read as the replacement run. The [reader](scripts/compare.py)
 requires 30 checked rows from each file before printing percentiles
 with `python3 scripts/compare.py replacement.log rewind.log`.
-Only synthetic rewind data has exercised this reader.
+See the [completed repeat](#same-boot-comparison) for the full pair.
 
 ## Runner boundary checks
 
@@ -348,3 +348,42 @@ per replacement.
 
 Run `python3 scripts/check_pool.py logs/compare --cleanup-only` here
 to check the list, the protected counts and the drop in occupancy.
+
+### Same-boot comparison
+
+Mulligan `91a44c2` and [worker, storage and VMM](https://github.com/hicksonhaziel/virtax/tree/ad4d441c9)
+on the overlay above. Same [nested setup and kernels](#reproduce-on-an-isolated-install),
+new binaries installed after reclamation. In order, 30 forced replacements
+and 30 manual rewinds, each on one processor and 1 GiB with no network.
+The [host checks](logs/compare/checks.log) compare the Ubuntu boot ID
+before and after, with zero new kernel warnings and empty module inventory
+between arms and after deletion.
+
+| Through the checked SDK read | Nearest-rank p50 | p99 (maximum) | Pool segments before / 10 / 20 / 30 / after |
+|---|---:|---:|---|
+| [Replacement](logs/compare/replacement.log) | 649.009 ms | 815.308 ms | 23 / 28 / 28 / 28 / 23 |
+| [Rewind](logs/compare/rewind.log) | 22.823 ms | 237.885 ms | 23 / 26 / 26 / 26 / 23 |
+
+Both [pool series](logs/compare/usage.log) return to baseline. The
+[closing inventory](logs/compare/verify.log) matches the protected set.
+Both series include the first cold measurements. The marked
+machine uses fixed resources. Replacement uses the original example's
+defaults for maximum size. The rewind timer includes the persistent
+order channel and the SDK read. It excludes initial setup and marking.
+The first three checked rewinds took 206.873, 208.031 and 237.885 ms.
+
+There were [13 storage sync errors](logs/compare/sync.log) across
+both arms. Each names a layer already complete in the pool and given
+up locally. The storage service reports that it reads that layer from
+the pool. There was no logged wait for pool space. The excerpt contains
+the worker and storage warning and error lines from service startup
+through the two arms, plus the preceding completion and local release
+for each affected layer. Colour codes are removed and layer IDs have
+consistent aliases. No guest check failed.
+
+Replay from this directory with
+
+```bash
+python3 scripts/compare.py logs/compare/replacement.log logs/compare/rewind.log
+python3 scripts/check_pool.py logs/compare
+```
