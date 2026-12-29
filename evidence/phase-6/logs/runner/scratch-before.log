@@ -1,0 +1,15 @@
+running 1 test
+
+thread 'vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket' (134404) panicked at worker/vmm/src/vm/rewind/disk.rs:204:33:
+scratch exhaustion went unreported: ()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket ... FAILED
+
+failures:
+
+failures:
+    vm::rewind::disk::storage_confirms_the_three_orders_on_the_volume_socket
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p virtax-vmm --lib`

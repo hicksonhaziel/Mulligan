@@ -1,0 +1,3 @@
+=========================== short test summary info ============================
+ERROR tests/backends/test_postgres.py::test_explain_costs - tortoise.exceptio...
+1 error in 0.56s

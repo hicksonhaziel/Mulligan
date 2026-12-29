@@ -1,0 +1,4 @@
+PASSED tests/test_query_api.py::test_execute_pypika_empty_result
+SKIPPED [1] .venv/lib/python3.13/site-packages/_pytest/unittest.py:521: Capability dialect != sqlite
+ERROR tests/test_query_api.py::test_rows_affected_update - tortoise.exception...
+1 passed, 1 skipped, 1 error in 0.99s

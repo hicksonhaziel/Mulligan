@@ -1,0 +1,10 @@
+tests/cli/test_cli.py::test_init_creates_migrations_package reproduced trials 31
+requires tests/cli/test_cli.py::test_migrate_accepts_dotted_target
+tests/backends/test_postgres.py::test_explain_costs reproduced trials 35
+requires tests/backends/test_postgres.py::test_explain_format_yaml
+requires tests/backends/test_postgres.py::test_schema
+both single omissions pass
+tests/test_query_api.py::test_rows_affected_update reproduced trials 35
+requires tests/test_query_api.py::test_rows_affected_select_sqlite
+requires tests/test_query_api.py::test_execute_pypika_empty_result
+both single omissions pass

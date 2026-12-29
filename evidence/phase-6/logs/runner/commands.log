@@ -1,0 +1,12 @@
+job=1 test="zero" result=pass kept=7 omitted=0 elapsed_us=39857
+job=2 test="signal" result=signal-15 kept=0 omitted=0 elapsed_us=37729
+job=3 test="empty" result=pass kept=0 omitted=0 elapsed_us=43182
+job=4 test="bad <&\"'" result=pass kept=5 omitted=0 elapsed_us=47476
+job=5 test="large" result=pass kept=262144 omitted=337859 elapsed_us=48880
+job=6 test="exit" result=exit-42 kept=6 omitted=0 elapsed_us=43864
+AGENT signal=9
+job=7 test="timeout" result=timeout incomplete kept=0 omitted=0 elapsed_us=2003465
+job=8 test="$(echo no); *" result=pass kept=13 omitted=0 elapsed_us=55556
+job=1 test="/no-such-program-mulligan" result=io-2 kept=38 omitted=0 elapsed_us=1880
+job=1 test="true" result=pass kept=0 omitted=0 elapsed_us=2909
+statuses, exact 256 KiB tail, arguments and JUnit XML verified

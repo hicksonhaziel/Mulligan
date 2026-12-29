@@ -1,0 +1,8 @@
+100 isolated items, single import, session setup and teardown, 100 JUnit cases
+.omitted return leaked both file and SQLite row to item 13, -x stopped
+.item 12 report rejected for item 13 before JUnit
+.1 planted, returned 1, trials=49
+.2 planted, returned 2, trials=81
+2 planted, returned 500, trials=33
+..........
+14 passed in 6.72s

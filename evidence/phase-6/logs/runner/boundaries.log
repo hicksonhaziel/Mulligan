@@ -1,0 +1,6 @@
+job=1 test="/bin/sh" result=pass kept=3 omitted=0 elapsed_us=46926
+AGENT signal=9
+job=1 test="/bin/sh" result=timeout incomplete kept=262144 omitted=17861 elapsed_us=1017017
+inherited pipe: pass with exact output
+timeout: exact incomplete tail with omission count
+completed before reading stdout ['first', 'second', 'third']

@@ -1,0 +1,3 @@
+AGENT signal=9
+job=1 test="/bin/sh" result=timeout kept=0 omitted=0 elapsed_us=1012463
+AssertionError: child exit lost

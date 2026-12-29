@@ -1,0 +1,16 @@
+running 1 test
+host saw Err(Error { kind: UnexpectedEof, message: "failed to fill whole buffer" }), run ended (true, Err("invalid or duplicate bell"))
+
+thread 'orders::run::tests::a_bell_right_after_the_deadline_is_a_timeout' (126106) panicked at worker/vmm/src/orders/run/tests.rs:251:20:
+called `Result::unwrap()` on an `Err` value: Error { kind: UnexpectedEof, message: "failed to fill whole buffer" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test orders::run::tests::a_bell_right_after_the_deadline_is_a_timeout ... FAILED
+
+failures:
+
+failures:
+    orders::run::tests::a_bell_right_after_the_deadline_is_a_timeout
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `-p virtax-vmm --lib`

@@ -103,3 +103,8 @@ Run `python3 scripts/check_installed.py` from `phase-6/`.
 The [replacement attempt](phase-6/README.md#replacement-interruption)
 ends at the dirty step of round 23. Run `python3 scripts/compare.py`
 from `phase-6/` to check the interruption.
+
+[Runner boundary checks](phase-6/README.md#runner-boundary-checks)
+include each of five failing controls and their replays. Run
+`python3 evidence/phase-6/scripts/boundaries.py` after the static build
+to exercise the three process cases.

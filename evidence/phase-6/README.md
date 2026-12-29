@@ -112,6 +112,12 @@ neighbour, then zero of each [after removing it](logs/installed/finish.log).
 No new host kernel warnings. Capture reached ready. There is no test
 of restoring that point here. The scratch attachment is temporary.
 
+The initial four jobs took 295.823, 160.406, 161.438 and 162.962 ms.
+Job 5 took 28.159 ms. In jobs 6 through 100 the median was 13.873 ms
+and the maximum was 28.200 ms. These [host durations](logs/installed/commands.log)
+include returning the machine. They use notebook replies, a different
+path from SDK file checks.
+
 Replay the three records and the inventory with
 `python3 scripts/check_installed.py` from this directory. The program
 requires the integer microseconds and the six-place JUnit seconds
@@ -222,3 +228,70 @@ the same SDK read as the replacement run. The [reader](scripts/compare.py)
 requires 30 checked rows from each file before printing percentiles
 with `python3 scripts/compare.py replacement.log rewind.log`.
 Only synthetic rewind data has exercised this reader.
+
+## Runner boundary checks
+
+One offline replay each on the Fedora host above. Mulligan `bbb40da`
+and [virtax](https://github.com/hicksonhaziel/virtax/tree/ad4d441c9).
+Each regression first ran with its production change absent.
+
+| Before | Observed after |
+|---|---|
+| [Late bell closes the socket](logs/runner/late-before.log) on `24d5ddcf1` | [Timeout, next job, unmark](logs/runner/socket.log) |
+| [Inherited pipe causes timeout](logs/runner/inherited-before.log) on `794463d` | [Foreground output survives](logs/runner/boundaries.log) |
+| [Lost timeout output](logs/runner/interrupted-before.log) before `36e05f4` | [Exact incomplete tail and 17,861 omitted bytes](logs/runner/boundaries.log) |
+| [Unread stdout stalls after job one](logs/runner/blocked-before.log) before `a153976` | [Three jobs finish before the first read](logs/runner/boundaries.log) |
+| [Full scratch disk goes unreported](logs/runner/scratch-before.log) on `17cdf232b` | [Reset confirmed, no verdict, unmark and host exit 2](logs/runner/socket.log) |
+
+The volume test uses a one-page limit and a real storage socket. A separate
+test connects the real host to a simulated machine. Its first version
+rang a bell on the coordinator thread. The guard refused it with
+`processor cannot rewind itself`. The simulator now uses a different thread.
+The negative logs omit local build paths and Python traceback frames.
+The [command tests](logs/runner/commands.log) use actual child processes.
+The [pytest controls](logs/runner/plugin.log) include failed trials.
+Only the [four plain QEMU actions](logs/runner/dry.log) boot a guest
+here, with the installed guest kernel and TCG as above.
+
+From the repository root after the static build, run
+
+```bash
+python3 evidence/phase-6/scripts/boundaries.py
+python3 evidence/phase-6/scripts/commands.py
+python3 evidence/phase-6/scripts/dry.py "$kernel" "$alpine"
+(cd pytest-mulligan && PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest -q -s)
+export MULLIGAN_HOST=$PWD/target/x86_64-unknown-linux-musl/release/mulligan-host
+cd virtax
+cargo test --locked -p virtax-vmm --lib -- orders::run::tests vm::rewind::disk::storage_confirms --include-ignored --nocapture --test-threads=1
+```
+
+## Three real orders
+
+[Local replay](logs/runner/victims.log), same host, Python 3.13.14,
+PostgreSQL 18.3 on a private Unix socket, Mulligan `bbb40da` and
+[Tortoise ORM](https://github.com/tortoise/tortoise-orm/tree/a09273419).
+The [check](scripts/victims.py) supplies the three reduced prefixes.
+Each trial starts a fresh interpreter. There is no VM or rewind here.
+
+The CLI case requires one predecessor. The explain and rows-affected
+cases each require two in this order. Both single omissions pass for
+each pair. These are sufficient causes. Other orders can fail too.
+The search calls the trial 31, 35 and 35 times respectively. The
+script also checks each pair with each member omitted once more.
+
+The first [setup error](logs/runner/setup.log) occurred without the
+role's default database. A later check incorrectly required all prefix
+items to pass. In the [query case](logs/runner/query.log) PostgreSQL
+skips the SQLite test, yet leaving it out changes the outcome. The
+victim errors during setup with a missing default connection. The
+replay requires that specific error and the expected statuses in order.
+These two logs contain only pytest summary lines to exclude local paths.
+
+Set `SUITE` to the absolute pinned checkout. Use its test environment,
+with asyncpg, and an isolated server with a test role `suite` allowed
+to create databases and a default database of the same name.
+
+```bash
+export TORTOISE_TEST_DB="asyncpg://suite@:$PGPORT/test_{}?host=$PGHOST"
+PYTHONPATH="$PWD/pytest-mulligan" "$SUITE/.venv/bin/python" evidence/phase-6/scripts/victims.py
+```

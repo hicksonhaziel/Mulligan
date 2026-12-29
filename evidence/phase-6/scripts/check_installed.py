@@ -46,6 +46,10 @@ def check():
             rf"\S+ +INFO virtax_vmm::orders::run: job rewound job={i} full=false kept=\d+ released=\d+",
             plain,
         )
+    elapsed = [int(line.split("elapsed_us=")[1]) for line in commands[:-2]]
+    warm = sorted(elapsed[5:])
+    print("jobs 1-4 us", *elapsed[:4], "job 5 us", elapsed[4])
+    print("jobs 6-100 us p50", warm[len(warm) // 2], "max", warm[-1])
     inventory = lines("inventory.log")
     for label, pair in [
         ("before-install", (0, 0)),
