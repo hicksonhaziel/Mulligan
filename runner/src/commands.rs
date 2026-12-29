@@ -49,10 +49,10 @@ struct Reply {
 
 fn report(
     mut file: Option<File>,
-    count: usize,
+    count: Option<usize>,
     replies: mpsc::Receiver<Reply>,
 ) -> std::io::Result<()> {
-    if let Some(file) = &mut file {
+    if let (Some(file), Some(count)) = (&mut file, count) {
         writeln!(
             file,
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"mulligan\" tests=\"{}\">",
@@ -69,6 +69,18 @@ fn report(
         elapsed,
     } in replies
     {
+        if count.is_none() {
+            let mut out = std::io::stdout().lock();
+            writeln!(
+                out,
+                "{seq} {outcome} {omitted} {} {}",
+                output.len(),
+                elapsed.as_micros()
+            )?;
+            out.write_all(&output)?;
+            out.flush()?;
+            continue;
+        }
         writeln!(
             std::io::stdout(),
             "job={seq} test={name:?} result={outcome}{partial} kept={} omitted={omitted} elapsed_us={}",
@@ -108,7 +120,7 @@ fn report(
 }
 
 struct Batch<'a> {
-    tests: Vec<String>,
+    tests: Option<Vec<String>>,
     argv: &'a [String],
     dir: &'a str,
     timeout: u32,
@@ -131,7 +143,7 @@ impl Batch<'_> {
         // queues one bounded output record per job in the supplied batch.
         let (send, replies) = mpsc::channel();
         let file = self.report.take();
-        let count = self.tests.len();
+        let count = self.tests.as_ref().map(Vec::len);
         std::thread::scope(|scope| {
             let writer = scope.spawn(move || report(file, count, replies));
             let result = self.drive(book, stream, send, remote);
@@ -161,10 +173,20 @@ impl Batch<'_> {
         let mut passed = true;
         let limit = Duration::from_millis(self.timeout.into()) + Duration::from_secs(120);
         stream.set_read_timeout(Some(limit))?;
-        for name in &self.tests {
+        // A finite batch never reads stdin. For adaptive trials the next
+        // line depends on the preceding verdict. The VMM bounds idle time.
+        let orders: Box<dyn Iterator<Item = std::io::Result<String>> + '_> = match &self.tests {
+            Some(names) => Box::new(names.iter().cloned().map(Ok)),
+            None => Box::new(std::io::stdin().lines()),
+        };
+        for name in orders {
+            let name = name?;
+            if name.is_empty() {
+                return Err("empty trial".into());
+            }
             let start = Instant::now();
             let seq = queue.epoch + 1;
-            book.command(seq, seq, &self.job(name))?;
+            book.command(seq, seq, &self.job(&name))?;
             queue.epoch = seq;
             queue.resume(&book, Task::Command)?;
             stream.write_all(&self.timeout.to_le_bytes())?;
@@ -193,7 +215,7 @@ impl Batch<'_> {
             // A writer error is returned on join. Finish the protocol either way.
             let _ = send.send(Reply {
                 seq,
-                name: name.clone(),
+                name,
                 outcome,
                 partial,
                 output,
@@ -232,6 +254,7 @@ pub fn run(args: &[String]) -> Result<bool> {
     let mut report = None;
     let argv = &args[sep + 1..];
     let mut tests = None;
+    let mut adaptive = false;
     while let Some(key) = options.next() {
         let value = options.next().ok_or("option requires a value")?;
         match key.as_str() {
@@ -244,6 +267,8 @@ pub fn run(args: &[String]) -> Result<bool> {
                 }
             }
             "--dir" => dir = value,
+            "--each" if adaptive || tests.is_some() => return Err("duplicate --each".into()),
+            "--each" if value == "-" => adaptive = true,
             "--each" => {
                 tests = Some(
                     fs::read_to_string(value)?
@@ -264,14 +289,17 @@ pub fn run(args: &[String]) -> Result<bool> {
     if tests.is_empty() || tests.iter().any(|s| s.is_empty()) {
         return Err("empty test name or list".into());
     }
+    if adaptive && report.is_some() {
+        return Err("use --report with a finite test list".into());
+    }
     let mut batch = Batch {
-        tests,
+        tests: (!adaptive).then_some(tests),
         argv,
         dir,
         timeout: timeout * 1000,
         report: None,
     };
-    for name in &batch.tests {
+    for name in batch.tests.iter().flatten() {
         batch.job(name).encode()?;
     }
     if agent.is_some() == remote.is_some() || (agent.is_some() && period != 0) {

@@ -1,0 +1,6 @@
+job 1 pass 0 0
+job 2 pass 262144 7856
+job 3 pass 1 0
+multiline order rejected
+socket order and binary answer intact
+failed command fails the batch

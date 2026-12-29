@@ -512,3 +512,14 @@ The [module](logs/continuity/checks.log) has no remaining region or
 layer. The [original inventory](logs/continuity/preserved.log) matches.
 The worker excerpt omits journal prefixes, colour and unrelated
 lines. Aliases replace the address, socket and generated identifiers.
+
+### Adaptive controller
+
+On the same offline Fedora host, after the static build, run the
+[process check](scripts/stream.py) once with Python 3.13. It checks
+[output boundaries](logs/stream.log) and the session client against a
+local Unix listener. This uses processes and test memory.
+
+```sh
+PYTHONPATH=pytest-mulligan python evidence/phase-6/scripts/stream.py "$PWD/target/x86_64-unknown-linux-musl/release"
+```

@@ -476,6 +476,15 @@ fn main() {
         ),
         Some("guest") => guest(false),
         Some("serve") => guest(true),
+        Some("request") if a.len() == 4 => {
+            // A single request belongs to this boot of the command.
+            // The session listener is already present in the mark.
+            let mut peer = UnixStream::connect(&a[2]).expect("connect to session");
+            peer.write_all(a[3].as_bytes()).unwrap();
+            peer.shutdown(std::net::Shutdown::Write).unwrap();
+            let count = std::io::copy(&mut peer, &mut std::io::stdout()).unwrap();
+            assert!(count > 0, "missing session reply");
+        }
         None => init(),
         _ => panic!("unknown mode"),
     }

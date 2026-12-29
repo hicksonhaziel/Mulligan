@@ -178,3 +178,21 @@ The [plain QEMU transcript](../evidence/phase-5/logs/paired.log) contains
 ten guest actions and five write sizes. The curve allocates its memory
 before marking. Each job checks the initial byte of each requested page
 and changes it. Even the zero-page case runs the agent and its child.
+
+## Adaptive orders
+
+For a local controller, `run --each -` reads one nonempty UTF-8 line
+per job. The host substitutes it for `{test}` as a single argument.
+Each reply has a line with the sequence, outcome, omitted byte count,
+retained byte count and elapsed microseconds, then exactly the retained
+bytes. Read the entire reply before choosing the next line. Close
+stdin to unmark and require a successful controller exit. A test verdict
+inside a successful command is separate from the command's exit code.
+
+The [Python reader](../pytest-mulligan/mulligan/engine.py) checks sequence
+and length. The peer has at most 30 seconds to submit the next order at
+a live boundary. A blocked reader cannot extend that deadline. Use a
+finite list for a host JUnit report. In a guest, `mulligan-agent request
+SOCKET TEXT` sends one request to a prepared session and copies its reply
+to stdout. The [process check](../evidence/phase-6/logs/stream.log) covers
+binary framing, truncation, silence, failure and the session socket.
