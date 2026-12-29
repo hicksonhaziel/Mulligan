@@ -1,0 +1,18 @@
+2026-12-29T17:57:57.409Z connecting
+2026-12-29T17:57:58.446Z begin pages
+{"stage":"pages-before","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T17:57:58.452Z image pages-1-1-1798567078452
+2026-12-29T17:57:58.954Z create pages-1-1-1798567078452
+2026-12-29T17:58:04.896Z action faults
+2026-12-29T17:58:05.151Z action complete faults 0
+2026-12-29T17:58:05.151Z exec /pages 1798567090
+2026-12-29T17:58:14.241Z exec returned 0
+2026-12-29T17:58:14.241Z action faults
+2026-12-29T17:58:14.513Z action complete faults 0
+2026-12-29T17:58:14.513Z exec dmesg
+2026-12-29T17:58:14.525Z exec returned 0
+2026-12-29T17:58:14.526Z stop
+2026-12-29T17:58:14.671Z delete machine and boot disk
+{"stage":"pages-after","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T17:58:14.684Z complete pages
+2026-12-29T17:58:14.684Z close

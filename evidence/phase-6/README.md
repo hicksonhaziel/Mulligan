@@ -24,7 +24,7 @@ from Alpine 3.24. They exercise the command path without KVM or a rewind.
 
 No planted fault here ran in a rewinding guest. The [installed trial](#installed-trial)
 checks normal deletion and capture after unmark. The first [worker restart](#worker-restart-with-a-live-mark) stopped before
-its first return. The [repeat](#restart-and-capture) completed both. Killing the controller in a live guest remains untested.
+its first return. The [repeat](#restart-and-capture) completed both. Killing the controller in a live guest is one of the [recovery trials](#four-recovery-trials).
 
 The [socket replay](logs/boot-option.log) on [the installed build source](https://github.com/hicksonhaziel/virtax/tree/98a3a8698)
 also verifies that the notebook setting precedes the kernel's `--`
@@ -869,3 +869,72 @@ host names, terminal colours in service logs, framework stack frames
 and local paths. Machine and disk identifiers use marked and neighbour
 aliases, and the recorded layer uses `previous`. The VMM excerpt groups
 lines by file. Compare their timestamps in UTC.
+
+### When do more forks pay?
+
+**Forks help tests that wait. They barely help tests that touch new
+memory, and neither does plain virtax on this lab.** The setup is that
+of [one fork against eight](#one-fork-against-eight) with
+[virtax 47855fb74](https://github.com/hicksonhaziel/virtax/tree/47855fb74),
+package timers stopped, the needrestart exclusion and the stricter
+[host audit](scripts/audit.sh). Each case ran alone.
+
+[The page program](scripts/live/pages.c) stores one byte on each of
+20,000 new 4 KiB pages. The stock machines have no mark and no rewind
+setting. The marked ones run it as a job, six rounds with a return
+between them. Eight machines store 160,000 pages per round.
+
+| Thousand pages per second, all machines | One | Eight | Eight / one |
+|---|---:|---:|---:|
+| Stock virtax, two runs each | 4.93, 4.89 | 7.69, 8.47 | 1.65 |
+| Marked, rounds 1 to 4 | 4.61, 4.93, 4.97, 4.63 | 8.37, 7.18, 7.06, 7.12 | 1.55 |
+| Marked, rounds 5 and 6 | 21.30, 21.08 | 29.78, 28.59 | 1.38 |
+
+The rate divides all pages by the slowest guest's own duration. In the
+first four rounds a marked fork runs at the speed of a stock machine,
+one or eight. The eight marked forks are up to 17 percent below the
+faster stock run in rounds 2 to 4 and within 2 percent in round 1. With two
+stock runs this cannot separate a small cost of the mark from noise.
+From round 5 the VMM [keeps the hot pages](logs/forks/controls/pageone.raw)
+in place, so most stores no longer fault. The limit at eight is
+therefore not specific to a mark. This lab nests KVM inside a cloud VM.
+Its fault cost does not predict a bare-metal host.
+
+[64 items that wait one second](scripts/live/waits.py) took
+[70.540 s on one fork](logs/forks/controls/waitone.log) and
+[27.111 s on eight](logs/forks/controls/waiteight.log), 2.60 times less.
+Both times include unmark. Eight ideal forks would need eight seconds
+of waiting. On eight, the first four jobs of each fork took 3.7 to 7.2
+seconds. Then the VMM keeps the hot pages and every later job took 1.0
+to 1.3 seconds. Longer runs share that start over more tests.
+
+A return also takes the guest's clock back to the mark. The first
+version of the page job waited for a time given by the host, so each
+wait doubled until [round 5 passed its deadline](logs/forks/controls/clock/pageone.err).
+The program now starts at once and the host releases all jobs together.
+Both cases were repeated from zero. A test that compares guest time
+with an outside clock sees the same shift.
+
+### Four recovery trials
+
+Each ran once on fresh forks of the same prepared point. Afterwards the
+neighbour had its boot ID and marker, the pool its earlier count and
+the module one region and one layer.
+
+| Deliberate trouble | Result |
+|---|---|
+| Fill the scratch disk with 128 pages of room during a search | [The run ends with the page limit named and no finding](logs/forks/controls/space.log) |
+| Kill the controller while item 505 runs | [The VMM abandons the run and refuses a later order](logs/forks/controls/disconnect.log) |
+| Two forks share one notebook | [The second controller is refused, then each fork answers with its own](logs/forks/controls/shared.log) |
+| Delete a fork but keep its boot disk | [The pool count shows the retained disk](logs/forks/controls/orphan.err), 42 to 44 segments, and 42 after deletion |
+
+An earlier version of the planted disk test wrote below `/tmp`, which
+virtax mounts in RAM. It could not have reached the scratch limit.
+After [removing the point and the neighbour](logs/forks/controls/retire.log)
+the pool was back at its first 23 segments and the module at zero
+regions and layers. [Three machines and six disks](logs/forks/controls/verify.log)
+from before the trials were still there.
+
+From this directory `python3 scripts/live/check_controls.py logs/forks/controls`
+recomputes the table from the logs and checks the audits, pool counts
+and number of returns.

@@ -1,0 +1,20 @@
+created pages-8-1-1798567096752 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-2-1798567103071 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-3-1798567109905 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-4-1798567117771 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-5-1798567124931 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-6-1798567131728 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-7-1798567139326 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created pages-8-8-1798567146369 docker.io/library/alpine:3.24 1 CPU 1 GiB
+faults 256705 machines 8
+faults 411433 machines 8
+{"machines":8,"pass":1,"pages":160000,"together_ms":18884.209543,"each_ms":[18643.100882,18846.185777,18640.690022,18382.733332,17433.133098,18883.34657,18360.458599,18599.307035]}
+{"machines":8,"pass":2,"pages":160000,"together_ms":1449.031534,"each_ms":[0.223371,0.458711,0.2542,0.21342,0.24114,0.269551,0.233291,0.25888]}
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked

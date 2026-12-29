@@ -1,0 +1,6 @@
+created pages-1-1-1798566807779 docker.io/library/alpine:3.24 1 CPU 1 GiB
+faults 32091 machines 1
+faults 51450 machines 1
+{"machines":1,"pass":1,"pages":20000,"together_ms":4059.297808,"each_ms":[4059.297808]}
+{"machines":1,"pass":2,"pages":20000,"together_ms":0.2526,"each_ms":[0.2526]}
+guest kernel checked

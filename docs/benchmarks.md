@@ -208,3 +208,9 @@ uses one run per arm on a nested seven-vCPU worker and one CPU per
 fork. Most jobs are short pytest items. One drops a disposable
 database. A [host package upgrade](../evidence/phase-6/logs/forks/stop/system.log)
 overlaps the eight-fork arm. This setup shows no parallel speedup.
+
+Later controls [separate waiting from new memory](../evidence/phase-6/README.md#when-do-more-forks-pay).
+64 items that wait one second finish in 27.1 seconds on eight forks and
+70.5 on one. Eight machines storing to new pages do 1.65 times the work
+of one on stock virtax and 1.55 times on marked forks. Page faults on
+the nested host set that limit with or without a mark.

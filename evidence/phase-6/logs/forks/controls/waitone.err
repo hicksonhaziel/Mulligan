@@ -1,0 +1,36 @@
+2026-12-29T18:09:30.368Z connecting
+2026-12-29T18:09:31.401Z begin waitone
+2026-12-29T18:09:31.401Z find source
+{"stage":"waitone-before","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T18:09:31.411Z action follow
+2026-12-29T18:09:31.665Z action complete follow 0
+2026-12-29T18:09:31.677Z restore 1
+2026-12-29T18:09:31.799Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:09:32.529Z exec returned 0
+2026-12-29T18:09:32.529Z exec cat /tmp/session.ready
+2026-12-29T18:09:32.590Z exec returned 0
+2026-12-29T18:09:32.591Z exec dmesg
+2026-12-29T18:09:32.639Z exec returned 0
+2026-12-29T18:09:32.639Z action forget
+2026-12-29T18:09:32.908Z action complete forget 0
+2026-12-29T18:09:32.909Z find neighbour
+2026-12-29T18:09:32.912Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:09:32.928Z exec returned 0
+2026-12-29T18:09:32.928Z exec touch /tmp/begin
+2026-12-29T18:09:32.945Z exec returned 0
+2026-12-29T18:09:32.945Z action waitone
+2026-12-29T18:10:43.839Z action complete waitone 0
+2026-12-29T18:10:43.839Z exec timeout 60 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done
+2026-12-29T18:10:48.614Z exec returned 0
+2026-12-29T18:10:48.614Z exec dmesg
+2026-12-29T18:10:48.672Z exec returned 0
+2026-12-29T18:10:48.673Z stop
+2026-12-29T18:10:48.833Z delete machine and boot disk
+2026-12-29T18:10:48.845Z action release
+2026-12-29T18:10:49.348Z action complete release 0
+2026-12-29T18:10:49.348Z find neighbour
+2026-12-29T18:10:49.351Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:10:49.366Z exec returned 0
+{"stage":"waitone-after","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T18:10:49.369Z complete waitone
+2026-12-29T18:10:49.369Z close

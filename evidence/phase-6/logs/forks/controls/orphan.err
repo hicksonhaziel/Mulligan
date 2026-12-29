@@ -1,0 +1,30 @@
+2026-12-29T18:12:37.130Z connecting
+2026-12-29T18:12:38.168Z begin orphan
+2026-12-29T18:12:38.168Z find source
+{"stage":"orphan-before","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T18:12:38.178Z action follow
+2026-12-29T18:12:38.414Z action complete follow 0
+2026-12-29T18:12:38.424Z restore 1
+2026-12-29T18:12:38.500Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:39.060Z exec returned 0
+2026-12-29T18:12:39.060Z exec cat /tmp/session.ready
+2026-12-29T18:12:39.101Z exec returned 0
+2026-12-29T18:12:39.101Z exec dmesg
+2026-12-29T18:12:39.119Z exec returned 0
+2026-12-29T18:12:39.119Z action forget
+2026-12-29T18:12:39.369Z action complete forget 0
+2026-12-29T18:12:39.369Z find neighbour
+2026-12-29T18:12:39.372Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:39.390Z exec returned 0
+2026-12-29T18:12:39.390Z exec echo disposable > /opt/work/orphan && sync && test "$(cat /opt/work/orphan)" = disposable
+2026-12-29T18:12:39.422Z exec returned 0
+2026-12-29T18:12:39.422Z stop
+2026-12-29T18:12:39.540Z action release
+2026-12-29T18:12:39.788Z action complete release 0
+{"stage":"orphan-retained","size":256,"used":44,"kept":64,"available":148}
+2026-12-29T18:12:39.800Z find neighbour
+2026-12-29T18:12:39.803Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:39.811Z exec returned 0
+{"stage":"orphan-after","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T18:12:39.813Z complete orphan
+2026-12-29T18:12:39.813Z close

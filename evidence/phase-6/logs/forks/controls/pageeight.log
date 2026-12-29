@@ -1,0 +1,26 @@
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+restored 8 forks with same boot and collection in ms 6529.1
+neighbour same boot and marker
+round 1 forks 8 slowest_ms 19127.2 host_ms 19885.2 sent_apart_ms 2.9 each_ms [18705.6, 18102.5, 18567.5, 18754.2, 19107.4, 18768.4, 19127.2, 18637.0]
+round 2 forks 8 slowest_ms 22294.7 host_ms 23146.1 sent_apart_ms 0.4 each_ms [21607.9, 22196.4, 21242.3, 22239.5, 21211.9, 21775.3, 22294.7, 22241.3]
+round 3 forks 8 slowest_ms 22648.0 host_ms 23689.8 sent_apart_ms 0.5 each_ms [22648.0, 21929.8, 22284.5, 21587.2, 22524.0, 20986.7, 22618.5, 22317.2]
+round 4 forks 8 slowest_ms 22479.0 host_ms 23383.5 sent_apart_ms 0.5 each_ms [22479.0, 21442.9, 22349.5, 21472.9, 22370.0, 21105.5, 22132.4, 21049.8]
+round 5 forks 8 slowest_ms 5372.8 host_ms 5940.6 sent_apart_ms 0.7 each_ms [4653.2, 5254.1, 4813.6, 5316.0, 4680.0, 4689.2, 5372.8, 5264.8]
+round 6 forks 8 slowest_ms 5596.8 host_ms 5989.4 sent_apart_ms 0.6 each_ms [5069.9, 5590.0, 5147.8, 5006.0, 5477.5, 5596.8, 5476.1, 5494.3]
+through controller exit ms 112197.7
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+guest kernel checked
+neighbour same boot and marker

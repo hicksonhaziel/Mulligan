@@ -1,0 +1,6 @@
+2026-12-29T18:06:19.938964Z  INFO virtax_vmm::orders::run: job rewound job=1 full=false kept=0 released=21165
+2026-12-29T18:06:24.122864Z  INFO virtax_vmm::orders::run: job rewound job=2 full=false kept=0 released=20924
+2026-12-29T18:06:28.425661Z  INFO virtax_vmm::orders::run: job rewound job=3 full=false kept=0 released=20927
+2026-12-29T18:06:32.897642Z  INFO virtax_vmm::orders::run: job rewound job=4 full=false kept=15867 released=5391
+2026-12-29T18:06:33.968775Z  INFO virtax_vmm::orders::run: job rewound job=5 full=false kept=15855 released=4964
+2026-12-29T18:06:35.009754Z  INFO virtax_vmm::orders::run: job rewound job=6 full=false kept=15872 released=4951

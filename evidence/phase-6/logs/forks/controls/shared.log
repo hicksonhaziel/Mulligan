@@ -1,0 +1,24 @@
+guest kernel checked
+guest kernel checked
+restored 2 forks with same boot and collection in ms 1881.2
+neighbour same boot and marker
+
+running 1 test
+second controller refused the first notebook
+job=1 test="{\"tests\":[501]}" result=pass kept=96 omitted=0 elapsed_us=1940514
+
+[{"index":501,"nodeid":"planted.py::test_database","outcome":"passed","stdout":0,"failure":""}]
+job=1 test="{\"tests\":[502]}" result=pass kept=92 omitted=0 elapsed_us=1655368
+
+[{"index":502,"nodeid":"planted.py::test_pair","outcome":"passed","stdout":0,"failure":""}]
+test commands::lab::two_forks_refuse_one_book_then_run_separately ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 3.74s
+
+second controller refused the first notebook
+[{"index":501,"nodeid":"planted.py::test_database","outcome":"passed","stdout":0,"failure":""}]
+[{"index":502,"nodeid":"planted.py::test_pair","outcome":"passed","stdout":0,"failure":""}]
+through controller exit ms 5979.0
+guest kernel checked
+guest kernel checked
+neighbour same boot and marker

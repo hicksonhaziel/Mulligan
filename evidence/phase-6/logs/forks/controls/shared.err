@@ -1,0 +1,53 @@
+2026-12-29T18:12:05.744Z connecting
+2026-12-29T18:12:06.775Z begin shared
+2026-12-29T18:12:06.776Z find source
+{"stage":"shared-before","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T18:12:06.788Z action follow
+2026-12-29T18:12:07.058Z action complete follow 0
+2026-12-29T18:12:07.069Z restore 1
+2026-12-29T18:12:07.161Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:07.690Z exec returned 0
+2026-12-29T18:12:07.690Z exec cat /tmp/session.ready
+2026-12-29T18:12:07.719Z exec returned 0
+2026-12-29T18:12:07.719Z exec dmesg
+2026-12-29T18:12:07.765Z exec returned 0
+2026-12-29T18:12:07.779Z restore 2
+2026-12-29T18:12:07.841Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:08.362Z exec returned 0
+2026-12-29T18:12:08.363Z exec cat /tmp/session.ready
+2026-12-29T18:12:08.390Z exec returned 0
+2026-12-29T18:12:08.390Z exec dmesg
+2026-12-29T18:12:08.420Z exec returned 0
+2026-12-29T18:12:08.421Z action forget
+2026-12-29T18:12:08.669Z action complete forget 0
+2026-12-29T18:12:08.669Z find neighbour
+2026-12-29T18:12:08.672Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:08.690Z exec returned 0
+2026-12-29T18:12:08.690Z exec touch /tmp/begin
+2026-12-29T18:12:08.705Z exec returned 0
+2026-12-29T18:12:08.705Z exec touch /tmp/begin
+2026-12-29T18:12:08.725Z exec returned 0
+2026-12-29T18:12:08.725Z action shared
+2026-12-29T18:12:12.766Z action complete shared 0
+2026-12-29T18:12:12.767Z exec timeout 60 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done
+2026-12-29T18:12:21.380Z exec returned 0
+2026-12-29T18:12:21.380Z exec dmesg
+2026-12-29T18:12:21.431Z exec returned 0
+2026-12-29T18:12:21.432Z stop
+2026-12-29T18:12:21.578Z delete machine and boot disk
+2026-12-29T18:12:21.591Z action release
+2026-12-29T18:12:21.909Z action complete release 0
+2026-12-29T18:12:21.910Z exec timeout 60 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done
+2026-12-29T18:12:22.695Z exec returned 0
+2026-12-29T18:12:22.695Z exec dmesg
+2026-12-29T18:12:22.730Z exec returned 0
+2026-12-29T18:12:22.730Z stop
+2026-12-29T18:12:22.878Z delete machine and boot disk
+2026-12-29T18:12:22.887Z action release
+2026-12-29T18:12:23.130Z action complete release 0
+2026-12-29T18:12:23.130Z find neighbour
+2026-12-29T18:12:23.136Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T18:12:23.154Z exec returned 0
+{"stage":"shared-after","size":256,"used":42,"kept":64,"available":150}
+2026-12-29T18:12:23.156Z complete shared
+2026-12-29T18:12:23.156Z close
