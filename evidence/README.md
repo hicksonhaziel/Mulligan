@@ -120,3 +120,7 @@ post-restart rewind was attempted.
 The [repeat](phase-6/README.md#restart-and-capture) verifies the dirty
 file across restart, two returns, a restored point and deletion. A
 second guest keeps running after the VMM refuses capture.
+
+The [live pytest loop](phase-6/README.md#live-pytest-loop) matches all
+three permutations and catches the deliberately omitted boundary.
+Run `python3 scripts/live/replay.py logs/session` from `phase-6/`.

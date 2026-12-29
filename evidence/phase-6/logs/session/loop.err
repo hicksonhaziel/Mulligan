@@ -1,0 +1,42 @@
+2026-12-29T15:17:36.476Z connecting
+2026-12-29T15:17:37.521Z begin loop
+{"stage":"loop-before","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T15:17:37.525Z image neighbour
+2026-12-29T15:17:38.257Z create neighbour
+2026-12-29T15:17:43.891Z exec echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:17:43.940Z exec returned 0
+2026-12-29T15:17:43.941Z image loop
+2026-12-29T15:17:44.445Z create loop
+2026-12-29T15:17:50.466Z upload pytest
+2026-12-29T15:17:51.334Z exec cd / && tar -xzf /jobs.tgz && sync && test -x /mulligan-agent && test -f /opt/work/boot.sh
+2026-12-29T15:17:56.067Z exec returned 0
+2026-12-29T15:17:56.067Z stop
+2026-12-29T15:17:56.269Z action commands
+2026-12-29T15:17:56.522Z action complete commands 0
+2026-12-29T15:17:56.522Z start commands
+2026-12-29T15:18:02.596Z find neighbour
+2026-12-29T15:18:02.601Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:18:02.621Z exec returned 0
+2026-12-29T15:18:02.621Z action loop
+2026-12-29T15:18:32.414Z action complete loop 0
+2026-12-29T15:18:32.414Z exec timeout 15 sh -c "until test -s /tmp/finished; do sleep 0.05; done" && test "$(cat /tmp/finished)" = done
+2026-12-29T15:18:34.546Z exec returned 0
+2026-12-29T15:18:34.546Z exec dmesg
+2026-12-29T15:18:34.591Z exec returned 0
+2026-12-29T15:18:34.591Z find neighbour
+2026-12-29T15:18:34.593Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:18:34.611Z exec returned 0
+2026-12-29T15:18:34.611Z stop
+2026-12-29T15:18:34.747Z delete machine and boot disk
+2026-12-29T15:18:34.757Z action release
+2026-12-29T15:18:35.024Z action complete release 0
+2026-12-29T15:18:35.024Z find neighbour
+2026-12-29T15:18:35.027Z exec test "$(cat /tmp/witness)" = present && cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:18:35.037Z exec returned 0
+2026-12-29T15:18:35.037Z exec dmesg
+2026-12-29T15:18:35.047Z exec returned 0
+2026-12-29T15:18:35.048Z stop
+2026-12-29T15:18:35.178Z delete machine and boot disk
+{"stage":"loop-after","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T15:18:35.191Z complete loop
+2026-12-29T15:18:35.191Z close

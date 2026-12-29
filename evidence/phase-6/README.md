@@ -551,3 +551,23 @@ failures and all retained output bytes, including the omitted count.
 On the isolated install put `jobs.tgz` in a fresh LAB_DIR and copy
 `loop.py`, the `mulligan` package and `mulligan-host` next to `ops`.
 Run `bun try/installed.ts loop` after the inventory checks above.
+
+### Live pytest loop
+
+Mulligan 431b08b, [VMM beb62c294](https://github.com/hicksonhaziel/virtax/tree/beb62c294),
+the same [nested install](#restart-and-capture) rebooted, one CPU and
+1 GiB per guest, one prepared session. The [controller](logs/session/loop.log)
+reports sequence, item numbers, outcomes, omitted bytes and microseconds.
+Seeds 17, 29 and 83 each match all 100 expected results, including the
+two intentional failures. The fourth order runs 12 and 13 in one job.
+Only then does 13 also fail, seeing both the file and row 12. This is a
+deliberately missing boundary. No VMM operation was skipped by the engine.
+
+The [399 rewind records](logs/session/jobs.raw) are the matching lines
+from the VMM log, with colour intact. These are ordinary marks without
+full memory hashing. The [SDK trace](logs/session/loop.err) checks
+teardown, both guest kernels, a bystander's marker and boot ID and the
+pool. The [module](logs/session/checks.log) returns to zero and the
+[protected inventory](logs/session/postloop.log) is unchanged.
+To check both streams from this directory run
+`python3 scripts/live/replay.py logs/session`.
