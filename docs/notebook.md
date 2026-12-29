@@ -1,10 +1,10 @@
 # A job survives the return
 
-The [host](../runner/src/main.rs) creates a 4 MiB memfd and seals its
+In process tests the [host](../runner/src/main.rs) creates a 4 MiB memfd and seals its
 size. A control socket carries one event per stop and a deadline for the
-next job. The [agent](../agent/src/main.rs) runs a numbered child command.
+next job. The [agent](../agent/src/main.rs) runs one child per job.
 The [shared layout](../notebook/src/lib.rs) uses aligned atomic words and
-release/acquire publication. This lab accepts only its built-in tasks.
+release/acquire publication.
 
 | Offset in bytes | Contents |
 |---|---|
@@ -12,26 +12,38 @@ release/acquire publication. This lab accepts only its built-in tasks.
 | 64 | Host epoch, published after the job |
 | 128 | Guest state, with DONE published last |
 | 192 | Result sequence, length, CRC32, epoch, exit status and omitted length |
-| 4096 | Next sequence, task and epoch |
-| 65536 | Ring of 4096-byte output records |
+| 4096 | Sequence, task, epoch, command length, CRC32 and bytes |
+| 65536 | Ring of 256 KiB output records |
 
 The guest remembers the starting epoch in its own RAM. After a return,
 it sees a different epoch in the shared file and picks up the new job.
 The host checks the event, expected epoch, sequence, bounded length,
-checksum, child status and expected output. A complete result without a
+checksum, child status and, for built-in tests, expected output. A complete result without a
 bell still times out. A fall takes precedence over a complete result.
 CRC32 detects accidental damage. Both participants trust the lab image.
 
-## Result format version 2
+## Command and result format version 3
+
+[Command jobs](../notebook/src/command.rs) carry an absolute directory
+and an argument vector. Each field ends with a zero byte. Empty arguments
+survive. The CRC covers epoch, sequence, kind, length, padding field
+and bytes. An old command with a new header fails the check.
+The host publishes the epoch last. Both participants reject version 2.
+
+The agent runs the program directly. Standard input is empty. Standard
+output and error share a pipe. Exit codes are 0 through 255, a signal is
+256 plus its number, and an I/O error is 512 plus the OS error number
+if available. Only zero passes. [JUnit output](../runner/src/commands.rs)
+escapes XML and replaces illegal characters. The notebook keeps raw bytes.
 
 A job can finish successfully with no output. For longer output the
-agent keeps the last 4,096 bytes and writes the number omitted at byte
+agent keeps the last 262,144 bytes and writes the number omitted at byte
 232. The checksum covers both counts, the retained bytes, status, epoch
-and sequence. Both parties require version 2. A valid nonzero exit is
+and sequence. A valid nonzero exit is
 `Failed`. A broken record or a fall is `Crashed`.
 
 Only M and B are valid guest port writes. Fall notifications come
-directly from the processor barrier. The [process cases](../evidence/phase-5/logs/offline.log)
+directly from the processor barrier. The earlier version 2 [process cases](../evidence/phase-5/logs/offline.log)
 include an ordinary failure with the correct text, empty output, long
 output and an invalid bell. [Tests](../evidence/phase-5/logs/unit.log)
 also change the status word after the checksum is stored.
@@ -46,6 +58,18 @@ cargo build --locked --release --target x86_64-unknown-linux-musl
 bin=target/x86_64-unknown-linux-musl/release
 timeout 180 "$bin/mulligan-host" offline "$bin/mulligan-agent"
 ```
+
+To run a list of commands with the same local process harness, use
+
+```bash
+printf '%s\n' first second > names
+"$bin/mulligan-host" run --offline "$bin/mulligan-agent" --dir /tmp \
+  --each names --report results.xml --timeout 10 -- /usr/bin/printf '%s\n' '{test}'
+python3 evidence/phase-6/scripts/commands.py
+```
+
+Only use trusted programs. The offline harness runs with your own
+permissions and shares your filesystem. The timeout is in seconds.
 
 The single-threaded agent forks from a fixed return point. Its child
 starts a job, writes into the shared file and exits. The parent stays

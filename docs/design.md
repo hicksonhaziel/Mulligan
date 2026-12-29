@@ -110,14 +110,19 @@ and leaves its underlying memory layers in place.
 
 Each rewind checks [ownership and saved state](state.md). With
 `--prove N` the VMM also checks all RAM every Nth successful rewind.
-Bare `--prove` checks RAM every time. A client may request a full check
-on any call. The [socket test](../evidence/phase-2/logs/rpc.log)
+Bare `--prove` checks RAM every time. Only a mark created with proof enabled
+supports an extra full check. The [socket test](../evidence/phase-2/logs/rpc.log)
 uses a period of two and requests an extra check on the third call.
 The reply includes released pages, step durations in microseconds and
 the digest when computed.
 
-The mark holds a host copy of the original bytes to locate the first
-difference if a digest changes. This costs another guest-sized buffer.
+A proof mark keeps a guest-sized reference to locate the first difference.
+An [ordinary mark](https://github.com/hicksonhaziel/virtax/blob/8e7d63508/worker/vmm/src/vm/rewind/reference.rs)
+copies only the enabled system time pages at capture. To learn a hot
+page it releases the writable page first, then reads the underlying
+frozen bytes. It can keep the writable page on a later return.
+Dropping a page from the selection also drops its reference unless
+the clock still needs it. The hot references occupy at most 64 MiB.
 A capture error before freeze can [return to service](../evidence/phase-2/logs/capture.log).
 If a [release fails partway through](../evidence/phase-2/logs/half.log),
 the processors stay parked. Stop the machine after a failed restore.

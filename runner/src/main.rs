@@ -1,5 +1,6 @@
-//! The host owns the file, deadlines and job queue. The peer sends one event
+//! The host owns deadlines and the job queue. The peer sends one event
 //! per parked boundary and must wait for the deadline reply before resuming.
+mod commands;
 use mulligan_notebook::{Book, DONE, READY, Task, WRITING};
 use std::io::{Read, Write};
 use std::os::fd::AsRawFd;
@@ -26,7 +27,9 @@ fn verdict(book: &Book, seq: u64, event: u8, task: Task) -> Verdict {
             Ok(record) => {
                 let right = match task {
                     Task::Empty => record.output.is_empty() && record.omitted == 0,
-                    Task::Long => record.output == [b'x'; 4096] && record.omitted == 6,
+                    Task::Long => {
+                        record.output == [b'x'; mulligan_notebook::LIMIT] && record.omitted == 6
+                    }
                     _ => {
                         record.output == format!("result for job {seq:08}\n").as_bytes()
                             && record.omitted == 0
@@ -126,7 +129,7 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
             Task::Panic => Verdict::Crashed,
             Task::Kill | Task::Silent => Verdict::Timeout,
             Task::Double | Task::BadBell => Verdict::Invalid,
-            Task::Stop => unreachable!(),
+            Task::Command | Task::Stop => unreachable!(),
         };
         println!(
             "RESULT seq={seq} epoch={} task={task:?} event={} state={} verdict={result:?}",
@@ -174,20 +177,14 @@ fn run(book: &Book, mut stream: UnixStream, offline: bool, rounds: usize) {
     stream.write_all(&0u32.to_le_bytes()).unwrap();
 }
 
-fn main() {
-    let args: Vec<_> = std::env::args().collect();
-    assert!(
-        matches!(args.get(1).map(String::as_str), Some("offline" | "lab")),
-        "offline AGENT or lab REWIND_LAB"
-    );
-    let offline = args[1] == "offline";
+fn launch(program: &str, offline: bool) -> (Book, UnixStream, std::process::Child) {
     let file = Book::new_file().unwrap();
     // SAFETY: the new file has the exact size and immutable size seals.
     let book = unsafe { Book::map(&file, 0).unwrap() };
     book.init();
     let (host, peer) = UnixStream::pair().unwrap();
     let fds = [file.as_raw_fd(), peer.as_raw_fd()];
-    let mut command = Command::new(&args[2]);
+    let mut command = Command::new(program);
     command
         .env("MULLIGAN_BOOK", fds[0].to_string())
         .env("MULLIGAN_CONTROL", fds[1].to_string());
@@ -214,8 +211,29 @@ fn main() {
             Ok(())
         });
     }
-    let mut process = command.spawn().expect("start peer");
+    let process = command.spawn().expect("start peer");
     drop(peer);
+    (book, host, process)
+}
+
+fn main() {
+    let args: Vec<_> = std::env::args().collect();
+    if args.get(1).is_some_and(|s| s == "run") {
+        std::process::exit(match commands::run(&args[2..]) {
+            Ok(true) => 0,
+            Ok(false) => 1,
+            Err(e) => {
+                eprintln!("{e}");
+                2
+            }
+        });
+    }
+    assert!(
+        matches!(args.get(1).map(String::as_str), Some("offline" | "lab")),
+        "offline AGENT or lab REWIND_LAB"
+    );
+    let offline = args[1] == "offline";
+    let (book, host, mut process) = launch(&args[2], offline);
     let rounds = std::env::var("MULLIGAN_ROUNDS").map_or(1000, |v| v.parse().unwrap());
     run(&book, host, offline, rounds);
     assert!(process.wait().unwrap().success(), "peer failed");

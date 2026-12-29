@@ -164,3 +164,11 @@ The cases run separately on a nested host. The hot curve uses a later
 boot and the corrected console reader. Each size follows the previous
 one in the same guest. This includes learning time and gives few tail
 observations. It does not predict the performance of arbitrary test suites.
+
+## Postgres before and after learning
+
+In the [hot disk run](../evidence/phase-5/logs/disk-hot.log), round 1
+includes a full proof. The next three rounds take 922.976, 246.571
+and 130.929 ms through verification. From round 5 onward, excluding
+full proofs, the median is 92.9 ms and the maximum is 117.3 ms. The
+first rounds include the cost of learning which pages to keep.

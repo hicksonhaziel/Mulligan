@@ -1,9 +1,10 @@
 //! The guest supervisor stays PID 1 so the marked agent can be killed.
+mod command;
 mod paired;
 use mulligan_notebook::{ADDRESS, BELL, Book, Task};
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Write};
-use std::os::fd::FromRawFd;
+use std::os::fd::{AsRawFd, FromRawFd};
 use std::os::unix::net::UnixStream;
 use std::os::unix::process::ExitStatusExt;
 use std::process::Command;
@@ -38,7 +39,7 @@ fn child(seq: u64, task: Task) {
     }
     match task {
         Task::Empty => return,
-        Task::Long => print!("prefix{}", "x".repeat(4096)),
+        Task::Long => print!("prefix{}", "x".repeat(mulligan_notebook::LIMIT)),
         _ => println!("result for job {seq:08}"),
     }
     if task == Task::Fail {
@@ -48,7 +49,17 @@ fn child(seq: u64, task: Task) {
 }
 
 fn execute(book: &Book, offline: bool, mut notify: impl FnMut(u8)) {
-    let (_, seq, task) = book.begin();
+    let (epoch, seq, task) = book.begin();
+    if task == Task::Command {
+        let Some(job) = book.read_command(epoch, seq) else {
+            notify(b'I');
+            return;
+        };
+        let (status, bytes, omitted) = command::execute(job);
+        book.finish_tail(status, &bytes, omitted, || {});
+        notify(b'B');
+        return;
+    }
     if task == Task::Stop {
         return;
     }
@@ -95,6 +106,13 @@ fn offline() {
             UnixStream::from_raw_fd(fd("MULLIGAN_CONTROL")),
         )
     };
+    for fd in [file.as_raw_fd(), control.as_raw_fd()] {
+        // SAFETY: the peer owns these two live descriptors until exit.
+        assert_eq!(
+            unsafe { libc::fcntl(fd, libc::F_SETFD, libc::FD_CLOEXEC) },
+            0
+        );
+    }
     control
         .set_read_timeout(Some(Duration::from_secs(60)))
         .unwrap();
@@ -119,6 +137,8 @@ fn offline() {
         let pid = unsafe { libc::fork() };
         assert!(pid >= 0);
         if pid == 0 {
+            // SAFETY: only the offline child and its descendants join this group.
+            assert_eq!(unsafe { libc::setpgid(0, 0) }, 0);
             drop(rx);
             assert_ne!(book.epoch(), seen);
             execute(&book, true, |byte| tx.write_all(&[byte]).unwrap());
@@ -133,6 +153,7 @@ fn offline() {
         if got.is_err() {
             // SAFETY: this unreaped pid cannot be reused yet.
             unsafe {
+                libc::kill(-pid, libc::SIGKILL);
                 libc::kill(pid, libc::SIGKILL);
             }
         }
@@ -266,7 +287,24 @@ fn guest() {
             .split_whitespace()
             .find_map(|a| a.strip_prefix("mulligan.seq="))
             .map_or(1, |n| n.parse().unwrap());
-        book.publish(1, seq, t)
+        if t == Task::Command {
+            book.command(
+                1,
+                seq,
+                &mulligan_notebook::Job {
+                    directory: "/tmp".into(),
+                    argv: vec![
+                        "/init".into(),
+                        "child".into(),
+                        seq.to_string().into(),
+                        "1".into(),
+                    ],
+                },
+            )
+            .unwrap()
+        } else {
+            book.publish(1, seq, t)
+        }
     }
     while book.epoch() == seen {
         std::hint::spin_loop();
@@ -315,7 +353,7 @@ fn guest() {
         assert_eq!(record.omitted, if task == Task::Long { 6 } else { 0 });
         match task {
             Task::Empty => assert!(record.output.is_empty()),
-            Task::Long => assert_eq!(record.output, vec![b'x'; 4096]),
+            Task::Long => assert_eq!(record.output, vec![b'x'; mulligan_notebook::LIMIT]),
             _ => assert_eq!(
                 record.output,
                 format!("result for job {seq:08}\n").as_bytes()

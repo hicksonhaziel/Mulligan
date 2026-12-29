@@ -1,0 +1,193 @@
+//! Single-machine command queue. The peer only asks for work at a boundary.
+use super::{Book, Queue, Task};
+use mulligan_notebook::{Job, READY};
+use std::error::Error;
+use std::fs::{self, File};
+use std::io::{Read, Write};
+use std::os::unix::net::UnixStream;
+use std::time::{Duration, Instant};
+
+type Result<T> = std::result::Result<T, Box<dyn Error>>;
+
+fn xml(bytes: &[u8]) -> String {
+    let mut text = String::new();
+    for c in String::from_utf8_lossy(bytes).chars() {
+        match c {
+            '<' => text.push_str("&lt;"),
+            '>' => text.push_str("&gt;"),
+            '&' => text.push_str("&amp;"),
+            '"' => text.push_str("&quot;"),
+            '\'' => text.push_str("&apos;"),
+            '\t' | '\n' | '\r' => text.push(c),
+            '\0'..='\u{1f}' | '\u{fffe}' | '\u{ffff}' => text.push('\u{fffd}'),
+            _ => text.push(c),
+        }
+    }
+    text
+}
+
+fn describe(code: u64) -> String {
+    match code {
+        0 => "pass".into(),
+        1..=255 => format!("exit-{code}"),
+        257..=383 => format!("signal-{}", code - 256),
+        512..=4607 => format!("io-{}", code - 512),
+        _ => "invalid-status".into(),
+    }
+}
+
+struct Batch<'a> {
+    tests: Vec<String>,
+    argv: &'a [String],
+    dir: &'a str,
+    timeout: u32,
+    report: Option<File>,
+}
+impl Batch<'_> {
+    fn job(&self, name: &str) -> Job {
+        Job {
+            directory: self.dir.into(),
+            argv: self
+                .argv
+                .iter()
+                .map(|s| s.replace("{test}", name).into())
+                .collect(),
+        }
+    }
+
+    fn dispatch(mut self, book: Book, mut stream: UnixStream) -> Result<bool> {
+        let mut event = [0];
+        stream.set_read_timeout(Some(Duration::from_secs(180)))?;
+        stream.set_write_timeout(Some(Duration::from_secs(10)))?;
+        stream.read_exact(&mut event)?;
+        if event != *b"M" || (book.state(), book.epoch()) != (READY, 0) {
+            return Err("missing fresh mark".into());
+        }
+        if let Some(file) = &mut self.report {
+            writeln!(
+                file,
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<testsuite name=\"mulligan\" tests=\"{}\">",
+                self.tests.len()
+            )?;
+        }
+        let mut queue = Queue {
+            epoch: 0,
+            parked: true,
+        };
+        let mut passed = true;
+        let limit = Duration::from_millis(self.timeout.into()) + Duration::from_secs(120);
+        stream.set_read_timeout(Some(limit))?;
+        for name in &self.tests {
+            let start = Instant::now();
+            let seq = queue.epoch + 1;
+            book.command(seq, seq, &self.job(name))?;
+            queue.epoch = seq;
+            queue.resume(&book, Task::Command)?;
+            stream.write_all(&self.timeout.to_le_bytes())?;
+            stream.read_exact(&mut event)?;
+            queue.park(&book, seq)?;
+            let (outcome, output, omitted) = match event[0] {
+                b'B' => {
+                    let record = book.read(seq, seq)?;
+                    (describe(record.status), record.output, record.omitted)
+                }
+                b'T' => ("timeout".into(), Vec::new(), 0),
+                b'F' => ("crash".into(), Vec::new(), 0),
+                _ => return Err("invalid boundary".into()),
+            };
+            let elapsed = start.elapsed();
+            println!(
+                "job={seq} test={name:?} result={outcome} kept={} omitted={omitted} elapsed_us={}",
+                output.len(),
+                elapsed.as_micros()
+            );
+            passed &= outcome == "pass";
+            if let Some(file) = &mut self.report {
+                writeln!(
+                    file,
+                    "<testcase classname=\"command\" name=\"{}\" time=\"{:.6}\">",
+                    xml(name.as_bytes()),
+                    elapsed.as_secs_f64()
+                )?;
+                if outcome != "pass" {
+                    writeln!(file, "<failure message=\"{outcome}\"/>")?;
+                }
+                if omitted > 0 {
+                    writeln!(
+                        file,
+                        "<system-err>{omitted} leading bytes omitted</system-err>"
+                    )?;
+                }
+                writeln!(file, "<system-out>{}</system-out></testcase>", xml(&output))?;
+            } else {
+                std::io::stdout().write_all(&output)?;
+            }
+        }
+        queue.publish(&book, Task::Stop);
+        queue.resume(&book, Task::Stop)?;
+        stream.write_all(&0u32.to_le_bytes())?;
+        if let Some(file) = &mut self.report {
+            writeln!(file, "</testsuite>")?;
+        }
+        Ok(passed)
+    }
+}
+
+pub fn run(args: &[String]) -> Result<bool> {
+    let sep = args
+        .iter()
+        .position(|a| a == "--")
+        .ok_or("run --offline AGENT -- PROGRAM [ARG...]")?;
+    let mut options = args[..sep].iter();
+    let mut agent = None;
+    let mut dir = "/";
+    let mut timeout = 60u32;
+    let mut report = None;
+    let argv = &args[sep + 1..];
+    let mut tests = None;
+    while let Some(key) = options.next() {
+        let value = options.next().ok_or("option requires a value")?;
+        match key.as_str() {
+            "--offline" => agent = Some(value),
+            "--dir" => dir = value,
+            "--each" => {
+                tests = Some(
+                    fs::read_to_string(value)?
+                        .lines()
+                        .map(String::from)
+                        .collect::<Vec<_>>(),
+                )
+            }
+            "--report" => report = Some(value),
+            "--timeout" => timeout = value.parse()?,
+            _ => return Err(format!("unknown option {key}").into()),
+        }
+    }
+    if argv.is_empty() || !(1..=3600).contains(&timeout) {
+        return Err("expected a command and timeout of 1..3600 seconds".into());
+    }
+    let tests = tests.unwrap_or_else(|| vec![argv[0].clone()]);
+    if tests.is_empty() || tests.iter().any(|s| s.is_empty()) {
+        return Err("empty test name or list".into());
+    }
+    let mut batch = Batch {
+        tests,
+        argv,
+        dir,
+        timeout: timeout * 1000,
+        report: None,
+    };
+    for name in &batch.tests {
+        batch.job(name).encode()?;
+    }
+    let path = agent.ok_or("--offline AGENT required")?;
+    batch.report = report.map(File::create).transpose()?;
+    let (book, stream, mut peer) = super::launch(path, true);
+    let result = batch.dispatch(book, stream);
+    let status = peer.wait()?;
+    let passed = result?;
+    if !status.success() {
+        return Err("peer failed".into());
+    }
+    Ok(passed)
+}

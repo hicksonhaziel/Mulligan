@@ -13,13 +13,15 @@ pub const SIZE: usize = 4 << 20;
 pub const ADDRESS: u64 = 0xe020_0000;
 pub const BELL: u16 = 0x5100;
 const MAGIC: u64 = u64::from_le_bytes(*b"MULLIGAN");
-const VERSION: u64 = 2;
+const VERSION: u64 = 3;
+mod command;
+pub use command::Job;
 const EPOCH: usize = 64;
 const STATE: usize = 128;
 const RECORD: usize = 192;
 const JOB: usize = 4096;
 const RING: usize = 65536;
-pub const LIMIT: usize = 4096;
+pub const LIMIT: usize = 256 * 1024;
 pub const READY: u64 = 1;
 pub const RUNNING: u64 = 2;
 pub const DONE: u64 = 3;
@@ -38,6 +40,7 @@ pub enum Task {
     Empty = 8,
     Long = 9,
     BadBell = 10,
+    Command = 11,
 }
 impl Task {
     pub fn decode(n: u64) -> Option<Self> {
@@ -52,6 +55,7 @@ impl Task {
             Self::Empty,
             Self::Long,
             Self::BadBell,
+            Self::Command,
         ]
         .into_iter()
         .find(|t| *t as u64 == n)
@@ -175,10 +179,13 @@ impl Book {
         RING + (seq % ((SIZE - RING) / LIMIT) as u64) as usize * LIMIT
     }
     pub fn finish(&self, status: u64, output: &[u8], halfway: impl FnOnce()) {
-        let (epoch, seq, _) = self.job().expect("current job");
         let omitted = output.len().saturating_sub(LIMIT);
         let output = &output[omitted..];
-        let omitted = omitted as u64;
+        self.finish_tail(status, output, omitted as u64, halfway);
+    }
+    pub fn finish_tail(&self, status: u64, output: &[u8], omitted: u64, halfway: impl FnOnce()) {
+        let (epoch, seq, _) = self.job().expect("current job");
+        assert!(output.len() <= LIMIT && (omitted == 0 || output.len() == LIMIT));
         self.set(STATE, WRITING);
         let mut mid = Some(halfway);
         for (i, chunk) in output.chunks(8).enumerate() {
@@ -266,7 +273,7 @@ mod tests {
         book.set(8, 1);
         assert!(!book.valid());
         book.init();
-        for n in [0, 1, 4096, 4097, 12345] {
+        for n in [0, 1, 4096, 4097, 12345, LIMIT, LIMIT + 1, 2 * LIMIT + 17] {
             let bytes: Vec<u8> = (0..n).map(|i| i as u8).collect();
             book.publish(2, 3, Task::Echo);
             book.begin();
@@ -278,7 +285,7 @@ mod tests {
                 let old = book.get(offset);
                 book.set(offset, old ^ 1);
                 let bad = book.read(2, 3).unwrap_err();
-                if offset == RECORD + 32 || (offset == RECORD + 40 && n >= 4096) {
+                if offset == RECORD + 32 || (offset == RECORD + 40 && n >= LIMIT) {
                     assert_eq!(bad, "checksum");
                 }
                 book.set(offset, old);
