@@ -46,16 +46,27 @@ case "$1" in
     orders)
         exec timeout 900 ./rewind /run/virtax/vmm "$id"
         ;;
-    follow-pnt_*|small-pnt_*|forget-pnt_*)
+    follow-pnt_*|small-pnt_*|large-pnt_*|forget-pnt_*)
         point=${1#*-}
         [[ $point =~ ^pnt_[a-zA-Z0-9_-]+$ ]]
         if [[ $1 == forget-* ]]; then
-            grep -Eq '^fork( 128)?$' "$dir/$point"
+            grep -Eq '^fork( 128| 262144)?$' "$dir/$point"
             rm -- "$dir/$point"
         else
             set -C
-            if [[ $1 == small-* ]]; then echo 'fork 128'; else echo fork; fi >"$dir/$point"
+            case $1 in small-*) echo 'fork 128' ;; large-*) echo 'fork 262144' ;; *) echo fork ;; esac >"$dir/$point"
         fi
+        ;;
+    faults)
+        # Every KVM fault fixed so far, over all running machines.
+        cat /sys/kernel/debug/kvm/*-*/pf_fixed | awk '{n+=$1} END {print "faults", n, "machines", NR}'
+        ;;
+    rewound-*|explain-*)
+        [[ $1 =~ ^(rewound|explain)-(file|[0-9]+)-([0-9]+)$ ]]
+        test -S "$dir/$id.run"
+        timeout 5400 python3 -u suite.py "${BASH_REMATCH[1]}" "$dir/$id.run" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" >"$1.log"
+        tail -n 1 "$1.log"
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$1.raw"
         ;;
     disconnect)
         test -S "$dir/$id.run"
@@ -70,7 +81,7 @@ case "$1" in
         done
         exit 1
         ;;
-    shared|hunt|one|eight|longone|longeight|space)
+    shared|hunt|one|eight|longone|longeight|waitone|waiteight|space)
         trial=$1
         shift
         paths=()

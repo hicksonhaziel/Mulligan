@@ -200,20 +200,20 @@ async function compare(trial: "continuity" | "refusal" | "rewind") {
   } else await usage(client, "rewind-after");
 }
 
-async function preparePoint() {
+async function preparePoint(app: string, count: number) {
   const first = await usage(client, "point-before", 96);
   await writeFile(root + "/baseline", String(first), { flag: "wx" });
   const witness = await create("neighbour");
   const token = await exec(witness, "echo present > /tmp/witness; cat /proc/sys/kernel/random/boot_id");
   await writeFile(root + "/witness", token, { mode: 0o600, flag: "wx" });
-  const vm = await create("source", true, "/bin/sh /opt/work/orm.sh");
+  const vm = await create("source", true, "/bin/sh /opt/work/" + app);
   trace("upload ORM payload");
   await machine.fs.write(vm, "/jobs.tgz", await readFile(root + "/orm.tgz"));
-  await exec(vm, "cd / && tar -xzf /jobs.tgz && sync && test -x /mulligan-agent && test -f /opt/work/orm.sh", undefined, 120);
+  await exec(vm, "cd / && tar -xzf /jobs.tgz && sync && test -x /mulligan-agent && test -f /opt/work/" + app, undefined, 120);
   await selected(vm, "source");
   await exec(vm, 'timeout 110 sh -c "until test -s /tmp/session.ready; do sleep 0.05; done" && sync', undefined, 120);
   const list = await exec(vm, "cat /tmp/session.ready");
-  check(JSON.parse(list).length === 513, "unexpected pytest collection");
+  check(JSON.parse(list).length === count, "unexpected pytest collection");
   const boot = await exec(vm, "cat /proc/sys/kernel/random/boot_id");
   await writeFile(root + "/source.status", JSON.stringify([list, boot]), { flag: "wx" });
   await kernel(vm);
@@ -248,12 +248,94 @@ async function disconnect(vm: OciMachine) {
   }
 }
 
-async function forks(trial: string, count: number) {
+async function prepared() {
   const source = await find("source");
   const id = await readFile(root + "/source.point", "utf8");
   const point = (await client.point.list({ of: source })).find(p => p.id === id);
   if (!point?.ready || point.kind !== "oci" || !/^pnt_[a-zA-Z0-9_-]+$/.test(id))
     throw new Error("missing prepared point");
+  return { source, id, point };
+}
+
+// The whole suite, one fork per order. A plain fork has no mark and no
+// scratch disk and runs its order in one process. Orders in one call run
+// side by side, so only a call with a single order gives a fair time.
+async function suite(arm: string, orders: string[], extra: string) {
+  const { source, id, point } = await prepared();
+  const initial = await usage(client, arm + "-before", orders.length * 24);
+  const [nodes, boot] = JSON.parse(await readFile(root + "/source.status", "utf8"));
+  const plain = arm === "plain";
+  if (!plain) await action(source, "large-" + id);
+  const machines: [string, OciMachine][] = [];
+  for await (const from of copies(orders.length, () => client.image.point(point, bounded()))) {
+    const order = orders[machines.length]!;
+    const fork = await machine.create({ name: "return-" + arm + "-" + order, from, devices: [] });
+    check(fork.id !== source.id && bootDisk(fork) === from.disk, "different machine or disk");
+    machines.push([order, fork]);
+    await machine.until(fork, "running", bounded());
+    check(await exec(fork, "cat /proc/sys/kernel/random/boot_id") === boot, "fresh boot instead of resume");
+    check(await exec(fork, "cat /tmp/session.ready") === nodes, "different collection on fork");
+  }
+  if (!plain) await action(source, "forget-" + id);
+  await neighbour();
+  const finished = 'test -s /tmp/finished && cat /tmp/finished || echo waiting';
+  const results = await Promise.allSettled(machines.map(async ([order, vm]) => {
+    const began = performance.now();
+    if (plain) {
+      await machine.fs.write(vm, "/tmp/order", await readFile(root + "/order-" + order + ".json"));
+      await exec(vm, "mv /tmp/order /tmp/plain");
+    } else {
+      await exec(vm, "touch /tmp/begin");
+      await action(vm, [arm, order, extra].join("-"));
+    }
+    while ((await exec(vm, finished)).trim() !== "done") {
+      check(performance.now() - began < 5_400_000, "order did not finish");
+      await new Promise(resolve => setTimeout(resolve, plain ? 5000 : 200));
+    }
+    if (plain) {
+      const [start, end] = (await exec(vm, "cat /opt/work/started /opt/work/ended")).trim().split("\n").map(Number);
+      await writeFile(root + "/plain-" + order + ".json", await machine.fs.read(vm, "/opt/work/result"), { flag: "wx" });
+      console.log("plain order", order, "guest seconds", (end! - start!).toFixed(2));
+    }
+    await kernel(vm);
+  }));
+  for (const result of results) if (result.status === "rejected") throw result.reason;
+  for (const [, vm] of machines) {
+    await remove(vm);
+    if (!plain) await action(vm, "release");
+  }
+  await neighbour();
+  check(await usage(client, arm + "-after") === initial, "pool did not return to prepared baseline");
+}
+
+// Ordinary machines with no mark and no rewind setting. Every guest
+// stores to 20,000 new pages from the same second on.
+async function pages(count: number) {
+  const initial = await usage(client, "pages-before", count * 2);
+  const machines: OciMachine[] = [];
+  for (let i = 1; i <= count; i++) {
+    const vm = await create("pages-" + count + "-" + i + "-" + Date.now());
+    await machine.fs.write(vm, "/pages", await readFile(root + "/pages"), { mode: 0o755 });
+    machines.push(vm);
+  }
+  await action(machines[0]!, "faults");
+  const at = Math.floor(Date.now() / 1000) + 5;
+  const lines = await Promise.all(machines.map(vm => exec(vm, "/pages " + at)));
+  await action(machines[0]!, "faults");
+  const rows = lines.map(text => text.trim().split("\n").map(line => line.split(" ").map(BigInt)));
+  for (const pass of [0, 1]) {
+    const starts = rows.map(row => row[pass]![1]!), ends = rows.map(row => row[pass]![2]!);
+    const first = starts.reduce((a, b) => a < b ? a : b), last = ends.reduce((a, b) => a > b ? a : b);
+    const each = rows.map(row => Number(row[pass]![2]! - row[pass]![1]!) / 1e6);
+    console.log(JSON.stringify({ machines: count, pass: pass + 1, pages: 20000 * count,
+      together_ms: Number(last - first) / 1e6, each_ms: each }));
+  }
+  for (const vm of machines) { await kernel(vm); await remove(vm); }
+  check(await usage(client, "pages-after") === initial, "pool did not return to baseline");
+}
+
+async function forks(trial: string, count: number) {
+  const { source, id, point } = await prepared();
   const initial = await usage(client, trial + "-before", count * 6);
   const [nodes, boot] = JSON.parse(await readFile(root + "/source.status", "utf8"));
   const machines: OciMachine[] = [];
@@ -348,8 +430,16 @@ async function session() {
 try {
   trace("begin", mode);
   if (mode === "seed") {
-    await preparePoint();
-  } else if (mode && ["hunt", "one", "eight", "longone", "longeight", "space", "shared", "disconnect", "orphan"].includes(mode)) {
+    await preparePoint("orm.sh", 577);
+  } else if (mode === "suiteseed") {
+    await preparePoint("suite.sh", 2494);
+  } else if (mode === "plain" || mode === "rewound" || mode === "explain") {
+    const [orders, extra] = process.argv.slice(3);
+    check(/^(file|\d+)(,(file|\d+))*$/.test(orders ?? "") && /^\d*$/.test(extra ?? ""), "expected orders");
+    await suite(mode, orders!.split(","), extra ?? "");
+  } else if (mode === "pages") {
+    await pages(Number(process.argv[3]));
+  } else if (mode && ["hunt", "one", "eight", "longone", "longeight", "waitone", "waiteight", "space", "shared", "disconnect", "orphan"].includes(mode)) {
     await forks(mode, mode === "hunt" || mode === "shared" ? 2 : mode.endsWith("eight") ? 8 : 1);
   } else if (mode === "retire") {
     await retire();

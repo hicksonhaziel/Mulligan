@@ -31,6 +31,7 @@ for file, cases in [
     ),
 ]:
     names.extend(f"tests/{file}.py::test_{case}" for case in cases)
+names.extend(f"waits.py::test_wait[{n}]" for n in range(64))
 index = {node: i for i, node in enumerate(names, 1)}
 signatures = {
     501: "planted database missing",

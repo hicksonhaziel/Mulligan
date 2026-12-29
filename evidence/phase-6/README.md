@@ -638,6 +638,11 @@ planted prefix, the [planted failures](scripts/live/planted.py) and the
 disposable database, 502 depends on two earlier items, and 503 forces
 both schedules of a reader and writer. Items 504 and 505 write 4 MiB and
 wait respectively. The eight real tests occupy positions 506 to 513.
+Item 504 first wrote to `/tmp`, which is RAM on virtax and could never
+fill the scratch disk. It now writes beside the tests and refuses to run
+unless that is a different file system. The dry run mounts `/tmp` as the
+installed guest does. Items 514 to 577 each [wait one second](scripts/live/waits.py).
+The [repeated control](logs/session/planted-disk.log) passes with both changes.
 The controller [checks outcomes](scripts/live/hunt.py) and matches
 failure messages, including the skipped precursor of 513. The control
 starts a fresh Python session for each order. It does not rewind a VM

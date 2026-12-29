@@ -4,8 +4,8 @@ import os
 import subprocess
 from pathlib import Path
 
-assert os.getuid() == 0 and os.environ["PGHOST"] == "/tmp/db-local"
-base = Path("/tmp/db-local")
+base = Path(os.environ["PGHOST"])
+assert os.getuid() == 0 and str(base) in ("/tmp/db-local", "/opt/db")
 base.mkdir(mode=0o700)
 os.chown(base, 65534, 65534)
 
@@ -35,7 +35,7 @@ run(
 )
 with open(base / "data/postgresql.conf", "a") as f:
     f.write(
-        "\nlisten_addresses=''\nunix_socket_directories='/tmp/db-local'\nshared_buffers='32MB'\nmax_connections=24\njit=off\ntimezone='UTC'\n"
+        f"\nlisten_addresses=''\nunix_socket_directories='{base}'\nshared_buffers='32MB'\nmax_connections=24\njit=off\ntimezone='UTC'\n"
     )
 run("/opt/pg/bin/pg_ctl", "-w", "-D", "data", "-l", "server.log", "start")
 run("/opt/pg/bin/createdb", "suite")

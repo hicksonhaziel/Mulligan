@@ -13,7 +13,7 @@ from loop import order
 here = Path(__file__).resolve().parent
 
 
-def boot(kernel, alpine, bundle, script):
+def boot(kernel, alpine, bundle, script, disk="1536M", limit=420):
     with tempfile.TemporaryDirectory() as name:
         tmp = Path(name)
         tree = tmp / "tree"
@@ -29,6 +29,8 @@ export PATH=/bin:/usr/bin:/sbin:/usr/sbin
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 test -c /dev/mem || mount -t devtmpfs devtmpfs /dev
+# Match the installed guest, whose init keeps /tmp in RAM.
+mount -t tmpfs tmpfs /tmp
 trap 'tail -30 /tmp/pytest.log || true; reboot -f' EXIT
 cd /
 tar -xzf /jobs.tgz && sync
@@ -51,7 +53,7 @@ reboot -f
                 "-d",
                 tree,
                 tmp / "disk",
-                "1536M",
+                disk,
             ],
             check=True,
         )
@@ -85,7 +87,7 @@ reboot -f
         p = subprocess.run(
             cmd,
             check=False,
-            timeout=420,
+            timeout=limit,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
         )

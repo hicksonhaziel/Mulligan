@@ -101,9 +101,10 @@ def database(tree, checkout, pg):
     (opt / "orm").mkdir()
     subprocess.run(["tar", "-xf", "-", "-C", opt / "orm"], input=payload, check=True)
     copy(Path(sys.prefix) / "lib/python3.13/site-packages", opt / "site")
-    for name in ["orm.sh", "db.py"]:
+    for name in ["orm.sh", "suite.sh", "db.py"]:
         copy(here / name, opt / "work" / name)
-    copy(here / "planted.py", opt / "orm/planted.py")
+    for name in ["planted.py", "waits.py"]:
+        copy(here / name, opt / "orm" / name)
     for rel in [
         "share/pgsql",
         "lib64/pgsql",

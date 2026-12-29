@@ -3,6 +3,7 @@
 import os
 import subprocess
 import threading
+from pathlib import Path
 
 import pytest
 
@@ -68,14 +69,16 @@ def test_race():
 
 
 def test_space():
-    with open("/tmp/fill", "wb", buffering=0) as stream:
+    # Virtax keeps /tmp in RAM. Only the boot disk has a scratch limit.
+    here = Path(__file__).parent
+    assert here.stat().st_dev != Path("/tmp").stat().st_dev, "expected a disk"
+    with open(here / "fill", "wb", buffering=0) as stream:
         stream.writelines(b"x" * 65536 for _ in range(64))
         os.fsync(stream.fileno())
 
 
 def test_wait():
     import time
-    from pathlib import Path
 
     Path("/tmp/running").touch()
     time.sleep(12)

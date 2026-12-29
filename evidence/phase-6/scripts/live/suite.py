@@ -1,0 +1,120 @@
+"""Run the whole prepared Tortoise suite, one return per test, or explain one failure.
+
+names.json is the collection which the prepared session wrote. The same
+seeds give the same orders in every arm.
+"""
+
+import json
+import random
+import sys
+import time
+from pathlib import Path
+from threading import Lock
+
+from loop import command
+from mulligan.engine import Engine
+from mulligan.why import trial_verdict, why
+
+SIZE = 2494
+
+
+def order(seed):
+    items = list(range(1, SIZE + 1))
+    if seed != "file":
+        random.Random(int(seed)).shuffle(items)
+    return items
+
+
+def check(events, indices, names):
+    assert len(events) == len(indices), (len(events), len(indices))
+    for n, event in zip(indices, events):
+        assert event["index"] == n and event["nodeid"] == names[n - 1], event
+        assert event["outcome"] in ("passed", "skipped", "failed", "error"), event
+    return events
+
+
+def ask(engine, indices, names, **more):
+    result = engine.request(
+        json.dumps({"tests": indices, **more}, separators=(",", ":"))
+    )
+    if result.outcome != "pass":
+        raise RuntimeError((result.outcome, result.omitted, result.output[-512:]))
+    wanted = indices[-1:] if more.get("last") else indices
+    events = check(json.loads(result.output.rsplit(b"\n", 1)[-1]), wanted, names)
+    return events, result.elapsed_us
+
+
+def start(path, timeout):
+    return Engine(
+        Path.cwd() / "mulligan-host", ["--socket", path], command, timeout=timeout
+    )
+
+
+def rewind(path, names, seed, count):
+    items = order(seed)[:count]
+    begin = time.monotonic_ns()
+    with start(path, 90) as engine:
+        for n in items:
+            (event,), us = ask(engine, [n], names)
+            print(
+                json.dumps(
+                    [engine.seq, n, event["outcome"], us, event["failure"][-300:]],
+                    separators=(",", ":"),
+                ),
+                flush=True,
+            )
+        # Closing the controller waits for unmark. Count it.
+    print(
+        "order",
+        seed,
+        "items",
+        len(items),
+        "elapsed_us",
+        (time.monotonic_ns() - begin) // 1000,
+        flush=True,
+    )
+
+
+def explain(path, names, seed, victim):
+    items = order(seed)
+    before = items[: items.index(victim)]
+    index = {node: i for i, node in enumerate(names, 1)}
+    lock = Lock()
+    count = 0
+
+    with start(path, 1200) as engine:
+
+        def trial(prefix, target):
+            # One guest, so the two halves take turns.
+            nonlocal count
+            ids = [index[node] for node in (*prefix, target)]
+            with lock:
+                (event,), us = ask(engine, ids, names, last=True)
+                count += 1
+                failed = trial_verdict(target, "pass", event)
+                print(
+                    json.dumps(
+                        [count, len(prefix), ids[:-1][:4], event["outcome"], us],
+                        separators=(",", ":"),
+                    ),
+                    flush=True,
+                )
+            return failed
+
+        finding = why(names[victim - 1], [names[i - 1] for i in before], trial)
+    print(names[victim - 1], "after", len(before), "earlier tests", finding, count)
+
+
+if __name__ == "__main__":
+    mode, *rest = sys.argv[1:]
+    if mode == "order":
+        print(json.dumps({"tests": order(rest[0])}, separators=(",", ":")))
+    else:
+        names = json.loads(Path("names.json").read_text())
+        assert len(names) == SIZE
+        path, seed, number = rest
+        if mode == "rewound":
+            rewind(path, names, seed, int(number))
+        else:
+            assert mode == "explain"
+            explain(path, names, seed, int(number))

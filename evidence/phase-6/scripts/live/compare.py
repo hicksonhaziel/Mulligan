@@ -1,16 +1,16 @@
-"""Time the same 500 independent pytest items or force a scratch refusal."""
+"""Time independent pytest items on one or more forks, or force a scratch refusal."""
 
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event, Lock
 
-from hunt import inspect, names, start
+from hunt import index, inspect, names, start
 from loop import order
 from mulligan.why import why
 
 
-def width(paths, items):
+def width(paths, items, first=1, size=500):
     # Include connection, first marks, cold returns and unmark. Claim a
     # single item at a time. A bad answer stops further distribution.
     waiting = iter(range(1, items + 1))
@@ -25,7 +25,7 @@ def width(paths, items):
                 if n is None:
                     break
                 try:
-                    item = (n - 1) % 500 + 1
+                    item = (n - 1) % size + first
                     result = engine.request(order([item]))
                     assert result.outcome == "pass" and not result.omitted
                     assert not inspect(result.output, [item])
@@ -75,9 +75,19 @@ if __name__ == "__main__":
     case, *sockets = sys.argv[1:]
     assert (
         len(sockets)
-        == {"one": 1, "eight": 8, "longone": 1, "longeight": 8, "space": 1}[case]
+        == {
+            "one": 1,
+            "eight": 8,
+            "longone": 1,
+            "longeight": 8,
+            "waitone": 1,
+            "waiteight": 8,
+            "space": 1,
+        }[case]
     )
     if case == "space":
         limit(sockets[0])
+    elif case.startswith("wait"):
+        width(sockets, 64, index["waits.py::test_wait[0]"], 64)
     else:
         width(sockets, 2000 if case.startswith("long") else 500)

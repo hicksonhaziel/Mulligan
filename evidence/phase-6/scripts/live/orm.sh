@@ -21,7 +21,7 @@ python3.13 -m pytest -p mulligan.plugin -p no:cacheprovider -p pytest_asyncio.pl
   tests/backends/test_postgres.py::test_explain_costs \
   tests/test_query_api.py::test_rows_affected_select_sqlite \
   tests/test_query_api.py::test_execute_pypika_empty_result \
-  tests/test_query_api.py::test_rows_affected_update >/tmp/pytest.log 2>&1 &
+  tests/test_query_api.py::test_rows_affected_update waits.py >/tmp/pytest.log 2>&1 &
 server=$!
 until test -s /tmp/session.ready; do
     kill -0 "$server" || { tail -40 /tmp/pytest.log; exit 1; }
