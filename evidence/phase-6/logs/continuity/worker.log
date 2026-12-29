@@ -1,0 +1,15 @@
+2026-12-29T15:08:30.314589Z  INFO virtax_program: listening at=<worker>:7403
+2026-12-29T15:08:30.318409Z  WARN virtax_worker::work: a region held here has an own layer its record did not name, as a hold cut after its freeze leaves it: it is taken up as the host module has it, the own recorded right under it id=<machine> region=region-2 recorded=<prior-layer> own=rewind-2295-0 unsure=false
+2026-12-29T15:08:30.328785Z  INFO virtax_worker::work: found a machine running id=<machine> phase=running socket=/run/virtax/vmm/vmm.<alias>.sock
+2026-12-29T15:08:30.330872Z  INFO virtax_worker::work::runs: this worker knows which guests it holds: it answers whether it runs a machine from now on
+2026-12-29T15:08:30.350542Z  INFO virtax_worker::link: granted a segment question=212 layer=memory layer <prior-layer> on=local at=1140850688
+2026-12-29T15:08:30.361701Z  INFO virtax_worker::link: granted a segment question=213 layer=memory layer <prior-layer> on=local at=1207959552
+2026-12-29T15:08:30.389927Z  INFO virtax_worker::inside: init began what the machine runs machine=<machine> began="<machine>" tries=1 took_ms=57
+2026-12-29T15:08:30.818886Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="save"}: virtax_storage::engine::memory: a layer of memory is whole in the pool layer=<prior-layer> bytes=126910464 runs=30 resumed_at=0 took=483.759262ms module_read_ms=93 pool_wait_ms=349 buffers_wait_ms=0
+2026-12-29T15:08:31.165514Z  INFO virtax_worker::link: granted a segment question=230 layer=memory layer rewind-2295-0 on=local at=1342177280
+2026-12-29T15:08:31.176237Z  INFO virtax_worker::work: captured point=<point> machine=<machine>
+2026-12-29T15:08:31.185487Z  INFO virtax.storage.order{otel.name="virtax.storage.order" virtax.storage.order="save"}: virtax_storage::engine::memory: a layer of memory is whole in the pool layer=rewind-2295-0 bytes=3223552 runs=274 resumed_at=0 took=42.118733ms module_read_ms=1 pool_wait_ms=10 buffers_wait_ms=0
+2026-12-29T15:08:31.884901Z  INFO virtax_worker::inside: init began what the machine runs machine=<machine> began="<machine>" tries=1 took_ms=226
+2026-12-29T15:09:46.649772Z ERROR virtax_worker::work: the vmm refused to pause: unmark before pausing point=<point>
+2026-12-29T15:09:46.653134Z ERROR virtax_worker::work: the vmm refused to pause: unmark before pausing point=<point>
+2026-12-29T15:09:46.662064Z ERROR virtax_worker::work: the vmm refused to pause: unmark before pausing point=<point>

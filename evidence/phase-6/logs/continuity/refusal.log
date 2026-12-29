@@ -1,0 +1,11 @@
+created refusal docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile manual running
+ready cpus=1 bytes=1073741824 nets=0 boots=1
+mark ok released=0
+worker logged pause refusal for requested point
+pending point removed after worker refusal
+same boot and dirty value after refused capture
+{"run":1,"returned_us":9240,"checked_us":201197,"response":"rewind ok released=973"}
+{"run":2,"returned_us":9038,"checked_us":184137,"response":"rewind ok released=818"}
+unmark ok released=0
+guest kernel checked

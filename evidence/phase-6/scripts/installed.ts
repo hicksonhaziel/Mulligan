@@ -48,13 +48,14 @@ function ssh(id: MachineId, op: string) {
 }
 
 async function action(vm: OciMachine, op: string) {
-  trace("action", op);
+  const label = op.startsWith("refusal-") ? "refusal" : op;
+  trace("action", label);
   const child = ssh(vm.id, op);
   child.stdin.end();
   child.stdout.pipe(process.stdout, { end: false });
   const code = await new Promise(resolve => child.on("close", resolve));
-  trace("action complete", op, code);
-  check(code === 0, op + " failed");
+  trace("action complete", label, code);
+  check(code === 0, label + " failed");
 }
 
 async function create(role: string, commands = false) {
@@ -105,14 +106,33 @@ async function remove(vm: OciMachine) {
   check(removed.removed === vm.id, "wrong machine removed");
 }
 
-async function compare(continuity = false) {
-  if (!continuity) await usage(client, "rewind-before", 72);
-  const initial = continuity ? await usage(client, "continuity-before", 12) : 0;
-  const vm = await create(continuity ? "continuity" : "manual");
+// Capture first creates a pending point. Check the refusal for this
+// exact point in the worker journal and cancel it before unmark.
+async function refusedCapture(vm: OciMachine) {
+  trace("capture while marked");
+  const point = await machine.capture(vm);
+  check(point.of === vm.id && !point.ready && /^pnt_[a-zA-Z0-9_-]+$/.test(point.id),
+    "unexpected marked point");
+  await action(vm, "refusal-" + point.id);
+  trace("check pending point");
+  const pending = await client.point.get(point);
+  check(!pending.ready && pending.of === vm.id, "marked capture completed");
+  check((await machine.get(vm)).phase === "running", "marked guest stopped");
+  trace("cancel pending point");
+  await client.point.remove(point);
+  check(!(await client.point.list()).some(p => p.id === point.id), "point still present");
+  console.log("pending point removed after worker refusal");
+}
+
+async function compare(trial: "continuity" | "refusal" | "rewind") {
+  const continuity = trial === "continuity";
+  const short = trial !== "rewind";
+  const initial = await usage(client, trial + "-before", short ? 12 : 72);
+  const vm = await create(short ? trial : "manual");
   await selected(vm, "manual");
   await exec(vm, "echo marked > /tmp/mulligan && sync");
   const bootId = "cat /proc/sys/kernel/random/boot_id";
-  const original = continuity ? await exec(vm, bootId) : "";
+  const original = short ? await exec(vm, bootId) : "";
   const child = ssh(vm.id, "orders");
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
   async function order(verb: string) {
@@ -126,7 +146,7 @@ async function compare(continuity = false) {
   console.log(await order("ready"));
   console.log(await order("mark"));
   const us = (start: bigint) => Number((process.hrtime.bigint() - start) / 1000n);
-  for (let run = 1; run <= (continuity ? 2 : 30); run++) {
+  for (let run = 1; run <= (short ? 2 : 30); run++) {
     await exec(vm, `echo dirty-${run} > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-${run}`);
     if (continuity && run === 1) {
       await action(vm, "probe");
@@ -134,6 +154,12 @@ async function compare(continuity = false) {
       await ready(signal => exec(vm, bootId, signal), original);
       await exec(vm, 'test "$(cat /tmp/mulligan)" = dirty-1');
       console.log("same boot and dirty value after worker restart");
+    }
+    if (trial === "refusal" && run === 1) {
+      await refusedCapture(vm);
+      check(await exec(vm, bootId) === original, "capture changed boot ID");
+      await exec(vm, 'test "$(cat /tmp/mulligan)" = dirty-1');
+      console.log("same boot and dirty value after refused capture");
     }
     const start = process.hrtime.bigint();
     const response = await order("rewind");
@@ -168,8 +194,8 @@ async function compare(continuity = false) {
   }
   await remove(vm);
   await action(vm, "release");
-  if (continuity) {
-    check(await usage(client, "continuity-after") === initial, "pool did not return to baseline");
+  if (short) {
+    check(await usage(client, trial + "-after") === initial, "pool did not return to baseline");
   } else await usage(client, "rewind-after");
 }
 
@@ -207,10 +233,8 @@ try {
     await neighbour();
     await kernel(await find("neighbour"));
     await remove(await find("neighbour"));
-  } else if (mode === "continuity") {
-    await compare(true);
-  } else if (mode === "rewind") {
-    await compare();
+  } else if (mode === "continuity" || mode === "refusal" || mode === "rewind") {
+    await compare(mode);
   } else {
     throw new Error("unknown case");
   }

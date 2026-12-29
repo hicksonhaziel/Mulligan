@@ -1,0 +1,49 @@
+2026-12-29T15:09:32.577Z connecting
+2026-12-29T15:09:33.625Z begin refusal
+{"stage":"refusal-before","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T15:09:33.631Z image refusal
+2026-12-29T15:09:34.355Z create refusal
+2026-12-29T15:09:39.977Z stop
+2026-12-29T15:09:40.105Z action manual
+2026-12-29T15:09:40.369Z action complete manual 0
+2026-12-29T15:09:40.369Z start manual
+2026-12-29T15:09:45.868Z exec echo marked > /tmp/mulligan && sync
+2026-12-29T15:09:45.902Z exec returned 0
+2026-12-29T15:09:45.902Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:09:45.920Z exec returned 0
+2026-12-29T15:09:45.923Z order ready
+2026-12-29T15:09:46.196Z reply ready cpus=1 bytes=1073741824 nets=0 boots=1
+2026-12-29T15:09:46.196Z order mark
+2026-12-29T15:09:46.246Z reply mark ok released=0
+2026-12-29T15:09:46.246Z exec echo dirty-1 > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-1
+2026-12-29T15:09:46.632Z exec returned 0
+2026-12-29T15:09:46.632Z capture while marked
+2026-12-29T15:09:46.640Z action refusal
+2026-12-29T15:09:47.022Z action complete refusal 0
+2026-12-29T15:09:47.022Z check pending point
+2026-12-29T15:09:47.026Z cancel pending point
+2026-12-29T15:09:47.034Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:09:47.152Z exec returned 0
+2026-12-29T15:09:47.152Z exec test "$(cat /tmp/mulligan)" = dirty-1
+2026-12-29T15:09:47.243Z exec returned 0
+2026-12-29T15:09:47.243Z order rewind
+2026-12-29T15:09:47.252Z reply rewind ok released=973
+2026-12-29T15:09:47.252Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T15:09:47.444Z exec returned 0
+2026-12-29T15:09:47.444Z exec echo dirty-2 > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-2
+2026-12-29T15:09:47.480Z exec returned 0
+2026-12-29T15:09:47.480Z order rewind
+2026-12-29T15:09:47.489Z reply rewind ok released=818
+2026-12-29T15:09:47.489Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T15:09:47.664Z exec returned 0
+2026-12-29T15:09:47.664Z order unmark
+2026-12-29T15:09:47.669Z reply unmark ok released=0
+2026-12-29T15:09:47.674Z exec dmesg
+2026-12-29T15:09:47.717Z exec returned 0
+2026-12-29T15:09:47.718Z stop
+2026-12-29T15:09:47.861Z delete machine and boot disk
+2026-12-29T15:09:47.872Z action release
+2026-12-29T15:09:48.162Z action complete release 0
+{"stage":"refusal-after","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T15:09:48.164Z complete refusal
+2026-12-29T15:09:48.164Z close

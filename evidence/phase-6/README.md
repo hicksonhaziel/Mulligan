@@ -23,8 +23,8 @@ from Alpine 3.24. They exercise the command path without KVM or a rewind.
 | Changed hot byte | [Test memory](logs/socket.log) starts with 1 clock page in 16 MiB, learns from simulated releases, rejects the changed byte |
 
 No planted fault here ran in a rewinding guest. The [installed trial](#installed-trial)
-checks normal deletion and capture after unmark. The [worker restart](#worker-restart-with-a-live-mark) stopped before
-its first return. Killing the controller in a live guest remains untested.
+checks normal deletion and capture after unmark. The first [worker restart](#worker-restart-with-a-live-mark) stopped before
+its first return. The [repeat](#restart-and-capture) completed both. Killing the controller in a live guest remains untested.
 
 The [socket replay](logs/boot-option.log) on [the installed build source](https://github.com/hicksonhaziel/virtax/tree/98a3a8698)
 also verifies that the notebook setting precedes the kernel's `--`
@@ -467,3 +467,48 @@ counts three layers. With the probe [in place](logs/restart/second-after.log)
 the second mark fails before another disk order and the count stays
 at two. These are test excerpts without build output or trailing spaces.
 The [rule](../../docs/state.md#writable-storage) protects worker recovery.
+
+### Restart and capture
+
+One run each on a fresh overlay of the [installed lab](#installed-trial).
+Use [VMM beb62c294](https://github.com/hicksonhaziel/virtax/tree/beb62c294),
+worker ad4d441c9 and the same one-CPU, 1 GiB Alpine image. From the
+[isolated setup](#reproduce-on-an-isolated-install), copy `ready.ts`
+alongside `installed.ts`. List and clean the unused disks on the
+disposable copy first. Use a new private LAB_DIR and keep both streams.
+
+```sh
+bun try/inventory.ts list
+bun try/inventory.ts clean
+bun try/inventory.ts verify
+bun try/installed.ts continuity
+bun try/inventory.ts verify
+bun try/installed.ts refusal
+bun try/inventory.ts verify
+```
+
+The [restart](logs/continuity/continuity.log) uses Mulligan c2d44fb.
+In the [UTC trace](logs/continuity/continuity.err) attempt 19 is
+unreachable at 15:08:30.311. The [worker](logs/continuity/worker.log)
+listens at 30.315, adopts the mark and hears from init. Attempt 20
+returns the original boot ID at 30.464, 2,026 ms after polling began.
+The dirty value survives. Both rewinds return the marked value. After
+unmark, a machine from the new point has the same boot ID and the
+synced pre-mark file. This checks a pre-mark write only. Writes to the
+disposable layer do not become durable on unmark.
+
+The [second case](logs/continuity/refusal.log) uses the accompanying
+[SDK check](scripts/installed.ts) and [worker helper](scripts/ops).
+The API accepts a **pending** point. The worker tries to take it three
+times and the VMM refuses each pause. The check matches the refusal by
+point ID, verifies the point is still pending and cancels it before
+unmark. Waiting for the API to reject the initial call would test the
+wrong contract. The [trace](logs/continuity/refusal.err) shows the same
+boot, the dirty file and two verified returns after the refusal.
+
+The [pool](logs/continuity/usage.log) returns to 23 segments after
+each case, including release of the two grants for the prior layer.
+The [module](logs/continuity/checks.log) has no remaining region or
+layer. The [original inventory](logs/continuity/preserved.log) matches.
+The worker excerpt omits journal prefixes, colour and unrelated
+lines. Aliases replace the address, socket and generated identifiers.

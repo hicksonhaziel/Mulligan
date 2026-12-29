@@ -117,3 +117,6 @@ and `python3 scripts/check_pool.py logs/compare`.
 The [restart attempt](phase-6/README.md#worker-restart-with-a-live-mark)
 ended with an unreachable SDK call while the mark was held. No
 post-restart rewind was attempted.
+The [repeat](phase-6/README.md#restart-and-capture) verifies the dirty
+file across restart, two returns, a restored point and deletion. A
+second guest keeps running after the VMM refuses capture.

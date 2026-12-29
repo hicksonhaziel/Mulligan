@@ -18,6 +18,23 @@ case "$1" in
         test "$(cat "$dir/$id")" = manual
         echo probe | timeout 20 ./rewind /run/virtax/vmm "$id"
         ;;
+    refusal-pnt_*)
+        test "$(cat "$dir/$id")" = manual
+        point=${1#refusal-}
+        [[ $point =~ ^pnt_[a-zA-Z0-9_-]+$ ]]
+        for attempt in {1..50}; do
+            if journalctl -b -u virtax-worker -o cat --no-pager |
+                sed -E 's/\x1B\[[0-9;]+[mK]//g' |
+                grep -F "point=$point" |
+                grep -F 'the vmm refused to pause: unmark before pausing' >/dev/null; then
+                echo "worker logged pause refusal for requested point"
+                exit 0
+            fi
+            sleep 0.1
+        done
+        echo "no matching capture refusal" >&2
+        exit 1
+        ;;
     restart)
         test "$(cat "$dir/$id")" = manual
         old=$(systemctl show -p MainPID --value virtax-worker)

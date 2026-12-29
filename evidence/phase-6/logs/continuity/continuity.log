@@ -1,0 +1,15 @@
+created continuity docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile manual running
+ready cpus=1 bytes=1073741824 nets=0 boots=1
+mark ok released=0
+ready cpus=1 bytes=1073741824 nets=0 boots=1
+probe refused
+worker PID changed
+same boot and dirty value after worker restart
+{"run":1,"returned_us":9195,"checked_us":256627,"response":"rewind ok released=1080"}
+{"run":2,"returned_us":7626,"checked_us":242223,"response":"rewind ok released=859"}
+unmark ok released=0
+guest kernel checked
+capture ready after unmark
+fork restored boot and synced pre-mark file
+guest kernel checked

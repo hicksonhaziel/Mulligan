@@ -1,0 +1,120 @@
+2026-12-29T15:08:13.924Z connecting
+2026-12-29T15:08:14.976Z begin continuity
+{"stage":"continuity-before","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T15:08:14.980Z image continuity
+2026-12-29T15:08:15.708Z create continuity
+2026-12-29T15:08:21.081Z stop
+2026-12-29T15:08:21.201Z action manual
+2026-12-29T15:08:21.454Z action complete manual 0
+2026-12-29T15:08:21.454Z start manual
+2026-12-29T15:08:26.958Z exec echo marked > /tmp/mulligan && sync
+2026-12-29T15:08:26.995Z exec returned 0
+2026-12-29T15:08:26.995Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:27.015Z exec returned 0
+2026-12-29T15:08:27.017Z order ready
+2026-12-29T15:08:27.277Z reply ready cpus=1 bytes=1073741824 nets=0 boots=1
+2026-12-29T15:08:27.277Z order mark
+2026-12-29T15:08:27.316Z reply mark ok released=0
+2026-12-29T15:08:27.316Z exec echo dirty-1 > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-1
+2026-12-29T15:08:27.648Z exec returned 0
+2026-12-29T15:08:27.648Z action probe
+2026-12-29T15:08:27.895Z action complete probe 0
+2026-12-29T15:08:27.895Z action restart
+2026-12-29T15:08:28.438Z action complete restart 0
+2026-12-29T15:08:28.438Z restart exec 1
+2026-12-29T15:08:28.438Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:28.442Z restart exec unreachable 1
+2026-12-29T15:08:28.542Z restart exec 2
+2026-12-29T15:08:28.542Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:28.546Z restart exec unreachable 2
+2026-12-29T15:08:28.646Z restart exec 3
+2026-12-29T15:08:28.646Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:28.649Z restart exec unreachable 3
+2026-12-29T15:08:28.749Z restart exec 4
+2026-12-29T15:08:28.749Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:28.752Z restart exec unreachable 4
+2026-12-29T15:08:28.853Z restart exec 5
+2026-12-29T15:08:28.853Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:28.856Z restart exec unreachable 5
+2026-12-29T15:08:28.959Z restart exec 6
+2026-12-29T15:08:28.959Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:28.963Z restart exec unreachable 6
+2026-12-29T15:08:29.063Z restart exec 7
+2026-12-29T15:08:29.063Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.066Z restart exec unreachable 7
+2026-12-29T15:08:29.167Z restart exec 8
+2026-12-29T15:08:29.167Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.170Z restart exec unreachable 8
+2026-12-29T15:08:29.270Z restart exec 9
+2026-12-29T15:08:29.270Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.274Z restart exec unreachable 9
+2026-12-29T15:08:29.374Z restart exec 10
+2026-12-29T15:08:29.374Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.378Z restart exec unreachable 10
+2026-12-29T15:08:29.478Z restart exec 11
+2026-12-29T15:08:29.478Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.482Z restart exec unreachable 11
+2026-12-29T15:08:29.582Z restart exec 12
+2026-12-29T15:08:29.582Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.586Z restart exec unreachable 12
+2026-12-29T15:08:29.686Z restart exec 13
+2026-12-29T15:08:29.686Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.691Z restart exec unreachable 13
+2026-12-29T15:08:29.791Z restart exec 14
+2026-12-29T15:08:29.791Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.794Z restart exec unreachable 14
+2026-12-29T15:08:29.894Z restart exec 15
+2026-12-29T15:08:29.894Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:29.897Z restart exec unreachable 15
+2026-12-29T15:08:29.998Z restart exec 16
+2026-12-29T15:08:29.998Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:30.002Z restart exec unreachable 16
+2026-12-29T15:08:30.102Z restart exec 17
+2026-12-29T15:08:30.102Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:30.105Z restart exec unreachable 17
+2026-12-29T15:08:30.205Z restart exec 18
+2026-12-29T15:08:30.205Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:30.208Z restart exec unreachable 18
+2026-12-29T15:08:30.308Z restart exec 19
+2026-12-29T15:08:30.308Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:30.311Z restart exec unreachable 19
+2026-12-29T15:08:30.416Z restart exec 20
+2026-12-29T15:08:30.416Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:30.464Z exec returned 0
+2026-12-29T15:08:30.464Z restart exec finished tries=20 elapsed_ms=2025.621
+2026-12-29T15:08:30.464Z exec test "$(cat /tmp/mulligan)" = dirty-1
+2026-12-29T15:08:30.473Z exec returned 0
+2026-12-29T15:08:30.473Z order rewind
+2026-12-29T15:08:30.482Z reply rewind ok released=1080
+2026-12-29T15:08:30.482Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T15:08:30.730Z exec returned 0
+2026-12-29T15:08:30.730Z exec echo dirty-2 > /tmp/mulligan && sync && test "$(cat /tmp/mulligan)" = dirty-2
+2026-12-29T15:08:30.806Z exec returned 0
+2026-12-29T15:08:30.807Z order rewind
+2026-12-29T15:08:30.814Z reply rewind ok released=859
+2026-12-29T15:08:30.814Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T15:08:31.049Z exec returned 0
+2026-12-29T15:08:31.049Z order unmark
+2026-12-29T15:08:31.054Z reply unmark ok released=0
+2026-12-29T15:08:31.059Z exec dmesg
+2026-12-29T15:08:31.108Z exec returned 0
+2026-12-29T15:08:31.108Z capture
+2026-12-29T15:08:31.294Z wait for point
+2026-12-29T15:08:31.296Z restore point
+2026-12-29T15:08:31.309Z wait for restored guest
+2026-12-29T15:08:31.363Z exec cat /proc/sys/kernel/random/boot_id
+2026-12-29T15:08:31.892Z exec returned 0
+2026-12-29T15:08:31.892Z exec test "$(cat /tmp/mulligan)" = marked
+2026-12-29T15:08:32.001Z exec returned 0
+2026-12-29T15:08:32.001Z exec dmesg
+2026-12-29T15:08:32.027Z exec returned 0
+2026-12-29T15:08:32.027Z stop
+2026-12-29T15:08:32.144Z delete machine and boot disk
+2026-12-29T15:08:32.154Z delete point
+2026-12-29T15:08:32.161Z stop
+2026-12-29T15:08:32.263Z delete machine and boot disk
+2026-12-29T15:08:32.274Z action release
+2026-12-29T15:08:32.517Z action complete release 0
+{"stage":"continuity-after","size":256,"used":23,"kept":64,"available":169}
+2026-12-29T15:08:32.520Z complete continuity
+2026-12-29T15:08:32.520Z close
