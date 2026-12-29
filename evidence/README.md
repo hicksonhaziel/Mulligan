@@ -87,3 +87,9 @@ machine and commands. Replay from `phase-5/` with `python3 scripts/check.py`.
 | [Rewind curve](phase-5/data/curve.svg) | Two CPUs, 768 MiB, 0 to 100,000 extra pages | [Full release](phase-5/logs/curve-all.log), [held](phase-5/logs/curve-runs.log), [hot](phase-5/logs/curve-hot.log) | [Cases and revisions](phase-5/README.md#reproduce) |
 | Median time through reply 62.100 to 9.639 ms | One CPU, 114 timings per policy | [Full release](phase-5/logs/speed-all.log), [hot](phase-5/logs/speed-hot.log) | `bash run.sh speed-all`, `bash run.sh speed-hot` |
 | 109 pairs without full hashes | Full release and held ranges alternate on one mark | [Both orders](phase-5/logs/speed-pair.log) | `bash run.sh speed-pair` |
+## Command runner
+
+The [local record](phase-6/README.md) gives the commands for repeating
+the [process tests](phase-6/logs/commands.log), [VMM socket tests](phase-6/logs/socket.log),
+[plain QEMU checks](phase-6/logs/qemu.log) and
+[PostgreSQL suite screen](phase-6/README.md#postgresql-suite-screen).

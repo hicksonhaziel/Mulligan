@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+collecting ... collected 8 items
+
+tests/test_plugin.py::test_full_suite 100 isolated items, single import, session setup and teardown, 100 JUnit cases
+PASSED
+tests/test_plugin.py::test_skip_one_return omitted return leaked both file and SQLite row to item 13, -x stopped
+PASSED
+tests/test_plugin.py::test_swap_packets item 12 report rejected for item 13 before JUnit
+PASSED
+tests/test_why.py::test_single 1 planted, returned 1, trials=49
+PASSED
+tests/test_why.py::test_joint_pollution_requires_complements 2 planted, returned 2, trials=81
+2 planted, returned 500, trials=33
+PASSED
+tests/test_why.py::test_timing PASSED
+tests/test_why.py::test_no_suspect PASSED
+tests/test_why.py::test_confirmation_is_required PASSED
+
+============================== 8 passed in 7.95s ===============================

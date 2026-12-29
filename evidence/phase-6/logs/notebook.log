@@ -1,0 +1,36 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test remote::tests::sharing_a_book_between_two_forks_is_refused ... ok
+test tests::bad_checksum ... ok
+test tests::duplicate_bell ... ok
+test tests::lost_bell ... ok
+test tests::fall_overrides_valid_record ... ok
+test tests::late_publication - should panic ... ok
+test tests::epoch_not_raised ... ok
+test tests::timeout_without_rewind - should panic ... ok
+test tests::wrong_text_never_passes ... ok
+test tests::notebook_rolled_back ... ok
+test tests::right_text_with_nonzero_exit_is_failed ... ok
+test tests::old_sequence ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 4 tests
+test command::tests::the_command_must_fit_before_the_ring ... ok
+test command::tests::reject_a_previous_command_even_with_the_current_header ... ok
+test tests::independent_mappings_bound_the_ring_and_detect_a_torn_write ... ok
+test tests::result_sizes_and_metadata_are_checked ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
