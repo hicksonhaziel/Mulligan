@@ -5,9 +5,42 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pytest-mulligan"
 version = "0.1.0"
+description = "Mark a running virtax machine, run tests on it and take it back"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["pytest>=9,<10"]
 license = "Apache-2.0"
+license-files = ["LICENSE"]
+classifiers = [
+    "Framework :: Pytest",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://github.com/hicksonhaziel/Mulligan/blob/main/docs/python.md"
+Source = "https://github.com/hicksonhaziel/Mulligan"
+
+[dependency-groups]
+dev = ["mypy==2.5.0", "pytest-xdist>=3.8", "ruff==0.17.8"]
 
 [tool.setuptools]
 packages = ["mulligan"]
+
+[tool.setuptools.package-data]
+mulligan = ["py.typed"]
+
+[tool.mypy]
+strict = true
+files = ["mulligan"]
+python_version = "3.11"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"] # ruff format sets the line length, strings may run over
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

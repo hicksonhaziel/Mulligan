@@ -1,8 +1,10 @@
 """Find a failure-inducing ordered subsequence on independent returns."""
 
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+
+from mulligan.errors import TrialError
 
 Tests = tuple[str, ...]
 # Each call starts at the same mark, runs the prefix in order, and returns
@@ -13,13 +15,13 @@ Trial = Callable[[Tests, str], bool]
 def trial_verdict(victim: str, engine: str, report: object) -> bool:
     """Only a completed trial can report a pytest outcome, including failure."""
     if engine != "pass":
-        raise RuntimeError(f"incomplete trial for {victim}: {engine}")
+        raise TrialError(f"incomplete trial for {victim}: {engine}")
     if not isinstance(report, dict) or report.get("nodeid") != victim:
-        raise RuntimeError(f"missing or misdirected trial for {victim}")
+        raise TrialError(f"missing or misdirected trial for {victim}")
     status = report.get("outcome")
     if status not in ("passed", "failed", "error"):
-        raise RuntimeError(f"missing verdict for {victim}")
-    return status != "passed"
+        raise TrialError(f"missing verdict for {victim}")
+    return bool(status != "passed")
 
 
 @dataclass(frozen=True)
@@ -28,12 +30,12 @@ class Finding:
     before: Tests = ()
 
 
-def _cuts(tests: Tests, n: int):
+def _cuts(tests: Tests, n: int) -> Iterator[tuple[int, int]]:
     for i in range(n):
         yield len(tests) * i // n, len(tests) * (i + 1) // n
 
 
-def _complements(tests: Tests, n: int):
+def _complements(tests: Tests, n: int) -> Iterator[Tests]:
     for left, right in _cuts(tests, n):
         yield tests[:left] + tests[right:]
 

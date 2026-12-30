@@ -3,20 +3,30 @@
 import json
 import os
 import socket
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Any
 
 import pytest
 from _pytest.runner import runtestprotocol
 
 
-def run(session, indices, last=False, bad=False):
+def run(
+    session: pytest.Session,
+    indices: Sequence[int],
+    last: bool = False,
+    bad: bool = False,
+) -> bytes:
     if not indices or any(
         type(n) is not int or not 1 <= n <= len(session.items) for n in indices
     ):
         raise pytest.UsageError("invalid trial indices")
     items = [session.items[n - 1] for n in indices]
-    result = []
+    result: list[dict[str, Any]] = []
     output = bytearray()
-    for n, item, following in zip(indices, items, items[1:] + [session]):
+    # The session as the last "next item" keeps the session fixtures set up.
+    after: list[Any] = [*items[1:], session]
+    for n, item, following in zip(indices, items, after, strict=True):
         reports = runtestprotocol(item, nextitem=following)
         if [r.when for r in reports] not in (
             ["setup", "call", "teardown"],
@@ -57,13 +67,17 @@ def run(session, indices, last=False, bad=False):
         result = result[-1:]
     # The notebook keeps the tail. A missing or cut verdict is a failed
     # trial, even when a test intentionally produces more than 256 KiB.
-    return output + b"\n" + json.dumps(result, separators=(",", ":")).encode()
+    return bytes(output) + b"\n" + json.dumps(result, separators=(",", ":")).encode()
 
 
-def listen(session, path):
+def listen(session: pytest.Session, path: Path) -> bool:
     with socket.socket(socket.AF_UNIX) as server:
-        server.bind(str(path))
-        path.chmod(0o600)
+        # Never open to other users, not even between bind and a chmod.
+        before = os.umask(0o177)
+        try:
+            server.bind(str(path))
+        finally:
+            os.umask(before)
         server.listen(1)
         path.with_suffix(".ready").write_text(
             json.dumps([it.nodeid for it in session.items])

@@ -2,6 +2,7 @@ from threading import Barrier
 from unittest.mock import patch
 
 import pytest
+
 from mulligan.why import Finding, trial_verdict, why
 
 ORDER = tuple(f"test_{i}" for i in range(500))

@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 import pytest
+
 from mulligan.engine import Reply
 from mulligan.suite import Suite, main
 
@@ -170,3 +171,8 @@ def test_a_skip_from_the_mark_is_no_failure():
     # A skip of some other test is still a wrong answer.
     with pytest.raises(RuntimeError, match="misdirected"):
         Suite(Canned(answer), ALL).fails((), ALL[3])
+
+
+def test_the_listener_is_private(tmp_path):
+    Fresh(tmp_path).request('{"tests":[2],"last":true}')
+    assert (tmp_path / "1" / "s.sock").stat().st_mode & 0o777 == 0o600

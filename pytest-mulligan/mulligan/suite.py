@@ -12,12 +12,21 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
+from typing import Any, Protocol
 
 from mulligan.client import Machine
+from mulligan.engine import Reply
+from mulligan.errors import TrialError
 from mulligan.why import Finding, trial_verdict, why
 
 # The guest command for Machine.run. The path is the session's socket.
 COMMAND = ("/mulligan-agent", "request", "/tmp/session.sock", "{test}")
+
+
+class Runs(Protocol):
+    """Anything that runs one request from the mark, such as an Engine."""
+
+    def request(self, text: str) -> Reply: ...
 
 
 @dataclass(frozen=True)
@@ -30,7 +39,7 @@ class Triage:
 class Suite:
     """`names` is the collection in /tmp/session.ready, in its order."""
 
-    def __init__(self, engine, names: Sequence[str]):
+    def __init__(self, engine: Runs, names: Sequence[str]) -> None:
         self._engine = engine
         self._names = tuple(names)
         self._index = {name: n for n, name in enumerate(self._names, 1)}
@@ -38,12 +47,12 @@ class Suite:
             raise ValueError("node IDs repeat")
         self._lock = Lock()  # one guest, so callers take turns
 
-    def _ask(self, tests, **more):
+    def _ask(self, tests: Sequence[str], **more: bool) -> Any:
         order = {"tests": [self._index[name] for name in tests], **more}
         with self._lock:
             reply = self._engine.request(json.dumps(order, separators=(",", ":")))
         if reply.outcome != "pass":
-            raise RuntimeError(f"incomplete trial: {reply.outcome}")
+            raise TrialError(f"incomplete trial: {reply.outcome}")
         return json.loads(reply.output.rpartition(b"\n")[2])
 
     def failures(self, tests: Sequence[str]) -> tuple[str, ...]:
@@ -52,12 +61,12 @@ class Suite:
             raise ValueError("a test occurs twice")
         answer = self._ask(tests, bad=True)
         if answer["ran"] != len(tests):
-            raise RuntimeError(f"only {answer['ran']} of {len(tests)} tests ran")
+            raise TrialError(f"only {answer['ran']} of {len(tests)} tests ran")
         place = {name: i for i, name in enumerate(tests)}
         bad = tuple(event["nodeid"] for event in answer["bad"])
         at = [place.get(name, -1) for name in bad]
         if at != sorted(set(at)) or -1 in at:
-            raise RuntimeError("failures do not belong to this order")
+            raise TrialError("failures do not belong to this order")
         return bad
 
     def fails(self, before: Sequence[str], victim: str) -> bool:
@@ -68,7 +77,8 @@ class Suite:
         return trial_verdict(victim, "pass", event)
 
     def triage(self, tests: Sequence[str]) -> Triage:
-        leaks, steady = [], []
+        leaks: list[str] = []
+        steady: list[str] = []
         for name in self.failures(tests):
             (steady if self.fails((), name) else leaks).append(name)
         return Triage(len(tests), tuple(leaks), tuple(steady))
@@ -79,7 +89,7 @@ class Suite:
         return why(victim, tests[: tests.index(victim)], self.fails)
 
 
-def main(args=None):
+def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         prog="python -m mulligan.suite",
         description="Run a suite plain, then each failure again from the mark.",
@@ -90,7 +100,7 @@ def main(args=None):
     parser.add_argument("--why", metavar="TEST", help="then explain this failure")
     parser.add_argument("--host", default="mulligan-host")
     parser.add_argument("--timeout", type=int, default=1200)
-    args = parser.parse_args(args)
+    args = parser.parse_args(argv)
     names = json.loads(args.names.read_text())
     order = json.loads(args.order.read_text()) if args.order else names
     machine = Machine(args.machine, host=args.host)

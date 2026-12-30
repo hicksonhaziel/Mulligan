@@ -8,12 +8,13 @@ import signal
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 import pytest
 from _pytest.runner import runtestprotocol
 
 
-def pytest_addoption(parser):
+def pytest_addoption(parser: pytest.Parser) -> None:
     group = parser.getgroup("mulligan")
     group.addoption(
         "--mulligan-fork",
@@ -28,10 +29,10 @@ def pytest_addoption(parser):
     )
 
 
-def _prepare(session):
+def _prepare(session: pytest.Session) -> None:
     # Keep the session on the setup stack. Its finalizers belong to
     # pytest_sessionfinish in the parent, never a normal child teardown.
-    session._setupstate.setup(session)
+    session._setupstate.setup(session)  # type: ignore[arg-type]
     seen = set()
     for item in session.items:
         if not isinstance(item, pytest.Function):
@@ -52,7 +53,7 @@ def _prepare(session):
                 seen.add(fixture)
 
 
-def _workspace(tree, root, index):
+def _workspace(tree: Path | None, root: Path, index: int) -> Path | None:
     if tree is None:
         return None
     target = root / str(index)
@@ -60,7 +61,7 @@ def _workspace(tree, root, index):
     return target
 
 
-def _fork(item, index, cwd):
+def _fork(item: pytest.Item, index: int, cwd: Path | None) -> Any:
     with tempfile.TemporaryFile("w+b") as reply:
         sys.stdout.flush()
         sys.stderr.flush()
@@ -69,7 +70,8 @@ def _fork(item, index, cwd):
             try:
                 if cwd:
                     os.chdir(cwd)
-                reports = runtestprotocol(item, log=False, nextitem=item.session)
+                parent: Any = item.session
+                reports = runtestprotocol(item, log=False, nextitem=parent)
                 encoded = [
                     item.ihook.pytest_report_to_serializable(
                         config=item.config, report=r
@@ -78,7 +80,7 @@ def _fork(item, index, cwd):
                 ]
                 reply.write(json.dumps([index, encoded]).encode())
                 reply.flush()
-            except BaseException:  # noqa: BLE001 - a fork must never return to the outer loop
+            except BaseException:
                 os._exit(2)
             os._exit(0)
         try:
@@ -101,7 +103,7 @@ def _fork(item, index, cwd):
         return json.load(reply)
 
 
-def _publish(item, index, packet):
+def _publish(item: pytest.Item, index: int, packet: Any) -> None:
     number, encoded = packet
     hook = item.ihook
     reports = [
@@ -122,7 +124,7 @@ def _publish(item, index, packet):
 
 
 @pytest.hookimpl(tryfirst=True)
-def pytest_runtestloop(session):
+def pytest_runtestloop(session: pytest.Session) -> bool | None:
     options = session.config.option
     if options.collectonly or not (options.mulligan_fork or options.mulligan_listen):
         return None
