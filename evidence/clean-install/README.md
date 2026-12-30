@@ -64,7 +64,7 @@ another new disk, **with no image fetched first**.
 | First rewind by hand, Alpine 3.22, new to this server | `before`, 35 entries in `/etc` | [First](logs/fixed/first.log) |
 | Python and TypeScript, one mark each | Right | [Code](logs/fixed/code.log) |
 | Five jobs from each, one kernel panic | Right | [Jobs](logs/fixed/jobs.log) |
-| The leaky suite, `python:3.12-slim`, new to this server | `why` names `test_sale` | [Suite](logs/fixed/pytest.log) |
+| The leaky suite, `python:3.12-slim` | `why` names `test_sale` | [Suite](logs/fixed/pytest.log) |
 | 1,000 jobs, with a full comparison every 20 | 0 wrong | [Long run](logs/fixed/long.log) |
 | Five disasters, once each | 5 of 5 came back | [Disasters](logs/fixed/scenes.log) |
 | `worker.sh --undo` | Both programs have their first checksums | [Undo](logs/fixed/undo.log) |

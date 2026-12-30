@@ -118,13 +118,14 @@ What that does not say:
 |---|---|
 | 21,016 rewinds, on three marks | 0 wrong answers. 754 full comparisons of memory, processors and devices found no difference |
 | `rm -rf /*`, `DROP DATABASE`, `kill -9` of PostgreSQL, a kernel panic and `reboot -f`, 20 times each | 100 of 100 back, with the right rows, and a file read again from disk |
-| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. The ninth cannot show in our lab. **[GitHub's machines](evidence/translations/README.md) catch it** |
+| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. The ninth cannot show in our lab. **[A test of its own on GitHub's machines](evidence/translations/README.md) catches it** |
 
 The last one is a skipped flush of the processor's address translations. No
-check during a run would see it, so it has a test of its own. On
-[four of GitHub's machines](evidence/translations/README.md), Intel and AMD, the
-guest read wrong memory in 1,000 of 1,000 rounds without our flush, and in none
-of 2,000 with it. Our lab hides the mistake, most likely because
+check during a run would see it, so it has a test of its own. That test calls
+the function that restores a processor, in a small guest. It is not a whole
+rewind. On four of GitHub's machines, Intel and AMD, the guest read wrong memory
+in 1,000 of 1,000 rounds without our flush, and in none of 2,000 with it. Our
+lab hides the mistake, most likely because
 [the system underneath flushes](evidence/clean-install/README.md#the-flush-underneath)
 whenever a nested guest is entered or left.
 
@@ -320,7 +321,7 @@ clean start, and names the earlier tests that cause one.
 2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...f029a63f7).
 The rest of that fork is virtax's own work, and so is its last commit,
 [their fix for new images](https://github.com/hicksonhaziel/virtax/commit/86aaf6015).
-What was measured before that commit ran on `f029a63f7`.
+Everything measured before it ran on `f029a63f7` or an earlier commit.
 
 ## License
 

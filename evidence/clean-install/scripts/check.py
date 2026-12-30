@@ -42,7 +42,7 @@ runs, flushes = (sum(column) for column in zip(*busy, strict=True))
 assert all(f > 2 * n for n, f in busy)
 print(f"flushes: {flushes} for {runs} nested runs in 300 jobs, {flushes / runs:.2f} each")
 
-# The same after virtax's fix for new images, with images the server never had.
+# The same after virtax's fix for new images, with no image fetched before the install.
 steps = re.findall(r"^(\S+) rc=(\d+) (\d+)s$", text("fixed/build-steps.txt"), re.M)
 assert len(steps) == 12 and all(code == "0" for _, code, _ in steps)
 for name, count in (("images", 78), ("maker", 13)):
@@ -64,7 +64,7 @@ assert all(row["ruined"] and row["back"] for row in scenes)
 log = text("fixed/long.log")
 times = json.loads(re.search(r"^\[.*\]$", log, re.M)[0])
 assert len(times) == 1000 and "WRONG" not in log and "jobs 1000 wrong 0 " in log
-print("with the fix: 91 tests, new images, both clients, 5 of 5 disasters, 1,000 returns, 0 wrong")
+print("with the fix: 91 tests, a new image, both clients, 5 of 5 disasters, 1,000 returns, 0 wrong")
 
 for name in ("undo.log", "fixed/undo.log"):
     now = text(name)
