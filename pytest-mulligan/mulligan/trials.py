@@ -37,6 +37,8 @@ def _display(kind: str, encoded: str) -> str:
     data = decode(encoded)
     if data is ABSENT:
         return "absent"
+    if kind == "cwd" and data is None:
+        return "unlinked"
     if kind == "module" and data is not None:
         return "package search path"
     if kind == "slot" and type(data) is str:

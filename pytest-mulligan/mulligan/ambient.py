@@ -2,6 +2,7 @@
 
 import os
 import sys
+import tempfile
 from importlib.machinery import ModuleSpec
 from types import ModuleType
 from typing import TYPE_CHECKING, Any
@@ -10,6 +11,17 @@ from mulligan.value import ABSENT, Unavailable, replace
 
 if TYPE_CHECKING:
     from mulligan.observe import Snapshot
+
+
+def _directory() -> str | None:
+    try:
+        return os.getcwd()
+    except FileNotFoundError:
+        # A failed lookup alone is ambiguous. On Linux a directory
+        # removed while it is still open has no remaining links.
+        if os.stat(".").st_nlink != 0:
+            raise
+        return None
 
 
 def process(snap: "Snapshot", root: str) -> None:
@@ -21,16 +33,23 @@ def process(snap: "Snapshot", root: str) -> None:
         snap.unavailable["sys", "sys", "path"] = "custom import path"
 
     def move(name: str, value: Any) -> None:
+        if name == "cwd" and value is None:
+            # Recreate the condition with a new empty directory of our
+            # own. Never try to reconstruct or remove a project directory.
+            with tempfile.TemporaryDirectory(dir=root) as path:
+                os.chdir(path)
+            return
         if (
             name != "cwd"
             or type(value) is not str
             or os.path.commonpath((root, value)) != root
+            or os.path.realpath(value) != value
         ):
             raise Unavailable("working directory outside the project")
         os.chdir(value)
 
     try:
-        snap.add(("cwd", "os", "cwd"), os.getcwd())
+        snap.add(("cwd", "os", "cwd"), _directory())
         snap.register("cwd", "os", move)
     except OSError:
         snap.unavailable["cwd", "os", "cwd"] = "working directory missing"

@@ -92,9 +92,19 @@ they contain sensitive data.
 | Loaded Python modules under the project root | Module variables and attributes declared on plain classes | No descriptors, inherited attributes, properties, custom metaclasses or object graphs |
 | Containers | Individual string keys and list indices when possible | Changes of length or key order can require the entire container |
 | Context variables referenced there | Current value including an explicit default | Cannot erase a binding back to an unbound variable. Setting the default restores the read value only |
-| [Process](../pytest-mulligan/mulligan/ambient.py) | Environment entries, working directory, `sys.path` | One interpreter. Directories must exist and a change of directory must stay in the tree |
+| [Process](../pytest-mulligan/mulligan/ambient.py) | Environment entries, working directory, `sys.path` | One interpreter. A target path must exist inside the tree. A removed working directory has a separate representation. |
 | Import cache | A missing entry, a `None` entry or a package binding with its search path | Replay installs an inert package with that path. It does not import the package, execute its initializer or reconstruct module contents |
 | [Selected files](../pytest-mulligan/mulligan/files.py) | Contents or absence, up to 32 relative paths, each at most 4 KiB | No directory scan, links, special files or missing parents. Only bytes are compared. Permissions, times, inode identity and open descriptors can differ |
+
+On Linux, a process can stay inside a temporary directory after the
+test has removed it. Call that state `unlinked` only when `getcwd()`
+reports a missing path **and** the open directory has zero links.
+A permission error or a missing path alone is inconclusive. Undo changes
+back to the original directory. Replay enters a new, empty temporary
+directory inside the test tree and removes that directory while still
+inside it. This tests the same condition. Inode identity, past contents
+and parent directory timestamps can differ. The [controls](../pytest-mulligan/tests/test_directory.py)
+include a different inode and an ambiguous lookup.
 
 The [value format](../pytest-mulligan/mulligan/value.py) admits exact
 built-in booleans, numbers, strings, bytes, lists, tuples, sets,
