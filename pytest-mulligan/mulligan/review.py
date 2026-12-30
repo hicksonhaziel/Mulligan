@@ -132,6 +132,7 @@ class Review:
                     "observed": [asdict(x) for x in proof.observed[:32]],
                     "omitted": max(0, len(proof.observed) - 32),
                     "proved": [asdict(x) for x in proof.changes],
+                    "aliases": proof.aliases,
                     "noise": len(proof.noise),
                     "unreadable": proof.unreadable,
                     "limits": [_label(x) for x in proof.limits[:32]],

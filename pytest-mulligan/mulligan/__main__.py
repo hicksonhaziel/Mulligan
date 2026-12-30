@@ -98,6 +98,8 @@ def _explain(proof: dict[str, Any]) -> None:
             f"{c['before']} -> {c['after']}" if c["before"] != c["after"] else "changed"
         )
         print(f"  {c['target']}  {effect}")
+    for group in proof["aliases"]:
+        print("  shared write observed through " + ", ".join(group))
     counts = proof["checks"]
     for label, stage in (
         ("alone passes", "alone"),

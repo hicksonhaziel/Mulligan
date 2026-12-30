@@ -67,6 +67,43 @@ class Snapshot:
                 slot, self.values.get(slot, ""), later.values.get(slot, "")
             )
 
+    def _locate(self, change: Change) -> tuple[Any, Any]:
+        current = self._live.get(change.slot, ABSENT)
+        parent: Any = None
+        for key in change.trail:
+            parent = current
+            if type(parent) is dict and type(key) is str:
+                current = parent.get(key, ABSENT)
+            elif type(parent) is list and type(key) is int and 0 <= key < len(parent):
+                current = parent[key]
+            else:
+                raise Unavailable("container shape changed")
+        return parent, current
+
+    def aliases(self, changes: list[Change]) -> list[list[int]]:
+        # Group by the storage a write actually reaches. Keep identities
+        # inside this single snapshot. Only positions leave the process.
+        groups: dict[tuple[int, str | int | None, str, str], list[int]] = {}
+        for i, change in enumerate(changes):
+            if change.slot[0] not in ("global", "class", "context", "sys"):
+                continue
+            parent, current = self._locate(change)
+            kind = type(current)
+            key: str | int | None
+            if (kind is list or kind is dict or kind is set) and (
+                type(decode(change.before)) is kind
+                and type(decode(change.after)) is kind
+            ):
+                # A whole mutable value is written in place.
+                container, key = current, None
+            elif change.trail:
+                container, key = parent, change.trail[-1]
+            else:
+                continue
+            place = id(container), key, change.before, change.after
+            groups.setdefault(place, []).append(i)
+        return [positions for positions in groups.values() if len(positions) > 1]
+
     def apply(self, change: Change) -> None:
         domain, owner, name = slot = change.slot
         if slot in self.excluded or _PRIVATE.search(name):
@@ -76,19 +113,8 @@ class Snapshot:
         writer = self._writers.get((domain, owner))
         if writer is None:
             raise Unavailable("no writer for this value")
-        current = self._live.get(slot, ABSENT)
-        parent: Any = None
         try:
-            for key in change.trail:
-                parent = current
-                if type(parent) is dict and type(key) is str:
-                    current = parent.get(key, ABSENT)
-                elif (
-                    type(parent) is list and type(key) is int and 0 <= key < len(parent)
-                ):
-                    current = parent[key]
-                else:
-                    raise Unavailable("container shape changed")
+            parent, current = self._locate(change)
             if encode(current) != change.before:
                 raise Unavailable("value changed before intervention")
             new = decode(change.after)
@@ -210,9 +236,14 @@ class Watch:
 
     def intervene(self, here: Snapshot, changes: list[Change]) -> None:
         """Read back the entire observed difference, including any aliases."""
-        for change in changes:
-            here.apply(change)
+        shared = here.aliases(changes)
+        duplicate = {i for group in shared for i in group[1:]}
+        for i, change in enumerate(changes):
+            if i not in duplicate:
+                here.apply(change)
         after = self.capture()
         actual = list(here.changes(after))
         if len(actual) != len(changes) or set(actual) != set(changes):
             raise Unavailable("intervention changed more or less than requested")
+        if shared != after.aliases(changes):
+            raise Unavailable("shared storage changed during intervention")

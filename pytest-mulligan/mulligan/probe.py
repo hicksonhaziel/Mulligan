@@ -65,6 +65,8 @@ class Probe:
         self.order: list[tuple[int, str]] = []
         self.results: list[str] = []
         self.delta: list[Change] = []
+        self.aliases: list[list[int]] = []
+        self.expected = spec.get("aliases", [])
         self.limits: list[str] = []
         self.unreadable = 0
         self.applied: list[Change] = []
@@ -80,6 +82,7 @@ class Probe:
             return
         here = self.watch.capture()
         self.delta = list(self.start.changes(here))
+        self.aliases = here.aliases(self.delta)
         blocked = self.start.unavailable | here.unavailable
         self.unreadable = len(blocked)
         # The observer can meet thousands of objects in a large suite.
@@ -99,6 +102,8 @@ class Probe:
                 e.reversed() not in self.delta for e in self.edits
             ):
                 raise Unavailable("the earlier tests left a different change")
+            if here.aliases(self.edits) != self.expected:
+                raise Unavailable("shared storage differs from the observation")
             self.watch.intervene(here, self.edits)
             self.applied = self.edits
 
@@ -112,6 +117,7 @@ class Probe:
             "order": digest(self.order),
             "results": self.results,
             "changes": [change.wire() for change in self.delta],
+            "aliases": self.aliases,
             "applied": digest([change.wire() for change in self.applied]),
             "unreadable": self.unreadable,
             "limits": self.limits,

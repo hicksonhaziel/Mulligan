@@ -19,6 +19,7 @@ Changes = tuple[Change, ...]
 class Result:
     results: tuple[str, ...]
     changes: Changes
+    aliases: tuple[Changes, ...] = ()
 
     @property
     def last(self) -> str:
@@ -74,6 +75,41 @@ class Receipt:
     refused: str = ""
 
 
+def _groups(frame: Any, changes: Changes) -> tuple[Changes, ...]:
+    if type(frame) is not list:
+        raise TrialError("expected a list of shared writes")
+    seen: set[int] = set()
+    groups = []
+    for indices in frame:
+        if (
+            type(indices) is not list
+            or len(indices) < 2
+            or not all(type(i) is int and 0 <= i < len(changes) for i in indices)
+            or indices != sorted(set(indices))
+            or seen.intersection(indices)
+        ):
+            raise TrialError("ambiguous shared write")
+        seen.update(indices)
+        group = tuple(changes[i] for i in indices)
+        if len({(c.before, c.after) for c in group}) != 1:
+            raise TrialError("shared writes have different values")
+        groups.append(group)
+    return tuple(groups)
+
+
+def _positions(edits: Changes, aliases: tuple[Changes, ...]) -> list[list[int]]:
+    positions = {(c.slot, c.trail): i for i, c in enumerate(edits)}
+    wanted = []
+    for group in aliases:
+        cells = [(c.slot, c.trail) for c in group]
+        matches = [positions[k] for k in cells if k in positions]
+        if matches:
+            if len(matches) != len(group):
+                raise Unavailable("cannot apply a partial shared write")
+            wanted.append(sorted(matches))
+    return sorted(wanted)
+
+
 class Trials:
     def __init__(
         self, suite: "Suite", paths: Sequence[str], given: tuple[str, ...] = ()
@@ -93,6 +129,7 @@ class Trials:
         edits: Changes = (),
         *,
         review: dict[str, Any] | None = None,
+        aliases: tuple[Changes, ...] = (),
     ) -> Result:
         if at >= len(order) or at < -1 or (at == -1 and edits):
             raise ValueError("expected a boundary before a collected test")
@@ -106,6 +143,8 @@ class Trials:
         }
         if base:
             spec["base"] = base
+        if groups := _positions(edits, aliases):
+            spec["aliases"] = groups
         if review is not None:
             if at != -1 or edits or base or self.paths:
                 raise ValueError("cannot combine source and state edits")
@@ -152,4 +191,6 @@ class Trials:
         self.history.append(Receipt(stage, expected, tuple(statuses), targets))
         if statuses[:base] != ["p"] * base:
             raise TrialError("a test in the fixed setup did not pass")
-        return Result(tuple(statuses[base:]), delta)
+        return Result(
+            tuple(statuses[base:]), delta, _groups(reply.get("aliases", []), delta)
+        )

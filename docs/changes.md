@@ -78,6 +78,24 @@ an opaque object and a repair that breaks another test.
 [Tests](../pytest-mulligan/tests/test_proof.py) check those answers,
 including the case where only the last replay disagrees.
 
+## One write through several names
+
+A shallow copy of a table can share its row dictionaries with the
+original. Three imports of one table can make three changes look like
+nine. The [guest](../pytest-mulligan/mulligan/observe.py) groups only
+writes to the same live container and key, or the same mutable value
+edited in place. The old and new values must agree. Equal values in
+different containers stay separate. Only the positions in each group
+leave the guest. Object addresses never enter the report.
+
+The search counts a group as one write. It requires the same sharing
+on both observations, checks it again before edits in **both**
+directions, and reads back all visible names after every edit. A
+missing alias or an extra effect invalidates the trial. The full list
+of changes stays in the report. The [controls](../pytest-mulligan/tests/test_aliases.py)
+cover three shared rows, equal values that are independent, a broken
+alias and incomplete requests.
+
 ## What is visible
 
 Use `--file PATH` for each file to observe. This implies `--prove`.
