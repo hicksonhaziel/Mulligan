@@ -6,14 +6,15 @@
 </p>
 
 <p align="center">
-  <b>Take a running virtual machine back to a marked instant, in place.</b><br>
-  Memory, processors, devices, clocks and disk. No reboot, no new machine.
+  <b>Did this test fail by itself, or because of a test before it?</b><br>
+  Mulligan rewinds a running virtual machine in place to find out, and names the earlier test.
 </p>
 
 <p align="center">
   <a href="#try-it"><b>Try it</b></a> ·
   <a href="#what-it-finds">What it finds</a> ·
   <a href="#what-a-rewind-costs">Cost</a> ·
+  <a href="#does-it-stay-right">Correctness</a> ·
   <a href="#use-it-from-code">SDK</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/security.md">Security</a> ·
@@ -41,14 +42,13 @@ before
 
 <sup>Shortened from [the recorded run](evidence/phase-6/logs/final/first.log).</sup>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/runs-dark.svg">
-  <img src=".github/assets/runs-light.svg" alt="Every one of 30 rewinds and 30 replacements until a file reads back. Rewind: median 23 ms, the first three about 200 ms. Replacement: median 641 ms.">
-</picture>
+Memory, processors, devices, clocks and disk go back together. No reboot, no
+new machine.
 
-<sup>All 60 runs, from the order until a file in the guest reads back. One
-processor, 1 GiB, Alpine, in a nested lab. [Conditions and what this does not
-say](#what-a-rewind-costs).</sup>
+**In a hurry?** [What it finds](#what-it-finds) ·
+[What our checks miss](#does-it-stay-right) ·
+[Recount every result](#check-it-yourself) with `./check`, no virtual machine
+needed.
 
 ## Why
 
@@ -74,7 +74,7 @@ a Python project with a PostgreSQL suite, in two ways.
 | | Result | Time |
 |---|---|---:|
 | Plain run, one process | [19 results change](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) in each order. One is a stopwatch test, 18 depend on earlier tests | 72 s |
-| Rewind before every test | [Both orders agree](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) on all 2,579 results | [15 min](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) on six machines |
+| Rewind before every test | [Both orders agree](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) on all 2,579 results | [15 min](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) on six machines, for one order. An earlier build took 48 and 55 min for the two |
 | **Plain run, then rewind for its 29 failures** | [14 no longer fail](evidence/phase-6/README.md#a-higher-limit-for-hot-pages), one of them a test that is normally skipped | 122 s on one machine |
 | `why` for one failure with 2,099 tests before it | [The two tests that cause it](evidence/phase-6/README.md#one-failure-from-its-full-history), after 55 tries | 469 s |
 
@@ -84,13 +84,22 @@ stay, and names the earlier test.
 
 ## What a rewind costs
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/runs-dark.svg">
+  <img src=".github/assets/runs-light.svg" alt="Every one of 30 rewinds and 30 replacements until a file reads back. Rewind: median 23 ms, the first three about 200 ms. Replacement: median 641 ms.">
+</picture>
+
+<sup>All 60 runs, from the order until a file in the guest reads back. One
+processor, 1 GiB, Alpine, in a nested lab. What this does not say is below.</sup>
+
 | Measured | Median | Longest | Runs |
 |---|---:|---:|---:|
 | [Replace the machine from a saved point](evidence/phase-6/README.md#the-final-build-on-a-clean-install), virtax's own way, until a file reads back | 641 ms | 867 ms | 30 |
 | [Rewind the same machine](evidence/phase-6/README.md#the-final-build-on-a-clean-install), until the same file reads back | 23 ms | 216 ms | 30 |
+| The rewind order alone, in the same runs | 7 ms | 11 ms | 30 |
 | [A small command job](evidence/phase-6/README.md#installed-trial) including its rewind, after the first five | 14 ms | 28 ms | 95 |
 
-About 28 times quicker for this one check. What that does not say:
+What that does not say:
 
 - **It is a nested lab**, a virtual machine inside a virtual machine inside a
   virtual machine. New pages come slowly there, at about
@@ -103,14 +112,24 @@ About 28 times quicker for this one check. What that does not say:
 - The file is small and in memory. A test that writes a lot
   [costs more to undo](evidence/phase-5/README.md).
 
-It also has to stay right. [10,000 jobs from one mark](evidence/phase-7/README.md)
-gave 10,000 right answers. 500 full comparisons along the way found no
-difference in memory, processors or devices.
+## Does it stay right?
+
+| [Test](evidence/phase-7/README.md) | Result |
+|---|---|
+| 21,016 rewinds, on three marks | 0 wrong answers. 754 full comparisons of memory, processors and devices found no difference |
+| `rm -rf /*`, `DROP DATABASE`, `kill -9` of PostgreSQL, a kernel panic and `reboot -f`, 20 times each | 100 of 100 back, with rows and a file read from disk |
+| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. **One was not noticed at all** |
+
+The one that got away is a skipped flush of the processor's address
+translations. The flush is in the code and [a test counts
+it](evidence/phase-7/README.md#nine-deliberate-mistakes), but no check on a
+running machine would miss it. The one noticed late is a disk block, because
+`--prove` does not read the disk.
 
 ## Try it
 
-**In a minute, without a virtual machine.** A small suite with a leak, run
-twice. The second time every test runs in a fork of the prepared process.
+**In a minute, without a virtual machine.** Needs Linux and Python 3.11 or
+later. A small suite with a leak, run twice. The second time every test runs in a fork of the prepared process.
 
 ```console
 $ python -m pip install ./pytest-mulligan
@@ -120,7 +139,7 @@ $ pytest
 FAILED test_shop.py::test_receipt - AssertionError: assert 2 == 3
 1 failed, 2 passed in 0.01s
 
-$ pytest --mulligan-fork
+$ pytest -p mulligan.plugin --mulligan-fork
 ...                                                                      [100%]
 3 passed in 0.02s
 ```
@@ -277,9 +296,18 @@ needs no virtual machine, and it cannot replace one: the logs come from
 
 Rewinding a virtual machine in place is not new. [Nyx and Nyx-Net](https://arxiv.org/abs/2111.03013)
 do it for fuzzing, and [Groundhog](https://arxiv.org/abs/2205.11458) does it for
-single processes between serverless requests. New here is the operation in
-virtax, on its layered memory and with a writable root disk, and its use to
-separate and explain failures in ordinary test suites.
+single processes between serverless requests. Two other hackathon entries also
+add it to virtax: [Rewind](https://github.com/iamrobertmoore/virtax-rewind) and
+[virtax-rewind](https://github.com/0Smallcat0/virtax-rewind). By their own
+pages, both work through `vx` and keep the network, which Mulligan does not.
+
+Mulligan is built for test suites. It undoes a guest that panicked or rebooted,
+carries each result out past the rewind, separates failures that go away from a
+clean start, and names the earlier tests that cause one.
+
+**Made during the hackathon.** Everything in this repository, from 28 December
+2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...mulligan).
+The rest of that fork is virtax's own work.
 
 ## License
 

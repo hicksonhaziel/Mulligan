@@ -9,5 +9,5 @@ pytest=(python -m pytest -q --tb=no -p no:cacheprovider)
 echo '$ pytest'
 "${pytest[@]}" && { echo "expected test_receipt to fail" >&2; exit 1; }
 echo
-echo '$ pytest --mulligan-fork'
+echo '$ pytest -p mulligan.plugin --mulligan-fork'
 "${pytest[@]}" -p mulligan.plugin --mulligan-fork
