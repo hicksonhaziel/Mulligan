@@ -30,3 +30,5 @@ On a [whole shuffled Tortoise ORM order](../evidence/phase-6/README.md#the-whole
 the search reduced 2,099 earlier tests to a pair in 55 trials.
 
 Run from `pytest-mulligan` with `python -m pytest tests/test_why.py -s`.
+
+See also [what can be measured and put back](changes.md) inside a trial.
