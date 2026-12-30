@@ -1,0 +1,40 @@
+Removed the machine mch_19.
+Removed its disks dsk_25.
+Removed the machine mch_24.
+Removed its disks dsk_23.
+Removed the machine mch_18.
+Removed its disks dsk_17.
+Removed the machine mch_22.
+Removed its disks dsk_21.
+Removed the machine mch_20.
+Removed its disks dsk_26.
+ID                        NAME            KIND  PHASE    CPUS  MEMORY  WORKER
+mch_27  phase0-live     oci   stopped  1     1 GiB
+mch_28  phase0-settled  oci   stopped  1     1 GiB
+mch_29  phase0-forced   oci   stopped  1     1 GiB
+64
+VOLUME  SIZE    USED     HANDED  FREE     WORKERS
+local   16 GiB  8.9 GiB  16 GiB  7.1 GiB  worker-0 8.9 GiB of 16 GiB
+Kept for new disks, points and memory: 4 GiB.
+ID                        NAME            KIND  PHASE    CPUS  MEMORY  WORKER
+mch_27  phase0-live     oci   stopped  1     1 GiB
+mch_28  phase0-settled  oci   stopped  1     1 GiB
+mch_29  phase0-forced   oci   stopped  1     1 GiB
+$ sudo bash worker.sh --undo
+active
+active
+the original build is back
+before:
+3847f55f1a45f1e87d537fb358e94b909c68c49e41fa1e617bf931dcc9aa429b  /usr/local/bin/virtax-vmm
+ea89e864f95cc37402f07f90e90347bb7a8a9f1888bbe64ecc8bac158d97fc4d  /usr/local/bin/virtax-worker
+now:
+3847f55f1a45f1e87d537fb358e94b909c68c49e41fa1e617bf931dcc9aa429b  /usr/local/bin/virtax-vmm
+ea89e864f95cc37402f07f90e90347bb7a8a9f1888bbe64ecc8bac158d97fc4d  /usr/local/bin/virtax-worker
+same
+                 "trace_clock=local"
+               on the kernel command line
+[    5.520822] virtax_host: loading out-of-tree module taints kernel.
+[    6.403339] kauditd_printk_skb: 37 callbacks suppressed
+[  389.146929] kauditd_printk_skb: 63 callbacks suppressed
+active
+active

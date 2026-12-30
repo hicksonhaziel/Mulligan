@@ -1,0 +1,102 @@
+$ vx disk from-image docker.io/library/alpine:3.22 --name first-boot
+          ID: dsk_17
+        Name: first-boot
+        Size: 0 B
+       State: making
+Architecture: x86-64
+
+[rc=0 19 ms]
+$ vx disk wait dsk_17
+│ Waiting for the disk dsk_17…
+The disk dsk_17 is ready.
+[rc=0 3520 ms]
+$ vx machine create dsk_17 --name first --cpus 1 --memory 1G -- sleep 3600
+          ID: mch_18
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_17
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 9 ms]
+$ vx machine wait mch_18 running
+│ Waiting for the machine mch_18 to be running…
+          ID: mch_18
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_17
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 5424 ms]
+$ vx machine stop mch_18
+Stopping machine mch_18
+[rc=0 13 ms]
+$ vx machine wait mch_18 stopped
+│ Waiting for the machine mch_18 to be stopped…
+          ID: mch_18
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_17
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 10145 ms]
+$ echo manual | sudo tee /run/virtax/rewind/MACHINE
+manual
+$ vx machine start mch_18
+Starting machine mch_18
+[rc=0 10 ms]
+$ vx machine wait mch_18 running
+│ Waiting for the machine mch_18 to be running…
+          ID: mch_18
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_17
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 5493 ms]
+$ vx machine exec mch_18 -- sh -c echo before > /root/note; sync
+[rc=0 36 ms]
+$ sudo virtax-rewind /run/virtax/vmm MACHINE
+tool> ready cpus=1 bytes=1073741824 nets=0 boots=1
+tool> mark ok released=0
+$ vx machine exec mch_18 -- sh -c echo after > /root/note; rm -rf /etc /usr; sync
+[rc=0 617 ms]
+-- (extra) state before rewind
+$ vx machine exec mch_18 -- sh -c cat /root/note; ls /etc | wc -l
+after
+ls: /etc: No such file or directory
+sh: wc: not found
+[rc=127 50 ms]
+tool> rewind ok released=1227
+$ vx machine exec mch_18 -- sh -c cat /root/note; ls /etc | wc -l
+before
+35
+[rc=0 247 ms]
+tool> unmark ok released=0
+tool ended 0

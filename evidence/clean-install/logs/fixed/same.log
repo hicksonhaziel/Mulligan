@@ -1,0 +1,6 @@
+$ sha256sum f029a63f7/virtax-vmm 86aaf6015/virtax-vmm
+f4676b8a5627de49b2ccb0e97bdaa62c84aabf44513e2e7d22b04a258592fcb3  f029a63f7/virtax-vmm
+b11020c65e49ac027a05a36555f5e831002e1d869f5baa39f2937b468d2b5bc0  86aaf6015/virtax-vmm
+$ python3 same.py f029a63f7/virtax-vmm 86aaf6015/virtax-vmm f029a63f78c3 86aaf6015c12
+9200360 bytes, 31 differ
+equal once the commit and the build ID are put back: True

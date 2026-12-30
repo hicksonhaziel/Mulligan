@@ -1,0 +1,37 @@
+     Running unittests src/main.rs (target/debug/build/virtax-worker/7ded7f846d69684d/out/virtax_worker-7ded7f846d69684d)
+
+running 13 tests
+test maker::checked_tests::a_disk_from_an_image_that_says_what_can_run_is_ready_with_it ... ok
+test maker::checked_tests::a_disk_from_an_image_with_an_empty_env_key_fails_with_why ... ok
+test maker::checked_tests::a_disk_from_an_image_whose_stop_signal_is_not_a_signal_fails_with_why ... ok
+test real::tests::the_maker_stays_the_maker_when_it_is_called_dead_and_changes_only_once_it_has_left ... ok
+test maker::scratch_tests::what_a_make_left_in_scratch_is_gone_once_the_maker_is_made ... ok
+test maker::reach_tests::a_disk_someone_asked_for_reaches_the_registries_kept_and_never_the_cluster_s_addresses ... ok
+test real::tests::an_unresolved_disk_is_resolved_the_maker_makes_by_the_digest_and_the_others_wait ... ok
+test maker::reach_tests::registry_token_hosts_reaches_every_fetch_s_reach_as_the_configuration_says_it ... ok
+test maker::reach_tests::a_disk_from_a_url_at_the_worker_s_own_address_fails_with_why_and_nothing_is_connected_to ... ok
+test work::tests::a_disk_that_waits_for_another_maker_does_not_say_it_waits_for_the_record ... ok
+test work::tests::an_image_s_layer_is_made_only_under_the_name_and_by_the_maker_the_agreed_state_gives ... ok
+test work::tests::pool::deletes_held::a_place_held_for_a_delete_is_not_granted_through_the_makers_hook ... ok
+test work::tests::pool::maker_hooks::each_hook_of_the_maker_answers_from_a_thread_that_is_no_runtimes ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 1170 filtered out; finished in 32.08s
+
+     Running tests/channels.rs (target/debug/build/virtax-worker/6769775c72908976/out/channels-6769775c72908976)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/check_config.rs (target/debug/build/virtax-worker/d0a4ed20f60d0fdc/out/check_config-d0a4ed20f60d0fdc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/refused.rs (target/debug/build/virtax-worker/f3e6bbad54880661/out/refused-f3e6bbad54880661)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+

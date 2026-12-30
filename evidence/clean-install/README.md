@@ -26,10 +26,11 @@ results below.
 
 These were the first marks and jobs of the TypeScript client on a real machine.
 
-## Images must be fetched first
+## New images were refused, and now work
 
-**With our build installed, virtax cannot make a disk from an image that it has
-not fetched before.** [Every new image](logs/images.log) fails with
+**With our build of virtax `f029a63f7` installed, virtax could not make a disk from
+an image that it had not fetched before.** [Every new image](logs/images.log)
+failed with
 
 ```text
 the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
@@ -38,20 +39,39 @@ the image's layers unpack to more than 1 bytes, the most a disk of its size take
 The first rewind above worked only because this server already had Alpine 3.24.
 On a new server the first command of that section would have failed.
 
-It is not the rewind. Our fork starts from a virtax commit a few hours after
+It was not the rewind. Our fork starts from a virtax commit a few hours after
 0.1.25, and one commit in between
 [limits what an image may unpack to](https://github.com/boxd-sh/virtax/commit/8f7e5c37e)
 by the size of its disk. For a disk without a given size that is zero, until
 virtax has measured it. virtax
 [fixed this later the same day](https://github.com/boxd-sh/virtax/commit/ad6e4d913).
-Our fork does not have the fix. That was read in the source. We have not built
-our fork with it.
 
-The way around it was run with Alpine 3.23, which the server had never had. Our
-build refused it, virtax's own programs fetched it, and after a new install
+That night the way around it was to fetch each image before installing our
+build. It was run with Alpine 3.23, which the server had never had:
 [the first rewind](logs/unseen-image.log), [the jobs and the
-suite](logs/unseen-jobs-pytest.log) all worked from it. The disk that fetched
-the image was kept.
+suite](logs/unseen-jobs-pytest.log) all worked from it.
+
+**Later on 30 December our fork took virtax's fix**, unchanged, as
+[`86aaf6015`](https://github.com/hicksonhaziel/virtax/commit/86aaf6015). It is
+the only commit since `f029a63f7`. The install page was then followed again on
+another new disk, **with no image fetched first**.
+
+| Step | Result | Log |
+|---|---|---|
+| virtax's own tests of the image code, and of the code that makes disks | 78 and 13 pass. 10 are skipped, 7 of them because they need Docker Hub | [Images](logs/fixed/images-tests.log), [disks](logs/fixed/maker-tests.log) |
+| The monitor, built from both commits | The same program. Only the commit and the build ID stored in the file differ | [Compared](logs/fixed/same.log), [script](scripts/same.py) |
+| Install | As printed | [Install](logs/fixed/install.log) |
+| First rewind by hand, Alpine 3.22, new to this server | `before`, 35 entries in `/etc` | [First](logs/fixed/first.log) |
+| Python and TypeScript, one mark each | Right | [Code](logs/fixed/code.log) |
+| Five jobs from each, one kernel panic | Right | [Jobs](logs/fixed/jobs.log) |
+| The leaky suite, `python:3.12-slim`, new to this server | `why` names `test_sale` | [Suite](logs/fixed/pytest.log) |
+| 1,000 jobs, with a full comparison every 20 | 0 wrong | [Long run](logs/fixed/long.log) |
+| Five disasters, once each | 5 of 5 came back | [Disasters](logs/fixed/scenes.log) |
+| `worker.sh --undo` | Both programs have their first checksums | [Undo](logs/fixed/undo.log) |
+
+The machines for the last two runs were made with [this script](scripts/guest.sh).
+Everything else on these pages was measured with `f029a63f7` or earlier and was
+not run again.
 
 ## What the pages did not say
 
@@ -65,8 +85,8 @@ the image was kept.
 5. How to run the examples as root with the virtual environment's Python, and
    how `vx` gets its key there.
 6. That the control tool is installed as `virtax-rewind`. The README's own
-   snippet [did not find it](logs/snippet.log), and
-   [does now](logs/repeat-snippet.log).
+   snippet [did not find it](logs/snippet.log). Both clients
+   now look for it under that name.
 7. How to get the agent into a guest and start it. No page had a complete
    machine for `commands`.
 8. How to get pytest and a suite into a guest without a network.

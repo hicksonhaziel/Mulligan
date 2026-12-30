@@ -18,7 +18,7 @@ Run the commands from the record directory. The two rollback rows use the same
 ## Clean install
 
 [The install page, followed on a new Ubuntu](clean-install/README.md), with what
-it left out, a fault with new images, and KVM's flush counters. Run
+it left out, a fault with new images that is now fixed, and KVM's flush counters. Run
 `python3 scripts/check.py` from `clean-install/`.
 
 ## In-place rewind

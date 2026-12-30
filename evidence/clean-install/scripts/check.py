@@ -1,5 +1,6 @@
 """Check the logs of the clean install: `python3 scripts/check.py`."""
 
+import json
 import re
 from pathlib import Path
 
@@ -41,6 +42,31 @@ runs, flushes = (sum(column) for column in zip(*busy, strict=True))
 assert all(f > 2 * n for n, f in busy)
 print(f"flushes: {flushes} for {runs} nested runs in 300 jobs, {flushes / runs:.2f} each")
 
-now = text("undo.log")
-assert now.rstrip().count("same") >= 1 and len(set(re.findall(r"\b[0-9a-f]{64}\b", now))) == 2
-print("undo: both programs have their first sums")
+# The same after virtax's fix for new images, with images the server never had.
+steps = re.findall(r"^(\S+) rc=(\d+) (\d+)s$", text("fixed/build-steps.txt"), re.M)
+assert len(steps) == 12 and all(code == "0" for _, code, _ in steps)
+for name, count in (("images", 78), ("maker", 13)):
+    log = text(f"fixed/{name}-tests.log")
+    assert f"ok. {count} passed; 0 failed" in log and "FAILED" not in log
+assert "put back: True" in text("fixed/same.log")
+first = text("fixed/first.log")
+assert "library/alpine:3.22" in first
+assert re.search(r"^before\n35$", first.split("tool> rewind ok")[1], re.M)
+assert text("fixed/code.log").count("back at the mark, ") == 2
+got = re.findall(r"^(pass|crash) .* us$", text("fixed/jobs.log"), re.M)
+assert got == ["pass"] * 5 + want
+log = text("fixed/pytest.log")
+assert "library/python:3.12-slim" in log
+assert re.search(r"test_receipt: reproduced\n  after \S+::test_sale\n(?!  after)", log)
+scenes = [json.loads(line) for line in text("fixed/scenes.log").splitlines() if line[0] == "{"]
+assert len({row["scene"] for row in scenes}) == len(scenes) == 5
+assert all(row["ruined"] and row["back"] for row in scenes)
+log = text("fixed/long.log")
+times = json.loads(re.search(r"^\[.*\]$", log, re.M)[0])
+assert len(times) == 1000 and "WRONG" not in log and "jobs 1000 wrong 0 " in log
+print("with the fix: 91 tests, new images, both clients, 5 of 5 disasters, 1,000 returns, 0 wrong")
+
+for name in ("undo.log", "fixed/undo.log"):
+    now = text(name)
+    assert re.search("^same$", now, re.M) and len(set(re.findall(r"\b[0-9a-f]{64}\b", now))) == 2
+print("undo: both programs have their first sums, 2 of 2")

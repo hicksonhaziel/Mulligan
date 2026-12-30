@@ -1,0 +1,9 @@
+$ cd ~/mulligan
+$ sudo bash quiet.sh
+Removed "/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer".
+Removed "/etc/systemd/system/timers.target.wants/apt-daily.timer".
+$ sudo bash worker.sh .
+active
+active
+ready, settings in /run/virtax/rewind
+$ sudo install -m755 mulligan-host /usr/local/bin/

@@ -1,0 +1,19 @@
+│ Waiting for the disk dsk_21…
+│ Waiting for the machine mch_22 to be running…
+Wrote 79.8 MiB to /jobs.tgz.
+Wrote 1.2 KiB to /scene.
+Wrote 555 B to /opt/work/heavy.sh.
+Wrote 620.8 KiB to /mulligan-agent.
+│ Waiting for the machine mch_22 to be stopped…
+│ Waiting for the machine mch_22 to be running…
+scenes mch_22 ready
+{"turn": 1, "scene": "rm", "outcome": "pass", "ruined": true, "back": true, "seconds": 14.73}
+{"turn": 1, "scene": "drop", "outcome": "pass", "ruined": true, "back": true, "seconds": 8.62}
+{"turn": 1, "scene": "kill", "outcome": "pass", "ruined": true, "back": true, "seconds": 5.0}
+{"turn": 1, "scene": "panic", "outcome": "crash", "ruined": true, "back": true, "seconds": 3.15}
+{"turn": 1, "scene": "reboot", "outcome": "crash", "ruined": true, "back": true, "seconds": 3.4}
+ruined and back {'rm': 1, 'drop': 1, 'kill': 1, 'panic': 1, 'reboot': 1} wrong 0 unmarked
+exit 0
+guest boot log:
+host kernel, warnings since the start:
+[    5.520822] virtax_host: loading out-of-tree module taints kernel.

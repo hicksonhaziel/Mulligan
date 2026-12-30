@@ -1,0 +1,14 @@
+01-clone rc=0 5s
+02-setup rc=0 91s
+03-gomod rc=0 3s
+t1-fmt rc=0 8s
+t2-clippy rc=0 138s
+t3-images rc=0 46s
+t4-maker rc=0 311s
+tests end
+04-worker rc=0 690s
+05-vmm rc=0 102s
+06-target rc=0 2s
+07-static rc=0 2s
+08-collect rc=0 0s
+build end

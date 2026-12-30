@@ -1,0 +1,100 @@
+     Running unittests src/lib.rs (target/debug/build/virtax-images/a264fa4c661b083e/out/virtax_images-a264fa4c661b083e)
+
+running 88 tests
+test disk::made_here_tests::a_layer_two_makes_make_here_is_made_here_until_both_have_ended ... ok
+test e2fsprogs::superblock_tests::a_size_past_what_a_u64_holds_is_not_ext4 ... ok
+test files::tests::an_entry_that_cannot_be_unpacked_is_said_by_its_number_never_by_its_name ... ok
+test files::tests::devices_and_fifos_are_left_out ... ok
+test files::tests::a_directory_over_a_link_out_changes_nothing_outside ... ok
+test e2fsprogs::as_a_tool_tests::a_tool_a_disk_is_made_with_is_ended_as_any_program_of_the_host ... ok
+test files::tests::nothing_is_written_outside_the_directory ... ok
+test files::tests::files_directories_and_links_are_made_with_their_modes_but_never_setuid ... ok
+test files::tests::a_directory_named_from_the_root_is_made_inside_and_nothing_outside_changes ... ok
+test reach_tests::a_file_url_is_refused ... ok
+test reach_tests::a_url_at_a_public_address_is_fetched ... ok
+test reach_tests::a_name_that_resolves_to_a_private_address_fails_and_nothing_is_connected_to ... ok
+test reach_tests::a_redirect_from_a_public_address_to_a_private_one_fails_and_the_private_one_is_never_connected_to ... ok
+test reach_tests::a_url_to_the_host_s_loopback_fails_and_nothing_is_connected_to ... ok
+test reach_tests::an_address_with_a_zone_is_judged_as_the_address ... ok
+test reach_tests::an_address_of_the_cluster_is_never_asked_even_where_it_is_public ... ok
+test reach_tests::a_url_never_gets_the_registries_the_cluster_keeps_a_credential_for ... ok
+test reach_tests::a_url_to_any_address_that_is_not_public_fails_before_it_is_dialed ... ok
+test reach_tests::a_known_registry_never_reaches_such_an_address_embedded_in_an_ipv6_form ... ok
+test reuse_tests::a_redirect_on_a_shared_transport_dials_and_judges_the_host_it_names_alone ... ignored, run by its own test in a process of its own
+test reach_tests::a_known_registry_never_reaches_loopback_link_local_unspecified_or_multicast ... ok
+test reuse_tests::fetches_under_one_policy_share_a_connection_and_another_policy_is_judged_anew_alone ... ignored, run by its own test in a process of its own
+test reach_tests::an_image_on_a_private_registry_the_cluster_keeps_no_credential_for_fails_with_why ... ok
+test reach_tests::a_node_whose_name_does_not_resolve_fails_the_fetch_and_nothing_is_connected_to ... ok
+test reuse_tests::image_fetches_under_one_policy_share_a_connection_and_each_carries_its_own_credential_or_none_alone ... ignored, run by its own test in a process of its own
+test reuse_tests::a_redirect_on_a_shared_transport_dials_and_judges_the_host_it_names ... ok
+test reuse_tests::fetches_under_one_policy_share_a_connection_and_another_policy_is_judged_anew ... ok
+test served_tests::a_layer_that_claims_gzip_and_is_not_gzip_is_not_unpacked_either ... ok
+test reach_tests::a_known_registry_on_an_address_of_the_cluster_s_own_is_fetched ... ok
+test served_tests::a_layer_that_claims_gzip_and_is_not_gzip_is_no_such_image_even_with_its_right_digest ... ok
+test reach_tests::the_operator_s_own_images_are_fetched_wherever_they_are ... ok
+test served_tests::a_layer_that_unpacks_to_other_files_than_its_diff_id_names_is_no_such_image ... ok
+test served_tests::a_layer_whose_tar_stops_inside_a_file_is_no_such_image_even_with_its_right_digests ... ok
+test reach_tests::an_image_on_a_private_registry_the_cluster_keeps_a_credential_for_is_fetched ... ok
+test served_tests::a_busy_registry_s_index_is_not_said_to_lack_the_variant_it_has ... ok
+test served_tests::a_registry_without_the_tag_is_no_such_image_in_its_words ... ok
+test served_tests::a_registry_that_answers_too_many_requests_with_no_body_is_busy_not_no_such_image ... ok
+test served_tests::an_image_of_one_manifest_for_another_architecture_is_refused_in_the_specs_words ... ok
+test tests::a_digest_from_another_image_is_not_fetched_under_this_name ... ignored, asks Docker Hub
+test tests::a_digest_that_is_not_a_digest_is_no_such_image_and_nothing_is_fetched ... ok
+test tests::a_disk_from_a_url_holds_what_it_serves_byte_for_byte ... ok
+test tests::a_file_system_larger_than_the_size_asked_for_is_too_small ... ok
+test tests::a_name_that_is_not_an_image_name_is_no_such_image ... ok
+test tests::a_reach_tells_where_a_registry_s_token_endpoint_may_be ... ok
+test tests::a_sink_that_panics_panics_the_caller - should panic ... ok
+test tests::a_sink_that_refuses_a_write_ends_the_writing_with_its_own_error ... ok
+test tests::a_source_from_a_url_is_logged_without_its_query ... ok
+test tests::a_url_is_shown_by_its_scheme_host_and_path_alone ... ok
+test tests::a_url_s_password_is_not_shown_whatever_it_holds ... ok
+test tests::a_url_s_query_is_in_no_reason_however_it_fails ... ok
+test tests::a_url_that_answers_with_a_failure_is_unreadable ... ok
+test served_tests::an_image_s_stop_signal_comes_as_its_config_names_it_for_the_api_to_judge ... ok
+test served_tests::an_image_served_whole_is_converted_with_what_it_says_to_run ... ok
+test tests::a_url_whose_body_is_cut_short_of_its_length_is_busy ... ok
+test tests::a_wait_says_how_often_it_was_asked_since_when_and_when_next ... ok
+test tests::a_word_that_holds_a_nul_byte_is_named_by_what_it_is_never_by_its_value ... ok
+test tests::alpine_becomes_a_clean_file_system_with_its_files_and_what_it_says_to_run ... ignored, fetches alpine from Docker Hub
+test tests::alpine_grown_to_twenty_gib_has_as_many_inodes_as_mke2fs_gives ... ignored, fetches alpine from Docker Hub
+test tests::alpine_resolves_to_the_digest_of_its_manifest_for_this_architecture ... ignored, asks Docker Hub
+test tests::alpine_unpacks_into_a_directory_with_its_files_and_what_it_says_to_run ... ignored, fetches alpine from Docker Hub
+test tests::a_url_whose_server_answers_too_many_requests_or_unavailable_is_busy_not_unreadable ... ok
+test tests::an_image_s_stop_signal_is_said_in_the_api_s_form_when_its_config_names_one ... ok
+test tests::an_image_that_does_not_exist_is_no_such_image ... ignored, asks Docker Hub
+test tests::compressed_layers_are_read_by_klauspost_compress_v1_21_or_later ... ok
+test tests::an_empty_disk_is_a_clean_writable_file_system_of_its_size ... ok
+test reuse_tests::image_fetches_under_one_policy_share_a_connection_and_each_carries_its_own_credential_or_none ... ok
+test served_tests::an_index_without_the_variant_asked_says_the_variants_it_has ... ok
+test tests::made::a_disk_from_an_image_still_being_sized_is_unpacked_and_says_what_it_needs ... ok
+test tests::a_url_that_stops_sending_fails_once_nothing_came_for_the_stall ... ok
+test tests::made::a_disk_from_an_image_the_registry_does_not_have_fails_at_once ... ok
+test served_tests::an_index_gives_each_architecture_its_own_variant_and_either_is_made_on_any_host ... ok
+test tests::made::a_make_short_of_room_ends_at_once_when_its_disk_is_removed ... ok
+test tests::made::a_disk_from_an_image_whose_layers_unpack_past_times_its_size_fails_saying_so ... ok
+test tests::made::a_disk_from_a_url_reads_back_byte_for_byte_up_to_a_whole_sector ... ok
+test tests::made::a_disk_still_being_sized_whose_layers_unpack_past_times_the_least_size_fails_saying_so ... ok
+test tests::made::a_make_whose_disk_is_removed_while_it_waits_ends_and_takes_its_reason_away ... ok
+test tests::made::a_disk_from_a_url_whose_server_answers_unavailable_twice_is_made_and_said_why_it_waited ... ok
+test tests::made::alpine_is_a_whole_frozen_layer_with_its_files_and_what_it_says_to_run ... ignored, fetches alpine from Docker Hub
+test tests::made::a_make_short_of_room_on_the_workers_own_disk_waits_says_so_and_goes_on_once_there_is ... ok
+test tests::made::a_make_whose_bytes_fit_once_and_not_twice_over_what_is_kept_waits ... ok
+test tests::the_go_library_is_linked_in_and_answers ... ok
+test served_tests::a_layer_the_registry_sends_to_a_presigned_url_fails_in_words_without_its_signature ... ok
+test tests::made::every_holder_a_make_puts_on_the_shared_pools_answers_for_each_layer_made_on_the_node ... ok
+test tests::made::a_make_whose_disk_is_removed_ends_settled_and_writes_nothing_after ... ok
+test served_tests::a_registry_s_errors_of_its_own_are_busy_by_their_codes_and_status ... ok
+test tests::made::a_url_s_query_reaches_neither_the_disk_s_waiting_nor_the_log ... ok
+test tests::made::a_disk_from_an_image_whose_registry_answers_too_many_requests_twice_is_made_and_said_why_it_waited ... ok
+test tests::made::an_empty_disk_is_a_whole_frozen_layer_that_reads_back_as_a_clean_file_system ... ok
+
+test result: ok. 78 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 5.99s
+
+   Doc-tests virtax_images
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
