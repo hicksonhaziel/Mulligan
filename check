@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Everything that can be checked without a virtual machine, in one command.
+#
+#   ./check                         all parts, about half a minute
+#   ./check rust python             only these
+#
+# Parts: rust offline python typescript evidence docs shell
+# Needs Rust with the x86_64-unknown-linux-musl target, uv and Node 22.18.
+# It does not mark or rewind a machine. docs/lab.md describes those tests.
+set -uo pipefail
+cd "$(dirname "$0")" || exit 1
+all=(rust offline python typescript evidence docs shell)
+target=x86_64-unknown-linux-musl
+export MULLIGAN_BIN=$PWD/target/$target/release
+
+rust() {
+    cargo fmt --check &&
+        cargo clippy --locked --workspace --all-targets -- -D warnings &&
+        cargo test --locked --workspace
+}
+
+# The real runner and agent, with a process fork in place of the machine.
+offline() {
+    timeout 120 "$MULLIGAN_BIN/mulligan-host" offline "$MULLIGAN_BIN/mulligan-agent" &&
+        python3 evidence/phase-6/scripts/commands.py &&
+        MULLIGAN_HOST=$MULLIGAN_BIN/mulligan-host python3 evidence/phase-6/scripts/boundaries.py
+}
+
+python() {
+    (
+        cd pytest-mulligan || exit 1
+        export UV_PROJECT_ENVIRONMENT=$PWD/../target/python
+        uv sync --quiet --locked &&
+            uv run --no-sync ruff check --config pyproject.toml . ../tools ../examples &&
+            uv run --no-sync ruff format --check . ../tools ../examples &&
+            uv run --no-sync mypy &&
+            uv run --no-sync mypy --strict ../tools/docs.py ../tools/figures.py &&
+            uv run --no-sync python -m pytest -q -n 4 &&
+            uv run --no-sync ../examples/leaky-suite/run
+    )
+}
+
+typescript() {
+    (
+        cd sdk/typescript || exit 1
+        npm ci --ignore-scripts --no-audit --no-fund --silent &&
+            npm run --silent check && npm run --silent build && npm test --silent
+    )
+}
+
+evidence() { evidence/replay; }
+
+docs() { python3 tools/docs.py && python3 tools/figures.py --check; }
+
+shell() {
+    local files
+    mapfile -t files < <(git ls-files '*.sh' check evidence/replay examples/leaky-suite/run)
+    local file
+    for file in "${files[@]}"; do bash -n "$file" || return 1; done
+    # The archived lab scripts are records. Only what a user runs is linted.
+    if command -v shellcheck >/dev/null; then
+        shellcheck check evidence/replay examples/leaky-suite/run install/worker.sh
+    else
+        echo "SKIPPED shellcheck, not installed"
+    fi
+}
+
+parts=("$@")
+((${#parts[@]})) || parts=("${all[@]}")
+for part in "${parts[@]}"; do
+    [[ " ${all[*]} " == *" $part "* ]] || { echo "no part $part, use: ${all[*]}" >&2; exit 2; }
+done
+
+logs=$(mktemp -d)
+trap 'rm -rf "$logs"' EXIT
+if [[ " ${parts[*]} " =~ \ (offline|python|typescript)\  ]]; then
+    cargo build --quiet --locked --release --target "$target" || exit 1
+fi
+pids=()
+for part in "${parts[@]}"; do
+    "$part" >"$logs/$part" 2>&1 &
+    pids+=("$!")
+done
+bad=()
+for i in "${!parts[@]}"; do
+    part=${parts[i]}
+    if wait "${pids[i]}"; then
+        echo "ok      $part"
+        grep -h '^SKIPPED' "$logs/$part" | sed 's/^/        /'
+    else
+        echo "FAILED  $part"
+        sed 's/^/        /' "$logs/$part" | tail -n 60
+        bad+=("$part")
+    fi
+done
+if ((${#bad[@]})); then
+    echo "check: FAILED: ${bad[*]}" >&2
+    exit 1
+fi
+echo "check: passed: ${parts[*]}"
