@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# One suite, twice. First in one process, then with every test in a fork of
+# the prepared process. No virtual machine is needed, and none is tested.
+set -uo pipefail
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+pytest=(python -m pytest -q --tb=no -p no:cacheprovider)
+
+echo '$ pytest'
+"${pytest[@]}" && { echo "expected test_receipt to fail" >&2; exit 1; }
+echo
+echo '$ pytest --mulligan-fork'
+"${pytest[@]}" -p mulligan.plugin --mulligan-fork

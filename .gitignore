@@ -13,3 +13,6 @@ __pycache__/
 *.ext4
 *.img
 *.ko
+*.egg-info/
+node_modules/
+/sdk/typescript/dist/
