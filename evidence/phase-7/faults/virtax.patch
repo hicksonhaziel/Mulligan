@@ -1,0 +1,228 @@
+diff --git a/worker/storage/src/vhost/scratch.rs b/worker/storage/src/vhost/scratch.rs
+index 5dafb24..6a47966 100644
+--- a/worker/storage/src/vhost/scratch.rs
++++ b/worker/storage/src/vhost/scratch.rs
+@@ -205,6 +205,45 @@ impl<B: Block> Scratch<B> {
+     }
+ }
+ 
++/// The file holds "scratch RETURN" for one trial at a time.
++fn planted(count: u64) -> std::io::Result<bool> {
++    match std::fs::read_to_string("/run/virtax/rewind/scratch.fault") {
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
++        Err(e) => Err(e),
++        Ok(text) => Ok(text.trim() == format!("scratch {count}")),
++    }
++}
++
++impl<B: Block> Scratch<B> {
++    /// Planted mistake: carry one block that really differs from the marked
++    /// disk into the next job.
++    fn leave_one(
++        &self,
++        old: &mut Maps,
++        new: Option<&mut Maps>,
++    ) -> Result<(), Error<B::Error>> {
++        let new = new.ok_or(Error::Poison)?;
++        for (from, to) in old.iter_mut().zip(new) {
++            let from = from.get_mut().map_err(|_| Error::Poison)?;
++            for (&page, bytes) in from.iter_mut() {
++                let start = page * PAGE;
++                let mut marked = [0; PAGE as usize];
++                let n = PAGE.min(self.size() - start) as usize;
++                self.disk
++                    .read(start, &mut marked[..n])
++                    .map_err(Error::Disk)?;
++                if bytes.as_ref().is_none_or(|b| **b != marked) {
++                    tracing::warn!(page, "PLANTED disk block left behind");
++                    let to = to.get_mut().map_err(|_| Error::Poison)?;
++                    to.insert(page, bytes.take());
++                    return Ok(());
++                }
++            }
++        }
++        Err(Error::Range)
++    }
++}
++
+ impl<B: Block> Orders for Scratch<B> {
+     fn status(&self) -> [u8; STATUS] {
+         let mut value = [0; STATUS];
+@@ -254,10 +293,14 @@ impl<B: Block> Orders for Scratch<B> {
+                 if self.fault == 2 {
+                     return Ok(());
+                 }
+-                if let Some(old) = state
++                if let Some(mut old) = state
+                     .maps
+                     .replace(Box::new(std::array::from_fn(|_| Mutex::default())))
+                 {
++                    if planted(generation - 1)? {
++                        let left = self.leave_one(&mut old, state.maps.as_deref_mut());
++                        left.map_err(|e| Error::other(e.to_string()))?;
++                    }
+                     // A slow reaper cannot let the retired queue grow without bound.
+                     if let Err(left) = self.retired.try_send(old) {
+                         drop(left);
+diff --git a/worker/vmm/src/orders/run.rs b/worker/vmm/src/orders/run.rs
+index 4514e2e..9c400a0 100644
+--- a/worker/vmm/src/orders/run.rs
++++ b/worker/vmm/src/orders/run.rs
+@@ -92,8 +92,9 @@ impl Socket {
+     }
+ 
+     pub fn watch(self, shared: Weak<Shared>, run: u64, events: Receiver<Event>) -> Binding {
++        let plan = self.path.0.with_extension("fault");
+         std::thread::spawn(move || {
+-            let mut machine = Machine { shared, run };
++            let mut machine = Machine { shared, run, plan };
+             if let Err(error) = Self::accept(&self.listener, &self.book, &mut machine, &events) {
+                 tracing::error!(%error,"the local run ended");
+             }
+@@ -134,7 +135,36 @@ trait Engine {
+ struct Machine {
+     shared: Weak<Shared>,
+     run: u64,
++    plan: PathBuf,
+ }
++
++/// The file beside the run socket holds "NAME JOB". The return after that
++/// job makes the mistake once. Without the file nothing is planted.
++fn planted(plan: &std::path::Path, job: u64) -> Result<Fault> {
++    let text = match std::fs::read_to_string(plan) {
++        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Fault::None),
++        other => other?,
++    };
++    let (name, at) = text.trim().split_once(' ').context("expected NAME JOB")?;
++    if at.parse::<u64>()? != job {
++        return Ok(Fault::None);
++    }
++    let fault = match name {
++        "page" => Fault::Page,
++        "hot" => Fault::Hot,
++        "register" => Fault::Register,
++        "msr" => Fault::Msr,
++        "queue" => Fault::Queue,
++        "tlb" => Fault::Translations,
++        "still" => Fault::Still,
++        "offset" => Fault::Offset,
++        "wall" => Fault::WallClock,
++        _ => anyhow::bail!("unknown mistake {name}"),
++    };
++    tracing::warn!(job, ?fault, "PLANTED");
++    Ok(fault)
++}
++
+ impl Machine {
+     fn with(&self, action: impl FnOnce(&mut Held) -> Result<()>) -> Result<()> {
+         let shared = self.shared.upgrade().context("VMM ended")?;
+@@ -161,6 +191,7 @@ impl Engine for Machine {
+         period: u64,
+         ready: impl FnOnce(bool, bool) -> Result<()>,
+     ) -> Result<()> {
++        let plan = self.plan.clone();
+         self.with(|held| {
+             let vm = held.vm.as_mut().context("machine gone")?;
+             if first {
+@@ -170,7 +201,8 @@ impl Engine for Machine {
+             } else {
+                 let (mark, n) = held.mark.as_mut().context("mark gone")?;
+                 let full = period != 0 && (*n + 1).is_multiple_of(period);
+-                let report = vm.rewind_job(mark, full, ready)?;
++                let fault = planted(&plan, *n + 1)?;
++                let report = vm.rewind_job(mark, full, fault, ready)?;
+                 // Both cached init channels belong to the discarded vsock.
+                 held.connections = Default::default();
+                 *n += 1;
+diff --git a/worker/vmm/src/vm/rewind.rs b/worker/vmm/src/vm/rewind.rs
+index 3459ce3..feb52dd 100644
+--- a/worker/vmm/src/vm/rewind.rs
++++ b/worker/vmm/src/vm/rewind.rs
+@@ -123,6 +123,7 @@ pub struct Report {
+ pub enum Fault {
+     None,
+     Page,
++    Hot,
+     Release,
+     Still,
+     Offset,
+@@ -474,9 +475,10 @@ impl Vm {
+         &mut self,
+         mark: &Mark,
+         full: bool,
++        fault: Fault,
+         publish: impl FnOnce(bool, bool) -> anyhow::Result<()>,
+     ) -> anyhow::Result<Report> {
+-        self.restore_mark(mark, Fault::None, full, publish)
++        self.restore_mark(mark, fault, full, publish)
+     }
+ 
+     fn restore_mark(
+@@ -541,7 +543,7 @@ impl Vm {
+         let mut history = lock(&mark.history);
+         history.calls = 1;
+         let released = match fault {
+-            Fault::Page => {
++            Fault::Page if history.policy == Policy::All => {
+                 let runs = mark.control.holds(&mark.top)??;
+                 let skip = runs.first().context("no held page to skip")?.from.0 / PAGE;
+                 release(0, skip)? + release(skip + 1, pages - skip - 1)?
+@@ -579,7 +581,24 @@ impl Vm {
+             _ if history.policy != Policy::All => {
+                 let runs = mark.control.holds(&mark.top)??;
+                 let quiet = lock(&self.root).quiet();
+-                history.reset(&self.maker.guest, &mark.bytes, &runs, quiet, release)?
++                // Keep the first page to be given back, but count it.
++                let keep = std::cell::Cell::new(fault == Fault::Page);
++                let release = |first, count| {
++                    if !keep.take() {
++                        return release(first, count);
++                    }
++                    tracing::warn!(page = first, "PLANTED page not given back");
++                    let rest = if count > 1 {
++                        release(first + 1, count - 1)?
++                    } else {
++                        0
++                    };
++                    Ok(rest + 1)
++                };
++                history.miss = fault == Fault::Hot;
++                let n = history.reset(&self.maker.guest, &mark.bytes, &runs, quiet, release)?;
++                ensure!(!keep.get() && !history.miss, "NOTHING PLANTED");
++                n
+             }
+             _ => release(0, pages)?,
+         };
+diff --git a/worker/vmm/src/vm/rewind/hot.rs b/worker/vmm/src/vm/rewind/hot.rs
+index add6f9e..0be7344 100644
+--- a/worker/vmm/src/vm/rewind/hot.rs
++++ b/worker/vmm/src/vm/rewind/hot.rs
+@@ -26,6 +26,8 @@ pub(super) struct History {
+     cursor: u64,
+     pub limit: usize,
+     pub calls: usize,
++    /// Planted mistake: count one hot page as copied without copying it.
++    pub miss: bool,
+ }
+ 
+ impl History {
+@@ -156,7 +158,18 @@ impl History {
+                     .find(|p| (p.offset..p.offset + p.size).contains(&offset))
+                     .context("retained page outside RAM")?;
+                 let at = GuestAddress(part.at + (offset - part.offset));
+-                guest.write_slice(self.cache.page(reference, offset)?, at)?;
++                let want = self.cache.page(reference, offset)?;
++                let mut now = [0; PAGE as usize];
++                if self.miss {
++                    guest.read_slice(&mut now, at)?;
++                }
++                // Only a page that changed since the mark is a mistake.
++                if self.miss && now != want {
++                    self.miss = false;
++                    tracing::warn!(offset, "PLANTED hot page not copied back");
++                } else {
++                    guest.write_slice(want, at)?;
++                }
+                 copied += 1;
+                 from = offset + PAGE;
+             }

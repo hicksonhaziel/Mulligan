@@ -1,0 +1,31 @@
+diff --git a/agent/src/main.rs b/agent/src/main.rs
+index 1eaae68..007a1cf 100644
+--- a/agent/src/main.rs
++++ b/agent/src/main.rs
+@@ -55,6 +55,11 @@ fn execute(book: &Book, offline: bool, mut notify: impl FnMut(u8)) {
+             notify(b'I');
+             return;
+         };
++        if job.argv.last().is_some_and(|a| a == "repeat") {
++            book.repeat();
++            notify(b'B');
++            return;
++        }
+         book.start_output(epoch, seq);
+         let (status, bytes, omitted) =
+             command::execute(job, |chunk| book.append_output(seq, chunk));
+diff --git a/notebook/src/lib.rs b/notebook/src/lib.rs
+index b089f86..21891d4 100644
+--- a/notebook/src/lib.rs
++++ b/notebook/src/lib.rs
+@@ -176,6 +176,10 @@ impl Book {
+         self.set(STATE, RUNNING);
+         job
+     }
++    /// Planted mistake: report the job as done and leave the last record.
++    pub fn repeat(&self) {
++        self.set(STATE, DONE);
++    }
+     fn slot(seq: u64) -> usize {
+         RING + (seq % ((SIZE - RING) / LIMIT) as u64) as usize * LIMIT
+     }

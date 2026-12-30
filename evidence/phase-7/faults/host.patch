@@ -1,0 +1,23 @@
+diff --git a/notebook/src/lib.rs b/notebook/src/lib.rs
+index 21891d4..98737b4 100644
+--- a/notebook/src/lib.rs
++++ b/notebook/src/lib.rs
+@@ -210,14 +210,12 @@ impl Book {
+         self.set(STATE, DONE);
+     }
+     pub fn read(&self, epoch: u64, seq: u64) -> Result<Record, &'static str> {
+-        if !self.valid()
+-            || self.epoch() != epoch
+-            || self.state() != DONE
+-            || self.get(RECORD) != seq
+-            || self.get(RECORD + 24) != epoch
+-        {
++        if !self.valid() || self.epoch() != epoch || self.state() != DONE {
+             return Err("stale or incomplete");
+         }
++        // Planted mistake: take whatever record is there, by its own numbers.
++        let _ = seq;
++        let (seq, epoch) = (self.get(RECORD), self.get(RECORD + 24));
+         let len = self.get(RECORD + 8) as usize;
+         let omitted = self.get(RECORD + 40);
+         if len > LIMIT || (omitted != 0 && len != LIMIT) {
