@@ -308,14 +308,26 @@ needs no virtual machine, and it cannot replace one: the logs come from
 
 Rewinding a virtual machine in place is not new. [Nyx and Nyx-Net](https://arxiv.org/abs/2111.03013)
 do it for fuzzing, and [Groundhog](https://arxiv.org/abs/2205.11458) does it for
-single processes between serverless requests. Two other hackathon entries also
-add it to virtax: [Rewind](https://github.com/iamrobertmoore/virtax-rewind) and
-[virtax-rewind](https://github.com/0Smallcat0/virtax-rewind). By their own
-pages, both work through `vx` and keep the network, which Mulligan does not.
+single processes between serverless requests. Other entries add rewind to
+virtax too. [Rewind](https://github.com/iamrobertmoore/virtax-rewind) and
+[virtax-rewind](https://github.com/0Smallcat0/virtax-rewind) both describe a
+`vx` command and network support. The latter also
+[recovers a crashed guest](https://github.com/0Smallcat0/virtax-rewind/blob/main/FUZZER.md).
+[Another Rewind](https://github.com/BashaarJavaid/rewind) checks the state of
+a machine with one processor. [RewindLens](https://github.com/alexandrubala/RewindLens)
+replays events on forks to find which ones an incident needs.
 
-Mulligan is built for test suites. It undoes a guest that panicked or rebooted,
-carries each result out past the rewind, separates failures that go away from a
-clean start, and names the earlier tests that cause one.
+Finding the earlier test has a history of its own.
+[detect-test-pollution](https://pypi.org/project/detect-test-pollution/) finds
+failing pairs. [iPFlakies](https://sites.google.com/view/ipflakies/home) also
+looks for tests that restore the state.
+
+Mulligan puts the return point inside a collected pytest session. A trial can
+change Python objects, commit database rows and write files. The
+[notebook](docs/notebook.md) carries the verdict out, then the same machine
+returns to the same session for the next question. That is how we
+[tested a pair of earlier tests](evidence/phase-6/README.md#one-failure-from-its-full-history)
+with PostgreSQL running inside the machine.
 
 **Made during the hackathon.** Everything in this repository, from 28 December
 2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...f029a63f7).
