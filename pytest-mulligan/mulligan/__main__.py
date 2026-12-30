@@ -36,7 +36,11 @@ def _order(path: Path | None, names: tuple[str, ...]) -> tuple[str, ...]:
 def _report(
     suite: Suite, names: tuple[str, ...], args: argparse.Namespace
 ) -> dict[str, Any]:
-    order = _order(args.order, names)
+    order = (
+        suite.shuffled(args.seed)
+        if args.seed is not None
+        else _order(args.order, names)
+    )
     if args.why and args.why not in order:
         raise ValueError("the requested test is missing from the order")
     triage = suite.triage(order)
@@ -48,6 +52,7 @@ def _report(
             proofs[name] = asdict(prove(suite, name, order, finding, args.file))
     return {
         **asdict(triage),
+        **({"seed": args.seed} if args.seed is not None else {}),
         "jobs": suite.jobs,
         "why": {name: asdict(finding) for name, finding in findings.items()},
         "proof": proofs,
@@ -56,6 +61,8 @@ def _report(
 
 def _show(report: dict[str, Any]) -> None:
     failed = len(report["steady"]) + len(report["leaks"])
+    if "seed" in report:
+        print(f"Shuffle seed {report['seed']}")
     unit = "test" if report["ran"] == 1 else "tests"
     if report["backend"] == "process":
         print("Process control. External state is shared.")
@@ -133,7 +140,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             default=60 if cmd is process else 1200,
             help="seconds per trial",
         )
-        cmd.add_argument("--order", type=Path, help="JSON list of node IDs in order")
+        selection = cmd.add_mutually_exclusive_group()
+        selection.add_argument(
+            "--order", type=Path, help="JSON list of node IDs in order"
+        )
+        selection.add_argument(
+            "--seed", type=int, help="shuffle all tests with this seed"
+        )
         cmd.add_argument("--why", metavar="NODE", help="explain only this test")
         cmd.add_argument(
             "--prove",

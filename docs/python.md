@@ -48,11 +48,21 @@ from mulligan.suite import COMMAND
 
 with machine.run(COMMAND, timeout=1200) as jobs:
     suite = Suite(jobs, names)    # the list in /tmp/session.ready
+    order = suite.shuffled(17)    # or use names for collection order
     found = suite.triage(order)
     for test in found.leaks:      # fail only in the suite, by a leak or timing
         print(test, suite.why(test, order))
     print(found.steady)           # fail both ways
 ```
+
+The shuffle uses a local random generator and an unsigned 64-bit seed.
+When a request would exceed 60,000 characters, the controller tries
+[adjacent runs](../pytest-mulligan/mulligan/orders.py) in collection
+order or in the most recent shuffle. This also works in reverse and
+for a long prefix followed by the victim. The guest checks the size,
+bounds and SHA-256 of the expanded index list before it runs anything.
+Orders larger than the collection, more than 2,048 runs and oversized
+requests can still be refused. The reply limit stays at 256 KiB.
 
 As one command, with a copy of the guest's `/tmp/session.ready`:
 

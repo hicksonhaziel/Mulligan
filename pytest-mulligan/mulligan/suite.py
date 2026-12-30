@@ -17,6 +17,7 @@ from typing import Any, Protocol
 from mulligan.client import Machine
 from mulligan.engine import Reply
 from mulligan.errors import TrialError
+from mulligan.orders import compact, permutation
 from mulligan.proof import Explanation, prove
 from mulligan.trials import Trials
 from mulligan.why import Finding, trial_verdict, why
@@ -51,8 +52,16 @@ class Suite:
         self._index = {name: n for n, name in enumerate(self._names, 1)}
         if len(self._index) != len(self._names):
             raise ValueError("node IDs repeat")
+        self._seed: int | None = None
         self._jobs = 0
         self._lock = Lock()  # one guest, so callers take turns
+
+    def shuffled(self, seed: int) -> tuple[str, ...]:
+        """Shuffle all items and remember this seed for long orders."""
+        indexes = permutation(len(self._names), seed)
+        with self._lock:
+            self._seed = seed
+        return tuple(self._names[n - 1] for n in indexes)
 
     @property
     def jobs(self) -> int:
@@ -63,10 +72,15 @@ class Suite:
     def _ask(self, tests: Sequence[str], **more: object) -> Any:
         if not tests or any(name not in self._index for name in tests):
             raise ValueError("expected collected tests")
-        request = {"tests": [self._index[name] for name in tests], **more}
-        text = json.dumps(request, separators=(",", ":"))
+        indices = [self._index[name] for name in tests]
+        text = json.dumps({"tests": indices, **more}, separators=(",", ":"))
         if len(text) > 60000:
-            raise ValueError("order exceeds the notebook command area")
+            with self._lock:
+                seed = self._seed
+            frame = compact(indices, len(self._names), seed)
+            text = json.dumps({"tests": frame, **more}, separators=(",", ":"))
+            if len(text) > 60000:
+                raise ValueError("order exceeds the notebook command area")
         with self._lock:
             reply = self._engine.request(text)
             self._jobs += 1

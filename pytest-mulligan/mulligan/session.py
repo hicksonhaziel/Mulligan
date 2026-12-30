@@ -86,6 +86,10 @@ def run(
 def answer(session: pytest.Session, order: bytes) -> bytes:
     """Handle the same order in the process control and the guest."""
     request = json.loads(order)
+    if isinstance(request["tests"], dict):
+        from mulligan.orders import expand
+
+        request["tests"] = expand(request["tests"], len(session.items))
     os.environ["MULLIGAN_SCHEDULE"] = str(request.get("schedule", 0))
     if "inspect" in request:
         from mulligan.probe import Probe

@@ -37,6 +37,10 @@ files without symlinks. [What gets copied](security.md#sending-a-suite).
 - `--order FILE` selects an ordered subset, a JSON array of distinct
   collected pytest node IDs. Try `["test_shop.py::test_price","test_shop.py::test_receipt"]`
   to leave out the sale.
+- `--seed 17` shuffles the entire collection. Use the same seed and the
+  same collection to repeat that order. Choose either a seed or an order
+  file. [Long orders](python.md#a-whole-suite-the-short-way) can travel
+  as slices of the collection or of the shuffle.
 - `--why NODE` asks about just that test. `--timeout` is seconds per trial.
   `--agent` defaults to `MULLIGAN_AGENT` or `./mulligan-agent`.
 
