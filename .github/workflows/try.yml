@@ -1,0 +1,29 @@
+# Only a manual run on a fresh GitHub-hosted runner. This probe only reads
+# the clock sources. A real run also needs virtax's clock test to execute.
+name: try
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clock:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 3
+    steps:
+      - name: Check the host before building
+        shell: bash
+        run: |
+          set -euo pipefail
+          source=/sys/devices/system/clocksource/clocksource0
+          uname -mr
+          printf 'Processors: %s\n' "$(nproc)"
+          grep -m1 '^model name' /proc/cpuinfo
+          grep '^MemTotal:' /proc/meminfo
+          df -h --output=size,avail .
+          printf 'Current clock: %s\n' "$(cat "$source/current_clocksource")"
+          printf 'Available clocks: %s\n' "$(cat "$source/available_clocksource")"
+          test -c /dev/kvm
+          grep -qw tsc "$source/available_clocksource"
