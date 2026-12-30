@@ -79,9 +79,10 @@ def listen(session: pytest.Session, path: Path) -> bool:
         finally:
             os.umask(before)
         server.listen(1)
-        path.with_suffix(".ready").write_text(
-            json.dumps([it.nodeid for it in session.items])
-        )
+        # A reader waits for this name, so it must appear with all its text.
+        part = path.with_suffix(".part")
+        part.write_text(json.dumps([it.nodeid for it in session.items]))
+        part.rename(path.with_suffix(".ready"))
         conn, _ = server.accept()
         with conn:
             order = conn.makefile("rb").read(65536)
