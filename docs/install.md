@@ -80,7 +80,8 @@ before changing anything. A reboot clears the settings, so run
 
 `sudo bash worker.sh --undo` brings the two original programs back and
 nothing else. The server keeps the TSC clock until the next reboot.
-Automatic upgrades stay off until you turn them on again.
+Automatic upgrades stay off until you turn them on again. Undo **before**
+you upgrade virtax. The script keeps the programs it found the first time.
 
 ```bash
 sudo rm /etc/needrestart/conf.d/mulligan.conf
@@ -152,5 +153,5 @@ mark it again.
 ## Next
 
 [Run numbered jobs](notebook.md#installed-command-mode), [prepare a
-pytest session](pytest.md#inside-a-disposable-vm) or [drive it from
-Python](python.md).
+pytest session](pytest.md#inside-a-disposable-vm) or drive it from
+[Python](python.md) or [TypeScript](typescript.md).

@@ -9,7 +9,7 @@ in the virtax fork. [Select the machine](notebook.md#installed-command-mode)
 as `manual` for single marks or as `commands` for jobs.
 
 ```python
-from mulligan.client import Machine
+from mulligan import Machine
 
 machine = Machine("mch_...", control="./rewind", host="./mulligan-host")
 
@@ -27,6 +27,14 @@ goes unanswered or gets a wrong reply, the call raises and the mark
 counts as lost. Throw that machine away. The [tests](../pytest-mulligan/tests/test_client.py)
 plant each of these faults.
 
+| Error | Meaning |
+|---|---|
+| `MachineLost` | An order failed, went unanswered or got a wrong reply. Every further call on that mark or run raises too |
+| `TrialError` | A trial of a suite gave no usable verdict. Never a test failure |
+
+Both are a `MulliganError`, which is a `RuntimeError`. The package is typed.
+The [examples](../examples/python) are small programs for both modes.
+
 ## A whole suite, the short way
 
 A return before every test is slow when tests share expensive setup.
@@ -34,7 +42,8 @@ A return before every test is slow when tests share expensive setup.
 without a return and goes back to the mark only for its failures.
 
 ```python
-from mulligan.suite import COMMAND, Suite
+from mulligan import Suite
+from mulligan.suite import COMMAND
 
 with machine.run(COMMAND, timeout=1200) as jobs:
     suite = Suite(jobs, names)    # the list in /tmp/session.ready
