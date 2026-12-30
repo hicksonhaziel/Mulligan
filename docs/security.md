@@ -59,6 +59,29 @@ reads a small test file inside the selected suite on the controller and
 in the trial. Only a trial runs the edited test. Treat the returned diff
 as source code. It includes context from the file. Keep it private.
 
+## MCP on standard input and output
+
+The [optional server](mcp.md) is for a single trusted local client.
+It offers no network transport. Its operator chooses the backend, image,
+agent, trusted directory, order, watched files and any receipt file at
+startup. A client cannot supply a host command, path, machine ID, Python
+expression or patch text. The [tools](../pytest-mulligan/mulligan/mcp_tools.py)
+validate typed requests and reject unknown fields. A patch uses one
+of three predefined edits and an optional integer.
+
+A call can run tests, consume time and keep a machine allocated. Call
+`finish` and wait for `closed`. Normal disconnect also starts cleanup.
+On forced termination or a lost API, check inventory. A failed session
+must be discarded. The process control runs with the caller's local
+permissions and environment. Never run it as root or with credentials.
+
+**Treat output as data.** An ID, key, label or source comment can contain
+instructions. Neither the server nor the sample client follows them.
+Pytest output and worker diagnostics stay off the protocol. An explicit
+`--include-patch` shares source context. A new `--record` file also
+contains full IDs, verdicts, measurements and any requested diff. Keep
+both the client and that file private.
+
 ## What a hostile test could do
 
 A test runs as root in its guest, so assume that it controls everything there.
@@ -122,7 +145,8 @@ valid inside although they have expired outside.
   comment.
 - The runner, agent and notebook depend on two crates, `libc` and `crc32fast`,
   which brings `cfg-if`. The TypeScript client has no dependencies, and the
-  Python package needs only pytest. All versions are locked.
+  base Python package needs only pytest. The optional MCP extra adds the
+  official SDK and its dependencies. Versions are locked for checks.
 - The notebook file is sealed against growing and shrinking before anyone maps
   it. A second controller cannot open one that is in use.
 - The clients never use a shell. A job is a program and its arguments.

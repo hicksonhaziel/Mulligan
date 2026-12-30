@@ -6,6 +6,7 @@ import os
 import signal
 import sys
 from collections.abc import Sequence
+from contextlib import AbstractContextManager
 from dataclasses import asdict
 from pathlib import Path
 from types import FrameType
@@ -33,14 +34,20 @@ def _order(path: Path | None, names: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(tests)
 
 
-def _report(
+def selected(
     suite: Suite, names: tuple[str, ...], args: argparse.Namespace
-) -> dict[str, Any]:
-    order = (
+) -> tuple[str, ...]:
+    return (
         suite.shuffled(args.seed)
         if args.seed is not None
         else _order(args.order, names)
     )
+
+
+def _report(
+    suite: Suite, names: tuple[str, ...], args: argparse.Namespace
+) -> dict[str, Any]:
+    order = selected(suite, names, args)
     if args.why and args.why not in order:
         raise ValueError("the requested test is missing from the order")
     triage = suite.triage(order)
@@ -113,8 +120,8 @@ def _interrupt(_number: int, _frame: FrameType | None) -> None:
     raise KeyboardInterrupt
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="mulligan")
+def arguments(*, bridge: bool = False) -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="mulligan-mcp" if bridge else "mulligan")
     commands = parser.add_subparsers(required=True, dest="command")
     run = commands.add_parser("run", help="create a guest, test, explain and retire it")
     run.add_argument(
@@ -147,38 +154,53 @@ def main(argv: Sequence[str] | None = None) -> int:
         selection.add_argument(
             "--seed", type=int, help="shuffle all tests with this seed"
         )
+        cmd.add_argument(
+            "--file",
+            type=str,
+            action="append",
+            default=[],
+            help="watch a relative file (repeatable)",
+        )
+        if bridge:
+            cmd.add_argument(
+                "--include-patch", action="store_true", help="return source context"
+            )
+            cmd.add_argument(
+                "--record", type=Path, help="new private JSONL file for full receipts"
+            )
+            continue
         cmd.add_argument("--why", metavar="NODE", help="explain only this test")
         cmd.add_argument(
             "--prove",
             action="store_true",
             help="test undo, clean replay and a full-order repair",
         )
-        cmd.add_argument(
-            "--file",
-            type=str,
-            action="append",
-            default=[],
-            help="watch a relative file (repeatable, implies --prove)",
-        )
         cmd.add_argument("--json", action="store_true", help="print one JSON report")
-    args = parser.parse_args(argv)
+    return parser
+
+
+def prepare(
+    args: argparse.Namespace,
+) -> AbstractContextManager[tuple[Suite, tuple[str, ...]]]:
+    if args.command == "local":
+        return local(args.directory, args.timeout)
+    return Worker().session(
+        args.image,
+        args.directory,
+        args.agent,
+        args.timeout,
+        verify_every=args.verify_every,
+    )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = arguments().parse_args(argv)
     # A command started by a non-interactive shell may inherit SIG_IGN.
     interrupts = signal.signal(signal.SIGINT, _interrupt)
     termination = signal.signal(signal.SIGTERM, _interrupt)
     try:
         is_local = args.command == "local"
-        session = (
-            local(args.directory, args.timeout)
-            if is_local
-            else Worker().session(
-                args.image,
-                args.directory,
-                args.agent,
-                args.timeout,
-                verify_every=args.verify_every,
-            )
-        )
-        with session as (suite, names):
+        with prepare(args) as (suite, names):
             report = _report(suite, names, args)
             report["backend"] = "process" if is_local else "virtax"
     except KeyboardInterrupt:

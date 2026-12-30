@@ -19,8 +19,12 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.optional-dependencies]
+mcp = ["mcp>=2.4.1,<3"]
+
 [project.scripts]
 mulligan = "mulligan.__main__:main"
+mulligan-mcp = "mulligan.bridge:main"
 
 [project.urls]
 Documentation = "https://github.com/hicksonhaziel/Mulligan/blob/main/docs/python.md"

@@ -18,6 +18,10 @@ pip install ./pytest-mulligan
 
 It needs Linux, Python 3.11 or later and pytest 9.
 
+The optional [MCP server](https://github.com/hicksonhaziel/Mulligan/blob/main/docs/mcp.md)
+uses the official Python SDK. Install it with `pip install './pytest-mulligan[mcp]'`.
+Run `python examples/agent/try_shop.py --local` for a process control.
+
 ## Quick start
 
 On the [installed worker](https://github.com/hicksonhaziel/Mulligan/blob/main/docs/install.md)

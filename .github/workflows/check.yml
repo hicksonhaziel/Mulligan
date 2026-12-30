@@ -41,5 +41,5 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: rustup toolchain install 1.87 --profile minimal
       - run: cargo +1.87 check --locked --workspace
-      - run: uv run --locked --python 3.11 python -m pytest -q
+      - run: uv run --locked --extra mcp --python 3.11 python -m pytest -q
         working-directory: pytest-mulligan

@@ -161,6 +161,34 @@ def test_cli_runs_explains_and_retires(tmp_path, monkeypatch, capsys):
     assert check_retired(tmp_path) == ["mch_1", "dsk_1"]
 
 
+@pytest.mark.parametrize("ending", ["finish", "eof", "collect", "teardown"])
+def test_one_machine_for_the_tool_connection(tmp_path, monkeypatch, ending):
+    from mulligan.review import Review
+
+    args = tools(tmp_path, monkeypatch)
+    monkeypatch.setenv("CASE", ending)
+    review = Review(__main__.arguments(bridge=True).parse_args(args), None)
+    assert not (tmp_path / "calls").exists()
+    try:
+        if ending == "collect":
+            with pytest.raises(MachineLost):
+                review.call("run_suite", {})
+        else:
+            first = review.call("run_suite", {})
+            second = review.call("run_suite", {})
+            assert first["backend"] == "virtax" and first["batch"] == second["batch"]
+            assert first["jobs"] == 2 and second["jobs"] == 4
+            assert not (tmp_path / "unmarked").exists()
+            if ending == "teardown":
+                with pytest.raises(MachineLost):
+                    review.call("finish", {})
+            elif ending == "finish":
+                assert review.call("finish", {})["status"] == "closed"
+    finally:
+        review.close()
+    assert check_retired(tmp_path) == ["mch_1", "dsk_1"]
+
+
 def test_quiet_control(tmp_path, monkeypatch, capsys):
     args = tools(tmp_path, monkeypatch)
     control = tmp_path / "order"

@@ -30,7 +30,7 @@ python() {
     (
         cd pytest-mulligan || exit 1
         export UV_PROJECT_ENVIRONMENT=$PWD/../target/python
-        uv sync --quiet --locked &&
+        uv sync --quiet --locked --extra mcp &&
             uv run --no-sync ruff check --config pyproject.toml . ../tools ../examples ../install/try &&
             uv run --no-sync ruff format --check . ../tools ../examples ../install/try &&
             uv run --no-sync mypy &&

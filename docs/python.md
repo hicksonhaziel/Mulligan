@@ -36,6 +36,9 @@ plant each of these faults.
 Both are a `MulliganError`, which is a `RuntimeError`. The package is typed.
 The [examples](../examples/python) are small programs for both modes.
 
+A coding agent can also use the [local MCP tools](mcp.md). The operator
+chooses one suite at startup. Calls share one prepared session.
+
 ## A whole suite, the short way
 
 A return before every test is slow when tests share expensive setup.
