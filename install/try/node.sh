@@ -57,7 +57,7 @@ sudo -n /usr/sbin/sshd -t -f "$PWD/server.conf"
 sudo -n systemd-run --quiet --unit=mulligan-ssh --property=Type=exec \
     /usr/sbin/sshd -D -e -f "$PWD/server.conf"
 trap 'sudo -n systemctl stop mulligan-ssh' EXIT
-timeout 10 bash -c 'until systemctl -q is-active mulligan-ssh && test -s "$1"; do sleep .1; done' bash "$PWD/sshd.pid"
+timeout 10 bash -c 'until systemctl -q is-active mulligan-ssh && test -s sshd.pid; do sleep .1; done'
 ssh trial sudo -n true
 cd "$work"
 for stage in preview install; do
