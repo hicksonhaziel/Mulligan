@@ -1,5 +1,4 @@
-# Only a manual run on a fresh GitHub-hosted runner. This probe only reads
-# the clock sources. A real run also needs virtax's clock test to execute.
+# Run manually on GitHub's temporary hardware. No repository secrets.
 name: try
 
 on:
@@ -8,22 +7,36 @@ on:
 permissions:
   contents: read
 
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
 jobs:
   clock:
     runs-on: ubuntu-26.04
-    timeout-minutes: 3
+    timeout-minutes: 30
     steps:
-      - name: Check the host before building
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hicksonhaziel/virtax
+          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          path: virtax
+          persist-credentials: false
+      - name: Check the host, including the active clock and kernel
         shell: bash
+        run: bash install/try/host.sh | tee host.txt
+      - name: Set up the build
+        working-directory: virtax
         run: |
-          set -euo pipefail
-          source=/sys/devices/system/clocksource/clocksource0
-          uname -mr
-          printf 'Processors: %s\n' "$(nproc)"
-          grep -m1 '^model name' /proc/cpuinfo
-          grep '^MemTotal:' /proc/meminfo
-          df -h --output=size,avail .
-          printf 'Current clock: %s\n' "$(cat "$source/current_clocksource")"
-          printf 'Available clocks: %s\n' "$(cat "$source/available_clocksource")"
-          test -c /dev/kvm
-          grep -qw tsc "$source/available_clocksource"
+          ./setup --release --without-go-modules
+          sudo apt-get install -qq -y --no-install-recommends "linux-headers-$(uname -r)"
+          echo "$HOME/.local/bin" >>"$GITHUB_PATH"
+          echo "$HOME/.cargo/bin" >>"$GITHUB_PATH"
+      - name: Build the pinned clock test
+        working-directory: virtax
+        run: bash ../install/try/build-clock.sh ../clock-test
+      - name: Check that KVM kept a stable clock through a hold
+        run: sudo -n bash install/try/clock.sh ./clock-test clock.txt
