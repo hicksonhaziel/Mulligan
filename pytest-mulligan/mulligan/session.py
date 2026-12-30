@@ -5,10 +5,13 @@ import os
 import socket
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import pytest
 from _pytest.runner import runtestprotocol
+
+if TYPE_CHECKING:
+    from mulligan.probe import Probe
 
 
 def run(
@@ -16,6 +19,7 @@ def run(
     indices: Sequence[int],
     last: bool = False,
     bad: bool = False,
+    probe: "Probe | None" = None,
 ) -> bytes:
     if not indices or any(
         type(n) is not int or not 1 <= n <= len(session.items) for n in indices
@@ -27,12 +31,19 @@ def run(
     # The session as the last "next item" keeps the session fixtures set up.
     after: list[Any] = [*items[1:], session]
     for n, item, following in zip(indices, items, after, strict=True):
+        if probe is not None:
+            probe.boundary()
         reports = runtestprotocol(item, nextitem=following)
         if [r.when for r in reports] not in (
             ["setup", "call", "teardown"],
             ["setup", "teardown"],
         ) or any(r.nodeid != item.nodeid for r in reports):
             raise pytest.UsageError("invalid pytest report")
+        if probe is not None:
+            probe.report(n, item.nodeid, reports)
+            if session.shouldfail or session.shouldstop:
+                break
+            continue
         broken = next((r for r in reports if r.failed), None)
         status = (
             ("error" if broken.when != "call" else "failed")
@@ -52,6 +63,8 @@ def run(
         )
         if session.shouldfail or session.shouldstop:
             break
+    if probe is not None:
+        return probe.finish()
     # A whole suite reports only what went wrong, and how much it ran.
     if bad:
         found = [
@@ -74,8 +87,24 @@ def answer(session: pytest.Session, order: bytes) -> bytes:
     """Handle the same order in the process control and the guest."""
     request = json.loads(order)
     os.environ["MULLIGAN_SCHEDULE"] = str(request.get("schedule", 0))
-    only = {k: request.get(k) is True for k in ("last", "bad")}
-    return run(session, request["tests"], **only)
+    if "inspect" in request:
+        from mulligan.probe import Probe
+        from mulligan.value import Unavailable, digest
+
+        spec = request["inspect"]
+        try:
+            return run(session, request["tests"], probe=Probe(spec))
+        except Unavailable as exc:
+            return (
+                b"\n"
+                + json.dumps({"ticket": digest(spec), "refused": str(exc)}).encode()
+            )
+    return run(
+        session,
+        request["tests"],
+        last=request.get("last") is True,
+        bad=request.get("bad") is True,
+    )
 
 
 def listen(session: pytest.Session, path: Path) -> bool:

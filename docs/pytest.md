@@ -23,6 +23,9 @@ and your project's dependencies. The image must let the supplied command
 run as root. No network is attached. Use a small, clean tree of regular
 files without symlinks. [What gets copied](security.md#sending-a-suite).
 
+- `--prove` [tests a state change in both directions](changes.md) and
+  tries cleanup over the original order. `--file PATH` adds a relative
+  file to the comparison. Repeat it for more files.
 - `--json` prints one report. Exit 0 means no failures in order, 1 means
   at least one failure, 2 means a usage or infrastructure error and 130
   means interrupted.

@@ -128,6 +128,9 @@ def local(
             PYTHONPATH=str(Path(__file__).resolve().parents[1]),
             PYTHONDONTWRITEBYTECODE="1",
         )
+        # Pytest removes its current-test marker at item teardown. An
+        # inherited marker would look like a change by the first test.
+        env.pop("PYTEST_CURRENT_TEST", None)
         with subprocess.Popen(
             command,
             cwd=live,
@@ -156,5 +159,11 @@ def local(
 
 if __name__ == "__main__":
     with Connection(int(sys.argv[1])) as channel:
-        args = ["-q", "-p", "no:cacheprovider"]
+        args = [
+            "-q",
+            "-p",
+            "no:cacheprovider",
+            "--basetemp",
+            str(Path.cwd().parent / "pytest-temp"),
+        ]
         sys.exit(pytest.main(args, plugins=[_Server(channel)]))

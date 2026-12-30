@@ -13,6 +13,7 @@ from typing import Any
 
 from mulligan.errors import MulliganError
 from mulligan.local import local
+from mulligan.proof import REPETITIONS, prove
 from mulligan.suite import Suite
 from mulligan.worker import Worker
 
@@ -40,9 +41,15 @@ def _report(
         raise ValueError("the requested test is missing from the order")
     triage = suite.triage(order)
     targets = (args.why,) if args.why else triage.leaks
+    findings = {name: suite.why(name, order) for name in targets}
+    proofs = {}
+    if args.prove or args.file:
+        for name, finding in findings.items():
+            proofs[name] = asdict(prove(suite, name, order, finding, args.file))
     return {
         **asdict(triage),
-        "why": {test: asdict(suite.why(test, order)) for test in targets},
+        "why": {name: asdict(finding) for name, finding in findings.items()},
+        "proof": proofs,
     }
 
 
@@ -60,6 +67,36 @@ def _show(report: dict[str, Any]) -> None:
         print(f"{test}  {finding['reason']}")
         for name in finding["before"]:
             print(f"  after  {name}")
+
+        if test in report["proof"]:
+            _explain(report["proof"][test])
+
+
+def _explain(proof: dict[str, Any]) -> None:
+    if proof["verdict"] == "unknown":
+        print(f"  cause unknown  {proof['reason']}")
+        for reason in proof["limits"]:
+            print(f"    {reason}")
+        return
+    for c in proof["changes"]:
+        effect = (
+            f"{c['before']} -> {c['after']}" if c["before"] != c["after"] else "changed"
+        )
+        print(f"  {c['target']}  {effect}")
+    counts = proof["checks"]
+    for label, stage in (
+        ("alone passes", "alone"),
+        ("after fails", "after"),
+        ("undo passes", "undo"),
+        ("replay fails the same way", "replay"),
+    ):
+        print(f"  {label}  {counts[stage]}/{REPETITIONS}")
+    repair = proof["repair"]
+    print(f"  restore after {repair['after']}  {repair['verdict']} in full order")
+    for name in repair["regressions"]:
+        print(f"    changed verdict  {name}")
+    if repair["reason"]:
+        print(f"    {repair['reason']}")
 
 
 def _interrupt(_number: int, _frame: FrameType | None) -> None:
@@ -89,6 +126,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         cmd.add_argument("--order", type=Path, help="JSON list of node IDs in order")
         cmd.add_argument("--why", metavar="NODE", help="explain only this test")
+        cmd.add_argument(
+            "--prove",
+            action="store_true",
+            help="test undo, clean replay and a full-order repair",
+        )
+        cmd.add_argument(
+            "--file",
+            type=str,
+            action="append",
+            default=[],
+            help="watch a relative file (repeatable, implies --prove)",
+        )
         cmd.add_argument("--json", action="store_true", help="print one JSON report")
     args = parser.parse_args(argv)
     # A command started by a non-interactive shell may inherit SIG_IGN.

@@ -1,5 +1,6 @@
 """A small, closed vocabulary of values that can cross a trial boundary."""
 
+import hashlib
 import json
 import math
 from collections.abc import Iterator
@@ -9,6 +10,11 @@ from typing import Any
 Slot = tuple[str, str, str]  # domain, owner, name
 Trail = tuple[str | int, ...]  # keys and list indices within a slot
 ABSENT = object()
+
+
+def digest(data: object) -> str:
+    text = json.dumps(data, separators=(",", ":"), sort_keys=True)
+    return hashlib.sha256(text.encode()).hexdigest()
 
 
 class Unavailable(Exception):

@@ -35,6 +35,16 @@ error or Ctrl-C starts cleanup. Forced termination, a lost API or an
 ambiguous identity can leave resources behind. Inspect them with
 `vx machine list` and `vx disk list` and check ownership before removal.
 
+## Testing an explanation
+
+The [observer](changes.md) is opt-in. Changes may contain private data
+on their way from the guest to the worker and back, including environment
+entries, paths and selected file contents. The controller never evaluates
+a value as Python. A report still includes test IDs, keys and names.
+Keep them free of secrets. Use this mode only on a disposable copy with
+no credentials. A file selected for replay can be written or removed
+inside that copy. Tests must not race the observer.
+
 ## What a hostile test could do
 
 A test runs as root in its guest, so assume that it controls everything there.

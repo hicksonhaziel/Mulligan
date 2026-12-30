@@ -17,6 +17,7 @@ from typing import Any, Protocol
 from mulligan.client import Machine
 from mulligan.engine import Reply
 from mulligan.errors import TrialError
+from mulligan.proof import Explanation, prove
 from mulligan.why import Finding, trial_verdict, why
 
 # The guest command for Machine.run. The path is the session's socket.
@@ -142,6 +143,12 @@ class Suite:
             return why(victim, tests[: tests.index(victim)], trial)
         except _Skipped:
             return Finding("victim skipped")
+
+    def explain(
+        self, victim: str, tests: Sequence[str], *, files: Sequence[str] = ()
+    ) -> Explanation:
+        """Narrow the order, then test restoring and replaying the same change."""
+        return prove(self, victim, tests, self.why(victim, tests), files)
 
 
 def main(argv: Sequence[str] | None = None) -> None:

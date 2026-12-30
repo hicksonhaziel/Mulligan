@@ -7,7 +7,71 @@ back the full set of visible differences. A change through an alias
 can affect more than the requested value. An extra or missing effect
 invalidates the experiment.
 
+## Try it
+
+From a checkout with the [package installed](pytest.md), use a process
+control, or run on the single [installed worker](install.md).
+
+```sh
+mulligan local examples/leaky-suite --prove
+sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
+  .venv/bin/mulligan run docker.io/library/python:3.12-slim examples/leaky-suite \
+  --agent ~/mulligan/mulligan-agent --prove
+```
+
+Both commands should exit 1. They report the original suite's failure
+even if a repair works. `--json` includes the controls, edits and verdicts.
+A process fork cannot reset a database or the operating system. See the
+[process limits](pytest.md#without-a-machine).
+
+## When a change earns an explanation
+
+1. [Narrow the order](why.md). Run the original order and the shortened
+   one without observing state. Require the same pytest phase, failure
+   location and message. The [guest](../pytest-mulligan/mulligan/probe.py)
+   returns their digest. A failure at another assertion is a different
+   outcome. A skip or expected failure cannot establish a pass.
+2. Measure twice with no test before the victim, then twice with the
+   shortened prefix. Observe before the order and just before the victim,
+   without changing pytest's next item. Drop differences seen with no
+   prefix and differences that did not repeat.
+3. [Try subsets](../pytest-mulligan/mulligan/proof.py) in increasing size.
+   Restore just those values after the prefix. Require a pass. From a
+   clean start, apply just those changes and require the original failure.
+   Stop at one set that works in both directions, or after 128 subsets.
+   This can find joint causes. Unreadable values and refused edits limit
+   the search. A result only covers the tested order and observations.
+4. Repeat four trials five times each, starting clean every time. Require
+   a pass alone, the same failure after the prefix, a pass after undo
+   and the same failure after replay. **One disagreement withholds the
+   explanation.** A broken trial is an error.
+5. Test a suggested repair separately. Restore the values immediately
+   after the last named predecessor in the **original order**. Check the
+   victim passes and every other test keeps its verdict. If a different
+   test needed the change, report it. This tests a cleanup at a pytest
+   boundary. No source file is patched.
+
+For Python callers, `suite.explain(victim, order, files=("note.txt",))`
+returns the same report. The [receipts](../pytest-mulligan/mulligan/trials.py)
+identify each order by the digest of its collected indices and node IDs.
+In the result list, `p` means pass, `s` skip, `f` a call failure, `e` a
+fixture error and `u` an outcome that cannot be compared reliably.
+A failure's digest follows its letter. It can change with a path, an
+address or a message. The conservative answer in that case is unknown.
+
+The [known orders](../examples/leftovers) include an unrelated price, a
+pair of changes needed together, a different assertion after replay,
+an opaque object and a repair that breaks another test.
+[Tests](../pytest-mulligan/tests/test_proof.py) check those answers,
+including the case where only the last replay disagrees.
+
 ## What is visible
+
+Use `--file PATH` for each file to observe. This implies `--prove`.
+Changed values travel in the private command channel. Public reports
+show numeric and boolean values, names, keys, types and presence. They
+omit string and file contents. Treat names and test IDs as private if
+they contain sensitive data.
 
 | Place | What is measured | Limits |
 |---|---|---|
@@ -35,3 +99,12 @@ the interpreter's own functions can invalidate any observation.
 The [controls](../pytest-mulligan/tests/test_observe.py) exercise changes
 in both directions, opaque objects with inspection hooks, an aliased
 list, a value that moved during an edit, and files that must stay closed.
+
+
+## Related work
+
+[PolDet](https://mir.cs.uiuc.edu/~marinov/publications/GyoriETAL15PollutionDetection.pdf)
+compares test state. [ODRepair](https://wenxiwang.github.io/papers/ICSE2022.pdf)
+identifies polluted Java fields and builds reset sequences. Mulligan
+uses pytest item boundaries to test restoration and clean replay, with
+a whole guest available for each trial.

@@ -1,0 +1,205 @@
+"""Narrow an observed change and test both directions on independent returns."""
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from itertools import combinations
+from typing import TYPE_CHECKING
+
+from mulligan.trials import Changes, Difference, Receipt, Trials, describe
+from mulligan.value import Unavailable
+from mulligan.why import Finding, Tests
+
+if TYPE_CHECKING:
+    from mulligan.suite import Suite
+
+REPETITIONS = 5
+BUDGET = 128
+
+
+@dataclass(frozen=True)
+class Repair:
+    after: str
+    verdict: str
+    regressions: Tests = ()
+    reason: str = ""
+
+
+@dataclass(frozen=True)
+class Explanation:
+    verdict: str
+    reason: str
+    before: Tests
+    changes: tuple[Difference, ...]
+    observed: tuple[Difference, ...]
+    noise: tuple[str, ...]
+    unreadable: int
+    limits: tuple[str, ...]
+    checks: dict[str, int]
+    repair: Repair | None
+    trials: tuple[Receipt, ...]
+
+
+def _undo(changes: Changes) -> Changes:
+    return tuple(c.reversed() for c in changes)
+
+
+class _Search:
+    def __init__(self, trials: Trials, order: Tests, victim: str, before: Tests):
+        self.jobs = trials
+        self.order = order
+        self.victim = victim
+        self.before = before
+        self.short = (*before, victim)
+        self.pos = order.index(victim)
+        self.observed: Changes = ()
+        self.noise: set[str] = set()
+        self.checks = dict.fromkeys(("alone", "after", "undo", "replay"), 0)
+        self.baseline: Tests = ()
+        self.failure = ""
+        self.blocked: set[str] = set()
+
+    def measure(self) -> None:
+        # A failure in the short order must match the one in the full
+        # order. The baseline runs without any state inspection.
+        self.baseline = self.jobs.run("order", self.order).results
+        self.failure = self.baseline[self.pos]
+        if self.failure[0] not in ("e", "f"):
+            raise Unavailable("no single identifiable failure in the original order")
+        unobserved = self.jobs.run("short", self.short)
+        if unobserved.last != self.failure or unobserved.results[:-1] != ("p",) * len(
+            self.before
+        ):
+            raise Unavailable("the shortened order had a different outcome or failure")
+        for _ in range(2):
+            clean = self.jobs.run("noise", (self.victim,), 0)
+            if clean.last != "p":
+                raise Unavailable("victim did not pass from the mark")
+            self.noise.update(c.target for c in clean.changes)
+        left, right = [self.dirty("observe") for _ in range(2)]
+        self.noise.update(c.target for c in set(left) ^ set(right))
+        self.observed = tuple(c for c in left if c.target not in self.noise)
+        if not self.observed:
+            raise Unavailable("no stable readable change")
+
+    def dirty(self, stage: str) -> Changes:
+        trial = self.jobs.run(stage, self.short, len(self.before))
+        if trial.results[:-1] != ("p",) * len(self.before):
+            raise Unavailable("an earlier test did not pass")
+        if trial.last != self.failure:
+            raise Unavailable("the shortened order had a different outcome or failure")
+        return trial.changes
+
+    def restores(self, stage: str, edits: Changes) -> bool:
+        answer = self.jobs.run(stage, self.short, len(self.before), _undo(edits))
+        return answer.results == ("p",) * len(self.short)
+
+    def reproduces(self, stage: str, edits: Changes) -> bool:
+        answer = self.jobs.run(stage, (self.victim,), 0, edits)
+        return answer.last == self.failure
+
+    def choose(self) -> Changes:
+        # A successful undo need not be sufficient for replay. Try sets
+        # in increasing size, including joint causes and nonmonotone ones.
+        attempts = 0
+        for size in range(1, len(self.observed) + 1):
+            for edits in combinations(self.observed, size):
+                if attempts == BUDGET:
+                    raise Unavailable("subset search budget exhausted")
+                attempts += 1
+                try:
+                    if self.restores("try undo", edits) and self.reproduces(
+                        "try replay", edits
+                    ):
+                        return edits
+                except Unavailable as exc:
+                    self.blocked.add(str(exc))
+        raise Unavailable("no tested change worked in both directions")
+
+    def confirm(self, edits: Changes) -> None:
+        for _ in range(REPETITIONS):
+            if self.jobs.run("alone", (self.victim,)).last != "p":
+                raise Unavailable("clean confirmation changed")
+            self.checks["alone"] += 1
+            again = self.dirty("after")
+            if any(c not in again for c in edits):
+                raise Unavailable("the measured change did not repeat")
+            self.checks["after"] += 1
+            if not self.restores("undo", edits):
+                raise Unavailable("undo did not consistently restore a pass")
+            self.checks["undo"] += 1
+            if not self.reproduces("replay", edits):
+                raise Unavailable("replay did not consistently reproduce the failure")
+            self.checks["replay"] += 1
+
+    def repair(self, edits: Changes) -> Repair:
+        after = self.before[-1]
+        at = self.order.index(after) + 1
+        try:
+            run = self.jobs.run("repair", self.order, at, _undo(edits))
+        except Unavailable as exc:
+            return Repair(after, "unknown", reason=str(exc))
+        others = tuple(
+            name
+            for name, old, new in zip(
+                self.order, self.baseline, run.results, strict=True
+            )
+            if name != self.victim and old != new
+        )
+        if run.results[self.pos] != "p" or others:
+            return Repair(
+                after,
+                "rejected",
+                others,
+                "victim failed to pass or another verdict changed",
+            )
+        if "u" in self.baseline:
+            return Repair(
+                after, "unknown", reason="an unrelated verdict cannot be compared"
+            )
+        return Repair(after, "passed")
+
+    def explain(self, finding: Finding) -> Explanation:
+        repair = None
+        proved: Changes = ()
+        try:
+            if finding.reason != "reproduced" or not self.before:
+                raise Unavailable(finding.reason)
+            self.measure()
+            selected = self.choose()
+            self.confirm(selected)
+            proved = selected
+            repair = self.repair(selected)
+            reason = (
+                "restoring the change passes and replaying it reproduces the failure"
+            )
+        except Unavailable as exc:
+            reason = str(exc)
+        return Explanation(
+            "proved" if proved else "unknown",
+            reason,
+            self.before,
+            describe(proved),
+            describe(self.observed),
+            tuple(sorted(self.noise)),
+            self.jobs.unreadable,
+            tuple(sorted(self.jobs.limits | self.blocked)),
+            self.checks,
+            repair,
+            tuple(self.jobs.history),
+        )
+
+
+def prove(
+    suite: "Suite",
+    victim: str,
+    tests: Sequence[str],
+    finding: Finding,
+    paths: Sequence[str] = (),
+) -> Explanation:
+    order = tuple(tests)
+    if len(set(order)) != len(order):
+        raise ValueError("a test occurs twice")
+    earlier = order[: order.index(victim)]
+    if tuple(n for n in earlier if n in finding.before) != finding.before:
+        raise ValueError("expected earlier tests in their original order")
+    return _Search(Trials(suite, paths), order, victim, finding.before).explain(finding)

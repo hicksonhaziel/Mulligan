@@ -1,0 +1,89 @@
+"""Guest observation at a boundary in the ordinary pytest protocol."""
+
+import json
+import os
+from collections.abc import Sequence
+from typing import Any
+
+import pytest
+
+from mulligan.observe import Watch
+from mulligan.value import Change, Unavailable, digest
+
+
+def verdict(reports: Sequence[pytest.TestReport]) -> str:
+    """Only an unambiguous failure can be matched to a second failure."""
+    bad = [r for r in reports if r.failed]
+    if len(bad) == 1:
+        report = bad[0]
+        location = getattr(report.longrepr, "reprcrash", None)
+        if location is not None:
+            fields = [report.when, location.path, location.lineno, location.message]
+            kind = "f" if report.when == "call" else "e"
+            return kind + digest(fields)
+    if bad or any(hasattr(r, "wasxfail") for r in reports):
+        return "u"  # multiple failures, no crash location, xfail or xpass
+    if any(r.skipped for r in reports):
+        return "s"
+    return "p" if len(reports) == 3 and all(r.passed for r in reports) else "u"
+
+
+class Probe:
+    """Observe once, after exactly 'at' completed tests, before the next."""
+
+    def __init__(self, spec: dict[str, Any]):
+        self.at = spec["at"]
+        self.ticket = digest(spec)
+        self.edits = [Change.read(row) for row in spec["edit"]]
+        self.watch = Watch(os.getcwd(), tuple(spec["files"]))
+        self.order: list[tuple[int, str]] = []
+        self.results: list[str] = []
+        self.delta: list[Change] = []
+        self.limits: list[str] = []
+        self.unreadable = 0
+        self.applied: list[Change] = []
+        self.start = self.watch.capture().detach() if self.at >= 0 else None
+
+    def boundary(self) -> None:
+        if len(self.results) != self.at or self.start is None:
+            return
+        here = self.watch.capture()
+        self.delta = list(self.start.changes(here))
+        blocked = self.start.unavailable | here.unavailable
+        self.unreadable = len(blocked)
+        # The observer can meet thousands of objects in a large suite.
+        # Preserve the reasons. Never ship a dump of the interpreter.
+        examples: dict[str, str] = {}
+        detail: list[str] = []
+        for slot, reason in blocked.items():
+            if reason != "private name":
+                label = Change(slot, (), "", "").target
+                message = f"{label}: {reason}"
+                examples.setdefault(reason, message)
+                if len(detail) < 32:
+                    detail.append(message)
+        self.limits = list(dict.fromkeys([*examples.values(), *detail]))
+        if self.edits:
+            if self.at and any(e.reversed() not in self.delta for e in self.edits):
+                raise Unavailable("the earlier tests left a different change")
+            self.watch.intervene(here, self.edits)
+            self.applied = self.edits
+
+    def report(self, n: int, nodeid: str, reports: Sequence[pytest.TestReport]) -> None:
+        self.order.append((n, nodeid))
+        self.results.append(verdict(reports))
+
+    def finish(self) -> bytes:
+        data = {
+            "ticket": self.ticket,
+            "order": digest(self.order),
+            "results": self.results,
+            "changes": [change.wire() for change in self.delta],
+            "applied": digest([change.wire() for change in self.applied]),
+            "unreadable": self.unreadable,
+            "limits": self.limits,
+        }
+        result = json.dumps(data, separators=(",", ":")).encode()
+        if len(result) > 240000:
+            raise Unavailable("observations exceed the reply limit")
+        return b"\n" + result

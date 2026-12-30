@@ -25,7 +25,7 @@ as root, with the agent in the current directory, give Mulligan an image
 and a trusted test directory.
 
 ```sh
-mulligan run docker.io/library/python:3.12-slim examples/leaky-suite
+mulligan run docker.io/library/python:3.12-slim examples/leaky-suite --prove
 ```
 
 To control an existing machine from Python instead, use its ID.
@@ -54,7 +54,7 @@ Both are a `MulliganError`, which is a `RuntimeError`.
 
 ## Without a machine
 
-`mulligan local examples/leaky-suite` runs the order search with process
+`mulligan local examples/leaky-suite --prove` runs the order search with process
 forks and copies of the test tree. Run only trusted, single-threaded tests.
 Files outside that tree and database connections can still be shared.
 
