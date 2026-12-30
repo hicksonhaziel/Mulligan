@@ -1,0 +1,208 @@
+--- a/worker/vmm/src/vm/arch/x86_64/rewind_tests.rs
++++ b/worker/vmm/src/vm/arch/x86_64/rewind_tests.rs
+@@ -115,3 +115,205 @@
+     println!("tlb_flush before={before} staged={staged} after_entry={after}");
+     assert!(after > before, "no guest TLB flush");
+ }
++
++// The guest of the test below, in long mode. It reads a region through its
++// page tables, counts the pages that show a wrong number, then moves every
++// page one place on and reads again, so that the processor remembers the
++// moved addresses. The host puts the page tables back between two rounds.
++std::arch::global_asm!(
++    ".pushsection .rodata",
++    "remap_guest:",
++    "out 0x81, al",
++    "xor r8d, r8d",
++    "xor ecx, ecx",
++    "2: mov rax, rcx",
++    "shl rax, 12",
++    "cmp [rax + {REGION}], rcx",
++    "je 3f",
++    "inc r8d",
++    "3: inc ecx",
++    "cmp ecx, {PAGES}",
++    "jne 2b",
++    "xor ecx, ecx",
++    "4: lea eax, [rcx + 1]",
++    "and eax, {PAGES} - 1",
++    "shl eax, 12",
++    "add eax, {DATA} + 3",
++    "mov [rcx * 8 + {ENTRIES}], rax",
++    "mov rax, rcx",
++    "shl rax, 12",
++    "invlpg [rax + {REGION}]",
++    "inc ecx",
++    "cmp ecx, {PAGES}",
++    "jne 4b",
++    "xor r9d, r9d",
++    "xor ecx, ecx",
++    "5: mov rax, rcx",
++    "shl rax, 12",
++    "lea edx, [rcx + 1]",
++    "and edx, {PAGES} - 1",
++    "cmp [rax + {REGION}], rdx",
++    "je 6f",
++    "inc r9d",
++    "6: inc ecx",
++    "cmp ecx, {PAGES}",
++    "jne 5b",
++    "out 0x82, al",
++    "hlt",
++    "remap_guest_end:",
++    ".popsection",
++    REGION = const REGION,
++    PAGES = const PAGES,
++    DATA = const DATA,
++    ENTRIES = const TABLE + (REGION >> 12) * 8,
++);
++
++const PAGES: usize = 64;
++const TABLE: usize = 0x4000;
++const CODE: usize = 0x5000;
++const DATA: usize = 0x4_0000;
++const REGION: usize = 0x10_0000;
++const RAM: usize = 0x10_0000;
++
++/// Bytes and registers can all equal the mark while the processor still
++/// holds an address translation from after it. Only a guest can see that,
++/// and only on a host that does not flush by itself: Linux flushes a nested
++/// guest on AMD at every entry and exit.
++#[test]
++#[ignore = "needs x86 KVM"]
++fn a_rewound_processor_forgets_the_translations_it_learnt_since() {
++    #[repr(align(4096))]
++    struct Ram([u8; RAM]);
++    unsafe extern "C" {
++        static remap_guest: u8;
++        static remap_guest_end: u8;
++    }
++    // SAFETY: zeros are valid bytes.
++    let mut ram: Box<Ram> = unsafe { Box::new_zeroed().assume_init() };
++    let put = |ram: &mut Ram, at: usize, word: usize| {
++        ram.0[at..at + 8].copy_from_slice(&(word as u64).to_le_bytes());
++    };
++    // SAFETY: both labels bound one block of read-only bytes.
++    let code = unsafe {
++        let (from, to) = (&raw const remap_guest, &raw const remap_guest_end);
++        std::slice::from_raw_parts(from, to.offset_from_unsigned(from))
++    };
++    ram.0[CODE..CODE + code.len()].copy_from_slice(code);
++    for (at, next) in [(0x1000, 0x2003), (0x2000, 0x3003), (0x3000, TABLE + 3)] {
++        put(&mut ram, at, next);
++    }
++    for page in 0..512 {
++        put(&mut ram, TABLE + page * 8, page * 4096 + 3);
++    }
++    for page in 0..PAGES {
++        put(&mut ram, DATA + page * 4096, page);
++        put(
++            &mut ram,
++            TABLE + (REGION / 4096 + page) * 8,
++            DATA + page * 4096 + 3,
++        );
++    }
++
++    // A processor that moves to another one of the host's is flushed.
++    // SAFETY: both calls only touch this thread and the set beside it.
++    unsafe {
++        let mut one: libc::cpu_set_t = std::mem::zeroed();
++        libc::CPU_SET(libc::sched_getcpu() as usize, &mut one);
++        assert_eq!(libc::sched_setaffinity(0, size_of_val(&one), &one), 0);
++    }
++    let kvm = Kvm::new().expect("KVM operation");
++    let host = Host::new(&kvm).expect("KVM operation");
++    let vm = kvm.create_vm().expect("KVM operation");
++    vm.create_irq_chip().expect("KVM operation");
++    let region = kvm_userspace_memory_region {
++        memory_size: RAM as u64,
++        userspace_addr: ram.0.as_mut_ptr() as u64,
++        ..Default::default()
++    };
++    // SAFETY: the aligned mapping outlives both the vCPU and the VM.
++    unsafe { vm.set_user_memory_region(region) }.expect("KVM operation");
++    let mut cpu = vm.create_vcpu(0).expect("KVM operation");
++    cpu.set_cpuid2(&cpu::cpuid(&kvm, 0, 1).expect("KVM operation"))
++        .expect("KVM operation");
++    cpu::msrs(&cpu).expect("KVM operation");
++    let mut s = cpu.get_sregs().expect("KVM operation");
++    s.cr3 = 0x1000;
++    s.cr4 = 1 << 5;
++    s.cr0 = 0x8000_0031;
++    s.efer = 0x500;
++    s.cs = kvm_bindings::kvm_segment {
++        limit: u32::MAX,
++        selector: 8,
++        type_: 11,
++        present: 1,
++        s: 1,
++        l: 1,
++        g: 1,
++        ..Default::default()
++    };
++    let data = kvm_bindings::kvm_segment {
++        selector: 16,
++        type_: 3,
++        db: 1,
++        l: 0,
++        ..s.cs
++    };
++    (s.ds, s.es, s.fs, s.gs, s.ss) = (data, data, data, data, data);
++    cpu.set_sregs(&s).expect("KVM operation");
++    cpu.set_regs(&kvm_bindings::kvm_regs {
++        rip: CODE as u64,
++        rflags: 2,
++        ..Default::default()
++    })
++    .expect("KVM operation");
++    let enter = |cpu: &mut VcpuFd, port| loop {
++        match cpu.run().expect("KVM operation") {
++            VcpuExit::IoOut(at, _) if at == port => return,
++            VcpuExit::IoOut(0x81, _) => (),
++            other => panic!("unexpected exit {other:?}"),
++        }
++    };
++    enter(&mut cpu, 0x81);
++    let saved = save_processor(&cpu, &host).expect("KVM operation");
++    let tables = ram.0[TABLE..TABLE + 4096].to_vec();
++
++    let mut rounds = |fault, back: bool| {
++        let (mut bad, mut pages) = (0, 0);
++        for round in 0..=1000 {
++            enter(&mut cpu, 0x82);
++            let seen = cpu.get_regs().expect("KVM operation");
++            assert_eq!(seen.r9, 0, "the guest reads its own new tables wrong");
++            // The first round of each kind follows a complete return.
++            if round > 0 {
++                bad += u32::from(seen.r8 > 0);
++                pages += seen.r8;
++            }
++            if back || round == 1000 {
++                ram.0[TABLE..TABLE + 4096].copy_from_slice(&tables);
++            }
++            let last = round == 1000;
++            processor(&cpu, &saved, if last { Fault::None } else { fault }).expect("restored");
++        }
++        println!("{fault:?} tables_back={back} rounds=1000 wrong={bad} pages={pages}");
++        bad
++    };
++    assert_eq!(
++        rounds(Fault::None, false),
++        1000,
++        "the guest cannot see moved pages"
++    );
++    assert_eq!(
++        rounds(Fault::None, true),
++        0,
++        "a translation outlived the return"
++    );
++    let left = rounds(Fault::Translations, true);
++    assert_eq!(
++        rounds(Fault::None, true),
++        0,
++        "a translation outlived the return"
++    );
++    if left == 0 {
++        println!("this host flushes by itself, so it cannot show the missing flush");
++    }
++}

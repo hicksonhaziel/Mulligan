@@ -1,0 +1,101 @@
+# What GitHub's own machines can show and our lab cannot. The first job builds
+# one test of our virtax fork, the next ones run it on real KVM. Four runs,
+# because GitHub hands out different processors and some hide the mistake.
+# The last job follows the build section of the install page.
+# This workflow holds no secret and can only read the code.
+name: machine
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/machine.yml
+      - docs/install.md
+      - evidence/translations/remap_test.patch
+      - evidence/translations/run.sh
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hicksonhaziel/virtax
+          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          path: virtax
+          persist-credentials: false
+      - name: Add the test to the shipped code
+        run: git -C virtax apply --verbose ../evidence/translations/remap_test.patch
+      - name: Set up the compilers
+        working-directory: virtax
+        run: |
+          ./setup --release --without-go-modules
+          sudo apt-get install -y -qq --no-install-recommends "linux-headers-$(uname -r)"
+          echo "$HOME/.local/bin" >>"$GITHUB_PATH"
+          echo "$HOME/.cargo/bin" >>"$GITHUB_PATH"
+      - name: Build the test
+        working-directory: virtax
+        run: |
+          cargo test --locked -p virtax-vmm --features rewind --lib --no-run 2>&1 | tee build.log
+          cp "$(sed -n 's/.*Executable unittests src\/lib.rs (\(.*\))$/\1/p' build.log)" ../remap
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: remap
+          path: remap
+
+  flush:
+    needs: build
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: remap
+      - run: sudo chmod o+rw /dev/kvm && chmod +x remap
+      - run: evidence/translations/run.sh ./remap remap-${{ matrix.run }}.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: remap-${{ matrix.run }}
+          path: remap-${{ matrix.run }}.log
+
+  install-page:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hicksonhaziel/virtax
+          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          path: virtax
+          persist-credentials: false
+      - name: The commands of the build section, without git clone and scp
+        run: |
+          sed -n '/^## 1\. Build/,/^## 2\./p' docs/install.md |
+            awk '/^```bash/ {on = 1; next} /^```/ {on = 0} on' |
+            grep -vE '^(git clone|cd mulligan$|scp) ?' >../page.sh
+          cat ../page.sh
+          PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH" bash -euxo pipefail ../page.sh
+          ls -l out
