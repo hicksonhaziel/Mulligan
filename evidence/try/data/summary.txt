@@ -1,0 +1,4 @@
+Clock pilot passed. The first two hosted demos failed.
+Stand-in reproduced all 16 actions and codes. New trace retired machine then disk.
+Third demo stopped at processor verification. No confirmed return.
+All 18 CLI calls match. Inventory unchanged. Release worker and VMM restored.

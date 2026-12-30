@@ -27,6 +27,13 @@ MCP server. One hides the problem by breaking a different test.
 [Every original and edited order](repairs/logs/virtax/trials.jsonl) is
 paired. Run `python3 scripts/check.py` from `repairs/`.
 
+## GitHub-hosted worker
+
+[Three attempts stopped](try/README.md). The last reached processor
+verification and refused the return. [Cleanup succeeded](try/logs/hosted-failure3.log).
+Run `python3 scripts/check.py` in `try/` to check the traces. This result
+is separate from the installed measurements.
+
 ## Clean install
 
 [The install page, followed on a new Ubuntu](clean-install/README.md), with what

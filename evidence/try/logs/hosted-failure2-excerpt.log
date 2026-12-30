@@ -1,0 +1,50 @@
+2026-12-30T22:18:44.6329398Z Host before the demo, 16632 MiB available
+2026-12-30T22:18:44.7233689Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-30T22:18:44.7292587Z 1M-blocks  Avail
+2026-12-30T22:18:44.7292861Z    73318M  9464M
+2026-12-30T22:18:44.7293062Z     6961M  6680M
+2026-12-30T22:18:44.7293251Z    36414M 36396M
+2026-12-30T22:18:47.0828920Z virtax 0.1.25 preview
+2026-12-30T22:18:47.0886499Z virtax 0.1.25 install
+2026-12-30T22:20:25.3485779Z active
+2026-12-30T22:20:25.3489492Z active
+2026-12-30T22:20:25.3489810Z ready, settings in /run/virtax/rewind
+2026-12-30T22:20:25.3854178Z 1M-blocks  Avail
+2026-12-30T22:20:25.3858330Z    73318M  9305M
+2026-12-30T22:20:25.3889087Z     6961M  6650M
+2026-12-30T22:20:25.3889519Z    36414M 36381M
+2026-12-30T22:20:25.3928527Z Running control
+2026-12-30T22:22:49.2278742Z The control audit stopped with status 1
+2026-12-30T22:22:49.3183847Z Completed CLI calls 16
+2026-12-30T22:22:49.3184186Z   vx disk from-image 0
+2026-12-30T22:22:49.3184410Z   vx disk wait 0
+2026-12-30T22:22:49.3184667Z   vx machine create 0
+2026-12-30T22:22:49.3184893Z   vx machine wait 0
+2026-12-30T22:22:49.3185118Z   vx machine fs 0
+2026-12-30T22:22:49.3185328Z   vx machine fs 0
+2026-12-30T22:22:49.3185564Z   vx machine exec 0
+2026-12-30T22:22:49.3185780Z   vx machine exec 0
+2026-12-30T22:22:49.3185979Z   vx machine fs 0
+2026-12-30T22:22:49.3186188Z   vx machine exec 0
+2026-12-30T22:22:49.3186387Z   vx machine stop 0
+2026-12-30T22:22:49.3186592Z   vx machine start 0
+2026-12-30T22:22:49.3186805Z   vx machine exec 0
+2026-12-30T22:22:49.3187003Z   vx machine get 0
+2026-12-30T22:22:49.3187199Z   vx disk get 0
+2026-12-30T22:22:49.3187406Z   vx disk remove 4
+2026-12-30T22:22:49.3187796Z result.jsonl 0 lines
+2026-12-30T22:22:49.3187965Z error 1 lines
+2026-12-30T22:22:49.3188142Z audit.log 8 lines
+2026-12-30T22:22:49.3188307Z live-returns 0 lines
+2026-12-30T22:22:49.3188485Z added-warnings 0 lines
+2026-12-30T22:22:49.3188654Z guest-errors 0 lines
+2026-12-30T22:22:49.3188824Z audit mentions worker
+2026-12-30T22:22:49.3189009Z services mentions registry
+2026-12-30T22:22:49.3189206Z services mentions unavailable
+2026-12-30T22:22:49.3189400Z services mentions worker
+2026-12-30T22:22:49.3189580Z machine changed
+2026-12-30T22:22:49.3189745Z disk changed
+2026-12-30T22:22:49.3189908Z settings unchanged
+2026-12-30T22:22:49.3373461Z Error: memory inventory differs
+2026-12-30T22:22:49.3381386Z stop every machine on this server first
+2026-12-30T22:22:49.3398416Z ##[error]Process completed with exit code 1.

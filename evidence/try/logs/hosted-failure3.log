@@ -1,0 +1,57 @@
+2026-12-30T23:22:12.8797375Z Host before the demo, 13026 MiB available
+2026-12-30T23:22:13.7217524Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-30T23:22:13.7269878Z 1M-blocks  Avail
+2026-12-30T23:22:13.7272517Z    73318M  5858M
+2026-12-30T23:22:13.7273125Z     6961M  6680M
+2026-12-30T23:22:13.7273709Z    36414M 36396M
+2026-12-30T23:22:17.0066272Z virtax 0.1.25 preview
+2026-12-30T23:22:17.0155738Z virtax 0.1.25 install
+2026-12-30T23:24:21.3682786Z active
+2026-12-30T23:24:21.3690927Z active
+2026-12-30T23:24:21.3710390Z ready, settings in /run/virtax/rewind
+2026-12-30T23:24:21.4147069Z 1M-blocks  Avail
+2026-12-30T23:24:21.4147768Z    73318M  5700M
+2026-12-30T23:24:21.4148506Z     6961M  6650M
+2026-12-30T23:24:21.4148950Z    36414M 36381M
+2026-12-30T23:24:21.4243834Z Running control
+2026-12-30T23:24:47.8822833Z The control audit stopped with status 1
+2026-12-30T23:24:47.9541716Z Completed CLI calls 18
+2026-12-30T23:24:47.9542807Z   vx disk from-image 0
+2026-12-30T23:24:47.9543861Z   vx disk wait 0
+2026-12-30T23:24:47.9544495Z   vx machine create 0
+2026-12-30T23:24:47.9545036Z   vx machine wait 0
+2026-12-30T23:24:47.9545754Z   vx machine fs 0
+2026-12-30T23:24:47.9546274Z   vx machine fs 0
+2026-12-30T23:24:47.9546785Z   vx machine exec 0
+2026-12-30T23:24:47.9547304Z   vx machine exec 0
+2026-12-30T23:24:47.9547859Z   vx machine fs 0
+2026-12-30T23:24:47.9548324Z   vx machine exec 0
+2026-12-30T23:24:47.9548817Z   vx machine stop 0
+2026-12-30T23:24:47.9549321Z   vx machine start 0
+2026-12-30T23:24:47.9549827Z   vx machine exec 0
+2026-12-30T23:24:47.9550327Z   vx machine get 0
+2026-12-30T23:24:47.9550838Z   vx machine stop 0
+2026-12-30T23:24:47.9551387Z   vx machine remove 0
+2026-12-30T23:24:47.9552096Z   vx disk get 0
+2026-12-30T23:24:47.9552591Z   vx disk remove 0
+2026-12-30T23:24:47.9553165Z result.jsonl 0 lines
+2026-12-30T23:24:47.9553841Z error 1 lines
+2026-12-30T23:24:47.9554377Z audit.log 10 lines
+2026-12-30T23:24:47.9554942Z live-returns 0 lines
+2026-12-30T23:24:47.9555522Z added-warnings 0 lines
+2026-12-30T23:24:47.9556060Z vmm 20 lines
+2026-12-30T23:24:47.9556585Z command mentions end of stream
+2026-12-30T23:24:47.9557171Z audit mentions worker
+2026-12-30T23:24:47.9557721Z VMM error mentions the local run ended
+2026-12-30T23:24:47.9558393Z VMM error mentions checking processor
+2026-12-30T23:24:47.9558944Z services mentions worker
+2026-12-30T23:24:47.9559516Z machine unchanged
+2026-12-30T23:24:47.9560107Z disk unchanged
+2026-12-30T23:24:47.9560659Z settings unchanged
+2026-12-30T23:24:47.9561234Z Suite command exit 2
+2026-12-30T23:24:52.7078527Z active
+2026-12-30T23:24:52.7082412Z active
+2026-12-30T23:24:52.7083050Z the original build is back
+2026-12-30T23:24:52.7731283Z /usr/local/bin/virtax-worker: OK
+2026-12-30T23:24:52.7810950Z /usr/local/bin/virtax-vmm: OK
+2026-12-30T23:24:52.7833616Z ##[error]Process completed with exit code 1.

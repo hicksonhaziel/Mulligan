@@ -1,0 +1,7 @@
+2026-12-30T21:49:29.2832177Z 7.0.0-1024-azure x86_64
+2026-12-30T21:49:29.3507211Z Processors 2
+2026-12-30T21:49:29.3524494Z model name	: AMD EPYC 9V45 96-Core Processor
+2026-12-30T21:49:29.3540190Z MemTotal:        8122056 kB
+2026-12-30T21:49:29.3707443Z Current clock tsc
+2026-12-30T21:49:29.7437888Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-30T21:49:29.7444149Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.31s

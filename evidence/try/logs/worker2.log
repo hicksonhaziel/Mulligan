@@ -1,0 +1,7 @@
+2026-12-30T22:18:24.3550941Z 7.0.0-1021-aws x86_64
+2026-12-30T22:18:24.3589666Z Processors 2
+2026-12-30T22:18:24.3596848Z model name	: Intel(R) Xeon(R) 6975P-C
+2026-12-30T22:18:24.3605751Z MemTotal:        7961988 kB
+2026-12-30T22:18:24.3653312Z Current clock tsc
+2026-12-30T22:18:24.7762586Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-30T22:18:24.7765329Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.31s

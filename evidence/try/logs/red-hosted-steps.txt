@@ -1,0 +1,16 @@
+disk from-image 0
+disk wait 0
+machine create 0
+machine wait 0
+machine fs 0
+machine fs 0
+machine exec 0
+machine exec 0
+machine fs 0
+machine exec 0
+machine stop 0
+machine start 0
+machine exec 0
+machine get 0
+disk get 0
+disk remove 4
