@@ -1,0 +1,18 @@
++ sudo bash quiet.sh
+Removed "/etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer".
+Removed "/etc/systemd/system/timers.target.wants/apt-daily.timer".
+
+real	0m0.276s
+user	0m0.016s
+sys	0m0.021s
++ sudo bash worker.sh .
+active
+active
+ready, settings in /run/virtax/rewind
+
+real	0m4.656s
+user	0m0.033s
+sys	0m0.129s
++ sha256sum /usr/local/bin/virtax-vmm /usr/local/bin/virtax-worker 'out/*'
+f4676b8a5627de49b2ccb0e97bdaa62c84aabf44513e2e7d22b04a258592fcb3  /usr/local/bin/virtax-vmm
+c5fe5bf493aad3ecd0ee87f8177262d2e0f0fdaa53496e0fe897805ef46fe8f5  /usr/local/bin/virtax-worker

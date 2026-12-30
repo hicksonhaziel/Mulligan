@@ -1,0 +1,32 @@
+Removed the machine mch_12.
+Removed its disks dsk_11.
+Removed the machine mch_11.
+Removed its disks dsk_12.
+Removed the machine mch_10.
+Removed its disks dsk_10.
+ID                        NAME            KIND  PHASE    CPUS  MEMORY  WORKER
+mch_04  phase0-live     oci   stopped  1     1 GiB
+mch_05  phase0-settled  oci   stopped  1     1 GiB
+mch_06  phase0-forced   oci   stopped  1     1 GiB
+66
+VOLUME  SIZE    USED     HANDED  FREE     WORKERS
+local   16 GiB  9.3 GiB  16 GiB  6.8 GiB  worker-0 9.3 GiB of 16 GiB
+Kept for new disks, points and memory: 4 GiB.
+Removed the disk dsk_09.
+Removed the disk dsk_07.
+Removed the disk dsk_08.
+$ sudo bash worker.sh --undo
+active
+active
+the original build is back
+before:
+3847f55f1a45f1e87d537fb358e94b909c68c49e41fa1e617bf931dcc9aa429b  /usr/local/bin/virtax-vmm
+ea89e864f95cc37402f07f90e90347bb7a8a9f1888bbe64ecc8bac158d97fc4d  /usr/local/bin/virtax-worker
+now:
+3847f55f1a45f1e87d537fb358e94b909c68c49e41fa1e617bf931dcc9aa429b  /usr/local/bin/virtax-vmm
+ea89e864f95cc37402f07f90e90347bb7a8a9f1888bbe64ecc8bac158d97fc4d  /usr/local/bin/virtax-worker
+same
+ID                        NAME            KIND  PHASE    CPUS  MEMORY  WORKER
+mch_04  phase0-live     oci   stopped  1     1 GiB
+mch_05  phase0-settled  oci   stopped  1     1 GiB
+mch_06  phase0-forced   oci   stopped  1     1 GiB

@@ -1,0 +1,128 @@
+VOLUME  SIZE    USED     HANDED  FREE     WORKERS
+local   16 GiB  8.9 GiB  16 GiB  7.1 GiB  worker-0 8.9 GiB of 16 GiB
+Kept for new disks, points and memory: 4 GiB.
+## our build, an image this server never had
+          ID: dsk_07
+        Size: 0 B
+       State: failed
+      Failed: no such image: docker.io/library/alpine:3.23: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+$ sudo bash worker.sh --undo
+active
+active
+the original build is back
+same programs as before
+## the original build, the same image
+          ID: dsk_08
+        Size: 10 GiB
+       State: ready
+       Image: docker.io/library/alpine:3.23
+          ID: dsk_09
+        Size: 10 GiB
+       State: ready
+       Image: docker.io/library/python:3.12-slim
+$ sudo bash worker.sh .
+active
+active
+ready, settings in /run/virtax/rewind
+$ vx disk from-image docker.io/library/alpine:3.23 --name first-boot
+          ID: dsk_10
+        Name: first-boot
+        Size: 0 B
+       State: making
+Architecture: x86-64
+
+[rc=0 14 ms]
+$ vx disk wait dsk_10
+│ Waiting for the disk dsk_10…
+The disk dsk_10 is ready.
+[rc=0 675 ms]
+$ vx machine create dsk_10 --name first --cpus 1 --memory 1G -- sleep 3600
+          ID: mch_10
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_10
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 8 ms]
+$ vx machine wait mch_10 running
+│ Waiting for the machine mch_10 to be running…
+          ID: mch_10
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_10
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 6187 ms]
+$ vx machine stop mch_10
+Stopping machine mch_10
+[rc=0 11 ms]
+$ vx machine wait mch_10 stopped
+│ Waiting for the machine mch_10 to be stopped…
+          ID: mch_10
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_10
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 10130 ms]
+$ echo manual | sudo tee /run/virtax/rewind/MACHINE
+manual
+$ vx machine start mch_10
+Starting machine mch_10
+[rc=0 8 ms]
+$ vx machine wait mch_10 running
+│ Waiting for the machine mch_10 to be running…
+          ID: mch_10
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_10
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 5468 ms]
+$ vx machine exec mch_10 -- sh -c echo before > /root/note; sync
+[rc=0 38 ms]
+$ sudo virtax-rewind /run/virtax/vmm MACHINE
+tool> ready cpus=1 bytes=1073741824 nets=0 boots=1
+tool> mark ok released=0
+$ vx machine exec mch_10 -- sh -c echo after > /root/note; rm -rf /etc /usr; sync
+[rc=0 528 ms]
+-- (extra) state before rewind
+$ vx machine exec mch_10 -- sh -c cat /root/note; ls /etc | wc -l
+after
+sh: wc: not found
+ls: /etc: No such file or directory
+[rc=127 43 ms]
+tool> rewind ok released=1234
+$ vx machine exec mch_10 -- sh -c cat /root/note; ls /etc | wc -l
+before
+35
+[rc=0 223 ms]
+tool> unmark ok released=0
+tool ended 0

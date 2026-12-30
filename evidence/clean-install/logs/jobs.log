@@ -1,0 +1,80 @@
+cleaned 0
+│ Waiting for the disk dsk_02…
+The disk dsk_02 is ready.
+│ Waiting for the machine mch_02 to be running…
+          ID: mch_02
+        Name: jobs
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_02
+     Command: sh -c [ -x /mulligan-agent ] || exec sleep 3600; exec /mulligan-agent serve
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+Wrote 620.8 KiB to /mulligan-agent.
+-rwxr-xr-x    1 root     root        635696 Dec 30 02:51 /mulligan-agent
+Stopping machine mch_02
+│ Waiting for the machine mch_02 to be stopped…
+          ID: mch_02
+        Name: jobs
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_02
+     Command: sh -c [ -x /mulligan-agent ] || exec sleep 3600; exec /mulligan-agent serve
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+commands
+Starting machine mch_02
+│ Waiting for the machine mch_02 to be running…
+          ID: mch_02
+        Name: jobs
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_02
+     Command: sh -c [ -x /mulligan-agent ] || exec sleep 3600; exec /mulligan-agent serve
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+## before the runner is on the PATH
+$ sudo .venv/bin/python examples/python/jobs.py mch_02
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/m6/.venv/lib/python3.12/site-packages/mulligan/engine.py", line 35, in __init__
+    self.proc = Popen(
+                ^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'mulligan-host'
+[rc=1 49 ms]
+$ sudo install -m755 /home/ubuntu/mulligan/mulligan-host /usr/local/bin/
+[rc=0 14 ms]
+$ sudo .venv/bin/python examples/python/jobs.py mch_02
+pass job 1 sees a clean disk 258726 us
+pass job 2 sees a clean disk 121343 us
+pass job 3 sees a clean disk 111689 us
+pass job 4 sees a clean disk 124406 us
+pass job 5 sees a clean disk 22620 us
+[rc=0 829 ms]
+       Phase: running
+## typescript, after a restart
+$ sudo node examples/typescript/jobs.mts mch_02
+pass job 1 sees a clean disk 254086 us
+pass job 2 sees a clean disk 122073 us
+crash  258204 us
+pass job 4 sees a clean disk 123462 us
+pass job 5 sees a clean disk 23435 us
+[rc=0 1049 ms]
+       Phase: running

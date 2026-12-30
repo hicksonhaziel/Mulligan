@@ -1,0 +1,29 @@
+$ vx disk from-image docker.io/library/alpine:3.24 --name jobs-boot
+$ vx disk wait DISK
+$ vx machine create DISK --name jobs --cpus 1 --memory 1G -- sh -c '[ -x /mulligan-agent ] || exec sleep 3600; exec /mulligan-agent serve'
+$ vx machine wait MACHINE running
+$ vx machine fs write MACHINE /mulligan-agent --mode 755 --input ~/mulligan/mulligan-agent
+Wrote 620.8 KiB to /mulligan-agent.
+$ vx machine exec MACHINE -- sync
+$ vx machine stop MACHINE
+Stopping machine mch_08
+$ vx machine wait MACHINE stopped
+$ echo commands | sudo tee /run/virtax/rewind/MACHINE
+commands
+$ vx machine start MACHINE
+Starting machine mch_08
+$ vx machine wait MACHINE running
+$ cd ~/mulligan-src
+$ sudo .venv/bin/python examples/python/jobs.py MACHINE
+pass job 1 sees a clean disk 298709 us
+pass job 2 sees a clean disk 148897 us
+pass job 3 sees a clean disk 152140 us
+pass job 4 sees a clean disk 148411 us
+pass job 5 sees a clean disk 27221 us
+(stop and start)
+$ sudo node examples/typescript/jobs.mts MACHINE
+pass job 1 sees a clean disk 221743 us
+pass job 2 sees a clean disk 93495 us
+crash  261844 us
+pass job 4 sees a clean disk 108189 us
+pass job 5 sees a clean disk 27235 us

@@ -36,8 +36,10 @@ them at their old addresses. With the flush left out of
 The likely reason is one level down. The lab runs on an AMD server, inside a
 virtual machine. There KVM [flushes all translations of the processor](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kvm/svm/nested.c#L552)
 each time a nested guest is entered or left, and a rewind always does both.
-**We read this in the Linux source and have not measured it yet.** The counter
-in the log is from the level above. It shows 7.5 flushes per job with ours and
+[Its counters fit that](../clean-install/README.md#the-flush-underneath). Around
+100 jobs the server counted 2.7 flushes for each entry of a nested guest, and
+none while the guest was idle. That does not show which flush hid this mistake.
+The counter in the log here is from the level above. It shows 7.5 flushes per job with ours and
 6.7 without.
 
 Elsewhere the mistake does show. Another entry

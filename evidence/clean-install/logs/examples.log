@@ -1,0 +1,42 @@
+## as the example says
+$ sudo python3 examples/python/rewind.py mch_01
+Traceback (most recent call last):
+  File "/home/ubuntu/m6/examples/python/rewind.py", line 12, in <module>
+    from mulligan import Machine
+ModuleNotFoundError: No module named 'mulligan'
+[rc=1 146 ms]
+## with the virtual environment's Python
+$ sudo .venv/bin/python examples/python/rewind.py mch_01
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['vx', 'machine', 'exec', 'mch_01', '--', 'sh', '-c', 'echo before > /root/note; sync']' returned non-zero exit status 125.
+[rc=1 55 ms]
+## and with the address and key passed through sudo
+$ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY .venv/bin/python examples/python/rewind.py mch_01
+    self._fail(f"{verb} failed")
+  File "/home/ubuntu/m6/.venv/lib/python3.12/site-packages/mulligan/client.py", line 46, in _fail
+    raise MachineLost(f"{reason}: {said}" if said else reason)
+mulligan.errors.MachineLost: mark failed: Error: code: 'The system is not in a state required for the operation's execution', message: "scratch volume is in the wrong state"
+[rc=1 100 ms]
+$ vx machine exec mch_01 -- cat /root/note
+before
+[rc=0 14 ms]
+## typescript, as the example says
+v24.22.2
+$ sudo node examples/typescript/rewind.mts mch_01
+  stderr: 'error: vx does not know which API to call: sign in with vx login --api NAME, or set VIRTAX_API\n'
+}
+
+Node.js v24.22.2
+[rc=1 163 ms]
+## with the address and key
+$ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY node examples/typescript/rewind.mts mch_01
+MachineLost: mark failed: Error: code: 'The system is not in a state required for the operation's execution', message: "scratch volume is in the wrong state"
+    at #order (file:///home/ubuntu/m6/sdk/typescript/src/index.ts:74:13)
+
+Node.js v24.22.2
+[rc=1 133 ms]
+$ vx machine exec mch_01 -- cat /root/note
+before
+[rc=0 16 ms]

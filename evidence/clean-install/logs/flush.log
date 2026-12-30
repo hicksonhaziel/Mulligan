@@ -1,0 +1,22 @@
+6.18.0-boxd6
+model name	: AMD EPYC
+/sys/module/kvm_amd/parameters/nested:1
+/sys/module/kvm_amd/parameters/npt:Y
+/sys/module/kvm_amd/parameters/vgif:1
+/sys/module/kvm_amd/parameters/vnmi:Y
+idle, round 1      2.01 s  nested_run        0  tlb_flush        0  exits     6445  remote_tlb_flush     0  flushes/nested_run nan
+  done 100 of 100 right in 0.830 s
+100 jobs, 1        0.85 s  nested_run     5322  tlb_flush    14383  exits    49411  remote_tlb_flush   370  flushes/nested_run 2.703
+  runner ended 0
+│ Waiting for the machine mch_02 to be stopped…
+│ Waiting for the machine mch_02 to be running…
+idle, round 2      2.01 s  nested_run        0  tlb_flush        0  exits     6586  remote_tlb_flush     0  flushes/nested_run nan
+  done 100 of 100 right in 0.876 s
+100 jobs, 2        0.89 s  nested_run     5412  tlb_flush    15027  exits    50115  remote_tlb_flush   371  flushes/nested_run 2.777
+  runner ended 0
+│ Waiting for the machine mch_02 to be stopped…
+│ Waiting for the machine mch_02 to be running…
+idle, round 3      2.01 s  nested_run        0  tlb_flush        0  exits     6438  remote_tlb_flush     0  flushes/nested_run nan
+  done 100 of 100 right in 0.858 s
+100 jobs, 3        0.87 s  nested_run     5363  tlb_flush    14733  exits    50269  remote_tlb_flush   366  flushes/nested_run 2.747
+  runner ended 0

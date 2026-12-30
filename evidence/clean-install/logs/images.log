@@ -1,0 +1,70 @@
+./worker/images/src/tests.rs:1489:                if reason.contains("unpack to more than") && reason.contains(&format!("{}", crate::disk::UNPACKED_MOST_TIMES * size))),
+38
+ worker/storage/src/rewind.rs                      | 152 ++++
+ worker/storage/src/vhost/mod.rs                   |  37 +-
+ worker/storage/src/vhost/scratch.rs               | 343 ++++++++
+ worker/storage/src/vhost/scratch/tests.rs         | 205 +++++
+ worker/vmm/Cargo.toml                             |   4 +-
+ worker/vmm/examples/rewind.rs                     | 136 ++++
+ worker/vmm/proto/virtax/vmm/vmm.proto             |  32 +
+ worker/vmm/src/main.rs                            |   6 +
+ worker/vmm/src/orders.rs                          | 125 +++
+ worker/vmm/src/orders/rewind.rs                   | 103 +++
+ worker/vmm/src/orders/run.rs                      | 298 +++++++
+ worker/vmm/src/orders/run/tests.rs                | 311 ++++++++
+ worker/vmm/src/vm/arch/x86_64/layout.rs           |  15 +
+ worker/vmm/src/vm/arch/x86_64/legacy.rs           |  39 +-
+ worker/vmm/src/vm/arch/x86_64/mod.rs              |  17 +-
+ worker/vmm/src/vm/arch/x86_64/rewind.rs           | 138 ++++
+ worker/vmm/src/vm/arch/x86_64/rewind_tests.rs     | 117 +++
+ worker/vmm/src/vm/arch/x86_64/state.rs            |  27 +-
+ worker/vmm/src/vm/mod.rs                          | 155 ++--
+ worker/vmm/src/vm/notebook.rs                     | 205 +++++
+ worker/vmm/src/vm/pci.rs                          |  48 ++
+ worker/vmm/src/vm/rewind.rs                       | 660 ++++++++++++++++
+ worker/vmm/src/vm/rewind/disk.rs                  | 276 +++++++
+ worker/vmm/src/vm/rewind/hot.rs                   | 175 +++++
+ worker/vmm/src/vm/rewind/hot/pressure.rs          | 139 ++++
+ worker/vmm/src/vm/rewind/hot/tests.rs             | 211 +++++
+ worker/vmm/src/vm/rewind/prove.rs                 | 256 ++++++
+ worker/vmm/src/vm/rewind/reference.rs             |  98 +++
+ worker/vmm/src/vm/vcpu.rs                         | 157 +++-
+ worker/vmm/src/vm/virtio/mod.rs                   |  40 +
+ worker/vmm/src/vm/virtio/vhost_user.rs            |  48 +-
+ worker/vmm/src/vm/virtio/vhost_user/attachment.rs | 318 ++++++++
+ worker/vmm/src/vm/virtio/vsock/mod.rs             |  33 +-
+ worker/vmm/tests/carry.rs                         | 185 +----
+ worker/vmm/tests/rewind_lab.rs                    | 909 ++++++++++++++++++++++
+ worker/vmm/tests/support/disk.rs                  | 382 +++++++++
+ worker/vmm/tests/support/guest.rs                 | 174 +++++
+ worker/vmm/tests/support/notebook.rs              | 173 ++++
+ worker/vmm/tests/support/reader.rs                | 305 ++++++++
+ 42 files changed, 6842 insertions(+), 249 deletions(-)
+error: the disk could not be made
+  disk: dsk_13
+  why: no such image: docker.io/library/python:3.12-slim: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+        Size: 0 B
+       State: failed
+      Failed: no such image: docker.io/library/python:3.12-slim: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+Removed the disk dsk_13.
+error: the disk could not be made
+  disk: dsk_14
+  why: no such image: docker.io/library/busybox:1.37: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+        Size: 0 B
+       State: failed
+      Failed: no such image: docker.io/library/busybox:1.37: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+Removed the disk dsk_14.
+error: the disk could not be made
+  disk: dsk_15
+  why: no such image: docker.io/library/debian:12-slim: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+        Size: 0 B
+       State: failed
+      Failed: no such image: docker.io/library/debian:12-slim: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+Removed the disk dsk_15.
+error: the disk could not be made
+  disk: dsk_16
+  why: no such image: docker.io/library/python:3.12-alpine: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+        Size: 0 B
+       State: failed
+      Failed: no such image: docker.io/library/python:3.12-alpine: the image's layers unpack to more than 1 bytes, the most a disk of its size takes in
+Removed the disk dsk_16.

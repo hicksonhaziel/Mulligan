@@ -1,0 +1,117 @@
+ID                        NAME            KIND  PHASE    CPUS  MEMORY  WORKER
+mch_04  phase0-live     oci   stopped  1     1 GiB
+mch_05  phase0-settled  oci   stopped  1     1 GiB
+mch_06  phase0-forced   oci   stopped  1     1 GiB
+$ sudo bash worker.sh --undo
+active
+active
+the original build is back
+same programs as before
+$ sudo bash quiet.sh
+$ sudo bash worker.sh .
+active
+active
+ready, settings in /run/virtax/rewind
+$ sudo install -m755 mulligan-host /usr/local/bin/
+$ vx disk from-image docker.io/library/alpine:3.24 --name first-boot
+          ID: dsk_04
+        Name: first-boot
+        Size: 0 B
+       State: making
+Architecture: x86-64
+
+[rc=0 9 ms]
+$ vx disk wait dsk_04
+│ Waiting for the disk dsk_04…
+The disk dsk_04 is ready.
+[rc=0 756 ms]
+$ vx machine create dsk_04 --name first --cpus 1 --memory 1G -- sleep 3600
+          ID: mch_07
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped → running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_04
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 9 ms]
+$ vx machine wait mch_07 running
+│ Waiting for the machine mch_07 to be running…
+          ID: mch_07
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_04
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 5719 ms]
+$ vx machine stop mch_07
+Stopping machine mch_07
+[rc=0 15 ms]
+$ vx machine wait mch_07 stopped
+│ Waiting for the machine mch_07 to be stopped…
+          ID: mch_07
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: stopped
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_04
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 10123 ms]
+$ echo manual | sudo tee /run/virtax/rewind/MACHINE
+manual
+$ vx machine start mch_07
+Starting machine mch_07
+[rc=0 9 ms]
+$ vx machine wait mch_07 running
+│ Waiting for the machine mch_07 to be running…
+          ID: mch_07
+        Name: first
+        Kind: oci
+Architecture: x86-64
+       Phase: running
+      Worker: worker-0
+  Processors: 1 of at most 1
+      Memory: 1 GiB of at most 1 GiB
+     Devices: boot  block  dsk_04
+     Command: sleep 3600
+     Workdir: /
+   Variables: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[rc=0 5496 ms]
+$ vx machine exec mch_07 -- sh -c echo before > /root/note; sync
+[rc=0 33 ms]
+$ sudo virtax-rewind /run/virtax/vmm MACHINE
+tool> ready cpus=1 bytes=1073741824 nets=0 boots=1
+tool> mark ok released=0
+$ vx machine exec mch_07 -- sh -c echo after > /root/note; rm -rf /etc /usr; sync
+[rc=0 546 ms]
+-- (extra) state before rewind
+$ vx machine exec mch_07 -- sh -c cat /root/note; ls /etc | wc -l
+after
+sh: wc: not found
+ls: /etc: No such file or directory
+[rc=127 53 ms]
+tool> rewind ok released=1265
+$ vx machine exec mch_07 -- sh -c cat /root/note; ls /etc | wc -l
+before
+35
+[rc=0 233 ms]
+tool> unmark ok released=0
+tool ended 0

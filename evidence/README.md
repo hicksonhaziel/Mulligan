@@ -15,6 +15,12 @@ Run the commands from the record directory. The two rollback rows use the same
 | Graceful stop, median 10800.170 ms | 30 replacements | [Rows](phase-0/data/rollback-settled.jsonl) | `python3 scripts/summarize.py < data/rollback-settled.jsonl` |
 | An early remove fails | First call from running | [Error](phase-0/logs/rollback-live-error.log) | `bash scripts/measure.sh live` in a fresh cluster |
 
+## Clean install
+
+[The install page, followed on a new Ubuntu](clean-install/README.md), with what
+it left out, a fault with new images, and KVM's flush counters. Run
+`python3 scripts/check.py` from `clean-install/`.
+
 ## In-place rewind
 
 These cases share the [counter lab](phase-1/README.md). Use the

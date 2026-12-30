@@ -1,0 +1,12 @@
+$ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY .venv/bin/python examples/python/rewind.py mch_01
+back at the mark, 1121 pages thrown away
+[rc=0 953 ms]
+$ vx machine exec mch_01 -- cat /root/note
+before
+[rc=0 28 ms]
+$ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY node examples/typescript/rewind.mts mch_01
+back at the mark, 1117 pages thrown away
+[rc=0 956 ms]
+$ vx machine exec mch_01 -- cat /root/note
+before
+[rc=0 18 ms]

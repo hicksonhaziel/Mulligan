@@ -1,0 +1,44 @@
+$ cd ~/mulligan-src
+$ python3 -m venv .venv
+$ .venv/bin/python -m pip install ./pytest-mulligan
+Processing ./pytest-mulligan
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest<10,>=9 (from pytest-mulligan==0.1.0)
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest<10,>=9->pytest-mulligan==0.1.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest<10,>=9->pytest-mulligan==0.1.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest<10,>=9->pytest-mulligan==0.1.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest<10,>=9->pytest-mulligan==0.1.0)
+  Using cached pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached pygments-2.21.1-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: pytest-mulligan
+  Building wheel for pytest-mulligan (pyproject.toml): started
+  Building wheel for pytest-mulligan (pyproject.toml): finished with status 'done'
+  Created wheel for pytest-mulligan: filename=pytest_mulligan-0.1.0-py3-none-any.whl size=18415 sha256=449e50217e383fa4fcd6a229466df02a49554af2a58e059df2898a3eabf6d5a2
+  Stored in directory: /home/ubuntu/.cache/pip/wheels/4e/4e/64/da9abfdd1366274d9b5b25ff6655825afdb4e74e105d4f91d2
+Successfully built pytest-mulligan
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest, pytest-mulligan
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.1 pytest-9.2.0 pytest-mulligan-0.1.0
+$ vx machine stop MACHINE
+Stopping machine mch_07
+$ vx machine wait MACHINE stopped
+$ vx machine start MACHINE
+Starting machine mch_07
+$ vx machine wait MACHINE running
+$ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY .venv/bin/python examples/python/rewind.py MACHINE
+back at the mark, 1116 pages thrown away
+(stop and start)
+$ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY node examples/typescript/rewind.mts MACHINE
+back at the mark, 1106 pages thrown away

@@ -1,0 +1,7 @@
+$ git clone https://github.com/hicksonhaziel/Mulligan mulligan
+git clone --branch mulligan https://github.com/hicksonhaziel/virtax mulligan/virtax
+cd mulligan && git log --oneline -1 && git -C virtax log --oneline -1
+Cloning into 'mulligan'...
+fatal: could not read Username for 'https://github.com': No such device or address
+Cloning into 'mulligan/virtax'...
+fatal: not a git repository (or any of the parent directories): .git
