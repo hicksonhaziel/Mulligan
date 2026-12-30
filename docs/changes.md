@@ -189,6 +189,53 @@ a Unix socket. Register it before the mark. A process fork cannot share it.
   settings. Restoring a value commits a new write. The VM return resets
   the database between trials.
 
+## Try an edit in the same interpreter
+
+The earlier cleanup changes the value at a test boundary. Here the test
+itself runs with a different body. This can expose a tempting mistake.
+Changing the sale price back to 3 in the calculation helps the receipt.
+The sale has its own assertion about the discount.
+
+```python
+from pathlib import Path
+from mulligan.local import local
+from mulligan.repair import compare
+
+root = Path("examples/leaky-suite")
+with local(root) as (suite, order):
+    victim = "test_shop.py::test_receipt"
+    proof = suite.explain(victim, order)
+    for mode, value in [("replace", 3), ("append", 4), ("restore", None)]:
+        result = compare(suite, root, order, victim, proof, mode, value)
+        print(mode, result.verdict, result.fixed, result.regressions)
+        if result.verdict == "passed":
+            print(result.diff)
+```
+
+[Compare](../pytest-mulligan/mulligan/repair.py) requires one proved
+integer change to a dictionary key, one earlier test and the original
+order. The [edit](../pytest-mulligan/mulligan/edit.py) can replace the
+assignment with a literal, append an assignment, or save the old value
+and restore it in `finally`. It accepts a simple parameterless function
+in a top-level `test_*.py` file of at most 4 KiB. An unsupported proposal
+raises `mulligan.value.Unavailable`.
+
+Every pair starts two fresh trials from the prepared session. Each
+[trial](../pytest-mulligan/mulligan/recheck.py) checks the collection,
+file digests and the original function's code. It compiles the source
+with pytest's assertion rewriting when present. Only the edited trial
+swaps in the new function body. Five matching controls must reproduce
+the whole original result. Five matching edited orders must pass the
+victim and preserve every other verdict. A different failure message
+can change a verdict. A refusal or drift makes the comparison unknown.
+
+No source file changes. Imports, fixtures, test identities and line
+numbers in other functions stay as prepared. A test that reads its
+own source can still see the old version. Review the diff and run
+ordinary pytest on the patched tree before accepting it. The
+[independent check](../pytest-mulligan/tests/test_repair.py)
+does this in a fresh directory for each proposal above.
+
 ## Related work
 
 [PolDet](https://mir.cs.uiuc.edu/~marinov/publications/GyoriETAL15PollutionDetection.pdf)

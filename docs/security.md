@@ -54,6 +54,11 @@ registered tables. Use a new cluster inside the guest with only test data
 and a private Unix socket. The suite owns the connection. Never point
 the demo at an existing database.
 
+The [source comparison](changes.md#try-an-edit-in-the-same-interpreter)
+reads a small test file inside the selected suite on the controller and
+in the trial. Only a trial runs the edited test. Treat the returned diff
+as source code. It includes context from the file. Keep it private.
+
 ## What a hostile test could do
 
 A test runs as root in its guest, so assume that it controls everything there.

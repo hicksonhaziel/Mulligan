@@ -4,7 +4,7 @@ import json
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from mulligan.errors import TrialError
 from mulligan.value import ABSENT, Change, Unavailable, decode, digest
@@ -84,7 +84,13 @@ class Trials:
         self.unreadable = 0
 
     def run(
-        self, stage: str, order: Sequence[str], at: int = -1, edits: Changes = ()
+        self,
+        stage: str,
+        order: Sequence[str],
+        at: int = -1,
+        edits: Changes = (),
+        *,
+        review: dict[str, Any] | None = None,
     ) -> Result:
         if at >= len(order) or at < -1 or (at == -1 and edits):
             raise ValueError("expected a boundary before a collected test")
@@ -98,6 +104,10 @@ class Trials:
         }
         if base:
             spec["base"] = base
+        if review is not None:
+            if at != -1 or edits or base or self.paths:
+                raise ValueError("cannot combine source and state edits")
+            spec["review"] = review
         if len(json.dumps(spec)) > 50000:
             raise Unavailable("intervention exceeds the request limit")
         reply = self.suite._ask(order, inspect=spec)

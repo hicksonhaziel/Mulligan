@@ -97,6 +97,10 @@ def answer(session: pytest.Session, order: bytes) -> bytes:
 
         spec = request["inspect"]
         try:
+            if "review" in spec:
+                from mulligan.recheck import trial
+
+                return trial(session, request["tests"], spec)
             return run(session, request["tests"], probe=Probe(spec))
         except Unavailable as exc:
             return (
