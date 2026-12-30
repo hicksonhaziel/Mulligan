@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="One prepared machine is marked. Each test starts at the mark, sends its result to a notebook outside the machine, and is undone by a rewind." font-family="Inter,-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<rect width="1200" height="380" rx="8" fill="#191919"/>
+<text x="40" y="68" fill="#9c9c9c" font-size="15" text-anchor="start" letter-spacing="2">PREPARE ONCE</text>
+<text x="40" y="122" fill="#9c9c9c" font-size="15" text-anchor="start">boot, database, fixtures</text>
+<path d="M40 92 H258" fill="none" stroke="#efefef" stroke-width="2"/>
+<path d="M276 74 L294 92 L276 110 L258 92 Z" fill="#338ced"/>
+<text x="276" y="56" fill="#efefef" font-size="15" text-anchor="middle" letter-spacing="2" font-weight="600">MARK</text>
+<path d="M294 92 H440 M360 92 V292 H440 M360 192 H440" fill="none" stroke="#efefef" stroke-width="2"/>
+<path d="M276 336 V124" fill="none" stroke="#338ced" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M269 126 L276 113 L283 126 Z" fill="#338ced"/>
+<path d="M1016 48 H1160 V336 H1016 Z" fill="none" stroke="#efefef" stroke-width="2"/>
+<text x="1016" y="34" fill="#efefef" font-size="15" text-anchor="start" letter-spacing="2">NOTEBOOK</text>
+<text x="1016" y="362" fill="#9c9c9c" font-size="15" text-anchor="start">outside the machine</text>
+<rect x="440" y="62" width="300" height="60" fill="none" stroke="#efefef" stroke-width="2"/>
+<text x="460" y="87" fill="#efefef" font-size="15" text-anchor="start" letter-spacing="2">TEST 1</text>
+<text x="460" y="109" fill="#9c9c9c" font-size="15" text-anchor="start">adds a row</text>
+<path d="M740 92 H1000" fill="none" stroke="#efefef" stroke-width="2"/>
+<path d="M1000 86 L1012 92 L1000 98 Z" fill="#efefef"/>
+<text x="1032" y="98" fill="#efefef" font-size="17" text-anchor="start">pass</text>
+<path d="M590 122 V136 H276" fill="none" stroke="#338ced" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="604" y="141" fill="#9c9c9c" font-size="15" text-anchor="start">rewind</text>
+<rect x="440" y="162" width="300" height="60" fill="none" stroke="#efefef" stroke-width="2"/>
+<text x="460" y="187" fill="#efefef" font-size="15" text-anchor="start" letter-spacing="2">TEST 2</text>
+<text x="460" y="209" fill="#9c9c9c" font-size="15" text-anchor="start">drops the database</text>
+<path d="M740 192 H1000" fill="none" stroke="#efefef" stroke-width="2"/>
+<path d="M1000 186 L1012 192 L1000 198 Z" fill="#efefef"/>
+<text x="1032" y="198" fill="#efefef" font-size="17" text-anchor="start">fail</text>
+<path d="M590 222 V236 H276" fill="none" stroke="#338ced" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="604" y="241" fill="#9c9c9c" font-size="15" text-anchor="start">rewind</text>
+<rect x="440" y="262" width="300" height="60" fill="none" stroke="#efefef" stroke-width="2"/>
+<text x="460" y="287" fill="#efefef" font-size="15" text-anchor="start" letter-spacing="2">TEST 3</text>
+<text x="460" y="309" fill="#9c9c9c" font-size="15" text-anchor="start">panics the kernel</text>
+<path d="M740 292 H1000" fill="none" stroke="#efefef" stroke-width="2"/>
+<path d="M1000 286 L1012 292 L1000 298 Z" fill="#efefef"/>
+<text x="1032" y="298" fill="#efefef" font-size="17" text-anchor="start">crash</text>
+<path d="M590 322 V336 H276" fill="none" stroke="#338ced" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="604" y="341" fill="#9c9c9c" font-size="15" text-anchor="start">rewind</text>
+</svg>
