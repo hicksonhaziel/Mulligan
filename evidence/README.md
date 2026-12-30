@@ -15,6 +15,13 @@ Run the commands from the record directory. The two rollback rows use the same
 | Graceful stop, median 10800.170 ms | 30 replacements | [Rows](phase-0/data/rollback-settled.jsonl) | `python3 scripts/summarize.py < data/rollback-settled.jsonl` |
 | An early remove fails | First call from running | [Error](phase-0/logs/rollback-live-error.log) | `bash scripts/measure.sh live` in a fresh cluster |
 
+## Why a test failed
+
+[The installed worker](causes/README.md) tests a proposed change in both directions,
+by undoing it after earlier tests and by replaying it from a clean mark.
+[All the recorded verdicts](causes/data/summary.txt) include refusals
+and a rejected repair. Run `python3 scripts/check.py` from `causes/`.
+
 ## Clean install
 
 [The install page, followed on a new Ubuntu](clean-install/README.md), with what

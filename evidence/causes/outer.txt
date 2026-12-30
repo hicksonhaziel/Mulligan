@@ -1,0 +1,6 @@
+Wed Dec 30 20:46:24 UTC 2026
+6.18.0-boxd7 x86_64
+Logical processors 8
+model name	: AMD EPYC
+MemTotal:       32889112 kB
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)

@@ -24,6 +24,11 @@ even if a repair works. `--json` includes the controls, edits and verdicts.
 A process fork cannot reset a database or the operating system. See the
 [process limits](pytest.md#without-a-machine).
 
+See the [installed trials](../evidence/causes/README.md) for the price,
+a four-change PostgreSQL case, real Tortoise failures and refusals.
+Run `python3 evidence/causes/scripts/check.py` from the project root
+to check the saved results without a machine.
+
 ## When a change earns an explanation
 
 1. [Narrow the order](why.md). Run the original order and the shortened

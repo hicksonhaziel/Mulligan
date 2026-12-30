@@ -1,0 +1,36 @@
+control    returns 1, full RAM checks 1
+given    returns 120, full RAM checks 6
+  postgres    29 orders, tests.testmodels.Tournament._meta.default_connection, repair passed
+  asyncpg    29 orders, tests.testmodels.Tournament._meta.default_connection, repair passed
+leftovers    returns 622, full RAM checks 31
+  class    29 orders, test_counter.Till.rows[0]["tea"], repair passed
+  env    29 orders, os.environ["MULLIGAN_TEST_SPECIAL"], repair passed
+  cwd    29 orders, os.getcwd(), repair passed
+  path    29 orders, sys.path, repair passed
+  module    29 orders, sys.modules["mulligan_test_discount"], repair passed
+  context    29 orders, test_counter.rate.get(), repair passed
+  file    29 orders, files["note.txt"], repair passed
+  joint    33 orders, test_counter.flags["tea"], test_counter.flags["bread"], repair passed
+  opaque    unknown, no stable readable change
+  wrong    unknown, no tested change worked in both directions
+  repair    29 orders, test_counter.discount, repair rejected
+postgres    returns 208, full RAM checks 10
+  row    29 orders, public.mulligan_prices[1].value, repair passed
+  setting    29 orders, pg_settings["enable_seqscan"], repair passed
+  joint    57 orders, files["price.txt"], test_prices.prices["tea"], public.mulligan_prices[1].value, pg_settings["enable_seqscan"], repair passed
+seed    returns 80, full RAM checks 4
+  seed 17    position 286 now passes, different failure at 24 before cleanup
+  17    31 orders, sys.modules["cli_app"], repair rejected
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+tortoise    returns 269, full RAM checks 13
+  migrate_accepts_dotted_target    31 orders, sys.modules["cli_app"], repair passed
+  makemigrations_writes_file    31 orders, sys.modules["cli_app"], repair passed
+  file    31 orders, sys.modules["cli_app"], repair passed
+  postgres    unknown, no tested change worked in both directions
+  query    unknown, the shortened order had a different outcome or failure
+missed-log    collector failed after stop, no VMM count
+  shop    29 orders, test_shop.prices["tea"], repair passed
+plain QEMU    file    all 16 match the worker before and after cleanup
+plain QEMU    17    timing test passes in both boots, the other 2578 match the worker
+recorded totals    returns 1364, full RAM checks 71

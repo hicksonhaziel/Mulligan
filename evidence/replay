@@ -42,6 +42,7 @@ record suite phase-6 - $p scripts/live/check_suite.py logs/suite \
     plain-17 plain-29 rewound-17-100 explain-17-169 spread-17 spread-29
 record hot-limit phase-6 - $p scripts/live/check_limit.py logs/limit logs/suite/names.json
 record phase-7 phase-7 - $p scripts/check.py logs
+record causes causes data/summary.txt $p scripts/check.py
 record clean-install clean-install - $p scripts/check.py
 record translations translations - $p check.py
 record client phase-6 - $p scripts/live/check_client.py logs/client logs/suite
