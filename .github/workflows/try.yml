@@ -40,3 +40,80 @@ jobs:
         run: bash ../install/try/build-clock.sh ../clock-test
       - name: Check that KVM kept a stable clock through a hold
         run: sudo -n bash install/try/clock.sh ./clock-test clock.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clock-test
+          path: clock-test
+          retention-days: 1
+          if-no-files-found: error
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hicksonhaziel/virtax
+          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          path: virtax
+          persist-credentials: false
+      - name: Set up the release compilers
+        working-directory: virtax
+        run: |
+          ./setup --release --without-go-modules
+          echo "$HOME/.local/bin" >>"$GITHUB_PATH"
+          echo "$HOME/.cargo/bin" >>"$GITHUB_PATH"
+      - name: Build the worker, VMM, controls and guest agent
+        run: bash install/try/build.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: programs
+          path: |
+            programs.tar.gz
+            programs.sha256
+          retention-days: 1
+          if-no-files-found: error
+
+  demo:
+    needs: [clock, build]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: clock-test
+      - name: Require the same clock result on the actual worker
+        shell: bash
+        run: |
+          bash install/try/host.sh | tee host.txt
+          chmod +x clock-test
+          sudo -n bash install/try/clock.sh ./clock-test clock.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: programs
+      - name: Verify the programs
+        run: |
+          mkdir out
+          tar xzf programs.tar.gz --no-same-owner -C out
+          (cd out && sha256sum --check ../programs.sha256)
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install the locked Python package
+        working-directory: pytest-mulligan
+        run: uv sync --locked --no-dev --python 3.12
+      - name: Install virtax, explain the failure, run the control and restore the worker
+        shell: bash
+        run: bash install/try/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence
+          path: receipts/
+          retention-days: 3
+          if-no-files-found: error
