@@ -1,0 +1,49 @@
+"""Offline checks for the hosted demo. No installation or VM required."""
+
+import os
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+DEMO = Path(__file__).resolve().parents[2] / "install/try"
+
+
+def test_failed_vx_keeps_status_and_streams_but_does_not_publish_them(tmp_path):
+    sample = tmp_path / "sample"
+    sample.write_text("""#!/bin/bash
+printf '%s\\n' "$@"
+echo 'Failed to pull a private detail' >&2
+exit 22
+""")
+    sample.chmod(0o700)
+    wrapper = tmp_path / "trace"
+    wrapper.write_text(
+        (DEMO / "trace.sh")
+        .read_text()
+        .replace("/usr/local/bin/vx", shlex.quote(str(sample)))
+    )
+    args = ["--json", "disk", "from-image", "unpublished argument"]
+    result = subprocess.run(
+        ["bash", wrapper, *args],
+        capture_output=True,
+        env=dict(os.environ, CAPTURE=str(tmp_path)),
+        text=True,
+    )
+    assert result.returncode == 22
+    assert result.stdout.splitlines() == args
+    assert result.stderr == "Failed to pull a private detail\n"
+    assert (tmp_path / "steps").read_text() == "disk from-image 22\n"
+
+    with (tmp_path / "steps").open("a") as f:
+        f.write("machine stop 0 extra\nuntrusted line\n")
+    for name in ("error", "audit.log", "result.jsonl", "kernel", "services"):
+        (tmp_path / name).write_bytes(b"\xffuntrusted line\nexit 11\n")
+    report = subprocess.check_output(
+        [sys.executable, "-I", DEMO / "diagnose.py", tmp_path], text=True
+    )
+    assert "vx disk from-image 22" in report
+    assert "CLI mentions image pull" in report
+    assert "Suite command exit 11" in report
+    assert "machine stop" not in report
+    assert all(word not in report for word in ("private", "unpublished", "untrusted"))
