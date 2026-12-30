@@ -94,6 +94,8 @@ def _explain(proof: dict[str, Any]) -> None:
         print(f"  {label}  {counts[stage]}/{REPETITIONS}")
     repair = proof["repair"]
     print(f"  restore after {repair['after']}  {repair['verdict']} in full order")
+    for name in repair["earlier"]:
+        print(f"    changed before cleanup  {name}")
     for name in repair["regressions"]:
         print(f"    changed verdict  {name}")
     if repair["reason"]:

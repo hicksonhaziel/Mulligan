@@ -286,3 +286,48 @@ def test_expected_failure_includes_the_reason():
     assert verdict([passed, call, passed]) != old
     call.longrepr = None
     assert verdict([passed, call, passed]) == "u"
+
+
+def test_timing_drift_before_real_cleanup_is_no_evidence_against_it():
+    from mulligan.proof import assess_repair
+
+    evidence = EXAMPLES.parent / "evidence"
+    names = json.loads((evidence / "phase-6/logs/suite/names.json").read_text())
+    _, run, _ = map(
+        json.loads,
+        (evidence / "causes/logs/seed/result.jsonl").read_text().splitlines(),
+    )
+    order = tuple(names[n - 1] for n in run["order"])
+    entries = run["proof"]["trials"]
+    original = tuple(entries[0]["results"])
+    changed = tuple(entries[-1]["results"])
+    assert original[285].startswith("f") and changed[285] == "p"
+    assert original[23] != changed[23]
+    assert changed[23][0] == original[23][0] == "f"
+    decision = assess_repair(order, order[285], order[284], original, changed)
+    assert decision.verdict == "unknown"
+    assert decision.earlier == (order[23],)
+    assert not decision.regressions
+    assert "before" in decision.reason
+
+
+def test_the_edit_boundary_includes_the_test_that_just_ended():
+    from mulligan.proof import assess_repair
+
+    order = ("baseline", "sale", "receipt", "next")
+    failure = "f" + "1" * 64
+    original = ("p", "p", failure, "p")
+    for index in (0, 1, 3):
+        current = ["p"] * 4
+        current[index] = failure
+        decision = assess_repair(order, "receipt", "sale", original, tuple(current))
+        if index < 2:
+            assert decision.verdict == "unknown" and decision.earlier == (order[index],)
+            assert not decision.regressions
+        else:
+            assert decision.verdict == "rejected" and decision.regressions == ("next",)
+            assert not decision.earlier
+    with pytest.raises(ValueError):
+        assess_repair(order, "receipt", "next", original, original)
+    with pytest.raises(ValueError):
+        assess_repair(order, "receipt", "sale", original, original[:-1])

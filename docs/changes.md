@@ -54,7 +54,12 @@ to check the saved results without a machine.
    after the last named predecessor in the **original order**. Check the
    victim passes and every other test keeps its verdict. If a different
    test needed the change, report it. This tests a cleanup at a pytest
-   boundary. No source file is patched.
+   boundary. No source file is patched. A changed verdict before the
+   cleanup, including the preceding test itself, makes the repair
+   **unknown**. See the [timing test in the full Tortoise order](../evidence/causes/README.md#a-good-explanation-can-still-leave-a-repair-in-doubt).
+   The original build rejected that cleanup. The current comparison
+   lists the [earlier disagreement](../pytest-mulligan/tests/test_proof.py)
+   separately, so it cannot be mistaken for a regression.
 
 For Python callers, `suite.explain(victim, order, files=("note.txt",))`
 returns the same report. The [receipts](../pytest-mulligan/mulligan/trials.py)

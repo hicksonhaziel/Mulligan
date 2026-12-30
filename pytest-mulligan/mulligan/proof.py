@@ -22,6 +22,52 @@ class Repair:
     verdict: str
     regressions: Tests = ()
     reason: str = ""
+    earlier: Tests = ()
+
+
+def assess_repair(
+    order: Tests, victim: str, after: str, original: Tests, current: Tests
+) -> Repair:
+    """Compare two complete runs of one order, with an edit after one item."""
+    position = order.index(victim)
+    end = order.index(after) + 1
+    if end > position or len(order) != len(set(order)):
+        raise ValueError("expected a unique order with the edit before the victim")
+    if len(original) != len(order) or len(current) != len(order):
+        raise ValueError("expected one result per test")
+    # Each edit takes effect between items. A different earlier outcome
+    # already makes the two runs incomparable, even if the victim passes.
+    earlier = tuple(
+        name
+        for name, old, new in zip(
+            order[:end], original[:end], current[:end], strict=True
+        )
+        if old != new
+    )
+    if earlier:
+        return Repair(
+            after,
+            "unknown",
+            reason="a verdict changed before the cleanup",
+            earlier=earlier,
+        )
+    others = tuple(
+        name
+        for name, old, new in zip(order, original, current, strict=True)
+        if name != victim and old != new
+    )
+    if current[position] != "p" or others:
+        return Repair(
+            after,
+            "rejected",
+            others,
+            "victim failed to pass or another verdict changed",
+        )
+    if "u" in original:
+        return Repair(
+            after, "unknown", reason="an unrelated verdict cannot be compared"
+        )
+    return Repair(after, "passed")
 
 
 @dataclass(frozen=True)
@@ -139,25 +185,7 @@ class _Search:
             run = self.jobs.run("repair", self.order, at, _undo(edits))
         except Unavailable as exc:
             return Repair(after, "unknown", reason=str(exc))
-        others = tuple(
-            name
-            for name, old, new in zip(
-                self.order, self.baseline, run.results, strict=True
-            )
-            if name != self.victim and old != new
-        )
-        if run.results[self.pos] != "p" or others:
-            return Repair(
-                after,
-                "rejected",
-                others,
-                "victim failed to pass or another verdict changed",
-            )
-        if "u" in self.baseline:
-            return Repair(
-                after, "unknown", reason="an unrelated verdict cannot be compared"
-            )
-        return Repair(after, "passed")
+        return assess_repair(self.order, self.victim, after, self.baseline, run.results)
 
     def explain(self, finding: Finding) -> Explanation:
         repair = None
