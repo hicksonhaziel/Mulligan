@@ -1,5 +1,43 @@
 # Returning to the pytest session
 
+## Run and explain a suite
+
+On the [installed single worker](install.md), from the source tree with
+the [Python package](python.md) installed, run this one command.
+
+```bash
+sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
+  .venv/bin/mulligan run docker.io/library/python:3.12-slim examples/leaky-suite \
+  --agent ~/mulligan/mulligan-agent
+```
+
+The [controller](../pytest-mulligan/mulligan/worker.py) creates a disk and a
+one-CPU guest with 1 GiB of memory. It copies in the agent, pytest, the
+plugin and the test tree. It boots again with rewinds enabled, collects
+once and runs in collection order. It runs each failure again from the
+mark and asks [why](why.md) about each one that stops failing. It checks
+session teardown and retires its resources before printing a verdict.
+
+Use a trusted directory and an image with Python 3.11+, sh, tar, sync
+and your project's dependencies. The image must let the supplied command
+run as root. No network is attached. Use a small, clean tree of regular
+files without symlinks. [What gets copied](security.md#sending-a-suite).
+
+- `--json` prints one report. Exit 0 means no failures in order, 1 means
+  at least one failure, 2 means a usage or infrastructure error and 130
+  means interrupted.
+- `--order FILE` selects an ordered subset, a JSON array of distinct
+  collected pytest node IDs. Try `["test_shop.py::test_price","test_shop.py::test_receipt"]`
+  to leave out the sale.
+- `--why NODE` asks about just that test. `--timeout` is seconds per trial.
+  `--agent` defaults to `MULLIGAN_AGENT` or `./mulligan-agent`.
+
+[Process tests](../pytest-mulligan/tests/test_worker.py) stand in for
+`vx` and the host controller. They exercise creation, a lost answer,
+two kinds of interruption, cleanup and refusal on a changed identity.
+
+## Without a machine
+
 Install the local plugin in a Linux environment with Python 3.11 or
 later and pytest 9. Enable it explicitly for a trusted, single-threaded
 suite.
@@ -47,6 +85,8 @@ uses this to return only for those. The caller checks the index, node ID and
 outcome, including setup and teardown errors.
 
 ### A first session in a guest
+
+Here are the individual steps for readers building their own launcher.
 
 This runs [the leaky suite](../examples/leaky-suite) on a
 [server with Mulligan](install.md). The guest has no network, so pytest and

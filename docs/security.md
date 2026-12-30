@@ -17,6 +17,24 @@ To report a problem, see [SECURITY.md](../SECURITY.md).
 | One test to the next | No leftovers | The rewind |
 | A machine to the network | Closed | A machine with a network device cannot be marked |
 
+## Sending a suite
+
+Run `mulligan run` on the single worker that owns the guest. Trust the
+worker, the Python installation, the image and the directory. Keep the
+directory still while packing it. The [packer](../pytest-mulligan/mulligan/pack.py)
+reads files as data. It omits common caches, virtual environments, Git
+metadata, `.env` files and some key files. **Anything else in the tree
+may reach the guest.** Give it a directory free of credentials and private
+data. It never forwards the worker's environment to pytest.
+
+The [controller](../pytest-mulligan/mulligan/worker.py) labels every new
+resource with a random name. On a lost create reply it looks up that
+exact name and label. Before removal it checks the ID, name, label and
+boot disk. It never asks for attached disks to be removed together. An
+error or Ctrl-C starts cleanup. Forced termination, a lost API or an
+ambiguous identity can leave resources behind. Inspect them with
+`vx machine list` and `vx disk list` and check ownership before removal.
+
 ## What a hostile test could do
 
 A test runs as root in its guest, so assume that it controls everything there.

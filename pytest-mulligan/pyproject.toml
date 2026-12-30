@@ -19,6 +19,9 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.scripts]
+mulligan = "mulligan.__main__:main"
+
 [project.urls]
 Documentation = "https://github.com/hicksonhaziel/Mulligan/blob/main/docs/python.md"
 Source = "https://github.com/hicksonhaziel/Mulligan"

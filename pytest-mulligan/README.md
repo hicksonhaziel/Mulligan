@@ -20,7 +20,15 @@ It needs Linux, Python 3.11 or later and pytest 9.
 
 ## Quick start
 
-On the server that runs the machine, as root.
+On the [installed worker](https://github.com/hicksonhaziel/Mulligan/blob/main/docs/install.md)
+as root, with the agent in the current directory, give Mulligan an image
+and a trusted test directory.
+
+```sh
+mulligan run docker.io/library/python:3.12-slim examples/leaky-suite
+```
+
+To control an existing machine from Python instead, use its ID.
 
 ```python
 from mulligan import Machine
