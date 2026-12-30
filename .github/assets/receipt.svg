@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="530" viewBox="0 0 1160 530" role="img" aria-labelledby="title summary">
+<title id="title">The price left by the sale</title>
+<desc id="summary">Seven selections from 96 returns to one prepared shop. Undoing the price change makes the receipt pass. Replaying just that change brings back the failure. Restoring the price in finally preserves the sale.</desc>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+@keyframes show {
+0% { opacity:0 }
+0.714286%, 14.2857% { opacity:1 }
+15%, 100% { opacity:0 }
+}
+@keyframes trial {
+0% { opacity:0 }
+0.571429%, 15.7143% { opacity:1 }
+16%, 100% { opacity:0 }
+}
+@keyframes feed {
+0% { transform:translateY(-13px) }
+1.14286%, 100% { transform:translateY(0) }
+}
+#scene0 { animation:show 28s -28.25s infinite }
+#scene0 .printing { animation:feed 28s -28.25s infinite }
+#scene0 .trial0 { animation:trial 28s -28.25s infinite }
+#scene0 .trial1 { animation:trial 28s -28.09s infinite }
+#scene0 .trial2 { animation:trial 28s -27.93s infinite }
+#scene0 .trial3 { animation:trial 28s -27.77s infinite }
+#scene0 .trial4 { animation:trial 28s -27.61s infinite }
+#scene1 { animation:show 28s -24.25s infinite }
+#scene1 .printing { animation:feed 28s -24.25s infinite }
+#scene1 .trial0 { animation:trial 28s -24.25s infinite }
+#scene1 .trial1 { animation:trial 28s -24.09s infinite }
+#scene1 .trial2 { animation:trial 28s -23.93s infinite }
+#scene1 .trial3 { animation:trial 28s -23.77s infinite }
+#scene1 .trial4 { animation:trial 28s -23.61s infinite }
+#scene2 { animation:show 28s -20.25s infinite }
+#scene2 .printing { animation:feed 28s -20.25s infinite }
+#scene2 .trial0 { animation:trial 28s -20.25s infinite }
+#scene2 .trial1 { animation:trial 28s -20.09s infinite }
+#scene2 .trial2 { animation:trial 28s -19.93s infinite }
+#scene2 .trial3 { animation:trial 28s -19.77s infinite }
+#scene2 .trial4 { animation:trial 28s -19.61s infinite }
+#scene3 { animation:show 28s -16.25s infinite }
+#scene3 .printing { animation:feed 28s -16.25s infinite }
+#scene3 .trial0 { animation:trial 28s -16.25s infinite }
+#scene3 .trial1 { animation:trial 28s -16.09s infinite }
+#scene3 .trial2 { animation:trial 28s -15.93s infinite }
+#scene3 .trial3 { animation:trial 28s -15.77s infinite }
+#scene3 .trial4 { animation:trial 28s -15.61s infinite }
+#scene4 { animation:show 28s -12.25s infinite }
+#scene4 .printing { animation:feed 28s -12.25s infinite }
+#scene4 .trial0 { animation:trial 28s -12.25s infinite }
+#scene4 .trial1 { animation:trial 28s -12.09s infinite }
+#scene4 .trial2 { animation:trial 28s -11.93s infinite }
+#scene4 .trial3 { animation:trial 28s -11.77s infinite }
+#scene4 .trial4 { animation:trial 28s -11.61s infinite }
+#scene5 { animation:show 28s -8.25s infinite }
+#scene5 .printing { animation:feed 28s -8.25s infinite }
+#scene5 .trial0 { animation:trial 28s -8.25s infinite }
+#scene5 .trial1 { animation:trial 28s -8.09s infinite }
+#scene5 .trial2 { animation:trial 28s -7.93s infinite }
+#scene5 .trial3 { animation:trial 28s -7.77s infinite }
+#scene5 .trial4 { animation:trial 28s -7.61s infinite }
+#scene6 { animation:show 28s -4.25s infinite }
+#scene6 .printing { animation:feed 28s -4.25s infinite }
+#scene6 .trial0 { animation:trial 28s -4.25s infinite }
+#scene6 .trial1 { animation:trial 28s -4.09s infinite }
+#scene6 .trial2 { animation:trial 28s -3.93s infinite }
+#scene6 .trial3 { animation:trial 28s -3.77s infinite }
+#scene6 .trial4 { animation:trial 28s -3.61s infinite }
+}
+</style>
+<rect width="1160" height="530" fill="#101e34" rx="22"/>
+<path d="M76 71h20a10 10 0 0 0 0-20H80l6-6M80 51l6 6" fill="none" stroke="#84caff" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 71l8-8 8 8-8 8z" fill="#84caff"/>
+<text x="126" y="69" fill="#f7faff" font-size="20" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" letter-spacing="2" text-anchor="start">MULLIGAN</text>
+<text x="302" y="69" fill="#9aafc7" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0.4" text-anchor="start">VIRTAX   /   ONE MARK   /   REPLAY</text>
+<g class="slip">
+<rect x="736" y="60" width="372" height="14" rx="7" fill="#050d1c"/>
+<path fill="#fff9e9" d="M752 67h340v354l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8l-10 -8 -10 8Z"/>
+<path d="M752 67h340v8H752z" fill="#dad8cb"/>
+<g fill="none" stroke="#10213a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M787 125h35v7a17.5 17.5 0 0 1-35 0z M822 128h3a6 6 0 0 1-5 11 M784 154h43 M797 116c5-5-5-7 0-13 M807 116c5-5-5-7 0-13"/>
+</g>
+<text x="845" y="141" fill="#10213a" font-size="25" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="800" letter-spacing="1.4" text-anchor="start">TEA SHOP</text>
+<path d="M784 174H1060 M784 277H1060 M784 362H1060" stroke="#929382" stroke-width="1.8" stroke-dasharray="5 5"/>
+<text x="784" y="214" fill="#10213a" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">test_sale</text>
+<text x="784" y="253" fill="#10213a" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">test_receipt</text>
+<text x="784" y="313" fill="#10213a" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">EXPECTED</text>
+<text x="784" y="343" fill="#10213a" font-size="17" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">RECEIPT</text>
+<text x="1059" y="313" fill="#10213a" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+</g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10M555 463v10M563 463v10M571 463v10M579 463v10M587 463v10M595 463v10M603 463v10M611 463v10M619 463v18M627 463v10M635 463v10M643 463v10M651 463v10M659 463v10M667 463v10M675 463v10M683 463v10M691 463v10M699 463v18M707 463v10M715 463v10M723 463v10M731 463v10M739 463v10M747 463v10M755 463v10M763 463v10M771 463v10M779 463v18M787 463v10M795 463v10M803 463v10M811 463v10M819 463v10M827 463v10" stroke="#3d506b" stroke-width="4"/>
+<g id="scene0" opacity="0">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">01  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">CONTROL</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Run the receipt</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">on its own.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#69e4c0"/>
+<text x="225" y="398" fill="#69e4c0" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">Receipt passes  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#64716e" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">—</text>
+<text x="1059" y="253" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="343" fill="#046951" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+<path d="M790 378v17M793 378v17M796 378v17M802 378v17M805 378v17M808 378v17M820 378v17M823 378v17M826 378v17M829 378v17M832 378v17M835 378v17M838 378v17M847 378v17M850 378v17M868 378v17M871 378v17M883 378v17M886 378v17M889 378v17M910 378v17M913 378v17M928 378v17M931 378v17M934 378v17M940 378v17M943 378v17M952 378v17M955 378v17M964 378v17M967 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#060</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">60 / 96   +14.95 s</text>
+</g></g>
+<g id="scene1" opacity="1">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">02  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">FAILURE</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Run the sale first.</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">It leaves tea at 2.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3 → 2</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#ff9786"/>
+<text x="225" y="398" fill="#ff9786" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">Receipt fails  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="253" fill="#b02b28" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">FAIL</text>
+<text x="1059" y="343" fill="#b02b28" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">2</text>
+<path d="M784 378v17M793 378v17M796 378v17M808 378v17M811 378v17M817 378v17M820 378v17M823 378v17M826 378v17M829 378v17M835 378v17M841 378v17M844 378v17M850 378v17M856 378v17M862 378v17M865 378v17M868 378v17M871 378v17M895 378v17M898 378v17M907 378v17M910 378v17M919 378v17M922 378v17M931 378v17M937 378v17M952 378v17M958 378v17M973 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#061</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">61 / 96   +15.02 s</text>
+</g></g>
+<g id="scene2" opacity="0">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">03  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">UNDO</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Restore only</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">the price.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3 → 2 → 3</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#69e4c0"/>
+<text x="225" y="398" fill="#69e4c0" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">Receipt passes  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="253" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="343" fill="#046951" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+<path d="M784 378v17M787 378v17M790 378v17M796 378v17M811 378v17M814 378v17M817 378v17M823 378v17M826 378v17M829 378v17M835 378v17M850 378v17M856 378v17M859 378v17M865 378v17M871 378v17M874 378v17M880 378v17M886 378v17M904 378v17M907 378v17M910 378v17M913 378v17M919 378v17M925 378v17M931 378v17M937 378v17M946 378v17M958 378v17M961 378v17M967 378v17M970 378v17M973 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#062</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10M555 463v10" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">62 / 96   +15.09 s</text>
+</g></g>
+<g id="scene3" opacity="0">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">04  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">REPLAY</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Set the price to 2.</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Skip the sale.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3 → 2</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#ff9786"/>
+<text x="225" y="398" fill="#ff9786" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">Same failure  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#64716e" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">—</text>
+<text x="1059" y="253" fill="#b02b28" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">FAIL</text>
+<text x="1059" y="343" fill="#b02b28" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">2</text>
+<path d="M808 378v17M814 378v17M817 378v17M823 378v17M832 378v17M835 378v17M841 378v17M844 378v17M847 378v17M850 378v17M856 378v17M862 378v17M868 378v17M871 378v17M874 378v17M877 378v17M880 378v17M883 378v17M889 378v17M898 378v17M901 378v17M907 378v17M913 378v17M916 378v17M919 378v17M922 378v17M925 378v17M928 378v17M937 378v17M940 378v17M943 378v17M949 378v17M967 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#063</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10M555 463v10M563 463v10" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">63 / 96   +15.18 s</text>
+</g></g>
+<g id="scene4" opacity="0">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">05  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">PATCH 1</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">The receipt passes.</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">The sale breaks.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3 → 3</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#ff9786"/>
+<text x="225" y="398" fill="#ff9786" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">Sale fails  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#b02b28" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">FAIL</text>
+<text x="1059" y="253" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="343" fill="#046951" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+<path d="M790 378v17M793 378v17M799 378v17M805 378v17M811 378v17M814 378v17M817 378v17M823 378v17M826 378v17M829 378v17M835 378v17M841 378v17M844 378v17M847 378v17M853 378v17M856 378v17M862 378v17M865 378v17M868 378v17M874 378v17M877 378v17M883 378v17M901 378v17M910 378v17M913 378v17M916 378v17M919 378v17M925 378v17M931 378v17M940 378v17M946 378v17M949 378v17M958 378v17M961 378v17M973 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#074</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10M555 463v10M563 463v10M571 463v10M579 463v10M587 463v10M595 463v10M603 463v10M611 463v10M619 463v18M627 463v10M635 463v10M643 463v10M651 463v10" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">74 / 96   +17.48 s</text>
+</g></g>
+<g id="scene5" opacity="0">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">06  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">PATCH 2</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Raise it to 4?</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Still wrong.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3 → 2 → 4</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#ff9786"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#ff9786"/>
+<text x="225" y="398" fill="#ff9786" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">Receipt fails  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="253" fill="#b02b28" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">FAIL</text>
+<text x="1059" y="343" fill="#b02b28" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">4</text>
+<path d="M784 378v17M787 378v17M811 378v17M817 378v17M820 378v17M826 378v17M838 378v17M853 378v17M859 378v17M865 378v17M868 378v17M871 378v17M874 378v17M877 378v17M880 378v17M886 378v17M889 378v17M895 378v17M907 378v17M910 378v17M916 378v17M922 378v17M925 378v17M937 378v17M943 378v17M946 378v17M952 378v17M955 378v17M958 378v17M964 378v17M967 378v17M970 378v17M973 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#084</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10M555 463v10M563 463v10M571 463v10M579 463v10M587 463v10M595 463v10M603 463v10M611 463v10M619 463v18M627 463v10M635 463v10M643 463v10M651 463v10M659 463v10M667 463v10M675 463v10M683 463v10M691 463v10M699 463v18M707 463v10M715 463v10M723 463v10M731 463v10" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">84 / 96   +19.58 s</text>
+</g></g>
+<g id="scene6" opacity="0">
+<text x="67" y="135" fill="#9aafc7" font-size="18" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">07  /  07</text>
+<text x="188" y="135" fill="#84caff" font-size="19" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="2" text-anchor="start">PATCH 3</text>
+<text x="64" y="210" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Keep the sale.</text>
+<text x="64" y="269" fill="#ffffff" font-size="52" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="-1.5" text-anchor="start">Restore in finally.</text>
+<text x="66" y="332" fill="#9aafc7" font-size="25" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="start">prices[&quot;tea&quot;]</text>
+<text x="308" y="332" fill="#f6fbff" font-size="28" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="start">3 → 2 → 3</text>
+<circle class="trial0" cx="77" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial1" cx="104" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial2" cx="131" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial3" cx="158" cy="390" r="8" fill="#69e4c0"/>
+<circle class="trial4" cx="185" cy="390" r="8" fill="#69e4c0"/>
+<text x="225" y="398" fill="#69e4c0" font-size="24" font-family="'Inter','Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" letter-spacing="0" text-anchor="start">All tests pass  ·  5/5</text>
+<g class="slip"><g class="printing">
+<text x="1059" y="214" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="253" fill="#046951" font-size="20" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="800" letter-spacing="0" text-anchor="end">PASS</text>
+<text x="1059" y="343" fill="#046951" font-size="23" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">3</text>
+<path d="M787 378v17M793 378v17M796 378v17M799 378v17M802 378v17M805 378v17M808 378v17M811 378v17M814 378v17M817 378v17M820 378v17M826 378v17M835 378v17M838 378v17M844 378v17M847 378v17M853 378v17M859 378v17M862 378v17M871 378v17M880 378v17M883 378v17M889 378v17M907 378v17M910 378v17M913 378v17M919 378v17M922 378v17M925 378v17M928 378v17M931 378v17M934 378v17M946 378v17M961 378v17M964 378v17" stroke="#10213a" stroke-width="2"/>
+<text x="1059" y="393" fill="#10213a" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="700" letter-spacing="0" text-anchor="end">#094</text>
+</g></g>
+<path class="ticks" d="M67 463v10M75 463v10M83 463v10M91 463v10M99 463v10M107 463v10M115 463v10M123 463v10M131 463v10M139 463v18M147 463v10M155 463v10M163 463v10M171 463v10M179 463v10M187 463v10M195 463v10M203 463v10M211 463v10M219 463v18M227 463v10M235 463v10M243 463v10M251 463v10M259 463v10M267 463v10M275 463v10M283 463v10M291 463v10M299 463v18M307 463v10M315 463v10M323 463v10M331 463v10M339 463v10M347 463v10M355 463v10M363 463v10M371 463v10M379 463v18M387 463v10M395 463v10M403 463v10M411 463v10M419 463v10M427 463v10M435 463v10M443 463v10M451 463v10M459 463v18M467 463v10M475 463v10M483 463v10M491 463v10M499 463v10M507 463v10M515 463v10M523 463v10M531 463v10M539 463v18M547 463v10M555 463v10M563 463v10M571 463v10M579 463v10M587 463v10M595 463v10M603 463v10M611 463v10M619 463v18M627 463v10M635 463v10M643 463v10M651 463v10M659 463v10M667 463v10M675 463v10M683 463v10M691 463v10M699 463v18M707 463v10M715 463v10M723 463v10M731 463v10M739 463v10M747 463v10M755 463v10M763 463v10M771 463v10M779 463v18M787 463v10M795 463v10M803 463v10M811 463v10" stroke="#84caff" stroke-width="4"/>
+<g class="timestamp">
+<text x="1093" y="479" fill="#e4f1ff" font-size="19" font-family="'SFMono-Regular',Consolas,'Liberation Mono',monospace" font-weight="500" letter-spacing="0" text-anchor="end">94 / 96   +21.65 s</text>
+</g></g>
+</svg>

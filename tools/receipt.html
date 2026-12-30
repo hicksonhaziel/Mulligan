@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mulligan · One mark, three patches</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#091426; color:#d8e7ff; font:16px/1.5 system-ui,sans-serif }
+  main { width:min(94vw, 1520px, max(690px, calc((100vh - 192px) * 2.18))); margin:auto; padding:3vh 0 }
+  svg { display:block; width:100%; height:auto }
+  /* The stand-alone SVG loops. In this player the reader is in charge. */
+  svg * { animation:none !important }
+  button, summary { border:0; background:none; cursor:pointer; color:inherit; font:inherit }
+  button { min-height:44px; padding:0 15px; border-radius:10px; font-weight:550 }
+  button:focus-visible, summary:focus-visible { outline:3px solid #84caff; outline-offset:2px }
+  button:hover { background:#1a2d49 }
+  nav, #steps, #transport { display:flex; align-items:center; gap:5px }
+  nav { margin:20px 0; flex-wrap:wrap; justify-content:space-between; gap:12px }
+  #toggle { min-width:98px; background:#d8edff; color:#0a1930 }
+  #toggle:hover { background:#fff }
+  #steps { flex-wrap:wrap }
+  #steps button { font-size:15px; color:#a4bbd9 }
+  #steps button[aria-current=step] { color:#a6dbff; background:#1b3657 }
+  #transport button:not(#toggle) { font-size:22px }
+  details { border-top:1px solid #243450 }
+  summary { padding:14px 2px; color:#b4cae5 }
+  summary:hover { color:white }
+  h2 { font-size:1.25rem }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#101e34; padding:20px; border-radius:12px }
+  p { color:#a4bbd9; margin:0 0 12px }
+  .spoken { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  @media (max-width:1060px), (max-height:630px) {
+    nav { margin:8px 0; gap:3px; justify-content:space-around }
+    #steps button { padding:0 7px; font-size:14px }
+    #transport button { padding:0 10px }
+    #toggle { min-width:80px }
+  }
+  @media (max-width:740px) {
+    nav { flex-direction:column }
+    #steps { justify-content:center }
+    #steps button { padding:0 10px }
+  }
+  @media (max-width:650px) {
+    .slip { transform:translate(-854px,365px) scale(1.28) }
+    .ticks { transform:translate(20px,490px) scaleX(.45) }
+    .timestamp { transform:translate(-490px,490px) }
+    main { max-width:430px }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    svg [id^=scene] { transition:opacity .18s ease }
+  }
+</style>
+<main>
+  <!-- replay -->
+  <nav aria-label="Replay controls">
+    <div id="transport">
+      <button id="prev" aria-label="Previous scene">←</button>
+      <button id="toggle">Play</button>
+      <button id="next" aria-label="Next scene">→</button>
+    </div>
+    <div id="steps"></div>
+    <span class="spoken" aria-live="polite" id="current"></span>
+  </nav>
+  <details>
+    <summary>Inspect the recorded trial</summary>
+    <p>Each scene shows the fifth matching trial. The time is from the first recorded return.
+      Each long bar marks a full RAM check. The first line is from the VM monitor.
+      It is followed by the test results and any proposed diff.</p>
+    <p>Use the arrow keys to step through the run. Home returns to the first scene.
+      The letter P toggles playback. Opening this panel pauses it.</p>
+    <!-- trials -->
+  </details>
+</main>
+<script>
+  "use strict";
+  const card = document.querySelector("svg");
+  const phone = window.matchMedia("(max-width:650px)");
+  function layout() {
+    const size = phone.matches ? [652, 1000] : [1160, 530];
+    card.setAttribute("viewBox", "0 0 " + size.join(" "));
+    card.setAttribute("width", size[0]);
+    card.setAttribute("height", size[1]);
+    card.querySelector("rect").setAttribute("width", size[0]);
+    card.querySelector("rect").setAttribute("height", size[1]);
+  }
+  phone.addEventListener("change", layout);
+  layout();
+  const byId = id => document.getElementById(id);
+  const toggle = byId("toggle");
+  const evidence = document.querySelector("details");
+  const scenes = Array.from(document.querySelectorAll("svg [id^=scene]"));
+  const panels = Array.from(document.querySelectorAll("section"));
+  const steps = panels.map((panel, i) => {
+    const step = document.createElement("button");
+    step.textContent = panel.querySelector("h2").textContent.split(" · ")[1];
+    step.addEventListener("click", () => move(i));
+    byId("steps").appendChild(step);
+    return step;
+  });
+  let current = 0;
+  let timer = null;
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    toggle.textContent = current === scenes.length - 1 ? "Replay" : "Play";
+  }
+  function show(index) {
+    current = (index + scenes.length) % scenes.length;
+    scenes.forEach((scene, i) => {
+      const active = i === current;
+      scene.style.opacity = active ? "1" : "0";
+      scene.setAttribute("aria-hidden", String(!active));
+      steps[i].setAttribute("aria-current", active ? "step" : "false");
+      panels[i].hidden = !active;
+    });
+    byId("current").textContent = panels[current].querySelector("h2").textContent;
+  }
+  function move(index) {
+    show(index);
+    pause();
+  }
+  function play() {
+    if (timer !== null) return pause();
+    evidence.open = false;
+    if (current === scenes.length - 1) show(0);
+    toggle.textContent = "Pause";
+    timer = setInterval(() => {
+      show(current + 1);
+      if (current === scenes.length - 1) pause();
+    }, 4000);
+  }
+  evidence.querySelector("summary").addEventListener("click", pause);
+  evidence.addEventListener("toggle", () => { if (evidence.open) pause() });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause() });
+  byId("prev").onclick = () => move(current - 1);
+  byId("next").onclick = () => move(current + 1);
+  toggle.onclick = play;
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    switch (event.key.toLowerCase()) {
+      case "arrowleft": move(current - 1); break;
+      case "arrowright": move(current + 1); break;
+      case "home": move(0); break;
+      case "end": move(scenes.length - 1); break;
+      case "p": play(); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+  move(0);
+</script>
+</html>

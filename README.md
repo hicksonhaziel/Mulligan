@@ -1,14 +1,25 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
-    <img src=".github/assets/logo-light.svg" alt="Mulligan" width="340">
+    <img src=".github/assets/logo-light.svg" alt="Mulligan" width="270">
   </picture>
 </p>
 
 <p align="center">
-  <b>Did this test fail by itself, or because of a test before it?</b><br>
-  Mulligan rewinds a running virtual machine in place to find out, and names the earlier test.
+  <b>Why does a test pass alone and fail in the suite?</b><br>
+  Mulligan rewinds a whole virtax machine to test what an earlier test left behind.
 </p>
+
+In the [shop](examples/leaky-suite/test_shop.py), `test_sale` leaves
+`prices["tea"]` at **2** instead of **3**. Restore just that price
+and the receipt passes **5/5**. Start clean, set just that price to 2,
+and the [same failure comes back 5/5](evidence/repairs/README.md).
+
+[![Seven recorded trials from one mark. The sale changes the price. Undo and replay explain the failure. One proposed edit passes the receipt by breaking the sale. Restoring the price in finally passes both.](.github/assets/receipt.svg)](evidence/repairs/README.md#replay-the-recording)
+
+<sub>[Step through the recording](evidence/repairs/README.md#replay-the-recording) ·
+[Check all 96 returns](evidence/repairs/logs/virtax/returns.raw) ·
+[Try the three patches](docs/mcp.md)</sub>
 
 <p align="center">
   <a href="#try-it"><b>Try it</b></a> ·

@@ -34,7 +34,7 @@ python() {
             uv run --no-sync ruff check --config pyproject.toml . ../tools ../examples ../install/try &&
             uv run --no-sync ruff format --check . ../tools ../examples ../install/try &&
             uv run --no-sync mypy &&
-            uv run --no-sync mypy --strict ../tools/docs.py ../tools/figures.py &&
+            uv run --no-sync mypy --strict ../tools/docs.py ../tools/figures.py ../tools/receipt.py &&
             uv run --no-sync python -m pytest -q -n 4 &&
             uv run --no-sync ../examples/leaky-suite/run
     )
@@ -50,7 +50,11 @@ typescript() {
 
 evidence() { evidence/replay; }
 
-docs() { python3 tools/docs.py && python3 tools/figures.py --check; }
+docs() {
+    python3 tools/docs.py &&
+        python3 tools/figures.py --check &&
+        python3 tools/receipt.py --check
+}
 
 shell() {
     local files

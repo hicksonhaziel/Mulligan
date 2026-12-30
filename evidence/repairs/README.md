@@ -23,6 +23,31 @@ The last suite call uses the original body and reproduces the failure.
 The server acknowledges close. The worker checks all RAM every tenth
 return, nine times in this run.
 
+## Replay the recording
+
+The [moving receipt](../../.github/assets/receipt.svg) shows seven
+selected returns. Each receipt number is the fifth matching trial for
+that scene. The time runs from the first logged return. The scenes hold
+for reading. The price follows the [shop code](../../examples/leaky-suite/test_shop.py),
+the observed change and the three actual diffs. The test verdicts come
+from the server. Each long bar marks a full RAM check.
+
+To pause and inspect the records offline, run these commands from the
+repository root, then open the path printed below in a browser.
+
+```sh
+replay=$(mktemp -d)/shop.html
+python3 tools/receipt.py --html >"$replay"
+echo "$replay"
+```
+
+Use the arrows to step through the scenes and P to play or pause.
+**Inspect the recorded trial** shows the matching VMM line without
+terminal colours, the test verdicts and any proposed patch. The
+[renderer](../../tools/receipt.py) checks the recording before drawing.
+Run `python3 tools/receipt.py --check` to check the SVG too. With reduced
+motion enabled the README shows the failure as a still.
+
 ## Check the result without a VM
 
 Run from the repository root with Python 3.11 or later.
