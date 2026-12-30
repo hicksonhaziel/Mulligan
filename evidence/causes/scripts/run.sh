@@ -43,6 +43,10 @@ case $name in
     postgres|leftovers|tortoise|seed|given)
         cmd=("$py" -u "$tools/cases.py" "$name" "$agent" "$bundle")
         ;;
+    agent)
+        cmd=("$py" -u examples/agent/try_shop.py --agent "$agent"
+            --record "$dir/private-trials" --json)
+        ;;
     *) exit 2 ;;
 esac
 status=0

@@ -1,0 +1,13 @@
+plain      six fresh collections, same failing tests as the paired runs
+repeat     six fresh collections, same failing tests as the paired runs
+  shop    29 orders, test_shop.prices["tea"], repair passed
+  replace   5/5 receipts passed, sale regressed, rejected
+  append    0/5 receipts passed, others unchanged, rejected
+  restore   5/5 receipts passed, others unchanged, passed
+process    eight matching answers, 96 trials, original failure reproduced, session closed
+  shop    29 orders, test_shop.prices["tea"], repair passed
+  replace   5/5 receipts passed, sale regressed, rejected
+  append    0/5 receipts passed, others unchanged, rejected
+  restore   5/5 receipts passed, others unchanged, passed
+virtax    returns 96, full RAM checks 9
+virtax    eight matching answers, 96 trials, original failure reproduced, session closed

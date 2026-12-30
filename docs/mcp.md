@@ -9,6 +9,11 @@ prices and checks the complete order for each. It then runs the original
 order again and closes the session. The example uses a fixed decision
 rule. No account, model API or editor configuration is needed.
 
+[See the recorded trial](../evidence/repairs/README.md). One proposed
+edit makes the receipt pass five times. The sale fails all five times.
+A `finally` block passes the entire order, then the original failure
+reappears when the client asks for the untouched suite.
+
 ## Try it on Linux
 
 From the repository root, install the optional extra in a virtual

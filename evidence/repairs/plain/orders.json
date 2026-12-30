@@ -1,0 +1,134 @@
+[
+  {
+    "tests": [
+      1,
+      2,
+      3
+    ],
+    "inspect": {
+      "at": -1,
+      "edit": [],
+      "files": [],
+      "review": {
+        "mode": "replace",
+        "value": 3,
+        "target": "test_shop.prices[\"tea\"]",
+        "subject": 2,
+        "collection": "6125844bf5870bb4478b60ef2027851677e7c9f1c602226f91ead6dff0cc850a",
+        "original": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992",
+        "apply": false,
+        "expected": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992"
+      }
+    }
+  },
+  {
+    "tests": [
+      1,
+      2,
+      3
+    ],
+    "inspect": {
+      "at": -1,
+      "edit": [],
+      "files": [],
+      "review": {
+        "mode": "replace",
+        "value": 3,
+        "target": "test_shop.prices[\"tea\"]",
+        "subject": 2,
+        "collection": "6125844bf5870bb4478b60ef2027851677e7c9f1c602226f91ead6dff0cc850a",
+        "original": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992",
+        "apply": true,
+        "expected": "0f55601b79dd8cbc4efa411027ec32c62c4efdf2cc8dd4a4949b77f3622e9995"
+      }
+    }
+  },
+  {
+    "tests": [
+      1,
+      2,
+      3
+    ],
+    "inspect": {
+      "at": -1,
+      "edit": [],
+      "files": [],
+      "review": {
+        "mode": "append",
+        "value": 4,
+        "target": "test_shop.prices[\"tea\"]",
+        "subject": 2,
+        "collection": "6125844bf5870bb4478b60ef2027851677e7c9f1c602226f91ead6dff0cc850a",
+        "original": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992",
+        "apply": false,
+        "expected": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992"
+      }
+    }
+  },
+  {
+    "tests": [
+      1,
+      2,
+      3
+    ],
+    "inspect": {
+      "at": -1,
+      "edit": [],
+      "files": [],
+      "review": {
+        "mode": "append",
+        "value": 4,
+        "target": "test_shop.prices[\"tea\"]",
+        "subject": 2,
+        "collection": "6125844bf5870bb4478b60ef2027851677e7c9f1c602226f91ead6dff0cc850a",
+        "original": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992",
+        "apply": true,
+        "expected": "a5a8aa9ea9e89d399342c79b1e9c4645db7fc2f004c07ab53ca48b7c2652e5a9"
+      }
+    }
+  },
+  {
+    "tests": [
+      1,
+      2,
+      3
+    ],
+    "inspect": {
+      "at": -1,
+      "edit": [],
+      "files": [],
+      "review": {
+        "mode": "restore",
+        "value": null,
+        "target": "test_shop.prices[\"tea\"]",
+        "subject": 2,
+        "collection": "6125844bf5870bb4478b60ef2027851677e7c9f1c602226f91ead6dff0cc850a",
+        "original": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992",
+        "apply": false,
+        "expected": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992"
+      }
+    }
+  },
+  {
+    "tests": [
+      1,
+      2,
+      3
+    ],
+    "inspect": {
+      "at": -1,
+      "edit": [],
+      "files": [],
+      "review": {
+        "mode": "restore",
+        "value": null,
+        "target": "test_shop.prices[\"tea\"]",
+        "subject": 2,
+        "collection": "6125844bf5870bb4478b60ef2027851677e7c9f1c602226f91ead6dff0cc850a",
+        "original": "1de02c3c0627b07a01ae0d4faf45d8599c12a20819d0481f455ee3e1d6c97992",
+        "apply": true,
+        "expected": "28476379b7d937970326561a664b777ac921e7d5405720ad48d49ad5c45756ac"
+      }
+    }
+  }
+]

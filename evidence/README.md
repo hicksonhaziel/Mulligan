@@ -22,6 +22,11 @@ by undoing it after earlier tests and by replaying it from a clean mark.
 [All the recorded verdicts](causes/data/summary.txt) include refusals
 and a rejected repair. Run `python3 scripts/check.py` from `causes/`.
 
+[Three source edits in one session](repairs/README.md) use the optional
+MCP server. One hides the problem by breaking a different test.
+[Every original and edited order](repairs/logs/virtax/trials.jsonl) is
+paired. Run `python3 scripts/check.py` from `repairs/`.
+
 ## Clean install
 
 [The install page, followed on a new Ubuntu](clean-install/README.md), with what

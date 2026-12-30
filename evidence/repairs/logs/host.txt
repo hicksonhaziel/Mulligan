@@ -1,0 +1,17 @@
+Wed Dec 30 22:43:41 UTC 2026
+7.0.0-56-generic x86_64
+7
+model name	: AMD EPYC
+MemTotal:       24603408 kB
+tsc
+0a13006f2a6a67164448ed889a335ebe92a9eaa1
+3.12.3 9.2.0 2.4.1
+7071abb3f8e2d2b30b19066086b8bc83bbc5fc1e4ed2cc774774300ccfad1413  /usr/local/bin/virtax-worker
+b11020c65e49ac027a05a36555f5e831002e1d869f5baa39f2937b468d2b5bc0  /usr/local/bin/virtax-vmm
+9999907f2c30ebfa413b2fed8cb575e53b5de08f2f5768ccf0737d520f49845f  /usr/local/bin/virtax-rewind
+40968f1c25c80f9a55c9e07946ec6f5f07953a9a6de34621aed8390d843868e6  /usr/local/bin/mulligan-host
+b4d7832332aa9533ff2cb5b5644497ca01a9db226056dacfe646aff6095a05b4  ../mulligan/mulligan-agent
+85ea6780b282fe7e6b34a2d1ff350a3f9749dbc7922111ee24526e3a0fb292fc  code-e1.tgz
+30e4a4d231f415a656c8f8644068c25ed86f972963741a770e8f128a87b5335b  deps-e.tgz
+in_memory=0 room=0 put_away=0
+regions=0 layers=0
