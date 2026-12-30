@@ -1,0 +1,24 @@
+{"edit": "original", "order": ["price", "sale", "receipt"], "failed": ["receipt"]}
+{"edit": "original", "order": ["price", "receipt", "sale"], "failed": []}
+{"edit": "original", "order": ["sale", "price", "receipt"], "failed": ["price", "receipt"]}
+{"edit": "original", "order": ["sale", "receipt", "price"], "failed": ["receipt", "price"]}
+{"edit": "original", "order": ["receipt", "price", "sale"], "failed": []}
+{"edit": "original", "order": ["receipt", "sale", "price"], "failed": ["price"]}
+{"edit": "replace", "order": ["price", "sale", "receipt"], "failed": ["sale"]}
+{"edit": "replace", "order": ["price", "receipt", "sale"], "failed": ["sale"]}
+{"edit": "replace", "order": ["sale", "price", "receipt"], "failed": ["sale"]}
+{"edit": "replace", "order": ["sale", "receipt", "price"], "failed": ["sale"]}
+{"edit": "replace", "order": ["receipt", "price", "sale"], "failed": ["sale"]}
+{"edit": "replace", "order": ["receipt", "sale", "price"], "failed": ["sale"]}
+{"edit": "append", "order": ["price", "sale", "receipt"], "failed": ["receipt"]}
+{"edit": "append", "order": ["price", "receipt", "sale"], "failed": []}
+{"edit": "append", "order": ["sale", "price", "receipt"], "failed": ["price", "receipt"]}
+{"edit": "append", "order": ["sale", "receipt", "price"], "failed": ["receipt", "price"]}
+{"edit": "append", "order": ["receipt", "price", "sale"], "failed": []}
+{"edit": "append", "order": ["receipt", "sale", "price"], "failed": ["price"]}
+{"edit": "restore", "order": ["price", "sale", "receipt"], "failed": []}
+{"edit": "restore", "order": ["price", "receipt", "sale"], "failed": []}
+{"edit": "restore", "order": ["sale", "price", "receipt"], "failed": []}
+{"edit": "restore", "order": ["sale", "receipt", "price"], "failed": []}
+{"edit": "restore", "order": ["receipt", "price", "sale"], "failed": []}
+{"edit": "restore", "order": ["receipt", "sale", "price"], "failed": []}

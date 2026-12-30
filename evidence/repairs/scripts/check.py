@@ -216,6 +216,35 @@ def check(directory, backend):
     )
 
 
+def collected(directory):
+    """Every order, scored by hand from the three assertions in the source."""
+    print("GitHub review    process control and fresh pytest collections")
+    check(directory, "process")
+    orders = read(directory / "orders.jsonl")
+    expected = {
+        "original": ["r", "", "pr", "rp", "", "p"],
+        "replace": ["s"] * 6,
+        "append": ["r", "", "pr", "rp", "", "p"],
+        "restore": [""] * 6,
+    }
+    assert len(orders) == 24
+    name = {"p": "price", "s": "sale", "r": "receipt"}
+    position = 0
+    for version, failures in expected.items():
+        for order, failed in zip(
+            ("psr", "prs", "spr", "srp", "rps", "rsp"), failures, strict=True
+        ):
+            assert orders[position] == {
+                "edit": version,
+                "order": [name[k] for k in order],
+                "failed": [name[k] for k in failed],
+            }
+            position += 1
+        print(
+            f"  {version:8}  {failures.count('')}/6 fresh pytest orders passed on GitHub"
+        )
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("run without -O to keep assertions")
@@ -226,3 +255,4 @@ if __name__ == "__main__":
         plain(HERE / "plain", repeat=True)
         for kind in ("process", "virtax"):
             check(HERE / "logs" / kind, kind)
+        collected(HERE / "logs/github")

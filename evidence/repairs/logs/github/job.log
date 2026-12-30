@@ -1,0 +1,16 @@
+2026-12-30T23:37:25.4837981Z Image: ubuntu-24.04
+2026-12-30T23:37:25.4839123Z Version: 20261129.29.1
+2026-12-30T23:37:32.4547896Z Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+2026-12-30T23:37:33.6705315Z  + mcp==2.4.1
+2026-12-30T23:37:33.6711383Z  + pytest==9.2.0
+2026-12-30T23:37:50.8123768Z process    eight matching answers, 96 trials, original failure reproduced, session closed
+2026-12-30T23:37:50.8127012Z virtax    returns 96, full RAM checks 9
+2026-12-30T23:37:50.8127639Z virtax    eight matching answers, 96 trials, original failure reproduced, session closed
+2026-12-30T23:37:50.8128376Z # Which patch keeps the sale and fixes the receipt?
+2026-12-30T23:37:50.8133599Z | Original | 15/15 | 0/15 | Control | 2/6 |
+2026-12-30T23:37:50.8134136Z | Charge 3 during the sale | 0/5 | 5/5 | rejected | 0/6 |
+2026-12-30T23:37:50.8134722Z | Leave the price at 4 | 5/5 | 0/5 | rejected | 2/6 |
+2026-12-30T23:37:50.8135425Z | Put the old price back in `finally` **(your pick)** | 5/5 | 5/5 | passed | 6/6 |
+2026-12-30T23:37:50.8140511Z The checked recording contains 96 VM returns and nine full RAM comparisons. The cause, test order, three diffs and patch decisions match the live process run. This job starts no VM. The separate hosted VM trial stopped at processor verification.
+2026-12-30T23:37:51.0129233Z Artifact name is valid!
+2026-12-30T23:37:51.7388405Z SHA256 digest of uploaded artifact is 5d75e021f80588ed7fe30026baa1047f0414b2adb18b9467d0876dc93bc13c40

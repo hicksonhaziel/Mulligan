@@ -48,6 +48,35 @@ terminal colours, the test verdicts and any proposed patch. The
 Run `python3 tools/receipt.py --check` to check the SVG too. With reduced
 motion enabled the README shows the failure as a still.
 
+## Every order on GitHub
+
+[Start your own review](../../docs/mcp.md#run-the-review-on-github) or
+[open the run](https://github.com/hicksonhaziel/Mulligan/actions/runs/52863438218/job/163650518284).
+The [client](logs/github/result.jsonl) ran the shop against a
+[process server](logs/github/trials.jsonl). The cause and all three
+patch decisions matched the recording. The job started no VM. The
+[separate live VM attempt](../try/README.md) stopped at processor verification.
+
+We also tested whether a patch works after collecting the edited file
+from scratch. The [review script](../../tools/review.py) applied each
+verified diff in a temporary directory and checked the resulting file
+hash. Each order then ran in a separate interpreter with plain pytest.
+[All 24 orders](logs/github/orders.jsonl) include the failing test names.
+
+| Source | Whole orders passing | What went wrong |
+|---|---:|---|
+| Unchanged | 2/6 | Only putting the sale last hid the bug. |
+| Charge 3 | 0/6 | The sale always failed. |
+| Leave 4 | 2/6 | Putting the sale last still hid the bug. |
+| Restore in `finally` | 6/6 | No failure in this shop. |
+
+One manual dispatch of `review` with `pick=restore` at
+[13b14bb](https://github.com/hicksonhaziel/Mulligan/tree/13b14bb590cafdf265cb439087703fb484448925)
+ran on GitHub's Ubuntu 24.04 image 20261129.29.1 with CPython 3.12.3,
+pytest 9.2.0 and MCP 2.4.1. The [job excerpt](logs/github/job.log)
+includes the artifact digest. This process run did not collect a kernel
+version. The prediction only highlights one row.
+
 ## Check the result without a VM
 
 Run from the repository root with Python 3.11 or later.
