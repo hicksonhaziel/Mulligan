@@ -6,6 +6,9 @@ resolver = "3"
 edition = "2024"
 license = "Apache-2.0"
 version = "0.1.0"
+rust-version = "1.87"
+repository = "https://github.com/hicksonhaziel/Mulligan"
+publish = false
 
 [workspace.dependencies]
 libc = "0.2"
@@ -14,3 +17,12 @@ mulligan-notebook = { path = "notebook" }
 [profile.release]
 strip = true
 panic = "abort"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"
+dbg_macro = "deny"

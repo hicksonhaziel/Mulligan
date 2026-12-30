@@ -109,8 +109,8 @@ fn offline() {
         )
     };
     for fd in [file.as_raw_fd(), control.as_raw_fd()] {
-        // SAFETY: the peer owns these two live descriptors until exit.
         assert_eq!(
+            // SAFETY: the peer owns these two live descriptors until exit.
             unsafe { libc::fcntl(fd, libc::F_SETFD, libc::FD_CLOEXEC) },
             0
         );
@@ -196,7 +196,8 @@ fn offline() {
             _ => b'F',
         };
         if libc::WIFSIGNALED(status) {
-            println!("AGENT signal={}", libc::WTERMSIG(status));
+            // Standard output belongs to the replies that the host prints.
+            eprintln!("AGENT signal={}", libc::WTERMSIG(status));
         }
     }
 }
@@ -427,8 +428,8 @@ fn guest(service: bool) {
 fn init() -> ! {
     assert_eq!(std::process::id(), 1);
     for (kind, at) in [(c"proc", c"/proc"), (c"sysfs", c"/sys")] {
-        // SAFETY: constant C strings and no mount options.
         assert_eq!(
+            // SAFETY: constant C strings and no mount options.
             unsafe {
                 libc::mount(
                     kind.as_ptr(),
@@ -442,8 +443,8 @@ fn init() -> ! {
         );
     }
     if !std::path::Path::new("/dev/mem").exists() {
-        // SAFETY: private guest devtmpfs mount with no options.
         assert_eq!(
+            // SAFETY: private guest devtmpfs mount with no options.
             unsafe {
                 libc::mount(
                     c"devtmpfs".as_ptr(),

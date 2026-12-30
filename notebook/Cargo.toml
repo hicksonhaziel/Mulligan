@@ -3,7 +3,14 @@ name = "mulligan-notebook"
 edition.workspace = true
 license.workspace = true
 version.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "The shared memory format between Mulligan's host and guest"
 
 [dependencies]
 libc.workspace = true
 crc32fast = "1"
+
+[lints]
+workspace = true

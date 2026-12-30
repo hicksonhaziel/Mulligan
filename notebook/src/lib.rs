@@ -293,4 +293,54 @@ mod tests {
             }
         }
     }
+
+    /// The guest can write any word of this memory at any time. Whatever it
+    /// leaves there, the host must neither panic nor return more than the
+    /// limit. This does not stop a guest that computes a right checksum.
+    #[test]
+    fn a_hostile_guest_cannot_panic_the_host() {
+        let file = Book::new_file().unwrap();
+        // SAFETY: size-sealed file, mapped for its entire lifetime.
+        let book = unsafe { Book::map(&file, 0).unwrap() };
+        let mut seed = 0x9e37_79b9_7f4a_7c15u64;
+        let mut next = || {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            seed
+        };
+        let near = |n: u64, r: u64| match r % 6 {
+            0 => 0,
+            1 => u64::MAX - n % 9,
+            2 => LIMIT as u64 - 4 + n % 9,
+            3 => (2 * LIMIT) as u64 - 4 + n % 9,
+            4 => n % 64,
+            _ => n,
+        };
+        let words: Vec<usize> = (0..320)
+            .step_by(8)
+            .chain((JOB..JOB + 64).step_by(8))
+            .collect();
+        for round in 0..1_500u64 {
+            book.init();
+            book.publish(round + 1, round + 1, Task::Command);
+            // Look like a finished job, then damage a few header words.
+            book.set(STATE, DONE);
+            book.set(RECORD, round + 1);
+            book.set(RECORD + 24, round + 1);
+            book.set(256, round + 1);
+            book.set(264, round + 1);
+            for _ in 0..next() % 6 {
+                let at = words[(next() % words.len() as u64) as usize];
+                let value = near(next(), next());
+                book.set(at, value);
+            }
+            // CRC32 is no signature. Only a random record is refused here.
+            assert!(book.read(round + 1, round + 1).is_err());
+            let (tail, _) = book.incomplete(round + 1, round + 1);
+            assert!(tail.len() <= LIMIT);
+            let _ = book.read_command(round + 1, round + 1);
+            let _ = book.job();
+        }
+    }
 }

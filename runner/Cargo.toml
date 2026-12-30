@@ -3,7 +3,14 @@ name = "mulligan-host"
 edition.workspace = true
 license.workspace = true
 version.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Drives a marked virtax machine and reports its jobs"
 
 [dependencies]
 libc.workspace = true
 mulligan-notebook.workspace = true
+
+[lints]
+workspace = true
