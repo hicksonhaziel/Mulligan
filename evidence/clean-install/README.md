@@ -70,6 +70,10 @@ another new disk, **with no image fetched first**.
 | `worker.sh --undo` | Both programs have their first checksums | [Undo](logs/fixed/undo.log) |
 
 The machines for the last two runs were made with [this script](scripts/guest.sh).
+The build section of the install page also ran, as printed, on
+[an empty Ubuntu 24.04 of GitHub's](https://github.com/hicksonhaziel/Mulligan/actions/runs/52733543372),
+in 23 minutes. Only the clones and the copy to the server were left out.
+
 Everything else on these pages was measured with `f029a63f7` or earlier and was
 not run again.
 
