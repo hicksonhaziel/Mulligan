@@ -105,6 +105,7 @@ def invoke(tmp_path, mutation="", *args):
 def test_full_suite(tmp_path):
     result, events, cases = invoke(tmp_path)
     assert result.returncode == 0, result.stdout
+    assert "PytestRemovedIn10Warning" not in result.stdout, result.stdout
     assert events == [str(i) for i in range(1, 101)]
     assert [item.get("name") for item in cases] == [f"test_one[{i}]" for i in events]
     print(
@@ -126,3 +127,61 @@ def test_swap_packets(tmp_path):
     assert "misdirected report for item 13" in result.stdout
     assert len(cases) == 12 and events[-1] == "12"
     print("item 12 report rejected for item 13 before JUnit")
+
+
+def test_static_dependencies_are_opened_on_the_active_session(tmp_path):
+    (tmp_path / "test_deps.py").write_text("""
+import os
+import pytest
+from pathlib import Path
+parent = os.getpid()
+def log(line):
+    with Path("steps").open("a") as f:
+        print(line,file=f)
+@pytest.fixture(scope="session")
+def cheaper(request):
+    assert request.scope == "session" and isinstance(request.node,pytest.Session)
+    assert os.getpid()==parent
+    log("outer")
+    yield 3
+    log("close outer")
+@pytest.fixture(scope="session")
+def ready(cheaper,request):
+    assert request.scope == "session" and isinstance(request.node,pytest.Session)
+    assert os.getpid()==parent
+    log("inner")
+    yield cheaper
+    log("close inner")
+def test_first(ready): assert ready==3
+def test_next(ready): assert ready==3
+""")
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-p",
+            "mulligan.plugin",
+            "--mulligan-fork",
+            "-W",
+            "error::pytest.PytestDeprecationWarning",
+            "-q",
+        ],
+        cwd=tmp_path,
+        env=dict(
+            os.environ,
+            PYTEST_DISABLE_PLUGIN_AUTOLOAD="1",
+            PYTHONPATH=str(Path(__file__).resolve().parents[1]),
+        ),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        timeout=20,
+    )
+    assert result.returncode == 0, result.stdout
+    assert (tmp_path / "steps").read_text().splitlines() == [
+        "outer",
+        "inner",
+        "close inner",
+        "close outer",
+    ]

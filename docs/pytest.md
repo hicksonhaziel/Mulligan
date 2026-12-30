@@ -74,8 +74,9 @@ python -m pytest -p mulligan.plugin --mulligan-fork --junitxml=results.xml tests
 ```
 
 The [plugin](../pytest-mulligan/mulligan/plugin.py) collects once. It
-opens statically requested session fixtures before the loop, then forks
-one child per collected item. A normal child tears down its function,
+opens statically requested session fixtures in session scope before the
+loop, then forks one child per collected item. Pytest owns their cache
+and finalizers. A normal child tears down its function,
 class and module fixtures. The parent owns session teardown and runs
 it once. Parametrized session fixtures need more than one starting state
 and are refused. Dynamically requested fixtures can start in the child.

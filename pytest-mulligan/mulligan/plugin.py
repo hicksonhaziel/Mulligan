@@ -11,7 +11,10 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from _pytest.compat import NOTSET
+from _pytest.fixtures import SubRequest
 from _pytest.runner import runtestprotocol
+from _pytest.scope import Scope
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -49,7 +52,14 @@ def _prepare(session: pytest.Session) -> None:
                     "one mark cannot hold a parametrized session fixture"
                 )
             if fixture not in seen:
-                item._request.getfixturevalue(name)
+                # The session is active, the test function is not. A
+                # dynamic lookup on the item would be a request outside
+                # its lifetime. Execute the declared session fixture in
+                # its own scope so pytest owns caching and finalization.
+                request = SubRequest(
+                    item._request, Scope.Session, NOTSET, 0, fixture, _ispytest=True
+                )
+                fixture.execute(request=request)
                 seen.add(fixture)
 
 
