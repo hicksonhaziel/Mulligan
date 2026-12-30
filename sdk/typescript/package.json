@@ -1,0 +1,28 @@
+{
+  "name": "mulligan",
+  "version": "0.1.0",
+  "description": "Mark a running virtax machine, run jobs on it and take it back",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hicksonhaziel/Mulligan.git",
+    "directory": "sdk/typescript"
+  },
+  "engines": { "node": ">=22.18" },
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "tsc -p tsconfig.build.json",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2"
+  }
+}
