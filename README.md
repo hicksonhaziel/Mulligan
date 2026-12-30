@@ -118,17 +118,15 @@ What that does not say:
 |---|---|
 | 21,016 rewinds, on three marks | 0 wrong answers. 754 full comparisons of memory, processors and devices found no difference |
 | `rm -rf /*`, `DROP DATABASE`, `kill -9` of PostgreSQL, a kernel panic and `reboot -f`, 20 times each | 100 of 100 back, with the right rows, and a file read again from disk |
-| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. **One cannot show in our lab** |
+| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. The ninth cannot show in our lab. **[GitHub's machines](evidence/translations/README.md) catch it** |
 
-The last one is a skipped flush of the processor's address translations. Our
-lab is a virtual machine on an AMD server, and there [the system underneath
-flushes them](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kvm/svm/nested.c#L552)
-whenever a nested guest is entered or left. That is from the Linux source, and
-[its counters fit](evidence/clean-install/README.md#the-flush-underneath): 2.7
-flushes for each entry, and none while the guest is idle. Elsewhere the mistake does show: [another
-entry](https://github.com/iamrobertmoore/virtax-rewind) reports 211 wrong reads
-in 1,000 rewinds without a flush. Ours is in the code and
-[a test counts it](evidence/phase-7/README.md#nine-deliberate-mistakes).
+The last one is a skipped flush of the processor's address translations. No
+check during a run would see it, so it has a test of its own. On
+[four of GitHub's machines](evidence/translations/README.md), Intel and AMD, the
+guest read wrong memory in 1,000 of 1,000 rounds without our flush, and in none
+of 2,000 with it. Our lab hides the mistake, most likely because
+[the system underneath flushes](evidence/clean-install/README.md#the-flush-underneath)
+whenever a nested guest is entered or left.
 
 The one noticed late is a disk block, because `--prove` does not read the disk.
 

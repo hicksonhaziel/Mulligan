@@ -17,7 +17,7 @@ were in use. Then one return made the mistake.
 | One bit in a register | [Register read back](logs/faults-plain.log) | Same return |
 | One bit in a model-specific register | [Register read back](logs/faults-plain.log) | Same return |
 | One position in a disk queue | [Device compare](logs/faults-plain.log) | Same return |
-| **No flush of address translations** | **Nothing in our lab.** Only [a counter in KVM](logs/probe.log), in a test of its own | Never |
+| **No flush of address translations** | **Nothing in our lab.** [A test on GitHub's machines](../translations/README.md) does, on four of four. Here only [a counter in KVM](logs/probe.log) | Never during a run |
 | Clock not put back, three ways | [Clock read back, private pages](logs/faults-plain.log) | Before the next job ran |
 | One disk block left behind | [A read of the whole disk](logs/faults-scratch.log) in the guest. `--prove` did not see it | Next job |
 | An old reply under a new number | [The host refuses it](logs/faults-other.log) | Same job |
@@ -42,11 +42,13 @@ none while the guest was idle. That does not show which flush hid this mistake.
 The counter in the log here is from the level above. It shows 7.5 flushes per job with ours and
 6.7 without.
 
-Elsewhere the mistake does show. Another entry
+Elsewhere the mistake does show. We ran [a test of the same
+function](../translations/README.md) on four of GitHub's machines. Without the
+flush the guest read wrong memory in 1,000 of 1,000 rounds on each, and with it
+never. Another entry
 [reports 211 wrong reads in 1,000 rewinds](https://github.com/iamrobertmoore/virtax-rewind)
-without a flush of its own. Ours is in the code and
-[a test counts it](logs/probe.log). No check in this lab would tell if it
-stopped working.
+without a flush of its own. No check in this lab would tell if ours stopped
+working.
 
 **The disk is not part of `--prove`.** The jobs in this trial read all
 10 GiB past the page cache. The root was read-only at the mark, because a
