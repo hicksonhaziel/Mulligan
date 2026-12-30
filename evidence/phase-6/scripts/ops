@@ -63,6 +63,50 @@ case "$1" in
         cat "$name.log"
         find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$name.raw"
         ;;
+    faults-prove|faults-plain|faults-scratch|faults-other|faults-flush)
+        name=$1
+        shift
+        paths=()
+        for id in "$@"; do
+            [[ $id =~ ^mch_[a-zA-Z0-9_-]+$ ]]
+            test -S "$dir/$id.run"
+            paths+=("$dir/$id.run")
+        done
+        script=(faults.py "${name#faults-}")
+        [[ $name != faults-flush ]] || script=(flush.py)
+        timeout 1500 python3 -u "${script[@]}" "${paths[@]}" >"$name.log"
+        cat "$name.log"
+        ;;
+    timer)
+        bash timer.sh
+        ;;
+    load)
+        shift
+        paths=()
+        for id in "$@"; do
+            [[ $id =~ ^mch_[a-zA-Z0-9_-]+$ ]]
+            test -S "$dir/$id.run"
+            paths+=("$dir/$id.run")
+        done
+        timeout 400 python3 -u load.py 300 "${paths[@]}"
+        grep -F 'job rewound' /run/virtax/vmm/*.log >load.raw
+        ;;
+    long-prove|long-plain|long-waves)
+        test -S "$dir/$id.run"
+        case $1 in
+            long-prove) trial=(10000 steady 20) ;;
+            long-plain) trial=(10000 waves) ;;
+            long-waves) trial=(1016 waves 4) ;;
+        esac
+        timeout 7200 python3 -u long.py "$dir/$id.run" "${trial[@]}" >"$1.log" || { grep -v '^\[' "$1.log"; exit 1; }
+        grep -v '^\[' "$1.log"
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >"$1.raw"
+        ;;
+    scenes)
+        test -S "$dir/$id.run"
+        timeout 1500 python3 -u scenes.py "$dir/$id.run"
+        find /run/virtax/vmm -name '*.log' -type f -exec grep -hF 'job rewound' {} + >scenes.raw
+        ;;
     orders)
         exec timeout 900 ./rewind /run/virtax/vmm "$id"
         ;;

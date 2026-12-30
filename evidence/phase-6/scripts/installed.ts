@@ -64,7 +64,7 @@ async function action(vm: OciMachine, op: string, more: MachineId[] = []) {
 async function create(role: string, commands = false, app = "/mulligan-agent serve") {
   trace("image", role);
   const from = await client.image.oci("docker.io/library/alpine:3.24");
-  const boot = `if grep -q 'mulligan.commands=3' /proc/cmdline; then exec ${app}; fi; exec /bin/sleep 3600`;
+  const boot = `if grep -q 'mulligan.commands=3' /proc/cmdline; then ${app.includes("exec ") ? app : "exec " + app}; fi; exec /bin/sleep 3600`;
   trace("create", role);
   const vm = await machine.create({
     name: "return-" + role, from, cpus: 1, memory: GiB(1),
@@ -96,8 +96,8 @@ async function selected(vm: OciMachine, profile: string) {
 }
 
 // A machine that takes one command batch, with these files inside.
-async function jobs(role: string, files: Record<string, string>) {
-  const vm = await create(role, true);
+async function jobs(role: string, files: Record<string, string>, app?: string) {
+  const vm = await create(role, true, app);
   for (const [name, dest] of Object.entries(files)) {
     trace("install", name);
     await machine.fs.write(vm, dest, await readFile(root + "/" + name), { mode: 0o755 });
@@ -515,6 +515,73 @@ try {
       await action(vm, "release");
     }
     check(await usage(client, "limit-after") === initial, "pool did not return to baseline");
+  } else if (mode === "faults") {
+    // One machine for each planted mistake. A refused return leaves its
+    // machine parked, so no command can run in it afterwards.
+    const group = process.argv[3]!;
+    const count = { prove: 10, plain: 10, scratch: 1, other: 3, flush: 2 }[group];
+    if (!count) throw new Error("expected prove, plain, scratch, other or flush");
+    const initial = await usage(client, "faults-before", count * 3);
+    const files: Record<string, string> = { "mulligan-agent": "/mulligan-agent", "look.sh": "/look", "job.sh": "/job" };
+    // Both disk trials come first in their group.
+    const quiet = group === "scratch" || group === "other" ? "mount -o remount,ro / && exec /mulligan-agent serve" : undefined;
+    // A session that moves its pages is already waiting at the mark.
+    const moving = "/remap /tmp/remap.sock & until test -S /tmp/remap.sock; do sleep 0.1; done; exec /mulligan-agent serve";
+    if (group === "flush") files.remap = "/remap";
+    const all = group === "flush" ? moving : undefined;
+    const machines = [await jobs(`fault-${group}-1`, files, quiet ?? all)];
+    machines.push(...await Promise.all(Array.from({ length: count - 1 }, (_, i) => jobs(`fault-${group}-${i + 2}`, files, all))));
+    await action(machines[0]!, "faults-" + group, machines.slice(1).map(vm => vm.id));
+    for (const vm of machines) {
+      await remove(vm);
+      await action(vm, "release");
+    }
+    check(await usage(client, "faults-after") === initial, "pool did not return to baseline");
+  } else if (mode === "long") {
+    const trial = process.argv[3]!;
+    const vm = await jobs("long-" + trial, { "mulligan-agent": "/mulligan-agent", "job.sh": "/job", pages: "/pages" });
+    await action(vm, "long-" + trial);
+    await kernel(vm);
+    await remove(vm);
+    await action(vm, "release");
+  } else if (mode === "load") {
+    // The same page writes for 300 s, on the original build without marks
+    // and on ours with a return after each job.
+    const ours = process.argv[3] === "ours";
+    check(ours || process.argv[3] === "stock", "expected ours or stock");
+    const machines = await Promise.all(Array.from({ length: 6 }, async (_, i) => {
+      const role = `load-${process.argv[3]}-${i + 1}`;
+      if (ours) return jobs(role, { "mulligan-agent": "/mulligan-agent", "job.sh": "/job", pages: "/pages" });
+      const vm = await create(role);
+      await machine.fs.write(vm, "/pages", await readFile(root + "/pages"), { mode: 0o755 });
+      return vm;
+    }));
+    await action(machines[0]!, "timer");
+    if (ours) await action(machines[0]!, "load", machines.slice(1).map(vm => vm.id));
+    else {
+      const loop = "end=$(($(date +%s)+300)); n=0; while test $(date +%s) -lt $end; do /pages 0 >/dev/null; n=$((n+1)); done; echo $n";
+      const counts = await Promise.all(machines.map(vm => exec(vm, loop, undefined, 330)));
+      console.log("jobs", counts.map(n => n.trim()).join(" "));
+    }
+    await action(machines[0]!, "timer");
+    for (const vm of machines) {
+      await kernel(vm);
+      await remove(vm);
+      if (ours) await action(vm, "release");
+    }
+  } else if (mode === "scenes") {
+    const vm = await create("scenes", true, "/bin/sh /opt/work/heavy.sh");
+    await machine.fs.write(vm, "/jobs.tgz", await readFile(root + "/orm.tgz"));
+    await exec(vm, "cd / && tar -xzf /jobs.tgz && rm /jobs.tgz && rm -rf /opt/orm", undefined, 120);
+    for (const [name, dest] of [["heavy.sh", "/opt/work/heavy.sh"], ["scene.sh", "/scene"], ["mulligan-agent", "/mulligan-agent"]] as const)
+      await machine.fs.write(vm, dest, await readFile(root + "/" + name), { mode: 0o755 });
+    await exec(vm, "sync");
+    await selected(vm, "commands");
+    await exec(vm, 'timeout 60 sh -c "until test -s /tmp/heavy-ready; do sleep 0.1; done"', undefined, 70);
+    await action(vm, "scenes");
+    await kernel(vm);
+    await remove(vm);
+    await action(vm, "release");
   } else if (mode === "capture") {
     const vm = await find("commands");
     await kernel(vm);
