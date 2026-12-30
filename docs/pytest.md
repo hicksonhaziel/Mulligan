@@ -46,6 +46,76 @@ many tests ran and only the failed ones. The [client](python.md#a-whole-suite-th
 uses this to return only for those. The caller checks the index, node ID and
 outcome, including setup and teardown errors.
 
+### A first session in a guest
+
+This runs [the leaky suite](../examples/leaky-suite) on a
+[server with Mulligan](install.md). The guest has no network, so pytest and
+the plugin are copied in. Collect them with the Python version of the guest,
+here 3.12, which is also Ubuntu 24.04's.
+
+```bash
+cd ~/mulligan-src
+.venv/bin/python -m pip install --target ~/guest/site ./pytest-mulligan
+mkdir -p ~/guest/suite && cp examples/leaky-suite/test_shop.py ~/guest/suite/
+tar c -C ~/guest site suite > ~/guest.tar
+```
+
+Save this as `~/start.sh`. It opens the session, waits until the tests are
+collected and hands over to the agent. The mark follows.
+
+```sh
+#!/bin/sh
+export PYTHONPATH=/opt/site PYTHONDONTWRITEBYTECODE=1
+cd /opt/suite
+python3 -m pytest -p mulligan.plugin -p no:cacheprovider -q \
+    --mulligan-listen /tmp/session.sock >/tmp/pytest.log 2>&1 &
+until [ -s /tmp/session.ready ]; do
+    kill -0 $! || { cat /tmp/pytest.log; exit 1; }
+    sleep 0.1
+done
+sync
+exec /mulligan-agent serve
+```
+
+Make the machine. It sleeps until `/start.sh` is there. The image must have
+been [fetched before the install](install.md#2-install).
+
+```bash
+vx disk from-image docker.io/library/python:3.12-slim --name leaky-boot
+vx disk wait DISK
+vx machine create DISK --name leaky --cpus 1 --memory 1G -- \
+  sh -c '[ -x /start.sh ] || exec sleep 3600; exec /start.sh'
+vx machine wait MACHINE running
+vx machine fs write MACHINE /mulligan-agent --mode 755 --input ~/mulligan/mulligan-agent
+vx machine fs write MACHINE /tmp/guest.tar --input ~/guest.tar
+vx machine exec MACHINE -- tar x --no-same-owner -C /opt -f /tmp/guest.tar
+vx machine fs write MACHINE /start.sh --mode 755 --input ~/start.sh
+vx machine exec MACHINE -- sync
+vx machine stop MACHINE
+vx machine wait MACHINE stopped
+```
+
+Select it, start it and copy out the list of tests. Go on within
+three minutes, or the agent gives up.
+
+```bash
+echo commands | sudo tee /run/virtax/rewind/MACHINE
+vx machine start MACHINE
+vx machine wait MACHINE running
+until vx machine fs read MACHINE /tmp/session.ready > names.json; do sleep 1; done
+sudo .venv/bin/python -m mulligan.suite MACHINE names.json \
+  --why test_shop.py::test_receipt
+```
+
+```text
+no failure from the mark: test_shop.py::test_receipt
+3 tests, 1 failed, 1 not from the mark, 2.1 s
+test_shop.py::test_receipt: reproduced
+  after test_shop.py::test_sale
+```
+
+### What a return repeats
+
 A return before every test also repeats whatever setup a test needs
 after the mark. Module fixtures run again for each item. In the
 [Tortoise ORM suite](../evidence/phase-6/README.md#the-whole-tortoise-orm-suite)

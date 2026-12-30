@@ -28,7 +28,8 @@ await machine.marked(async (mark) => {
 ```
 
 The end of the callback unmarks. The machine keeps what it did since the last
-rewind, so rewind first to leave it clean.
+rewind, so rewind first to leave it clean. A machine takes one mark or one run
+each time it starts. Stop and start it before the next.
 
 ## Jobs
 
@@ -68,6 +69,8 @@ results.
 [Stand-ins](../sdk/typescript/test/client.test.ts) for both tools plant each
 fault. [Another set](../sdk/typescript/test/runner.test.ts) drives the real
 `mulligan-host` and `mulligan-agent` with a process fork in place of the
-machine. **This client has not marked a real machine yet.** The Python client
-[has](../evidence/phase-6/README.md#plain-once-then-only-the-failures), with
-the same tools and the same orders.
+machine. On a real one, both [examples](../examples/typescript)
+[gave the right answers](../evidence/clean-install/README.md), also after a job
+that panicked the guest. Longer runs so far used the
+[Python client](../evidence/phase-6/README.md#plain-once-then-only-the-failures),
+with the same tools and the same orders.

@@ -1,9 +1,11 @@
 """Change a file in a running machine, then take the machine back.
 
-    sudo python3 rewind.py MACHINE
+    sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \\
+        .venv/bin/python examples/python/rewind.py MACHINE
 
 Runs on the server that holds the machine. docs/install.md sets one up,
-selected as `manual`. `vx` must be signed in for the user who runs this.
+selected as `manual`, and shows how to run this. A machine can be marked once
+each time it starts.
 """
 
 import subprocess

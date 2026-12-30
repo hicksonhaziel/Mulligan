@@ -1,9 +1,9 @@
 """Run a few jobs. Each starts from the same marked instant.
 
-    sudo python3 jobs.py MACHINE
+    sudo .venv/bin/python examples/python/jobs.py MACHINE
 
 The machine is selected as `commands` and runs `mulligan-agent serve`.
-docs/notebook.md describes both.
+docs/notebook.md prepares one. It takes one run each time it starts.
 """
 
 import sys

@@ -123,8 +123,9 @@ What that does not say:
 The last one is a skipped flush of the processor's address translations. Our
 lab is a virtual machine on an AMD server, and there [the system underneath
 flushes them](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kvm/svm/nested.c#L552)
-whenever a nested guest is entered or left. We read that in the Linux source and
-have not measured it yet. Elsewhere the mistake does show: [another
+whenever a nested guest is entered or left. That is from the Linux source, and
+[its counters fit](evidence/clean-install/README.md#the-flush-underneath): 2.7
+flushes for each entry, and none while the guest is idle. Elsewhere the mistake does show: [another
 entry](https://github.com/iamrobertmoore/virtax-rewind) reports 211 wrong reads
 in 1,000 rewinds without a flush. Ours is in the code and
 [a test counts it](evidence/phase-7/README.md#nine-deliberate-mistakes).
@@ -139,6 +140,7 @@ suite with a leak, run twice. The second time every test runs in a fork of the
 prepared process.
 
 ```console
+$ git clone https://github.com/hicksonhaziel/Mulligan && cd Mulligan
 $ python3 -m venv .venv && . .venv/bin/activate
 $ python -m pip install ./pytest-mulligan
 $ examples/leaky-suite/run
@@ -157,19 +159,22 @@ need the real thing.
 
 **With a virtual machine.** [Install it on a disposable server](docs/install.md)
 with virtax 0.1.25. The page ends with a first rewind by hand. Then
-[run jobs and get JUnit](docs/notebook.md#installed-command-mode) or
-[prepare a pytest session](docs/pytest.md#inside-a-disposable-vm).
+[run jobs](docs/notebook.md#prepare-a-machine-for-jobs) or
+[find the leak in a pytest suite](docs/pytest.md#a-first-session-in-a-guest).
 
 ## Use it from code
 
-The same three calls in both languages, on the server that runs the machine.
+The same three calls in both languages, on the server that runs the machine,
+[as root](docs/install.md#4-the-same-from-code). Marks and jobs need
+[two different settings](docs/notebook.md#installed-command-mode), and a
+machine takes one mark or one run each time it starts.
 
 **Python**
 
 ```python
 from mulligan import Machine
 
-machine = Machine("mch_...")
+machine = Machine("mch_...", control="virtax-rewind")
 
 with machine.mark() as mark:
     ...            # break the guest
@@ -184,7 +189,7 @@ with machine.run(["/bin/sh", "/job", "{test}"]) as jobs:
 ```ts
 import { Machine } from "mulligan";
 
-const machine = new Machine("mch_...");
+const machine = new Machine("mch_...", { control: "virtax-rewind" });
 
 await machine.marked(async (mark) => {
   // break the guest
@@ -259,7 +264,9 @@ needs no virtual machine, and it cannot replace one: the logs come from
   [installed runs](evidence/phase-6/README.md#reproduce-on-an-isolated-install)
   use one processor. Two ran only [in the lab harness](evidence/phase-5/README.md).
 - No network device. Tests that need the network do not work.
-- One mark at a time. There is no going back to an older one.
+- Its image must be [fetched before our build is installed](docs/install.md#2-install).
+  A later virtax commit fixes this, and our fork does not have it yet.
+- One mark each time it starts. There is no going back to an older one.
 
 **What a test can notice**
 

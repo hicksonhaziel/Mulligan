@@ -1,10 +1,12 @@
 /**
  * Change a file in a running machine, then take the machine back.
  *
- *     sudo node rewind.mts MACHINE
+ *     sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
+ *         node examples/typescript/rewind.mts MACHINE
  *
  * Runs on the server that holds the machine. docs/install.md sets one up,
- * selected as `manual`. `vx` must be signed in for the user who runs this.
+ * selected as `manual`, and shows how to run this. A machine can be marked once
+ * each time it starts.
  */
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";

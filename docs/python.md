@@ -2,16 +2,16 @@
 
 [client.py](../pytest-mulligan/mulligan/client.py) marks, rewinds and
 runs jobs on one prepared machine. It starts the two local tools, so it
-runs on the machine's own worker with their rights. Build them first,
-`mulligan-host` in this repository and the
-[rewind example](https://github.com/hicksonhaziel/virtax/blob/a7f950580/worker/vmm/examples/rewind.rs)
-in the virtax fork. [Select the machine](notebook.md#installed-command-mode)
+runs on the machine's own worker with their rights. [The install page](install.md)
+builds both and puts them on the `PATH`, `mulligan-host` from this repository and
+the [rewind example](https://github.com/hicksonhaziel/virtax/blob/a7f950580/worker/vmm/examples/rewind.rs)
+from the virtax fork as `virtax-rewind`. [Select the machine](notebook.md#installed-command-mode)
 as `manual` for single marks or as `commands` for jobs.
 
 ```python
 from mulligan import Machine
 
-machine = Machine("mch_...", control="./rewind", host="./mulligan-host")
+machine = Machine("mch_...", control="virtax-rewind")
 
 with machine.mark() as mark:      # manual
     ...                           # change the guest, look at it
@@ -22,7 +22,8 @@ with machine.run(["/bin/sh", "/job", "{test}"]) as jobs:   # commands
 ```
 
 The end of a `with` block unmarks. The machine keeps what it did since
-the last rewind, so rewind first to leave it clean. If an order fails,
+the last rewind, so rewind first to leave it clean. A machine takes one mark or
+one run each time it starts. Stop and start it before the next. If an order fails,
 goes unanswered or gets a wrong reply, the call raises and the mark
 counts as lost. Throw that machine away. The [tests](../pytest-mulligan/tests/test_client.py)
 plant each of these faults.
@@ -57,7 +58,7 @@ As one command, with a copy of the guest's `/tmp/session.ready`:
 
 ```bash
 python -m mulligan.suite mch_... names.json --order order.json \
-  --why 'tests/test_a.py::test_b' --host ./mulligan-host
+  --why 'tests/test_a.py::test_b'
 ```
 
 On [all 2,579 Tortoise ORM tests](../evidence/phase-6/logs/limit/new/command-17-198.log)
@@ -65,7 +66,7 @@ in one shuffled order this took 122 seconds. It split 29 failures into
 14 that no longer fail from the mark, one of them normally skipped, and
 15 that fail there too.
 
-This needs a [session prepared with the plugin](pytest.md#inside-a-disposable-vm).
+This needs a [session prepared with the plugin](pytest.md#a-first-session-in-a-guest).
 It misses tests that pass only because an earlier one ran. Only a
 return before every test finds those. `why` first runs the victim
 alone twenty times, so ask about one test at a time.

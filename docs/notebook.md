@@ -165,6 +165,46 @@ and reserves it for deletion. A stopped controller cannot reopen the run.
 The [socket tests](https://github.com/hicksonhaziel/virtax/blob/51b67a543/worker/vmm/src/orders/run/tests.rs)
 substitute a fake machine for KVM.
 
+### Prepare a machine for jobs
+
+[Install the server](install.md) first, with `mulligan-host` and the
+repository on it. The agent goes into the guest, at `/mulligan-agent`. This
+machine sleeps on its first start, so that the agent can be copied in, and
+runs it on every later one. It has no network.
+
+```bash
+vx disk from-image docker.io/library/alpine:3.24 --name jobs-boot
+vx disk wait DISK
+vx machine create DISK --name jobs --cpus 1 --memory 1G -- \
+  sh -c '[ -x /mulligan-agent ] || exec sleep 3600; exec /mulligan-agent serve'
+vx machine wait MACHINE running
+vx machine fs write MACHINE /mulligan-agent --mode 755 --input ~/mulligan/mulligan-agent
+vx machine exec MACHINE -- sync
+vx machine stop MACHINE
+vx machine wait MACHINE stopped
+```
+
+Select it on the server, start it, and run the example within three minutes.
+After that the agent gives up.
+
+```bash
+echo commands | sudo tee /run/virtax/rewind/MACHINE
+vx machine start MACHINE
+vx machine wait MACHINE running
+cd ~/mulligan-src
+sudo .venv/bin/python examples/python/jobs.py MACHINE
+```
+
+It prints five lines that start with `pass`. A machine takes one run each time
+it starts, so stop and start it before the next.
+
+```bash
+sudo node examples/typescript/jobs.mts MACHINE
+```
+
+Here job 3 panics the guest's kernel. It comes back as `crash`, and job 4
+passes. Clean up as in [the first rewind](install.md#3-the-first-rewind).
+
 ## Restoring a prepared session
 
 On the isolated worker, set the stopped parent to `source` in the same
