@@ -1,0 +1,45 @@
+# Manual process demonstration and recorded evidence. No KVM or worker access.
+name: review
+on:
+  workflow_dispatch:
+    inputs:
+      pick:
+        description: "Which patch will pass? Replace the sale price, append a reset to 4, or restore the old price."
+        type: choice
+        required: true
+        default: replace
+        options:
+          - replace
+          - append
+          - restore
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Live process demo and recorded VM checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install the locked Python package and MCP SDK
+        working-directory: pytest-mulligan
+        run: uv sync --locked --no-dev --extra mcp --python 3.12
+      - name: Check the recording, try three edits and run every order in plain pytest
+        env:
+          PICK: ${{ inputs.pick }}
+        run: |
+          pytest-mulligan/.venv/bin/python tools/review.py shop-review --pick "$PICK"
+          cat shop-review/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shop-review
+          path: shop-review/
+          retention-days: 7
+          if-no-files-found: error

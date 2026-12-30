@@ -14,6 +14,26 @@ edit makes the receipt pass five times. The sale fails all five times.
 A `finally` block passes the entire order, then the original failure
 reappears when the client asks for the untouched suite.
 
+## Run the review on GitHub
+
+In a fork that you can write to, enable Actions and open **Actions →
+review → Run workflow** on the default branch. Pick the edit you expect
+to pass. All three run regardless of your choice. A wrong guess still
+gets a report.
+
+[The job](../.github/workflows/review.yml) runs the client on Linux
+using process forks. It verifies [the VM recording](../evidence/repairs/README.md)
+and compares the cause, order, edits and decisions. It then applies each
+verified diff to a temporary copy and runs plain pytest in a fresh
+interpreter for every possible order of the three tests. The summary
+shows how often each edit preserves the sale and the receipt. Download
+`shop-review` and open `shop.html` to step through the recorded returns.
+The artifact also includes the live answers, diffs and each order's failures.
+
+The workflow needs no server or secrets. It starts no virtual machine.
+A separate [hosted VM attempt](../evidence/try/README.md) stopped
+at processor verification.
+
 ## Try it on Linux
 
 From the repository root, install the optional extra in a virtual
@@ -23,6 +43,15 @@ environment. Use an unprivileged account for the process control.
 python3 -m venv .venv
 .venv/bin/pip install './pytest-mulligan[mcp]'
 .venv/bin/python examples/agent/try_shop.py --local
+```
+
+To run the same review locally, use the virtual environment above with
+Git, Bash and Python 3.11 or newer. Give it a new output directory.
+
+```sh
+out=$(mktemp -d)
+.venv/bin/python tools/review.py "$out/shop-review" --pick replace
+echo "$out/shop-review/shop.html"
 ```
 
 The process control shares the operating system and external state.
