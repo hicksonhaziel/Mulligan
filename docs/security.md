@@ -45,6 +45,11 @@ Keep them free of secrets. Use this mode only on a disposable copy with
 no credentials. A file selected for replay can be written or removed
 inside that copy. Tests must not race the observer.
 
+The [PostgreSQL check](changes.md#postgresql) can commit writes to
+registered tables. Use a new cluster inside the guest with only test data
+and a private Unix socket. The suite owns the connection. Never point
+the demo at an existing database.
+
 ## What a hostile test could do
 
 A test runs as root in its guest, so assume that it controls everything there.

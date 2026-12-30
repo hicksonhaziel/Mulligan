@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+from mulligan import postgres
 from mulligan.engine import LIMIT, Reply
 from mulligan.errors import MachineLost
 from mulligan.pack import _IGNORE
@@ -56,6 +57,8 @@ class _Server:
         if session.testsfailed or not session.items or sys.gettrace():
             raise pytest.UsageError("need a complete collection without tracing")
         _prepare(session)
+        if postgres.active():
+            raise pytest.UsageError("registered PostgreSQL checks need a disposable VM")
         if len(os.listdir("/proc/self/task")) != 1:
             raise pytest.UsageError("only fork a single-threaded session")
         names = [item.nodeid for item in session.items]

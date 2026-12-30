@@ -100,6 +100,42 @@ The [controls](../pytest-mulligan/tests/test_observe.py) exercise changes
 in both directions, opaque objects with inspection hooks, an aliased
 list, a value that moved during an edit, and files that must stay closed.
 
+## PostgreSQL
+
+The [example](../examples/postgres) registers a Psycopg 3 connection from
+a guest session fixture. Supply a **disposable local test database**.
+There is no connection string in the trial request.
+
+```python
+from mulligan.postgres import watch
+
+with watch(conn, tables=["mulligan_prices"], settings=["enable_seqscan"]):
+    yield conn
+```
+
+The [adapter](../pytest-mulligan/mulligan/postgres.py) uses
+[Psycopg's libpq interface](https://www.psycopg.org/psycopg3/docs/api/pq.html)
+to read byte results without calling project row factories, cursors or
+type loaders. It requires one ordinary idle autocommit connection over
+a Unix socket. Register it before the mark. A process fork cannot share it.
+
+- Select up to eight ordinary tables in `public`, each with
+  `id int PRIMARY KEY, value int NOT NULL` and at most 64 rows. Names
+  must be simple lower-case identifiers. A row can be inserted, removed
+  or changed. A write checks the table identity and the old value.
+- The [catalog checks](https://www.postgresql.org/docs/18/catalog-pg-class.html)
+  exclude views, custom types, triggers, rules, policies, inheritance,
+  generated columns, extra indexes and check constraints. Use the stock
+  search path, no concurrent writers or schema changes and no extensions
+  that run code on a read.
+- Select `work_mem`, `enable_hashjoin`, `enable_seqscan` or `TimeZone`.
+  The setting is for this session. It uses
+  [current_setting and set_config](https://www.postgresql.org/docs/18/functions-admin.html).
+  Other connections can see committed rows and have their own settings.
+- Inspection runs SELECT statements. Those reads can change statistics,
+  caches and query history. The comparison covers selected row values and
+  settings. Restoring a value commits a new write. The VM return resets
+  the database between trials.
 
 ## Related work
 

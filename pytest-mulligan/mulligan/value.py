@@ -96,7 +96,9 @@ class Change:
         domain, owner, name = self.slot
         if domain == "cwd":
             return "os.getcwd()"
-        if domain in ("env", "module", "file", "row", "setting"):
+        if domain == "row":
+            return f"{owner}[{name}].value"
+        if domain in ("env", "module", "file", "setting"):
             base = f"{owner}[{json.dumps(name)}]"
         else:
             base = f"{owner}.{name}"

@@ -39,6 +39,8 @@ def _display(kind: str, encoded: str) -> str:
         return "absent"
     if kind == "module" and data is not None:
         return "package search path"
+    if kind == "setting" and data in ("on", "off"):
+        return str(data)
     if kind in ("env", "cwd", "file", "sys", "setting"):
         return "present"
     if data is None or type(data) in (bool, int, float):
