@@ -106,7 +106,11 @@ class Canned:
 
 
 def event(name):
-    return {"nodeid": name, "outcome": "failed"}
+    return {
+        "index": ALL.index(name) + 1 if name in ALL else 0,
+        "nodeid": name,
+        "outcome": "failed",
+    }
 
 
 @pytest.mark.parametrize(
@@ -155,7 +159,9 @@ def test_the_victim_is_not_its_own_suspect():
         def request(self, text):
             tests = json.loads(text)["tests"]
             asked.append(tests)
-            answer = [{"nodeid": ALL[tests[-1] - 1], "outcome": "passed"}]
+            answer = [
+                {"index": tests[-1], "nodeid": ALL[tests[-1] - 1], "outcome": "passed"}
+            ]
             return Reply("pass", 0, b"\n" + json.dumps(answer).encode(), 1)
 
     asked = []
@@ -166,8 +172,9 @@ def test_the_victim_is_not_its_own_suspect():
 
 
 def test_a_skip_from_the_mark_is_no_failure():
-    answer = [{"nodeid": ALL[4], "outcome": "skipped"}]
+    answer = [{"index": 5, "nodeid": ALL[4], "outcome": "skipped"}]
     assert Suite(Canned(answer), ALL).fails((), ALL[4]) is False
+    assert Suite(Canned(answer), ALL).why(ALL[4], ALL).reason == "victim skipped"
     # A skip of some other test is still a wrong answer.
     with pytest.raises(RuntimeError, match="misdirected"):
         Suite(Canned(answer), ALL).fails((), ALL[3])
@@ -176,3 +183,29 @@ def test_a_skip_from_the_mark_is_no_failure():
 def test_the_listener_is_private(tmp_path):
     Fresh(tmp_path).request('{"tests":[2],"last":true}')
     assert (tmp_path / "1" / "s.sock").stat().st_mode & 0o777 == 0o600
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        [{**event(ALL[0]), "index": True}],
+        [event(ALL[0]), event(ALL[0])],
+        [{**event(ALL[1]), "index": 1}],
+        [{**event(ALL[1]), "outcome": "passed"}],
+        None,
+        [{}],
+        ["x"],
+    ],
+)
+def test_a_false_failure_never_becomes_a_leak(bad):
+    with pytest.raises(RuntimeError, match=r"malformed|do not belong"):
+        Suite(Canned({"ran": len(ALL), "bad": bad}), ALL).triage(ALL)
+
+
+def test_a_cut_verdict_is_an_infrastructure_error():
+    class Cut:
+        def request(self, text):
+            return Reply("pass", 5, b'nid":"test"}]', 1)
+
+    with pytest.raises(RuntimeError, match="incomplete trial verdict"):
+        Suite(Cut(), ALL).fails((), ALL[0])

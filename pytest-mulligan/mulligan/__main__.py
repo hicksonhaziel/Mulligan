@@ -12,6 +12,7 @@ from types import FrameType
 from typing import Any
 
 from mulligan.errors import MulliganError
+from mulligan.local import local
 from mulligan.suite import Suite
 from mulligan.worker import Worker
 
@@ -48,6 +49,8 @@ def _report(
 def _show(report: dict[str, Any]) -> None:
     failed = len(report["steady"]) + len(report["leaks"])
     unit = "test" if report["ran"] == 1 else "tests"
+    if report["backend"] == "process":
+        print("Process control. External state is shared.")
     print(f"{report['ran']} {unit}, {failed} failed in order")
     for test in report["steady"]:
         print(f"  fails alone too  {test}")
@@ -65,29 +68,42 @@ def _interrupt(_number: int, _frame: FrameType | None) -> None:
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mulligan")
-    commands = parser.add_subparsers(required=True)
+    commands = parser.add_subparsers(required=True, dest="command")
     run = commands.add_parser("run", help="create a guest, test, explain and retire it")
     run.add_argument(
         "image", help="trusted Python 3.11+ image with project dependencies"
     )
-    run.add_argument("directory", type=Path, help="directory of trusted pytest tests")
     run.add_argument(
         "--agent", type=Path, default=os.environ.get("MULLIGAN_AGENT", "mulligan-agent")
     )
-    run.add_argument("--timeout", type=int, default=1200, help="seconds per trial")
-    run.add_argument("--order", type=Path, help="JSON list of node IDs in order")
-    run.add_argument("--why", metavar="NODE", help="explain only this test")
-    run.add_argument("--json", action="store_true", help="print one JSON report")
+    process = commands.add_parser("local", help="process control for trusted tests")
+    for cmd in (run, process):
+        cmd.add_argument(
+            "directory", type=Path, help="directory of trusted pytest tests"
+        )
+        cmd.add_argument(
+            "--timeout",
+            type=int,
+            default=60 if cmd is process else 1200,
+            help="seconds per trial",
+        )
+        cmd.add_argument("--order", type=Path, help="JSON list of node IDs in order")
+        cmd.add_argument("--why", metavar="NODE", help="explain only this test")
+        cmd.add_argument("--json", action="store_true", help="print one JSON report")
     args = parser.parse_args(argv)
     # A command started by a non-interactive shell may inherit SIG_IGN.
     interrupts = signal.signal(signal.SIGINT, _interrupt)
     termination = signal.signal(signal.SIGTERM, _interrupt)
     try:
-        with Worker().session(args.image, args.directory, args.agent, args.timeout) as (
-            suite,
-            names,
-        ):
+        is_local = args.command == "local"
+        session = (
+            local(args.directory, args.timeout)
+            if is_local
+            else Worker().session(args.image, args.directory, args.agent, args.timeout)
+        )
+        with session as (suite, names):
             report = _report(suite, names, args)
+            report["backend"] = "process" if is_local else "virtax"
     except KeyboardInterrupt:
         print("mulligan interrupted", file=sys.stderr)
         return 130

@@ -70,6 +70,14 @@ def run(
     return bytes(output) + b"\n" + json.dumps(result, separators=(",", ":")).encode()
 
 
+def answer(session: pytest.Session, order: bytes) -> bytes:
+    """Handle the same order in the process control and the guest."""
+    request = json.loads(order)
+    os.environ["MULLIGAN_SCHEDULE"] = str(request.get("schedule", 0))
+    only = {k: request.get(k) is True for k in ("last", "bad")}
+    return run(session, request["tests"], **only)
+
+
 def listen(session: pytest.Session, path: Path) -> bool:
     with socket.socket(socket.AF_UNIX) as server:
         # Never open to other users, not even between bind and a chmod.
@@ -89,10 +97,7 @@ def listen(session: pytest.Session, path: Path) -> bool:
             if order == b"stop":
                 conn.sendall(b"stopped")
                 return True
-            request = json.loads(order)
-            os.environ["MULLIGAN_SCHEDULE"] = str(request.get("schedule", 0))
-            only = {k: request.get(k) is True for k in ("last", "bad")}
-            conn.sendall(run(session, request["tests"], **only))
+            conn.sendall(answer(session, order))
             # This execution is discarded on return. Teardown only runs
             # when the host ends the batch at the original listener.
             os._exit(0)

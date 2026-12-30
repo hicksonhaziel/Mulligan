@@ -54,6 +54,10 @@ Both are a `MulliganError`, which is a `RuntimeError`.
 
 ## Without a machine
 
+`mulligan local examples/leaky-suite` runs the order search with process
+forks and copies of the test tree. Run only trusted, single-threaded tests.
+Files outside that tree and database connections can still be shared.
+
 `--mulligan-fork` runs each test in a fork of the prepared pytest
 process. That undoes changes to process memory, not to files or
 databases.

@@ -38,6 +38,29 @@ two kinds of interruption, cleanup and refusal on a changed identity.
 
 ## Without a machine
 
+Run this from the repository root after installing the package. The
+receipt is supposed to fail. That gives exit 1.
+
+```sh
+mulligan local examples/leaky-suite
+```
+
+The [process control](../pytest-mulligan/mulligan/local.py) accepts the
+same directory, order and explanation options. It runs **trusted code on
+your computer**, without root. It collects once in a temporary copy, with
+automatic plugin loading disabled. Each order runs in a fork with its
+own copy of the prepared tree. It keeps the original paths inside this
+temporary directory, so both relative paths and files next to a test
+refer to the new copy. Teardown runs once in the parent.
+
+Use small trees and single-threaded Linux sessions. Symlinks can lead
+outside the copy. Open files, other directories, subprocesses and database
+connections can still be shared. A pass here says nothing about a rewind.
+The [process tests](../pytest-mulligan/tests/test_local.py) exercise file
+and memory isolation, timeouts, missing results and failed teardown.
+
+### Run each test in its own process
+
 Install the local plugin in a Linux environment with Python 3.11 or
 later and pytest 9. Enable it explicitly for a trusted, single-threaded
 suite.

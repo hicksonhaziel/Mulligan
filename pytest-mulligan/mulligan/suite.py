@@ -36,6 +36,10 @@ class Triage:
     steady: tuple[str, ...]  # fail both ways
 
 
+class _Skipped(Exception):
+    pass
+
+
 class Suite:
     """`names` is the collection in /tmp/session.ready, in its order."""
 
@@ -47,32 +51,73 @@ class Suite:
             raise ValueError("node IDs repeat")
         self._lock = Lock()  # one guest, so callers take turns
 
-    def _ask(self, tests: Sequence[str], **more: bool) -> Any:
-        order = {"tests": [self._index[name] for name in tests], **more}
+    def _ask(self, tests: Sequence[str], **more: object) -> Any:
+        if not tests or any(name not in self._index for name in tests):
+            raise ValueError("expected collected tests")
+        request = {"tests": [self._index[name] for name in tests], **more}
+        text = json.dumps(request, separators=(",", ":"))
+        if len(text) > 60000:
+            raise ValueError("order exceeds the notebook command area")
         with self._lock:
-            reply = self._engine.request(json.dumps(order, separators=(",", ":")))
+            reply = self._engine.request(text)
         if reply.outcome != "pass":
             raise TrialError(f"incomplete trial: {reply.outcome}")
-        return json.loads(reply.output.rpartition(b"\n")[2])
+        try:
+            return json.loads(reply.output.rpartition(b"\n")[2])
+        except (ValueError, RecursionError) as exc:
+            raise TrialError("incomplete trial verdict") from exc
+
+    def _matches(self, event: Any, name: str) -> bool:
+        return (
+            isinstance(event, dict)
+            and event.get("nodeid") == name
+            and type(event.get("index")) is int
+            and event["index"] == self._index[name]
+        )
 
     def failures(self, tests: Sequence[str]) -> tuple[str, ...]:
         """Run the tests in order without a return. Give the failed ones."""
         if len(set(tests)) != len(tests):
             raise ValueError("a test occurs twice")
         answer = self._ask(tests, bad=True)
+        if (
+            not isinstance(answer, dict)
+            or type(answer.get("ran")) is not int
+            or not isinstance(answer.get("bad"), list)
+        ):
+            raise TrialError("malformed order verdict")
         if answer["ran"] != len(tests):
             raise TrialError(f"only {answer['ran']} of {len(tests)} tests ran")
         place = {name: i for i, name in enumerate(tests)}
-        bad = tuple(event["nodeid"] for event in answer["bad"])
-        at = [place.get(name, -1) for name in bad]
-        if at != sorted(set(at)) or -1 in at:
-            raise TrialError("failures do not belong to this order")
-        return bad
+        bad: list[str] = []
+        for event in answer["bad"]:
+            name = event.get("nodeid") if isinstance(event, dict) else None
+            if (
+                not isinstance(name, str)
+                or name not in place
+                or not self._matches(event, name)
+                or event.get("outcome") not in ("failed", "error")
+                or (bad and place[name] <= place[bad[-1]])
+            ):
+                raise TrialError("failures do not belong to this order")
+            bad.append(name)
+        return tuple(bad)
+
+    def _victim(self, before: Sequence[str], victim: str) -> dict[str, Any]:
+        answer = self._ask((*before, victim), last=True)
+        if (
+            not isinstance(answer, list)
+            or len(answer) != 1
+            or not self._matches(answer[0], victim)
+        ):
+            raise TrialError(f"missing or misdirected trial for {victim}")
+        event: dict[str, Any] = answer[0]
+        return event
 
     def fails(self, before: Sequence[str], victim: str) -> bool:
         """Does the victim fail after these tests, from the mark?"""
-        (event,) = self._ask((*before, victim), last=True)
-        if event["nodeid"] == victim and event["outcome"] == "skipped":
+        event = self._victim(before, victim)
+        if event.get("outcome") == "skipped":
             return False
         return trial_verdict(victim, "pass", event)
 
@@ -86,7 +131,17 @@ class Suite:
     def why(self, victim: str, tests: Sequence[str]) -> Finding:
         """Which tests before the victim in this order make it fail?"""
         tests = tuple(tests)
-        return why(victim, tests[: tests.index(victim)], self.fails)
+
+        def trial(before: tuple[str, ...], name: str) -> bool:
+            event = self._victim(before, name)
+            if event.get("outcome") == "skipped":
+                raise _Skipped
+            return trial_verdict(name, "pass", event)
+
+        try:
+            return why(victim, tests[: tests.index(victim)], trial)
+        except _Skipped:
+            return Finding("victim skipped")
 
 
 def main(argv: Sequence[str] | None = None) -> None:
