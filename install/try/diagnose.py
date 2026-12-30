@@ -23,6 +23,12 @@ CLUES = {
     "worker": ("worker", "scheduling"),
     "machine identity": ("confirm ownership", "ambiguous", "replaced machine"),
     "controller": ("controller", "control tool", "the run is lost"),
+    "end of stream": (
+        "failed to fill whole buffer",
+        "unexpected eof",
+        "connection reset",
+        "broken pipe",
+    ),
     "order": ("order failed", "incomplete trial", "misdirected", "job failed"),
     "return": ("rewind", "restore", "mismatch", "disagrees"),
     "kernel diagnostic": (
@@ -35,6 +41,42 @@ CLUES = {
     "test collection": ("collection", "importerror", "modulenotfounderror"),
     "python error": ("traceback", "exception", "syntaxerror"),
 }
+
+
+# A failed session can park the guest. The VMM records why on the host,
+# sometimes with private details alongside. Emit only these fixed strings.
+RUN_CLUES = (
+    "the local run ended",
+    "machine stopped",
+    "guest stopped",
+    "controller disconnected",
+    "expected a mark bell",
+    "missing fresh mark",
+    "invalid or duplicate bell",
+    "missing unmark",
+    "a processor has ended",
+    "stale mark",
+    "scratch",
+    "put-away",
+    "module-backed ram",
+    "release guest memory",
+    "retained page",
+    "private page",
+    "identical but private",
+    "checking processor",
+    "restoring processor",
+    "xsave",
+    "msr",
+    "tsc",
+    "clock",
+    "kvm",
+    "differs",
+    "mismatch",
+    "os error",
+    "no space left",
+    "cannot allocate memory",
+    "resource temporarily unavailable",
+)
 
 
 def read(path):
@@ -56,6 +98,9 @@ def summary(folder):
         "live-returns",
         "returns.raw",
         "added-warnings",
+        "vmm",
+        "release",
+        "kernel",
         "kernel-checked",
         "guest-errors",
         "pytest-log",
@@ -67,6 +112,7 @@ def summary(folder):
         ("command", "error"),
         ("CLI", "cli.*"),
         ("audit", "audit.log"),
+        ("VMM", "vmm"),
         ("guest", "kernel"),
         ("pytest", "pytest-log"),
         ("console", "console"),
@@ -80,6 +126,13 @@ def summary(folder):
         for hint, words in CLUES.items():
             if any(word in messages for word in words):
                 print(label, "mentions", hint)
+        if label in ("VMM", "command"):
+            for line in messages.splitlines():
+                if label == "VMM" and "error" not in line:
+                    continue
+                for clue in RUN_CLUES:
+                    if clue in line:
+                        print(label, "error mentions", clue)
     for key in ("machine", "disk", "settings"):
         before, after = (folder / (when + "-" + key) for when in ("begin", "check"))
         if before.exists() and after.exists():

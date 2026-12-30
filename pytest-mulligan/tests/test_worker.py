@@ -2,6 +2,8 @@
 
 import json
 import os
+import shlex
+import subprocess
 import sys
 import tarfile
 from pathlib import Path
@@ -74,6 +76,8 @@ else:
         print(json.dumps(item))
     elif verb == "remove":
         assert rest == [key]
+        if not is_vm and (root / "mch_1").exists():
+            sys.exit(4)  # disk still attached
         if is_vm: assert item["phase"] == "stopped"
         path.unlink()
         print(json.dumps({"removed":key}))
@@ -85,8 +89,19 @@ else:
             assert (root / "settings" / key).read_text() == "commands\n"
         item["phase"] = item["wanted"] = "running" if verb=="start" else "stopped"
         path.write_text(json.dumps(item))
+    elif verb == "logs":
+        print("console")
     elif verb == "exec":
         assert rest[1] == "--"
+        if rest[2:] == ["uname", "-r"]:
+            print("release")
+        if rest[2:] == ["dmesg"]:
+            if case == "unreadable": sys.exit(4)
+            print("WARNING: example" if case == "warning" else "kernel")
+        if case == "parked" and "uname" in rest:
+            (root / "blocked").touch()
+            signal.alarm(4)
+            signal.pause()
         if "session.ready" in rest[-1]:
             if case == "collect": sys.exit(5)
             print('["test_x.py::test_a","test_x.py::test_b"]')
@@ -111,6 +126,8 @@ for i, line in enumerate(sys.stdin,1):
     if os.environ.get("CASE") in ("cancel", "terminate"):
         os.kill(os.getppid(), signal.SIGINT if os.environ["CASE"]=="cancel" else signal.SIGTERM)
         break
+    if os.environ.get("CASE") == "parked":
+        sys.exit("controller disconnected")
     order = json.loads(line)
     tests = order["tests"]
     bad = tests == [1,2]
@@ -150,6 +167,67 @@ def check_retired(root):
     assert (root / "dsk_2").read_text() == "existing"
     assert (root / "settings/mch_2").read_text() == "manual"
     return [line[-1] for line in calls if "remove" in line]
+
+
+def audited(tmp_path, monkeypatch, case):
+    """Use both demo wrappers, changing only the worker paths."""
+    args = tools(tmp_path, monkeypatch)
+    root = Path(__file__).resolve().parents[2]
+    capture = tmp_path / "audit"
+    capture.mkdir()
+    (tmp_path / "logs").mkdir()
+    (tmp_path / "logs/ours.log").write_text("job rewound job=1\n")
+    for name, source, old, new in (
+        ("trace", "install/try/trace.sh", "/usr/local/bin/vx", "vx"),
+        ("watch", "evidence/causes/scripts/watch.sh", "/run/virtax/vmm", "logs"),
+    ):
+        script = tmp_path / name
+        script.write_text(
+            (root / source).read_text().replace(old, shlex.quote(str(tmp_path / new)))
+        )
+        script.chmod(0o700)
+    monkeypatch.setenv("CASE", case)
+    monkeypatch.setenv("CAPTURE", str(capture))
+    monkeypatch.setenv("REAL_VX", str(tmp_path / "trace"))
+    worker = Worker(vx=str(tmp_path / "watch"), settings=tmp_path / "settings")
+    monkeypatch.setattr(__main__, "Worker", lambda: worker)
+    return args, capture
+
+
+def test_parked_guest_cannot_block_its_own_stop(tmp_path, monkeypatch, capsys):
+    args, capture = audited(tmp_path, monkeypatch, "parked")
+    run = subprocess.run
+
+    def short_stop_deadline(argv, **kwargs):
+        if argv[1:3] == ["machine", "stop"] and "--force" in argv:
+            kwargs["timeout"] = 1
+        return run(argv, **kwargs)
+
+    monkeypatch.setattr(subprocess, "run", short_stop_deadline)
+    assert __main__.main(args) == 2
+    out, err = capsys.readouterr()
+    assert not out
+    assert check_retired(tmp_path) == ["mch_1", "dsk_1"]
+    assert "controller disconnected" in err
+    assert not (tmp_path / "blocked").exists()
+    assert not (capture / "kernel-checked").exists()
+    assert (capture / "steps").read_text().splitlines()[-5:] == [
+        "machine get 0",
+        "machine stop 0",
+        "machine remove 0",
+        "disk get 0",
+        "disk remove 0",
+    ]
+
+
+@pytest.mark.parametrize("case", ["normal", "teardown", "warning", "unreadable"])
+def test_healthy_teardown_and_clean_kernel_required(tmp_path, monkeypatch, case):
+    args, capture = audited(tmp_path, monkeypatch, case)
+    assert __main__.main(args) == (2 if case == "teardown" else 1)
+    assert check_retired(tmp_path) == ["mch_1", "dsk_1"]
+    assert (capture / "kernel-checked").exists() == (case == "normal")
+    assert (capture / "release").exists() == (case != "teardown")
+    assert "job rewound job=1" in (capture / "live-returns").read_text()
 
 
 def test_cli_runs_explains_and_retires(tmp_path, monkeypatch, capsys):

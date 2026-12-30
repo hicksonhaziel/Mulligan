@@ -241,5 +241,15 @@ and a [clean inventory](missed-log/audit.log). The [collector failed](missed-log
 It read the log after stopping the VM. A [requested stop](https://github.com/hicksonhaziel/virtax/blob/86aaf6015c126653d98b6a36d05c5e0c23f10d75/worker/bin/src/vmm.rs#L295-L305)
 removes that log. The [offline control](scripts/capture-test.sh)
 models the removal. The counts above come only from fresh recorded runs.
+
+The audit reads the guest kernel after pytest finishes, or after a project
+reports a collection failure. It requires a successful check. If the
+controller loses the run, the [VMM can park the guest](https://github.com/hicksonhaziel/virtax/blob/86aaf6015c126653d98b6a36d05c5e0c23f10d75/worker/vmm/src/orders/run.rs#L199-L222).
+The stop path now reads only worker files. It can still stop that guest.
+[The regression test](../../pytest-mulligan/tests/test_worker.py)
+runs the two demo wrappers against a controller that disconnects and a
+guest that would hang on `uname`. It requires the original error, no
+kernel receipt, and removal of just the owned machine and disk.
+
 The exact message digest can differ across marks. In particular, pytest
 can include an object's memory address. We compare it within a mark.

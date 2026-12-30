@@ -16,6 +16,10 @@ esac
 CLIENT
 chmod +x "$REAL_VX"
 sed "s|/run/virtax/vmm|$tmp/logs|g" watch.sh >"$tmp/watcher"
+bash "$tmp/watcher" machine exec sample -- sh -c 'cat /tmp/session.done' >"$tmp/done"
+test "$(cat "$tmp/done")" = guest
+test -f "$tmp/kernel-checked"
+test ! -f "$tmp/live-returns"
 bash "$tmp/watcher" machine stop sample --force --wait >"$tmp/answer"
 test "$(cat "$tmp/answer")" = stop
 test ! -f "$tmp/logs/one.log"

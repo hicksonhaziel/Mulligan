@@ -39,11 +39,19 @@ exit 22
         f.write("machine stop 0 extra\nuntrusted line\n")
     for name in ("error", "audit.log", "result.jsonl", "kernel", "services"):
         (tmp_path / name).write_bytes(b"\xffuntrusted line\nexit 11\n")
+    (tmp_path / "vmm").write_bytes(
+        b"INFO kvm ready\nERROR the local run ended error=checking processor 0 private\n"
+    )
+    (tmp_path / "error").write_bytes(b"private: failed to fill whole buffer\n")
     report = subprocess.check_output(
         [sys.executable, "-I", DEMO / "diagnose.py", tmp_path], text=True
     )
     assert "vx disk from-image 22" in report
     assert "CLI mentions image pull" in report
     assert "Suite command exit 11" in report
+    assert "VMM error mentions the local run ended" in report
+    assert "VMM error mentions checking processor" in report
+    assert "VMM error mentions kvm" not in report
+    assert "command mentions end of stream" in report
     assert "machine stop" not in report
     assert all(word not in report for word in ("private", "unpublished", "untrusted"))
