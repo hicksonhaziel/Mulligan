@@ -222,3 +222,67 @@ def test_a_host_can_read_trials_without_the_guest_dependencies():
         cwd=Path(__file__).resolve().parents[1],
         check=True,
     )
+
+
+def test_unrelated_xfail_must_keep_its_reason_and_error(tmp_path):
+    (tmp_path / "test_order.py").write_text(
+        """
+import pytest
+
+price = 3
+
+def test_sale():
+    global price
+    price = 2
+
+def test_receipt():
+    assert price == 3
+
+@pytest.mark.xfail(raises=ValueError, reason="not supported")
+def test_expected():
+    raise ValueError("same")
+
+@pytest.mark.xfail(raises=ValueError, reason="not supported")
+def test_other_error():
+    raise ValueError(str(price))
+
+@pytest.mark.xfail(reason="not supported")
+def test_surprise_pass():
+    pass
+"""
+    )
+    with local(tmp_path) as (s, names):
+        sale, receipt, same, changed, surprise = names
+        for other, expected in (
+            (same, "passed"),
+            (changed, "rejected"),
+            (surprise, "unknown"),
+        ):
+            result = prove(
+                s, receipt, (sale, receipt, other), Finding("reproduced", (sale,))
+            )
+            assert result.repair.verdict == expected
+            if other == changed:
+                assert result.repair.regressions == (changed,)
+        # An expected failure can never satisfy a pass or a failure control.
+        assert (
+            prove(s, same, (sale, same), Finding("reproduced", (sale,))).verdict
+            == "unknown"
+        )
+
+
+def test_expected_failure_includes_the_reason():
+    passed = SimpleNamespace(passed=True, failed=False, skipped=False)
+    failure = SimpleNamespace(path="suite.py", lineno=1, message="declared")
+    call = SimpleNamespace(
+        skipped=True,
+        when="call",
+        wasxfail="one",
+        longrepr=SimpleNamespace(reprcrash=failure),
+    )
+    old = verdict([passed, call, passed])
+    assert old.startswith("x")
+    call.wasxfail = "two"
+    assert verdict([passed, call, passed]) != old
+    call.longrepr = None
+    assert verdict([passed, call, passed]) == "u"

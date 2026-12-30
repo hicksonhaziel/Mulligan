@@ -102,7 +102,7 @@ class Trials:
             or type(statuses) is not list
             or len(statuses) != len(order)
             or not all(
-                type(s) is str and re.fullmatch("[psu]|[ef][a-f0-9]{64}", s)
+                type(s) is str and re.fullmatch("[psu]|[efx][a-f0-9]{64}", s)
                 for s in statuses
             )
             or type(reply.get("changes")) is not list

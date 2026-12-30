@@ -56,6 +56,9 @@ returns the same report. The [receipts](../pytest-mulligan/mulligan/trials.py)
 identify each order by the digest of its collected indices and node IDs.
 In the result list, `p` means pass, `s` skip, `f` a call failure, `e` a
 fixture error and `u` an outcome that cannot be compared reliably.
+An expected call failure with passing setup and teardown gets `x`.
+Only the repair check can compare it, and it must keep both its failure
+and its expected-failure reason. An unexpected pass gets `u`.
 A failure's digest follows its letter. It can change with a path, an
 address or a message. The conservative answer in that case is unknown.
 

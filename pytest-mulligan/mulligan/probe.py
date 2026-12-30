@@ -13,6 +13,32 @@ from mulligan.value import Change, Unavailable, digest
 
 def verdict(reports: Sequence[pytest.TestReport]) -> str:
     """Only an unambiguous failure can be matched to a second failure."""
+    if any(hasattr(r, "wasxfail") for r in reports):
+        # Preserve an expected call failure when checking the rest of
+        # the order. It may never count as a clean pass or a reproduction.
+        if len(reports) == 3:
+            setup, call, teardown = reports
+            location = getattr(call.longrepr, "reprcrash", None)
+            reason = getattr(call, "wasxfail", None)
+            if (
+                setup.passed
+                and teardown.passed
+                and call.skipped
+                and type(reason) is str
+                and location is not None
+                and not hasattr(setup, "wasxfail")
+                and not hasattr(teardown, "wasxfail")
+            ):
+                return "x" + digest(
+                    [
+                        call.when,
+                        location.path,
+                        location.lineno,
+                        location.message,
+                        reason,
+                    ]
+                )
+        return "u"
     bad = [r for r in reports if r.failed]
     if len(bad) == 1:
         report = bad[0]
@@ -21,8 +47,8 @@ def verdict(reports: Sequence[pytest.TestReport]) -> str:
             fields = [report.when, location.path, location.lineno, location.message]
             kind = "f" if report.when == "call" else "e"
             return kind + digest(fields)
-    if bad or any(hasattr(r, "wasxfail") for r in reports):
-        return "u"  # multiple failures, no crash location, xfail or xpass
+    if bad:
+        return "u"  # multiple failures or no crash location
     if any(r.skipped for r in reports):
         return "s"
     return "p" if len(reports) == 3 and all(r.passed for r in reports) else "u"
