@@ -63,7 +63,8 @@ shell() {
     for file in "${files[@]}"; do bash -n "$file" || return 1; done
     # The archived lab scripts are records. Only what a user runs is linted.
     if command -v shellcheck >/dev/null; then
-        shellcheck check evidence/replay examples/leaky-suite/run install/worker.sh install/try/*.sh
+        shellcheck check evidence/replay examples/leaky-suite/run install/worker.sh install/try/*.sh \
+            sdk/typescript/test/control.sh
     else
         echo "SKIPPED shellcheck, not installed"
     fi
@@ -93,7 +94,8 @@ for i in "${!parts[@]}"; do
         grep -h '^SKIPPED' "$logs/$part" | sed 's/^/        /'
     else
         echo "FAILED  $part"
-        sed 's/^/        /' "$logs/$part" | tail -n 60
+        # A summary at the end can hide the only failing assertion.
+        sed 's/^/        /' "$logs/$part"
         bad+=("$part")
     fi
 done

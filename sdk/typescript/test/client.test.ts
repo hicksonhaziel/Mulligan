@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { Machine, MachineLost, MulliganError } from "../src/index.ts";
@@ -24,10 +24,11 @@ test("marks, returns and unmarks", async () => {
 
 for (const [fault, reason] of [
   ["absent", /no VMM holds that machine/],
+  ["hang-ready", /no answer to ready in 1000 ms/],
   ["refuse-mark", /mark refused/],
   ["refuse-rewind", /rewind refused/],
   ["wrong-rewind", /rewind failed/],
-  ["hang-rewind", /no answer to rewind/],
+  ["hang-rewind", /no answer to rewind in 1000 ms/],
   ["refuse-unmark", /unmark refused/],
   ["late", /late failure/],
   ["stays", /did not end/],
@@ -51,6 +52,8 @@ for (const [fault, reason] of [
     assert.equal(returned, ["refuse-unmark", "late", "stays"].includes(fault));
     // A lost mark gets no further orders.
     assert.equal(sent(dir).includes("unmark"), returned);
+    if (fault === "hang-ready") assert.deepEqual(sent(dir), []);
+    if (fault === "hang-rewind") assert.deepEqual(sent(dir), ["mark", "rewind"]);
   });
 }
 
@@ -72,6 +75,14 @@ test("a control tool that is not there is a lost machine", async () => {
     machine.marked(async () => {}),
     /ENOENT/,
   );
+});
+
+test("the stand-in runner also starts in a module project", async () => {
+  const dir = folder();
+  writeFileSync(join(dir, "package.json"), '{"type":"module"}');
+  const machine = new Machine("mch_b", { host: host(dir, ["1 pass 0 0 5\n"]) });
+  const reply = await machine.jobs(["/bin/true"], (jobs) => jobs.request("one"));
+  assert.equal(reply.outcome, "pass");
 });
 
 test("jobs use the socket of this machine", async () => {
