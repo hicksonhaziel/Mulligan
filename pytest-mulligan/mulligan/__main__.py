@@ -48,6 +48,7 @@ def _report(
             proofs[name] = asdict(prove(suite, name, order, finding, args.file))
     return {
         **asdict(triage),
+        "jobs": suite.jobs,
         "why": {name: asdict(finding) for name, finding in findings.items()},
         "proof": proofs,
     }
@@ -113,6 +114,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     run.add_argument(
         "--agent", type=Path, default=os.environ.get("MULLIGAN_AGENT", "mulligan-agent")
     )
+    run.add_argument(
+        "--verify-every",
+        type=int,
+        metavar="N",
+        help="compare all guest RAM on every Nth return",
+    )
     process = commands.add_parser("local", help="process control for trusted tests")
     for cmd in (run, process):
         cmd.add_argument(
@@ -148,7 +155,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         session = (
             local(args.directory, args.timeout)
             if is_local
-            else Worker().session(args.image, args.directory, args.agent, args.timeout)
+            else Worker().session(
+                args.image,
+                args.directory,
+                args.agent,
+                args.timeout,
+                verify_every=args.verify_every,
+            )
         )
         with session as (suite, names):
             report = _report(suite, names, args)

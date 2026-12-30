@@ -50,7 +50,14 @@ class Suite:
         self._index = {name: n for n, name in enumerate(self._names, 1)}
         if len(self._index) != len(self._names):
             raise ValueError("node IDs repeat")
+        self._jobs = 0
         self._lock = Lock()  # one guest, so callers take turns
+
+    @property
+    def jobs(self) -> int:
+        """Number of requests answered, including controls and search trials."""
+        with self._lock:
+            return self._jobs
 
     def _ask(self, tests: Sequence[str], **more: object) -> Any:
         if not tests or any(name not in self._index for name in tests):
@@ -61,6 +68,7 @@ class Suite:
             raise ValueError("order exceeds the notebook command area")
         with self._lock:
             reply = self._engine.request(text)
+            self._jobs += 1
         if reply.outcome != "pass":
             raise TrialError(f"incomplete trial: {reply.outcome}")
         try:

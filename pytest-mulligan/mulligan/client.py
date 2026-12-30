@@ -68,6 +68,11 @@ class Mark:
         return self._order("rewind")
 
 
+def check_period(every: int | None) -> None:
+    if every is not None and (type(every) is not int or not 0 < every < 2**64):
+        raise ValueError("expected a positive 64-bit interval for VM checks")
+
+
 class Machine:
     """One prepared machine, by its ID, from the worker that runs it."""
 
@@ -121,10 +126,21 @@ class Machine:
                 if proc.poll() is None:
                     proc.kill()
 
-    def run(self, command: Sequence[str], timeout: int = 30) -> Engine:
+    def run(
+        self,
+        command: Sequence[str],
+        timeout: int = 30,
+        *,
+        verify_every: int | None = None,
+    ) -> Engine:
         """One job per request, each from the mark, for `commands`.
 
         Use the result in a `with` block and call `request(text)`. The
-        text replaces `{test}` in the command.
+        text replaces `{test}` in the command. Set verify_every to
+        compare all guest RAM on each Nth return.
         """
-        return Engine(self._host, ["--socket", self._socket], command, timeout)
+        check_period(verify_every)
+        transport = ["--socket", self._socket]
+        if verify_every is not None:
+            transport.extend(("--prove", str(verify_every)))
+        return Engine(self._host, transport, command, timeout)

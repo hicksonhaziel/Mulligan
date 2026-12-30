@@ -26,7 +26,12 @@ files without symlinks. [What gets copied](security.md#sending-a-suite).
 - `--prove` [tests a state change in both directions](changes.md) and
   tries cleanup over the original order. `--file PATH` adds a relative
   file to the comparison. Repeat it for more files.
-- `--json` prints one report. Exit 0 means no failures in order, 1 means
+- `--verify-every N` asks virtax to [compare all guest RAM](state.md)
+  on every Nth return. It costs extra time and memory. This tests the VM
+  return independently of the pytest explanation. Use `1` for every job.
+- `--json` prints one report, including the number of jobs answered
+  across the order, controls and search. A run with fewer than N jobs
+  never reaches the comparison. Exit 0 means no failures in order, 1 means
   at least one failure, 2 means a usage or infrastructure error and 130
   means interrupted.
 - `--order FILE` selects an ordered subset, a JSON array of distinct

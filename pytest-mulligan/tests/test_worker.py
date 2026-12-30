@@ -102,6 +102,10 @@ from pathlib import Path
 root = Path(__file__).parent
 assert sys.argv[2:4] == ["--socket",str(root / "settings/mch_1.run")]
 assert sys.argv[-1] == "{test}"
+if os.environ.get("CASE") == "verify":
+    assert sys.argv[4:6] == ["--prove", "7"]
+else:
+    assert "--prove" not in sys.argv
 names = ["test_x.py::test_a","test_x.py::test_b"]
 for i, line in enumerate(sys.stdin,1):
     if os.environ.get("CASE") in ("cancel", "terminate"):
@@ -238,3 +242,15 @@ def test_bundle_is_data_only(tmp_path):
         pack(tree, tmp_path / "other.tgz")
     with pytest.raises(ValueError, match="outside"):
         pack(tree, tree / "tmp.tgz")
+
+
+def test_periodic_full_return_checks(tmp_path, monkeypatch, capsys):
+    args = tools(tmp_path, monkeypatch)
+    for bad in ("-1", "0", str(1 << 64)):
+        assert __main__.main([*args, "--verify-every", bad]) == 2
+        assert not (tmp_path / "calls").exists()
+    monkeypatch.setenv("CASE", "verify")
+    assert __main__.main([*args, "--verify-every", "7", "--json"]) == 1
+    # One order, one failed test alone, then the 31 trials in why.
+    assert json.loads(capsys.readouterr().out)["jobs"] == 33
+    assert check_retired(tmp_path) == ["mch_1", "dsk_1"]

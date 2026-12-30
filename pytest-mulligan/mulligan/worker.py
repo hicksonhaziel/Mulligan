@@ -12,7 +12,7 @@ from os import fstat, path
 from pathlib import Path
 from typing import Any
 
-from mulligan.client import Machine
+from mulligan.client import Machine, check_period
 from mulligan.errors import MachineLost
 from mulligan.pack import START, pack
 from mulligan.suite import COMMAND, Suite
@@ -176,9 +176,16 @@ class Worker:
 
     @contextmanager
     def session(
-        self, image: str, directory: Path, agent: Path, timeout: int = 1200
+        self,
+        image: str,
+        directory: Path,
+        agent: Path,
+        timeout: int = 1200,
+        *,
+        verify_every: int | None = None,
     ) -> Iterator[tuple[Suite, tuple[str, ...]]]:
         """Yield one prepared suite. Retire the machine on every exit."""
+        check_period(verify_every)
         if not image or image.startswith("-") or any(c.isspace() for c in image):
             raise ValueError("expected an image name")
         if not agent.is_file() or not self.settings.is_dir():
@@ -202,12 +209,12 @@ class Worker:
                     disk=disk,
                 ) as ident:
                     self._prepare(ident, agent, folder)
-                    with self._marked(ident, timeout) as session:
+                    with self._marked(ident, timeout, verify_every) as session:
                         yield session
 
     @contextmanager
     def _marked(
-        self, ident: str, timeout: int
+        self, ident: str, timeout: int, verify_every: int | None
     ) -> Iterator[tuple[Suite, tuple[str, ...]]]:
         setting = self.settings / ident
         owned = None
@@ -227,7 +234,9 @@ class Worker:
             ):
                 raise MachineLost("expected a nonempty collection of pytest node IDs")
             machine = Machine(ident, rewind_dir=self.settings, host=self.host)
-            with machine.run(COMMAND, timeout=timeout) as jobs:
+            with machine.run(
+                COMMAND, timeout=timeout, verify_every=verify_every
+            ) as jobs:
                 yield Suite(jobs, names), tuple(names)
             self._run("machine", "exec", ident, "--", "sh", "-c", _DONE)
         finally:
