@@ -1,0 +1,2 @@
+{"case": "clean", "jobs": 1000, "planted": 0, "flushes_per_return": {"tlb_flush": 7.54, "remote_tlb_flush": 0.0}, "jobs_with_stale_pages": 0, "first": [], "other": []}
+{"case": "tlb", "jobs": 1000, "planted": 1000, "flushes_per_return": {"tlb_flush": 6.67, "remote_tlb_flush": 0.0}, "jobs_with_stale_pages": 0, "first": [], "other": []}

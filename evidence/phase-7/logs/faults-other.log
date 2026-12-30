@@ -1,0 +1,3 @@
+{"case": "disk-clean", "prove": true, "planted_at": null, "jobs_answered": 5, "noticed": null, "log": [], "seconds": 301.3}
+{"case": "repeat", "prove": true, "planted_at": 6, "jobs_answered": 5, "noticed": "return 6 refused, host said: stale or incomplete", "log": ["2026-12-30T01:17:12.964586Z ERROR virtax_vmm::orders::run: the local run ended error=failed to fill whole buffer"], "seconds": 12.2}
+{"case": "repeat-accepted", "prove": true, "planted_at": 6, "jobs_answered": 6, "noticed": "job 6 noticed: asked for 'repeat', got the reply of '5'", "log": [], "seconds": 12.4}

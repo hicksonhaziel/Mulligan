@@ -1,0 +1,28 @@
+# The original virtax, a fresh boot, before and after
+hangs 0 longest_ns 0
+steal_ticks 48
+uptime 37.55
+tsc
+3847f55f1a45
+no hrtimer line
+jobs 8110 8125 8048 8164 8285 8104
+hangs 0 longest_ns 0
+steal_ticks 75
+uptime 338.13
+tsc
+3847f55f1a45
+no hrtimer line
+# Our build, a fresh boot, before and after
+hangs 0 longest_ns 0
+steal_ticks 93
+uptime 62.19
+tsc
+5e55f5c2a109
+no hrtimer line
+jobs 46 221 47 46 45 211
+hangs 0 longest_ns 0
+steal_ticks 127
+uptime 366.27
+tsc
+5e55f5c2a109
+no hrtimer line

@@ -1,0 +1,17 @@
+
+running 1 test
+test vm::rewind::hot::pressure::restore_after_evicting_the_hot_set ... RESTORED round=1 released=1024 kept=0 bytes=ok ownership=ok
+RESTORED round=2 released=1024 kept=0 bytes=ok ownership=ok
+RESTORED round=3 released=16 kept=1008 bytes=ok ownership=ok
+PRESSURE round=4 away=1024 hot_before=1008
+caught 7 skipped evicted page: restore: retained page 16 offset 0xfff expected 0x0, read 0xfe, allowed {}
+RESTORED round=4 released=16 kept=1008 bytes=ok ownership=ok
+PRESSURE round=5 away=1024 hot_before=1008
+RESTORED round=5 released=16 kept=1008 bytes=ok ownership=ok
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 389 filtered out; finished in 1.44s
+
+exit 0
+in_memory=0 room=0 put_away=0
+regions=0 layers=0

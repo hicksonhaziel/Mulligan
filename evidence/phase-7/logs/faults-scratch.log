@@ -1,0 +1,1 @@
+{"case": "scratch", "prove": true, "planted_at": 3, "jobs_answered": 4, "noticed": "job 4 noticed: disk hash f757d17d75a07824, before 9472ff8df5f8486d", "log": ["2026-12-30T01:15:26.001598Z  WARN virtax_storage::vhost::scratch: PLANTED disk block left behind page=0"], "seconds": 238.9}

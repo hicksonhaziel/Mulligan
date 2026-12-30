@@ -1,29 +1,133 @@
-# Does it stay right for 10,000 returns?
+# Does it stay right, and do the checks notice when it does not?
 
-One machine with one processor and 1 GiB answered 10,000 command jobs
-from one mark, with the installed build of virtax `f029a63f7` in the
-[nested lab](../../docs/lab.md). Each [job](scripts/job.sh) writes and
-syncs a file that the next job must not find, and answers with its own
-number. Every hundredth writes 40,000 pages.
+The installed build of virtax `f029a63f7`, one processor and 1 GiB per
+machine, in the [nested lab](../../docs/lab.md). Run
+`python3 scripts/check.py logs` here to repeat every count below.
 
-| Checked | Result |
-|---|---|
-| [Answers](logs/long-prove.log) | 10,000 of 10,000 right |
-| [Full proofs](logs/long-prove.raw), every 20th return | 500, no difference |
-| Monitor after 10 and after 10,000 returns | 2,066 and 2,067 MiB, 14 threads, 53 open files |
-| Storage server after 10 and after 10,000 | 383 MiB both times, 53 and 54 threads, 33 open files |
-| New warnings on the host | 0 |
+## Nine deliberate mistakes
 
-It took 1,723 seconds. The monitor holds a second copy of the guest's
-memory here because `--prove` needs one.
+We broke [a copy of our own code](faults/README.md) on purpose, one way
+at a time. Each machine first made clean returns, so that the kept pages
+were in use. Then one return made the mistake.
 
-One big job in a hundred does not change which pages the mark keeps. A
-page counts once three of the last eight jobs wrote it, so the mark kept
-about 500 pages and gave back about 41,000 after each big job. This run
-says little about a kept set that grows and shrinks.
+| Mistake | Noticed by | When |
+|---|---|---|
+| A page not given back | [Check of the private pages](logs/faults-plain.log) | Same return |
+| A kept page counted as copied, but not copied | [Compare with the mark](logs/faults-plain.log) | Same return |
+| One bit in a register | [Register read back](logs/faults-plain.log) | Same return |
+| One bit in a model-specific register | [Register read back](logs/faults-plain.log) | Same return |
+| One position in a disk queue | [Device compare](logs/faults-plain.log) | Same return |
+| **No flush of address translations** | **Nothing in a normal run.** Only [a counter in KVM](logs/probe.log), in a test of its own | Never |
+| Clock not put back, three ways | [Clock read back, private pages](logs/faults-plain.log) | Before the next job ran |
+| One disk block left behind | [A read of the whole disk](logs/faults-scratch.log) in the guest. `--prove` did not see it | Next job |
+| An old reply under a new number | [The host refuses it](logs/faults-other.log) | Same job |
 
-[The driver](scripts/long.py) now also has a pattern with big jobs in a
-row. The published run used the version before that, which gave the big
-jobs a plain number as their name. `python3 long.py SOCKET 10000 steady
-20` repeats it as root on the server, beside `mulligan-host` and the
-`mulligan` package.
+The first five and the clocks stop the machine [with](logs/faults-prove.log)
+and without `--prove`. The machine stays parked, and the host gets no
+answer to accept. The same faulty build with nothing planted answered 30 of
+30 jobs both ways.
+
+**The missing flush is a real gap.** All 30 jobs still gave the right
+answer. So we wrote [a program that should notice](scripts/remap.c). It
+moves 256 pages of its memory in every job, and the next job first reads
+them at their old addresses. With the flush left out of
+[1,000 returns in a row](logs/faults-flush.log) it never read a wrong page.
+
+One reason may be that KVM flushes this processor about 6.7 times per job
+without ours, and 7.5 times with it. We did not prove that. Another project
+[reports 211 wrong reads in 1,000 rewinds](https://github.com/iamrobertmoore/virtax-rewind)
+without a flush of its own, so the danger is real. Our flush is in the code
+and [a test counts it](logs/probe.log), but no check on a running machine
+would tell if it stopped working.
+
+**The disk is not part of `--prove`.** The jobs in this trial read all
+10 GiB past the page cache. The root was read-only at the mark, because a
+live file system writes on its own during such a read. Three jobs saw the
+same disk, the fourth saw another. [Without the mistake](logs/faults-other.log)
+five of five agreed.
+
+**The old reply** shows that the number matters. With the
+check [taken out of the host](faults/host.patch), the same reply was
+accepted, and job 6 got the answer of job 5.
+
+## 21,016 returns
+
+| Run | Returns | Full proofs | Wrong answers | Pages kept |
+|---|---:|---:|---:|---:|
+| [One big job in 100](logs/long-prove.log) | 10,000 | 500 | 0 | up to 507 |
+| [Eight big jobs, then 492 small ones](logs/long-plain.log) | 10,000 | 0 | 0 | 0 to 31,743 |
+| [The same bursts](logs/long-waves.log) | 1,016 | 254 | 0 | 0 to 32,256 |
+
+Every [job](scripts/job.sh) writes and syncs a file that the next one
+must not find, and answers with its own number. A big job writes 40,000
+pages, more than the 32,768 a mark can keep.
+
+A page counts as busy once three of the last eight jobs wrote it. One
+big job in 100 therefore never changes the kept pages. The bursts do.
+
+Between return 10 and return 10,000 the monitor went from 2,066 to 2,067
+MiB in the first run and from 422 to 301 MiB in the second. It held 14
+threads and 53 open files each time. The storage server grew from 64 to
+73 MiB in the second run, and by one thread. The first run needs 2 GiB because
+`--prove` keeps a full copy of the guest's memory.
+
+The first run used an earlier version of [the driver](scripts/long.py),
+which gave big jobs a plain number as their name.
+
+## Five disasters, 20 times each
+
+One guest with [PostgreSQL, 5,000 rows and a file](scripts/heavy.sh) was
+ruined 100 times from one mark. After each return a check read the
+rows and the file from disk and compared them with values [worked out on
+the host](scripts/scenes.py). All 200 returns were proved in full.
+
+| [Disaster](scripts/scene.sh) | Back |
+|---|---:|
+| `rm -rf /*` | 20 of 20 |
+| `DROP DATABASE` | 20 of 20 |
+| `kill -9` of every PostgreSQL process | 20 of 20 |
+| Kernel panic | 20 of 20 |
+| `reboot -f` | 20 of 20 |
+
+[Log](logs/scenes.log). Each disaster also had to prove its damage, or it
+did not count.
+
+## What went wrong on the way
+
+* The Python client took a crashed job for a lost run. All 100
+  disasters had come back, then it raised an error. Fixed, and the
+  run repeated from zero.
+* The first group of mistakes ran one machine after another. A guest
+  gives up after three minutes without a host, so the last four never
+  started. They now run five at a time.
+* The clock check first allowed 1.5 seconds. With five machines at once
+  the first job starts later than that. It now allows five. The host's
+  own check stopped every clock mistake before a job could see it.
+* The first disk trial compared a live file system and saw a change with
+  nothing planted. Freezing it stopped the agent before its mark. A
+  read-only root worked.
+* Logs of these first tries are not published. Every log here is from a run
+  that started again from zero.
+
+## The timer warning
+
+Linux on the lab server sometimes says `hrtimer: interrupt took`, which means
+that an interrupt was held up. We gave the question 15 minutes. Six machines
+wrote 20,000 pages per job for five minutes, once on the original virtax and
+once on ours, each after a fresh boot. [Neither run](logs/timer.log)
+brought the warning back. It came once more on this day, 3.8 ms long, while
+the build with the mistakes ran. **The cause is not proven.** No wrong result
+went with it.
+
+Our build did far fewer of these jobs: about 215 on two machines and 46 on
+four, against 8,100 each on the original, which has no returns and reuses its
+pages. [One more minute](logs/load.raw) of the same load shows most of
+the cost. The first four jobs of each machine took about 16 seconds each,
+because six machines asked for 120,000 new pages at once, and only from then
+on were pages kept. We do not know why four machines stayed slower than two.
+
+## Kept pages under memory pressure
+
+[One test of the monitor](logs/pressure.log) moves all of its 1,024 test pages
+out of memory between two returns. Bytes and ownership were right in five of
+five returns, and a page skipped on purpose was caught.

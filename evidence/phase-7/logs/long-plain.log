@@ -1,0 +1,16 @@
+created long-plain docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile commands running
+{"after": 10, "monitor": {"rss_mib": 422, "threads": 14, "files": 53}, "storage": {"rss_mib": 64, "threads": 53, "files": 33}, "host_available_mib": 22312}
+{"after": 1000, "monitor": {"rss_mib": 285, "threads": 14, "files": 53}, "storage": {"rss_mib": 68, "threads": 53, "files": 33}, "host_available_mib": 22390}
+{"after": 2000, "monitor": {"rss_mib": 269, "threads": 14, "files": 53}, "storage": {"rss_mib": 70, "threads": 53, "files": 33}, "host_available_mib": 22381}
+{"after": 3000, "monitor": {"rss_mib": 258, "threads": 14, "files": 53}, "storage": {"rss_mib": 71, "threads": 53, "files": 33}, "host_available_mib": 22379}
+{"after": 4000, "monitor": {"rss_mib": 275, "threads": 14, "files": 53}, "storage": {"rss_mib": 72, "threads": 53, "files": 33}, "host_available_mib": 22357}
+{"after": 5000, "monitor": {"rss_mib": 281, "threads": 14, "files": 53}, "storage": {"rss_mib": 72, "threads": 53, "files": 33}, "host_available_mib": 22379}
+{"after": 6000, "monitor": {"rss_mib": 295, "threads": 14, "files": 53}, "storage": {"rss_mib": 72, "threads": 53, "files": 33}, "host_available_mib": 22360}
+{"after": 7000, "monitor": {"rss_mib": 264, "threads": 14, "files": 53}, "storage": {"rss_mib": 73, "threads": 53, "files": 33}, "host_available_mib": 22369}
+{"after": 8000, "monitor": {"rss_mib": 327, "threads": 14, "files": 53}, "storage": {"rss_mib": 73, "threads": 54, "files": 33}, "host_available_mib": 22373}
+{"after": 9000, "monitor": {"rss_mib": 280, "threads": 14, "files": 53}, "storage": {"rss_mib": 73, "threads": 54, "files": 33}, "host_available_mib": 22362}
+{"after": 10000, "monitor": {"rss_mib": 301, "threads": 14, "files": 53}, "storage": {"rss_mib": 73, "threads": 54, "files": 33}, "host_available_mib": 22370}
+small jobs p50_us 14773 p99_us 58585
+jobs 10000 wrong 0 seconds 1607.6 unmarked
+guest kernel checked
