@@ -77,8 +77,7 @@ sync
 exec /mulligan-agent serve
 ```
 
-Make the machine. It sleeps until `/start.sh` is there. The image must have
-been [fetched before the install](install.md#2-install).
+Make the machine. It sleeps until `/start.sh` is there.
 
 ```bash
 vx disk from-image docker.io/library/python:3.12-slim --name leaky-boot

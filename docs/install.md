@@ -71,19 +71,7 @@ scp -r out SERVER:mulligan
 
 ## 2. Install
 
-**Fetch every image you will need first**, while virtax still runs its own
-programs, and keep these disks. With our build it
-[refuses an image it has not fetched before](../evidence/clean-install/README.md#images-must-be-fetched-first).
-Afterwards the same commands work for these images. The second one is for
-[the pytest example](pytest.md#a-first-session-in-a-guest).
-
-```bash
-vx disk from-image docker.io/library/alpine:3.24 --name keep-alpine
-vx disk from-image docker.io/library/python:3.12-slim --name keep-python
-vx disk list          # go on when both are ready
-```
-
-Then on the server. The first script turns off Ubuntu's automatic package
+Run these on the server. The first script turns off Ubuntu's automatic package
 upgrades. One of those [restarted virtax during a run](../evidence/phase-6/README.md#one-fork-against-eight).
 
 ```bash
@@ -104,8 +92,7 @@ before changing anything. A reboot clears the settings, so run
 `worker.sh` again after one.
 
 `sudo bash worker.sh --undo` brings the two original programs back and
-nothing else. To fetch another image later, undo, fetch it and install
-again. The server keeps the TSC clock until the next reboot.
+nothing else. The server keeps the TSC clock until the next reboot.
 Automatic upgrades stay off until you turn them on again. Undo **before**
 you upgrade virtax. The script keeps the programs it found the first time.
 

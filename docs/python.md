@@ -11,7 +11,7 @@ as `manual` for single marks or as `commands` for jobs.
 ```python
 from mulligan import Machine
 
-machine = Machine("mch_...", control="virtax-rewind")
+machine = Machine("mch_...")
 
 with machine.mark() as mark:      # manual
     ...                           # change the guest, look at it

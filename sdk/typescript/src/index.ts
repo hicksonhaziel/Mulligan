@@ -11,7 +11,7 @@ export interface Paths {
   orders?: string;
   /** The private directory of the rewind settings and run sockets. */
   rewindDir?: string;
-  /** The control tool, virtax's `rewind` example. */
+  /** The control tool, our virtax fork's `rewind` example. `install/worker.sh` installs it as `virtax-rewind`. */
   control?: string;
   /** The runner, `mulligan-host`. */
   host?: string;
@@ -159,7 +159,7 @@ export class Machine {
     this.#paths = {
       orders: "/run/virtax/vmm",
       rewindDir: "/run/virtax/rewind",
-      control: "rewind",
+      control: "virtax-rewind",
       host: "mulligan-host",
       ...paths,
     };

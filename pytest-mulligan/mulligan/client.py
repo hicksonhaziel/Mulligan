@@ -77,7 +77,7 @@ class Machine:
         *,
         orders: str | Path = "/run/virtax/vmm",
         rewind_dir: str | Path = "/run/virtax/rewind",
-        control: str | Path = "rewind",
+        control: str | Path = "virtax-rewind",
         host: str | Path = "mulligan-host",
     ) -> None:
         if not re.fullmatch(r"mch_[a-zA-Z0-9_-]+", id):

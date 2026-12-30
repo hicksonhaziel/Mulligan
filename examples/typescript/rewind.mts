@@ -12,7 +12,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { Machine } from "../../sdk/typescript/src/index.ts";
 
-const machine = new Machine(process.argv[2] ?? "", { control: "/usr/local/bin/virtax-rewind" });
+const machine = new Machine(process.argv[2] ?? "");
 const guest = (script: string): string =>
   execFileSync("vx", ["machine", "exec", machine.id, "--", "sh", "-c", script], { encoding: "utf8" });
 

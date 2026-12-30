@@ -13,9 +13,7 @@ import sys
 
 from mulligan import Machine
 
-machine = Machine(
-    sys.argv[1], control="/usr/local/bin/virtax-rewind"
-)  # where install/worker.sh puts the control tool
+machine = Machine(sys.argv[1])
 
 
 def guest(script: str) -> str:

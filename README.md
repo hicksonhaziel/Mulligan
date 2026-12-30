@@ -174,7 +174,7 @@ machine takes one mark or one run each time it starts.
 ```python
 from mulligan import Machine
 
-machine = Machine("mch_...", control="virtax-rewind")
+machine = Machine("mch_...")
 
 with machine.mark() as mark:
     ...            # break the guest
@@ -189,7 +189,7 @@ with machine.run(["/bin/sh", "/job", "{test}"]) as jobs:
 ```ts
 import { Machine } from "mulligan";
 
-const machine = new Machine("mch_...", { control: "virtax-rewind" });
+const machine = new Machine("mch_...");
 
 await machine.marked(async (mark) => {
   // break the guest
@@ -264,8 +264,6 @@ needs no virtual machine, and it cannot replace one: the logs come from
   [installed runs](evidence/phase-6/README.md#reproduce-on-an-isolated-install)
   use one processor. Two ran only [in the lab harness](evidence/phase-5/README.md).
 - No network device. Tests that need the network do not work.
-- Its image must be [fetched before our build is installed](docs/install.md#2-install).
-  A later virtax commit fixes this, and our fork does not have it yet.
 - One mark each time it starts. There is no going back to an older one.
 
 **What a test can notice**
@@ -321,8 +319,10 @@ carries each result out past the rewind, separates failures that go away from a
 clean start, and names the earlier tests that cause one.
 
 **Made during the hackathon.** Everything in this repository, from 28 December
-2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...mulligan).
-The rest of that fork is virtax's own work.
+2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...f029a63f7).
+The rest of that fork is virtax's own work, and so is its last commit,
+[their fix for new images](https://github.com/hicksonhaziel/virtax/commit/86aaf6015).
+What was measured before that commit ran on `f029a63f7`.
 
 ## License
 

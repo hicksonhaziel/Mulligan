@@ -17,9 +17,7 @@ For a machine selected as `manual`. The mark lives as long as the callback.
 ```ts
 import { Machine } from "mulligan";
 
-const machine = new Machine("mch_...", {
-  control: "/usr/local/bin/virtax-rewind",
-});
+const machine = new Machine("mch_...");
 
 await machine.marked(async (mark) => {
   // change the guest, look at it
