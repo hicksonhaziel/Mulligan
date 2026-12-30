@@ -117,21 +117,29 @@ What that does not say:
 | [Test](evidence/phase-7/README.md) | Result |
 |---|---|
 | 21,016 rewinds, on three marks | 0 wrong answers. 754 full comparisons of memory, processors and devices found no difference |
-| `rm -rf /*`, `DROP DATABASE`, `kill -9` of PostgreSQL, a kernel panic and `reboot -f`, 20 times each | 100 of 100 back, with rows and a file read from disk |
-| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. **One was not noticed at all** |
+| `rm -rf /*`, `DROP DATABASE`, `kill -9` of PostgreSQL, a kernel panic and `reboot -f`, 20 times each | 100 of 100 back, with the right rows, and a file read again from disk |
+| Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. **One cannot show in our lab** |
 
-The one that got away is a skipped flush of the processor's address
-translations. The flush is in the code and [a test counts
-it](evidence/phase-7/README.md#nine-deliberate-mistakes), but no check on a
-running machine would miss it. The one noticed late is a disk block, because
-`--prove` does not read the disk.
+The last one is a skipped flush of the processor's address translations. Our
+lab is a virtual machine on an AMD server, and there [the system underneath
+flushes them](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kvm/svm/nested.c#L552)
+whenever a nested guest is entered or left. We read that in the Linux source and
+have not measured it yet. Elsewhere the mistake does show: [another
+entry](https://github.com/iamrobertmoore/virtax-rewind) reports 211 wrong reads
+in 1,000 rewinds without a flush. Ours is in the code and
+[a test counts it](evidence/phase-7/README.md#nine-deliberate-mistakes).
+
+The one noticed late is a disk block, because `--prove` does not read the disk.
 
 ## Try it
 
 **In a minute, without a virtual machine.** Needs Linux and Python 3.11 or
-later. A small suite with a leak, run twice. The second time every test runs in a fork of the prepared process.
+later. On Ubuntu and Debian, `sudo apt install python3-venv` first. A small
+suite with a leak, run twice. The second time every test runs in a fork of the
+prepared process.
 
 ```console
+$ python3 -m venv .venv && . .venv/bin/activate
 $ python -m pip install ./pytest-mulligan
 $ examples/leaky-suite/run
 $ pytest

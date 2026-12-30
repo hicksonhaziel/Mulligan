@@ -155,6 +155,6 @@ sorts the 29 failures of one order through the Python client. Run
 need `PYTHONPATH=../../pytest-mulligan`.
 
 [Phase 7](phase-7/README.md) plants nine mistakes in our own code and
-writes down who notices each. One is not noticed. It also returns to a
+writes down who notices each. One cannot show in this lab. It also returns to a
 mark 21,016 times, and ruins one PostgreSQL guest 100 times in five ways.
 Run `python3 scripts/check.py logs` from `phase-7/`.

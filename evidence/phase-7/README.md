@@ -17,7 +17,7 @@ were in use. Then one return made the mistake.
 | One bit in a register | [Register read back](logs/faults-plain.log) | Same return |
 | One bit in a model-specific register | [Register read back](logs/faults-plain.log) | Same return |
 | One position in a disk queue | [Device compare](logs/faults-plain.log) | Same return |
-| **No flush of address translations** | **Nothing in a normal run.** Only [a counter in KVM](logs/probe.log), in a test of its own | Never |
+| **No flush of address translations** | **Nothing in our lab.** Only [a counter in KVM](logs/probe.log), in a test of its own | Never |
 | Clock not put back, three ways | [Clock read back, private pages](logs/faults-plain.log) | Before the next job ran |
 | One disk block left behind | [A read of the whole disk](logs/faults-scratch.log) in the guest. `--prove` did not see it | Next job |
 | An old reply under a new number | [The host refuses it](logs/faults-other.log) | Same job |
@@ -27,18 +27,24 @@ and without `--prove`. The machine stays parked, and the host gets no
 answer to accept. The same faulty build with nothing planted answered 30 of
 30 jobs both ways.
 
-**The missing flush is a real gap.** All 30 jobs still gave the right
+**The missing flush cannot show in our lab.** All 30 jobs still gave the right
 answer. So we wrote [a program that should notice](scripts/remap.c). It
 moves 256 pages of its memory in every job, and the next job first reads
 them at their old addresses. With the flush left out of
 [1,000 returns in a row](logs/faults-flush.log) it never read a wrong page.
 
-One reason may be that KVM flushes this processor about 6.7 times per job
-without ours, and 7.5 times with it. We did not prove that. Another project
+The likely reason is one level down. The lab runs on an AMD server, inside a
+virtual machine. There KVM [flushes all translations of the processor](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kvm/svm/nested.c#L552)
+each time a nested guest is entered or left, and a rewind always does both.
+**We read this in the Linux source and have not measured it yet.** The counter
+in the log is from the level above. It shows 7.5 flushes per job with ours and
+6.7 without.
+
+Elsewhere the mistake does show. Another entry
 [reports 211 wrong reads in 1,000 rewinds](https://github.com/iamrobertmoore/virtax-rewind)
-without a flush of its own, so the danger is real. Our flush is in the code
-and [a test counts it](logs/probe.log), but no check on a running machine
-would tell if it stopped working.
+without a flush of its own. Ours is in the code and
+[a test counts it](logs/probe.log). No check in this lab would tell if it
+stopped working.
 
 **The disk is not part of `--prove`.** The jobs in this trial read all
 10 GiB past the page cache. The root was read-only at the mark, because a
@@ -78,8 +84,8 @@ which gave big jobs a plain number as their name.
 
 One guest with [PostgreSQL, 5,000 rows and a file](scripts/heavy.sh) was
 ruined 100 times from one mark. After each return a check read the
-rows and the file from disk and compared them with values [worked out on
-the host](scripts/scenes.py). All 200 returns were proved in full.
+rows, and the file again from disk, and compared them with values [worked
+out on the host](scripts/scenes.py). PostgreSQL may answer from its own memory. All 200 returns were proved in full.
 
 | [Disaster](scripts/scene.sh) | Back |
 |---|---:|

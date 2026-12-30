@@ -14,5 +14,6 @@ __pycache__/
 *.img
 *.ko
 *.egg-info/
+build/
 node_modules/
 /sdk/typescript/dist/
