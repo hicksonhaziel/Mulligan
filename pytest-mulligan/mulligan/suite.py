@@ -18,6 +18,7 @@ from mulligan.client import Machine
 from mulligan.engine import Reply
 from mulligan.errors import TrialError
 from mulligan.proof import Explanation, prove
+from mulligan.trials import Trials
 from mulligan.why import Finding, trial_verdict, why
 
 # The guest command for Machine.run. The path is the session's socket.
@@ -157,6 +158,40 @@ class Suite:
     ) -> Explanation:
         """Narrow the order, then test restoring and replaying the same change."""
         return prove(self, victim, tests, self.why(victim, tests), files)
+
+    def explain_after(
+        self,
+        given: Sequence[str],
+        victim: str,
+        tests: Sequence[str],
+        *,
+        files: Sequence[str] = (),
+    ) -> Explanation:
+        """Keep a passing setup before every order, including clean replays.
+
+        The explanation applies to the suffix `tests` given that setup.
+        No test may appear in both. Every trial still starts at the mark.
+        """
+        setup, order = tuple(given), tuple(tests)
+        if not setup or len(set(setup + order)) != len(setup) + len(order):
+            raise ValueError("expected a nonempty setup and distinct tests")
+        if any(n not in self._index for n in setup + order):
+            raise ValueError("expected collected tests")
+
+        def fails(before: tuple[str, ...], name: str) -> bool:
+            # An ordinary last-only verdict cannot certify the fixed setup.
+            trial = Trials(self, (), setup).run("search", (*before, name))
+            if trial.last == "p":
+                return False
+            if trial.last[0] in ("e", "f"):
+                return True
+            raise _Skipped
+
+        try:
+            finding = why(victim, order[: order.index(victim)], fails)
+        except _Skipped:
+            finding = Finding("victim skipped or unavailable")
+        return prove(self, victim, order, finding, files, given=setup)
 
 
 def main(argv: Sequence[str] | None = None) -> None:

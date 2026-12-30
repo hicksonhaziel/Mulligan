@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from mulligan.observe import Watch
+from mulligan.observe import Snapshot, Watch
 from mulligan.value import Change, Unavailable, digest
 
 
@@ -68,9 +68,14 @@ class Probe:
         self.limits: list[str] = []
         self.unreadable = 0
         self.applied: list[Change] = []
-        self.start = self.watch.capture().detach() if self.at >= 0 else None
+        self.base = spec.get("base", 0)
+        self.start: Snapshot | None = None
 
     def boundary(self) -> None:
+        if self.at >= 0 and len(self.results) == self.base:
+            # Run any fixed setup before measuring, including in the
+            # clean controls. Keep pytest's actual next item throughout.
+            self.start = self.watch.capture().detach()
         if len(self.results) != self.at or self.start is None:
             return
         here = self.watch.capture()
@@ -90,7 +95,9 @@ class Probe:
                     detail.append(message)
         self.limits = list(dict.fromkeys([*examples.values(), *detail]))
         if self.edits:
-            if self.at and any(e.reversed() not in self.delta for e in self.edits):
+            if self.at > self.base and any(
+                e.reversed() not in self.delta for e in self.edits
+            ):
                 raise Unavailable("the earlier tests left a different change")
             self.watch.intervene(here, self.edits)
             self.applied = self.edits

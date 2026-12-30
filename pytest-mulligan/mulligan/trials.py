@@ -39,6 +39,9 @@ def _display(kind: str, encoded: str) -> str:
         return "absent"
     if kind == "module" and data is not None:
         return "package search path"
+    if kind == "slot" and type(data) is str:
+        # Only fixture-declared public labels reach the slot observer.
+        return json.dumps(data)
     if kind == "setting" and data in ("on", "off"):
         return str(data)
     if kind in ("env", "cwd", "file", "sys", "setting"):
@@ -70,8 +73,11 @@ class Receipt:
 
 
 class Trials:
-    def __init__(self, suite: "Suite", paths: Sequence[str]):
+    def __init__(
+        self, suite: "Suite", paths: Sequence[str], given: tuple[str, ...] = ()
+    ):
         self.suite = suite
+        self.given = given
         self.paths = tuple(paths)
         self.history: list[Receipt] = []
         self.limits: set[str] = set()
@@ -83,7 +89,15 @@ class Trials:
         if at >= len(order) or at < -1 or (at == -1 and edits):
             raise ValueError("expected a boundary before a collected test")
         changes = [c.wire() for c in edits]
-        spec = {"at": at, "edit": changes, "files": self.paths}
+        base = len(self.given)
+        order = self.given + tuple(order)
+        spec = {
+            "at": at + base if at >= 0 else -1,
+            "edit": changes,
+            "files": self.paths,
+        }
+        if base:
+            spec["base"] = base
         if len(json.dumps(spec)) > 50000:
             raise Unavailable("intervention exceeds the request limit")
         reply = self.suite._ask(order, inspect=spec)
@@ -124,4 +138,6 @@ class Trials:
         self.limits.update(limits)
         self.unreadable = max(self.unreadable, reply["unreadable"])
         self.history.append(Receipt(stage, expected, tuple(statuses), targets))
-        return Result(tuple(statuses), delta)
+        if statuses[:base] != ["p"] * base:
+            raise TrialError("a test in the fixed setup did not pass")
+        return Result(tuple(statuses[base:]), delta)

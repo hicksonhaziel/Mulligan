@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from types import BuiltinFunctionType, FunctionType, ModuleType
 from typing import Any
 
-from mulligan import ambient, files, postgres
+from mulligan import ambient, files, postgres, slots
 from mulligan.value import (
     ABSENT,
     Change,
@@ -204,6 +204,7 @@ class Watch:
         namespaces(snap, self.root)
         ambient.process(snap, self.root)
         files.watch(snap, self.root, self.paths)
+        slots.capture(snap)
         postgres.capture(snap)
         return snap
 

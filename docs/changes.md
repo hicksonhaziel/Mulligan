@@ -73,7 +73,8 @@ including the case where only the last replay disagrees.
 Use `--file PATH` for each file to observe. This implies `--prove`.
 Changed values travel in the private command channel. Public reports
 show numeric and boolean values, names, keys, types and presence. They
-omit string and file contents. Treat names and test IDs as private if
+omit file contents and strings except for explicitly allowed slot labels
+and on/off database settings. Treat names and test IDs as private if
 they contain sensitive data.
 
 | Place | What is measured | Limits |
@@ -102,6 +103,44 @@ the interpreter's own functions can invalidate any observation.
 The [controls](../pytest-mulligan/tests/test_observe.py) exercise changes
 in both directions, opaque objects with inspection hooks, an aliased
 list, a value that moved during an edit, and files that must stay closed.
+
+## When the fixture must already be open
+
+A module fixture may assign a value once. An intervening test clears it.
+When both the mark and the failure show an empty field, try
+[a fixed setup](../examples/shared-fixture).
+
+```python
+answer = suite.explain_after((opened,), victim, (reset, victim))
+```
+
+Every trial still starts from the mark. Every order now begins with
+`opened`, even the controls with no intervening test. Each setup test
+must pass. Measure just after setup and again before the victim.
+Search only the suffix. Try cleanup on the entire supplied order,
+including setup. The [receipts](../pytest-mulligan/mulligan/trials.py)
+include those setup verdicts and the answer lists them in `given`.
+The result is conditional on this setup. It makes no claim about the
+same change applied immediately at the mark.
+
+A session fixture can opt in one field of a specific object with
+[Python slots](../pytest-mulligan/mulligan/slots.py).
+
+```python
+from mulligan.slots import watch
+
+with watch(options, "connection", owner="options", labels=["models"]):
+    yield
+```
+
+The fixture supplies the object before the mark, keeping it alive.
+The owner is a display name. The observer only reads and writes the
+directly declared native slot. It never resolves an attribute path
+from a request. A slot may hold `None`, a boolean, an integer, or one of
+the explicitly listed **public string labels**. Unbound fields, properties,
+a changed descriptor and unexpected values stop the observation.
+Use a distinct public owner for each of at most 16 fields. Keep the
+object itself the same for the duration of the suite.
 
 ## PostgreSQL
 

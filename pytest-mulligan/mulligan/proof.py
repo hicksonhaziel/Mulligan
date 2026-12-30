@@ -37,6 +37,7 @@ class Explanation:
     checks: dict[str, int]
     repair: Repair | None
     trials: tuple[Receipt, ...]
+    given: Tests = ()
 
 
 def _undo(changes: Changes) -> Changes:
@@ -186,6 +187,7 @@ class _Search:
             self.checks,
             repair,
             tuple(self.jobs.history),
+            self.jobs.given,
         )
 
 
@@ -195,11 +197,15 @@ def prove(
     tests: Sequence[str],
     finding: Finding,
     paths: Sequence[str] = (),
+    *,
+    given: Tests = (),
 ) -> Explanation:
     order = tuple(tests)
-    if len(set(order)) != len(order):
+    if len(set(given + order)) != len(given) + len(order):
         raise ValueError("a test occurs twice")
     earlier = order[: order.index(victim)]
     if tuple(n for n in earlier if n in finding.before) != finding.before:
         raise ValueError("expected earlier tests in their original order")
-    return _Search(Trials(suite, paths), order, victim, finding.before).explain(finding)
+    return _Search(Trials(suite, paths, given), order, victim, finding.before).explain(
+        finding
+    )

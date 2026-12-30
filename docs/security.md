@@ -45,6 +45,10 @@ Keep them free of secrets. Use this mode only on a disposable copy with
 no credentials. A file selected for replay can be written or removed
 inside that copy. Tests must not race the observer.
 
+An [opted-in slot](changes.md#when-the-fixture-must-already-be-open)
+can be edited directly inside a disposable trial. Its name and any
+allowed string labels are public in the report. Register only test data.
+
 The [PostgreSQL check](changes.md#postgresql) can commit writes to
 registered tables. Use a new cluster inside the guest with only test data
 and a private Unix socket. The suite owns the connection. Never point
