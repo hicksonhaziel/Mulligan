@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Recompute every published result from its raw log. Needs Python only.
+#
+#   evidence/replay          one line per record
+#   evidence/replay -v       with what each checker prints
+#
+# A checker fails on a missing job, a changed verdict, a wrong order or a
+# count that does not add up. A summary must match its file byte for byte.
+set -uo pipefail
+cd "$(dirname "$0")" || exit 1
+export PYTHONPATH="$PWD/../pytest-mulligan" PYTHONDONTWRITEBYTECODE=1
+verbose=${1:-}
+temp=$(mktemp -d)
+trap 'rm -rf "$temp"' EXIT
+jobs=()
+
+record() { # NAME DIRECTORY SUMMARY|- COMMAND...
+    local name=$1 dir=$2 summary=$3
+    shift 3
+    (
+        cd "$dir" || exit 1
+        "$@" >"$temp/$name.out" 2>"$temp/$name.err" || exit 1
+        [[ $summary == - ]] || diff -u "$summary" "$temp/$name.out" >>"$temp/$name.err"
+    ) &
+    jobs+=("$! $name")
+}
+
+p=python3
+for n in 1 2 3 4 5; do
+    record "phase-$n" "phase-$n" data/summary.txt $p scripts/check.py
+done
+record speed . speed/data/summary.txt $p speed/scripts/compare.py
+record installed-jobs phase-6 - $p scripts/check_installed.py
+record comparison phase-6 - $p scripts/compare.py logs/compare/replacement.log logs/compare/rewind.log
+record comparison-pool phase-6 - $p scripts/check_pool.py logs/compare
+record final phase-6 - $p scripts/compare.py logs/final/replacement.log logs/final/rewind.log
+record final-pool phase-6 - $p scripts/check_pool.py logs/final
+record pytest-loop phase-6 - $p scripts/live/replay.py logs/session
+record forks phase-6 - $p scripts/live/check_forks.py logs/forks
+record recovery phase-6 - $p scripts/live/check_controls.py logs/forks/controls
+record suite phase-6 - $p scripts/live/check_suite.py logs/suite \
+    plain-17 plain-29 rewound-17-100 explain-17-169 spread-17 spread-29
+record hot-limit phase-6 - $p scripts/live/check_limit.py logs/limit logs/suite/names.json
+record client phase-6 - $p scripts/live/check_client.py logs/client logs/suite
+
+bad=0
+for job in "${jobs[@]}"; do
+    read -r pid name <<<"$job"
+    if wait "$pid"; then
+        echo "ok      $name"
+        [[ $verbose != -v ]] || sed 's/^/        /' "$temp/$name.out"
+    else
+        echo "FAILED  $name"
+        tail -n 20 "$temp/$name.err" | sed 's/^/        /'
+        bad=1
+    fi
+done
+exit $bad
