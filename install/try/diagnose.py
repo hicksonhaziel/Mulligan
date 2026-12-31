@@ -168,7 +168,9 @@ def summary(folder):
     for line in read(folder / "audit.log").splitlines():
         if re.fullmatch(rb"exit [0-9]{1,3}", line):
             print("Suite command", line.decode())
-        if re.fullmatch(rb"Same register warnings as [a-z ]+[0-9]+, [a-z ]+[0-9]+", line):
+        if re.fullmatch(
+            rb"Same register warnings as [a-z ]+[0-9]+, [a-z ]+[0-9]+", line
+        ):
             print(line.decode())
 
 
