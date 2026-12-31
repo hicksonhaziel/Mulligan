@@ -16,8 +16,12 @@ if [[ $1 == machine && $2 == exec && ${4:-} == -- ]] &&
         timeout -k 2 10 "$REAL_VX" machine exec "$3" -- uname -r >"$CAPTURE/release"
         timeout -k 2 15 "$REAL_VX" machine exec "$3" -- dmesg >"$CAPTURE/kernel"
         test -s "$CAPTURE/kernel"
+        # KNOWN_GUEST lists the warnings that the same guest prints on this
+        # host with the unchanged virtax. Only those exact lines may appear.
+        sed -nE 's/^\[[ 0-9.]+\] //; /WARNING:|BUG:|detected stalls|kernel panic|soft lockup/Ip' \
+            "$CAPTURE/kernel" >"$CAPTURE/warned"
         status=0
-        grep -Eqi 'WARNING:|BUG:|detected stalls|kernel panic|soft lockup' "$CAPTURE/kernel" ||
+        grep -vxFf "${KNOWN_GUEST:-/dev/null}" "$CAPTURE/warned" >"$CAPTURE/guest-warned" ||
             status=$?
         test "$status" = 1
         touch "$CAPTURE/kernel-checked"

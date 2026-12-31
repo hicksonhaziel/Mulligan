@@ -159,6 +159,8 @@ def summary(folder):
                     print(label, "error names", *filter(None, match.groups()))
     for line in read(folder / "added-warnings").decode("utf-8", "replace").splitlines():
         print("host kernel warned:", masked(line))
+    for line in read(folder / "guest-warned").decode("utf-8", "replace").splitlines():
+        print("guest kernel warned:", masked(line))
     for key in ("machine", "disk", "settings"):
         before, after = (folder / (when + "-" + key) for when in ("begin", "check"))
         if before.exists() and after.exists():

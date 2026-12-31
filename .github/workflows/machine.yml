@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hicksonhaziel/virtax
-          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          ref: b273f3592f638126a77d538a1ad0b5312adf512f
           path: virtax
           persist-credentials: false
       - name: Add the test to the shipped code
@@ -88,7 +88,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hicksonhaziel/virtax
-          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          ref: b273f3592f638126a77d538a1ad0b5312adf512f
           path: virtax
           persist-credentials: false
       - name: The commands of the build section, without git clone and scp

@@ -32,7 +32,7 @@ VIRTAX_API=$(python3 -c 'import sys,tomllib;print(tomllib.load(open(sys.argv[1],
 VIRTAX_API_KEY=$(cat "$work/.virtax-state/api-key")
 export VIRTAX_API VIRTAX_API_KEY
 bash "$scripts/before.sh" "$work" "$record"
-export KNOWN_WARNINGS=$work/known-registers
+export KNOWN_WARNINGS=$work/known-registers KNOWN_GUEST=$work/known-guest
 sudo -n bash install/worker.sh out
 restore() {
     sudo -n bash install/worker.sh --undo

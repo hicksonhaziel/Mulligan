@@ -61,7 +61,7 @@ case $name in
 esac
 status=0
 sudo -n --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
-    env CAPTURE="$dir" REAL_VX="$(command -v vx)" PATH="$dir/tools:$PATH" \
+    env CAPTURE="$dir" KNOWN_GUEST="${KNOWN_GUEST:-}" REAL_VX="$(command -v vx)" PATH="$dir/tools:$PATH" \
     PYTHONPATH="$root/pytest-mulligan" \
     "${cmd[@]}" >"$dir/result.jsonl" 2>"$dir/error" || status=$?
 begin check >>"$dir/audit.log"

@@ -230,6 +230,21 @@ def test_healthy_teardown_and_clean_kernel_required(tmp_path, monkeypatch, case)
     assert "job rewound job=1" in (capture / "live-returns").read_text()
 
 
+def test_only_a_known_guest_warning_passes(tmp_path, monkeypatch):
+    # The same line, seen before on the unchanged virtax, is no news.
+    for known, clean in (
+        ("WARNING: example", True),
+        ("WARNING: example again", False),
+    ):
+        folder = tmp_path / str(clean)
+        folder.mkdir()
+        args, capture = audited(folder, monkeypatch, "warning")
+        (folder / "known").write_text(known + "\n")
+        monkeypatch.setenv("KNOWN_GUEST", str(folder / "known"))
+        assert __main__.main(args) == 1
+        assert (capture / "kernel-checked").exists() == clean
+
+
 def test_cli_runs_explains_and_retires(tmp_path, monkeypatch, capsys):
     args = tools(tmp_path, monkeypatch)
     assert __main__.main([*args, "--json"]) == 1
