@@ -6,6 +6,8 @@
 # that on the release. Save the list for the audit, which then accepts
 # those exact registers and values and nothing else. Do the same for the
 # warnings in the guest's own kernel log.
+# Only dmesg needs root. The files belong to the user who runs this.
+# shellcheck disable=SC2024
 set -euo pipefail
 umask 077
 work=$1
