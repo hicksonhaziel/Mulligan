@@ -1,8 +1,8 @@
-"""The golf course that every figure of this repository is drawn on.
+"""The golf course that the recorded trials are drawn on.
 
-Colours for day and night, turf, trees, the flag, and words as outlines of the
-National Park typeface (SIL Open Font License 1.1, see glyphs.LICENSE). The
-outlines and an arrow of our own are in glyphs.json, so a figure looks the same on every computer.
+Colours, turf, trees, the flag, and words as outlines of the National Park
+typeface (SIL Open Font License 1.1, see glyphs.LICENSE). The outlines and an
+arrow of our own are in glyphs.json, so it looks the same on every computer.
 """
 
 import json
@@ -20,33 +20,6 @@ DAY: Colors = {
     "wave": "#6bb8f5", "flag": "#ff4a26", "line": "#ffffff", "ink": "#0b2f21",
     "card": "#ffffff", "rule": "#cfe0d2", "soft": "#4c6b5b",
 }  # fmt: skip
-NIGHT: Colors = {
-    "rough": "#0b1f2a", "contour": "#1c3b48", "shadow": "#050f16", "cut": "#1d5148",
-    "tree": "#06131b", "leaf": "#143341", "fair": "#4fa36a", "stripe": "#5db378",
-    "green": "#b9f08a", "sand": "#d9c48c", "lip": "#b39c63", "water": "#1f6fd0",
-    "wave": "#5aa6f2", "flag": "#ff5a36", "line": "#f4ffe9", "ink": "#050f16",
-    "card": "#e9f3e4", "rule": "#b9ccb9", "soft": "#46604f",
-}  # fmt: skip
-
-
-def svg(width: int, height: int, label: str, body: list[str]) -> str:
-    head = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
-        f'role="img" aria-label="{label}">'
-    )
-    clip = f'<clipPath id="page"><rect width="{width}" height="{height}" rx="20"/>'
-    return share(
-        "\n".join(
-            [
-                head,
-                clip + "</clipPath>",
-                '<g clip-path="url(#page)">',
-                *body,
-                "</g></svg>",
-                "",
-            ]
-        )
-    )
 
 
 def share(drawing: str) -> str:

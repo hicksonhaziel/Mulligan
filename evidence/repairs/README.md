@@ -30,7 +30,8 @@ return, nine times in this run.
 The picture shows seven selected returns. The five balls are the five
 matching trials of a scene. They reach the green when the whole order
 passes and the pond when it fails. The return number is the fifth trial.
-The time runs from the first logged return. The scenes hold for reading. The price follows the [shop code](../../examples/leaky-suite/test_shop.py),
+The time runs from the first logged return. The scenes hold for reading.
+The price follows the [shop code](../../examples/leaky-suite/test_shop.py),
 the observed change and the three actual diffs. The test verdicts come
 from the server. Each long bar marks a full RAM check.
 
@@ -49,6 +50,8 @@ terminal colours, the test verdicts and any proposed patch. The
 [renderer](../../tools/receipt.py) checks the recording before drawing.
 Run `python3 tools/receipt.py --check` to check the SVG too. With reduced
 motion enabled the picture shows the failure as a still.
+The letters come from [National Park](https://github.com/benhoepner/National-Park),
+under the [SIL Open Font License](../../tools/glyphs.LICENSE).
 
 ## Every order on GitHub
 

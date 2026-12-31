@@ -1,88 +1,90 @@
 <h1 align="center">Mulligan</h1>
 
 <p align="center">
-  <b>Why does a test pass alone and fail in the suite?</b><br>
-  Mulligan rewinds a whole virtax machine to find the change that caused the failure.
+  <b>Did this test fail by itself, or because of a test before it?</b><br>
+  Mulligan rewinds a running virtual machine in place to find out,
+  and names the earlier test and the change it left behind.
 </p>
 
-In the [shop](examples/leaky-suite/test_shop.py), `test_sale` leaves
-`prices["tea"]` at **2** instead of **3**. Restore just that price
-and the receipt passes **5/5**. Start clean, set just that price to 2,
-and the [same failure comes back 5/5](evidence/causes/README.md).
+<p align="center">
+  <a href="#try-it"><b>Try it</b></a> ·
+  <a href="#what-it-finds">What it finds</a> ·
+  <a href="#what-a-rewind-costs">Cost</a> ·
+  <a href="#does-it-stay-right">Correctness</a> ·
+  <a href="#use-it-from-code">SDK</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="docs/security.md">Security</a> ·
+  <a href="evidence/README.md">Evidence</a> ·
+  <a href="#limits">Limits</a>
+</p>
 
-<sub>[Step through the recording](evidence/repairs/README.md#replay-the-recording) ·
-[Read all 96 returns](evidence/repairs/logs/virtax/returns.raw) ·
-[Run the review on GitHub](docs/mcp.md#run-the-review-on-github) ·
-[See all 24 orders](evidence/repairs/README.md#every-order-on-github)</sub>
+<br>
 
-## Five minutes to spare? Open these five
+Mulligan adds two operations, `mark` and `rewind`, to
+[virtax](https://github.com/boxd-sh/virtax), a platform for fast microVMs.
+Delete `/usr` in a marked machine, type `rewind`, and it is back:
 
-1. [Pick a patch](#try-it). Run the process demo on GitHub and check the recorded VM trials.
-2. [Four changes, one failure](evidence/causes/README.md#four-changes-one-failure). A Python value, a file, a PostgreSQL row and a setting all have to change.
-3. [A real suite](evidence/causes/README.md#a-package-in-the-wrong-temporary-directory). Tortoise ORM leaves the wrong package cached.
-4. [One job inside virtax](docs/architecture.md#one-job). See what goes back and how the result gets out.
-5. [The mistakes we planted](evidence/phase-7/README.md#nine-deliberate-mistakes). One escaped detection in the lab and needed a different machine.
+```text
+$ vx machine exec MACHINE -- sh -c 'cat /root/note; ls /etc | wc -l'
+after
+ls: /etc: No such file or directory
 
-## What virtax does
+tool> rewind ok released=1358
 
-Mulligan adds `mark` and `rewind` to [virtax](https://github.com/boxd-sh/virtax).
-The return point is **inside an already collected pytest session**.
-A database can be running, a fixture can be open and the failure can
-depend on both. One trial can run a whole sequence of tests. Use
-[trusted tests](docs/security.md) on a disposable worker.
+$ vx machine exec MACHINE -- sh -c 'cat /root/note; ls /etc | wc -l'
+before
+35
+```
 
-| Part | What it does for this experiment | What could go wrong without it |
-|---|---|---|
-| [virtax_host](docs/architecture.md#why-a-rewind-is-quick) | Its existing memory layers freeze the mark. We drop private pages and copy back the busy ones we keep. | A changed Python object could survive into the next trial. |
-| [virtax-vmm](docs/state.md) | Our monitor parks the guest and restores KVM state, timers, interrupt controllers and device queues together. | The guest could see an expired timer or a completion from the discarded run. |
-| [Storage server](evidence/phase-3/README.md) | Our scratch map holds writes above the marked disk. Returning clears that map. | A committed row could outlive the trial that wrote it. |
-| [virtax-worker](docs/notebook.md#installed-command-mode) | It starts the monitor with a local run channel and [refuses to reattach a marked disk](evidence/phase-6/README.md#a-lost-connection-after-a-mark). | Losing the storage connection could reopen the disk without its scratch layer. |
-| [Notebook and guest agent](docs/notebook.md) | A shared memory region outside guest RAM carries numbered jobs and replies across the return. | The rewind would erase the verdict along with the change. |
+<sup>Shortened from [the recorded run](evidence/phase-6/logs/final/first.log).</sup>
 
-## Three engineering questions
+Memory, processors, devices, clocks and disk go back together. No reboot, no
+new machine.
 
-| [Judging criterion](https://virtax.dev/hackathon/#rules) | Where to look |
-|---|---|
-| What does this add to virtax? | [In-place rewind](docs/design.md) with a test runner that can intervene between tests and [try a repair from the same mark](docs/mcp.md). |
-| What makes it hard? | [RAM ownership, processor state, clocks and storage](docs/state.md) must all agree before another instruction runs. Even a [guest kernel panic](evidence/phase-7/README.md) can be a trial outcome. |
-| How is it checked? | [21,016 recorded returns](evidence/phase-7/README.md#21016-returns), [independent guest controls](evidence/causes/README.md#repeat) and [one offline command](#check-it-yourself). The [limits](#limits) include a disk mistake the next job had to catch. |
+**In a hurry?** [What it finds](#what-it-finds) ·
+[What our checks miss](#does-it-stay-right) ·
+[Recount every result](#check-it-yourself) with `./check`, no virtual machine
+needed.
 
-## Why replay the change?
+## Why
 
-If undoing a change fixes the test, the change might still be only
-part of the cause. In the [PostgreSQL example](evidence/causes/README.md#four-changes-one-failure)
-undoing **any one** of four changes made the test pass. From a clean
-mark all 14 smaller nonempty combinations passed, too. Only the full
-set produced the original failure.
+A test can pass alone and fail in the suite, because an earlier test left
+something behind: a row, a file, a changed setting. The usual cure is a clean
+machine for every test. That is right and slow, so most suites share one
+machine and live with failures that nobody can repeat.
 
-Mulligan checks for changes in the absence of any test, narrows the
-earlier tests, then tries undo and replay. An unrelated assertion, a
-missing observation or an outcome that drifts can leave the answer
-[unknown](evidence/causes/README.md#the-cases-that-must-fail).
-[What can be observed and changed](docs/changes.md).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/loop-dark.svg">
-  <img src=".github/assets/loop-light.svg" alt="One prepared machine is marked. Each test starts at the mark and sends its result to a notebook outside the machine. A rewind undoes the test.">
-</picture>
+Mulligan prepares the machine once, with the database started, the session
+fixtures open and the tests collected, and marks it. Every test can then start
+from that same instant, whatever the test before it did.
 
 ## What it finds
 
-A previous migration test in Tortoise ORM left `sys.modules["cli_app"]`
-pointing to a temporary package. Removing just that entry let
-[all 16 CLI tests pass](evidence/causes/README.md#a-package-in-the-wrong-temporary-directory).
-Restoring only the stale package search path in a clean machine
-reproduced the same failure. The victim also passed after cleanup in
-[the full order](evidence/causes/README.md#a-good-explanation-can-still-leave-a-repair-in-doubt),
-but an earlier timing test disagreed. The full repair remains unconfirmed.
+**The exact change.** In a [small shop](examples/leaky-suite/test_shop.py),
+`test_receipt` passes alone and fails after `test_sale`. Mulligan reports why:
 
-We also tried [20 published pairs and 12 release modules](evidence/projects/README.md).
-Eleven pairs reproduced. Three had a two-way explanation on the first
-run. A [fourth](evidence/projects/followup.md#mdutils) left Python inside a
-deleted directory. In [ljson](evidence/projects/followup.md#ljson) every
-undo passed, but replay never produced the same failure.
+```text
+test_shop.py::test_receipt  reproduced
+  after  test_shop.py::test_sale
+  test_shop.prices["tea"]  3 -> 2
+  alone passes  5/5
+  after fails  5/5
+  undo passes  5/5
+  replay fails the same way  5/5
+```
 
-In a separate experiment, we shuffled the 2,579 tests of [Tortoise ORM](https://github.com/tortoise/tortoise-orm),
+It puts back only the price, and the test passes. It starts clean, changes only
+the price, and the same failure returns. Undoing alone is not enough: in
+[another suite](evidence/causes/README.md#four-changes-one-failure) a Python
+value, a file, a PostgreSQL row and a setting cause a failure together. Undoing
+any one of them hides it. Only all four bring it back. When both directions do
+not agree, the answer is [unknown](evidence/causes/README.md#the-cases-that-must-fail).
+
+| Tried on | Result |
+|---|---|
+| [Tortoise ORM](evidence/causes/README.md#a-package-in-the-wrong-temporary-directory) | A migration test leaves a temporary package in `sys.modules`. Without that entry, 16 of 16 command line tests pass. In the full order one timing test changed too, so the [repair stays unconfirmed](evidence/causes/README.md#a-good-explanation-can-still-leave-a-repair-in-doubt) |
+| [20 published pairs of tests](evidence/projects/README.md) from other projects | 11 reproduced. 3 were explained in both directions on the first run, and [a fourth](evidence/projects/followup.md#mdutils) after we taught it to watch the working directory |
+
+**The earlier test, in a large suite.** We shuffled the 2,579 tests of [Tortoise ORM](https://github.com/tortoise/tortoise-orm),
 a Python project with a PostgreSQL suite, in two ways.
 
 | | Result | Time |
@@ -92,21 +94,15 @@ a Python project with a PostgreSQL suite, in two ways.
 | **Plain run, then rewind for its 29 failures** | [14 no longer fail](evidence/phase-6/README.md#a-higher-limit-for-hot-pages), one of them a test that is normally skipped | 122 s on one machine |
 | `why` for one failure with 2,099 tests before it | [The two tests that cause it](evidence/phase-6/README.md#one-failure-from-its-full-history), after 55 tries | 469 s |
 
-For a first pass on a large suite, use the third row. **Rerun only the
-failures from the mark.** If a test passes on its own, ask Mulligan to
-look for a sequence that reproduces its failure. A timing change can
-also make a failure disappear.
+The third row is how to use it. **Mulligan does not make a suite faster.** It
+separates the failures that an earlier test or timing caused from those that
+stay, and names the earlier test. A changed timing can also make a failure go
+away.
 
 ## What a rewind costs
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/runs-dark.svg">
-  <img src=".github/assets/runs-light.svg" alt="Every one of 30 rewinds and 30 replacements until a file reads back. Rewind: median 23 ms, the first three about 200 ms. Replacement: median 641 ms.">
-</picture>
-
-<sup>Each ball is one of 60 runs. It lies as far from the flag as the run took,
-from the order until a file in the guest reads back. One processor, 1 GiB,
-Alpine, in a nested lab. What this does not say is below.</sup>
+From the order until a file in the guest reads back. One processor, 1 GiB,
+Alpine, in a nested lab.
 
 | Measured | Median | Longest | Runs |
 |---|---:|---:|---:|
@@ -115,14 +111,14 @@ Alpine, in a nested lab. What this does not say is below.</sup>
 | The rewind order alone, in the same runs | 7 ms | 11 ms | 30 |
 | [A small command job](evidence/phase-6/README.md#installed-trial) including its rewind, after the first five | 14 ms | 28 ms | 95 |
 
-Read these measurements with four limits in mind.
+What that does not say:
 
 - **It is a nested lab**, a virtual machine inside a virtual machine inside a
   virtual machine. New pages come slowly there, at about
   [5,000 a second](evidence/phase-6/README.md#when-do-more-forks-pay). We have
   no numbers from a plain server.
-- A replacement can start on another server and keep its network. A rewind
-  stays on one server and requires a guest without a network device.
+- **The two do different jobs.** A replacement can start on another server and
+  keeps networks. A rewind can do neither.
 - **The first three rewinds took about 200 ms**, while the monitor learned
   which pages to keep.
 - The file is small and in memory. A test that writes a lot
@@ -133,7 +129,7 @@ Read these measurements with four limits in mind.
 | [Test](evidence/phase-7/README.md) | Result |
 |---|---|
 | 21,016 rewinds, on three marks | 0 wrong answers. 754 full comparisons of memory, processors and devices found no difference |
-| [Filesystem loss, a dropped database, a stopped PostgreSQL process, a kernel panic and a forced reboot](evidence/phase-7/README.md#five-disasters-20-times-each), 20 times each | 100 of 100 back, with the right rows, and a file read again from disk |
+| `rm -rf /*`, `DROP DATABASE`, `kill -9` of PostgreSQL, a kernel panic and `reboot -f`, 20 times each | 100 of 100 back, with the right rows, and a file read again from disk |
 | Nine mistakes planted in our own code | Seven stopped before another job ran. One was seen by the next job. The ninth cannot show in our lab. **[A test of its own on GitHub's machines](evidence/translations/README.md) catches it** |
 
 The last one is a skipped flush of the processor's address translations. No
@@ -145,65 +141,53 @@ lab hides the mistake, most likely because
 [the system underneath flushes](evidence/clean-install/README.md#the-flush-underneath)
 whenever a nested guest is entered or left.
 
-The monitor missed [a stale disk block](evidence/phase-7/README.md#nine-deliberate-mistakes)
-that the next job read. The full RAM comparison does not read disk contents.
+The one noticed late is a disk block. The full comparison does not read the disk.
 
 ## Try it
 
-### On GitHub
-
-Fork this repository, enable Actions and open **Actions → review → Run workflow**.
-[Pick a patch](docs/mcp.md#run-the-review-on-github). The MCP client tries
-all three using process forks and compares the results with the
-[installed VM recording](evidence/repairs/README.md). Plain pytest then
-runs each version in every possible order.
-[Only the third edit passed all six](evidence/repairs/README.md#every-order-on-github).
-Download `shop-review` and open `shop.html` to step through the recorded returns.
-
-The [separate hosted VM run](evidence/try/README.md) reached processor
-verification and stopped before a verdict. Use an [installed worker](#with-an-installed-worker)
-for a live rewind.
-
-### On Linux without a VM
-
-On Linux with Python 3.11 or later, use a trusted suite and an ordinary
-user account. On Debian and Ubuntu the `python3-venv` package supplies
-the virtual environment tools.
+**In a minute, without a virtual machine.** Needs Linux and Python 3.11 or
+later. On Ubuntu and Debian, `sudo apt install python3-venv` first.
 
 ```sh
-git clone https://github.com/hicksonhaziel/Mulligan.git
-cd Mulligan
+git clone https://github.com/hicksonhaziel/Mulligan.git && cd Mulligan
 python3 -m venv .venv
 .venv/bin/python -m pip install ./pytest-mulligan
 .venv/bin/mulligan local examples/leaky-suite --prove
 ```
 
-Expect **exit 1**. The order really contains a failing test. The report
-names `test_sale`, shows the tea price changing from 3 to 2, and checks
-both directions. This control forks a process. The operating system,
-database and external files are shared.
+It prints the report [above](#what-it-finds) and ends with exit code 1, because
+the suite really contains a failing test. Here each test runs in a fork of the
+prepared process. A fork undoes process memory only. The machine's memory,
+database and files need the real thing.
 
-[Try the three source edits over MCP](docs/mcp.md) with the optional
-extra. The [recorded run](evidence/repairs/README.md) shows why the
-receipt passing five times still leaves one edit rejected.
+**On GitHub, without installing anything.** Fork this repository, enable
+Actions and open **Actions → review → Run workflow**. It tries
+[three repairs](docs/mcp.md#run-the-review-on-github) of the shop with process
+forks, runs each in every order of the tests, and checks them against
+[the recorded machine](evidence/repairs/README.md).
 
-### With an installed worker
+A separate workflow installs virtax on GitHub's own machine for a live rewind.
+It [has not finished a run yet](evidence/try/README.md).
 
-[Install on a disposable server](docs/install.md) with virtax 0.1.25.
-[Build the agent](docs/install.md#1-build), install the Python package as
-above and run from the source tree on that server. This [one command](docs/pytest.md)
-creates, prepares and retires one machine and disk.
+**With a virtual machine.** [Install it on a disposable server](docs/install.md)
+with virtax 0.1.25. The page ends with a first rewind by hand. Then
+[one command](docs/pytest.md) prepares a machine, runs a suite in it, explains
+the failures and removes it:
 
-```bash
+```sh
 sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
   .venv/bin/mulligan run docker.io/library/python:3.12-slim examples/leaky-suite \
   --agent ~/mulligan/mulligan-agent --prove --verify-every 10
 ```
 
-`--prove` asks the pytest client to test a cause. `--verify-every 10`
-asks the VMM to compare all guest RAM every tenth return.
-[Recorded results and the sale-free control](evidence/causes/README.md)
-show what to expect. For arbitrary command jobs, see [the notebook](docs/notebook.md#prepare-a-machine-for-jobs).
+`--prove` tests a change in both directions. `--verify-every 10` compares all of
+the machine's memory with the mark at every tenth rewind. Run only
+[tests you trust](docs/security.md).
+
+**From a coding agent.** An optional [MCP server](docs/mcp.md) lets an agent ask
+for the cause, propose an edit and have it tested from the same mark. In
+[the recorded run](evidence/repairs/README.md) one edit fixed the receipt by
+breaking the sale, and was refused.
 
 ## Use it from code
 
@@ -259,11 +243,11 @@ them. [TypeScript](docs/typescript.md) has the calls above. Both have small
    scratch map is emptied. Processors, devices and clocks are put back, and the
    processors run on.
 4. **Check.** Every rewind compares processors, devices and the pages it kept
-   with the mark. A full return check compares all guest RAM too. At the first difference
-   the machine stays stopped.
+   with the mark. On request it compares all of memory too. At the first
+   difference the machine stays parked.
 
 If any step of a rewind fails after parking, the machine never runs again. It
-stays parked. [Architecture](docs/architecture.md) follows one job through
+stays parked, not half restored. [Architecture](docs/architecture.md) follows one job through
 all the parts, and [State](docs/state.md) lists everything that goes back, with
 the function that does it.
 
@@ -283,7 +267,7 @@ virtax's memory module is used unchanged.
 ## Documentation
 
 - **Start:** [Install](docs/install.md) · [Python](docs/python.md) · [TypeScript](docs/typescript.md) · [pytest](docs/pytest.md) · [MCP](docs/mcp.md)
-- **Understand:** [Architecture](docs/architecture.md) · [Rewind, step by step](docs/design.md) · [State that goes back](docs/state.md) · [Notebook](docs/notebook.md) · [`why`](docs/why.md) · [Proving changes](docs/changes.md)
+- **Understand:** [Architecture](docs/architecture.md) · [Rewind, step by step](docs/design.md) · [State that goes back](docs/state.md) · [Notebook](docs/notebook.md) · [`why`](docs/why.md) · [Proving a change](docs/changes.md)
 - **Judge:** [Security](docs/security.md) · [Benchmarks](docs/benchmarks.md) · [Evidence](evidence/README.md) · [Decisions](docs/decisions)
 - **Work on it:** [Contributing](CONTRIBUTING.md) · [The lab](docs/lab.md)
 
@@ -293,10 +277,11 @@ virtax's memory module is used unchanged.
 ./check
 ```
 
-With the [build tools](CONTRIBUTING.md), this builds the programs, runs
-the tests and [recomputes the published results](evidence/README.md)
-from their raw logs. To check only the recordings, run `evidence/replay`
-with Bash and Python 3.11 or later. Neither command starts a VM.
+One command builds everything here, runs the tests and
+[recomputes the published results](evidence/README.md) from their raw logs. It
+needs the [build tools](CONTRIBUTING.md) and no virtual machine, and it cannot
+replace one: the logs come from [the lab](docs/lab.md). For the logs alone,
+`evidence/replay` needs only Bash and Python 3.11.
 
 ## Limits
 
@@ -335,7 +320,7 @@ with Bash and Python 3.11 or later. Neither command starts a VM.
 
 **What the checks cover**
 
-- A full RAM check does not read the disk. [Separate full reads](evidence/phase-3/README.md)
+- The full comparison does not look at the disk. [Separate full reads](evidence/phase-3/README.md)
   checked that the disk comes back.
 
 **When something breaks**
@@ -350,32 +335,28 @@ with Bash and Python 3.11 or later. Neither command starts a VM.
 
 ## What is new, and what is not
 
-[Boxd checkpoints](https://docs.boxd.sh/guides/automations/managing-machines)
-save a machine before an experiment. [LayerCI](https://webapp.io/blog/layerci-has-rebranded-to-webapp-io/index.html)
-used memory snapshots to reuse test setup.
-[Nyx and Nyx-Net](https://arxiv.org/abs/2111.03013)
-reset machines for fuzzing, and [Groundhog](https://arxiv.org/abs/2205.11458) does it for
-single processes between serverless requests. Other entries add rewind to
-virtax too. [Rewind](https://github.com/iamrobertmoore/virtax-rewind) and
-[virtax-rewind](https://github.com/0Smallcat0/virtax-rewind) both describe a
-`vx` command and network support. The latter also
-[recovers a crashed guest](https://github.com/0Smallcat0/virtax-rewind/blob/main/FUZZER.md).
-[Another Rewind](https://github.com/BashaarJavaid/rewind) checks the state of
-a machine with one processor. [RewindLens](https://github.com/alexandrubala/RewindLens)
-replays events on forks to find which ones an incident needs.
+Rewinding a virtual machine in place is not new. [Nyx and Nyx-Net](https://arxiv.org/abs/2111.03013)
+do it for fuzzing, and [Groundhog](https://arxiv.org/abs/2205.11458) does it for
+single processes between serverless requests. [LayerCI](https://webapp.io/blog/layerci-has-rebranded-to-webapp-io/index.html)
+used memory snapshots to reuse test setup. Other hackathon entries also add it
+to virtax: [Rewind](https://github.com/iamrobertmoore/virtax-rewind),
+[virtax-rewind](https://github.com/0Smallcat0/virtax-rewind) and
+[another Rewind](https://github.com/BashaarJavaid/rewind). By their own pages,
+the first two work through `vx` and keep the network, which Mulligan does not,
+and the second also [recovers a crashed guest](https://github.com/0Smallcat0/virtax-rewind/blob/main/FUZZER.md).
+[RewindLens](https://github.com/alexandrubala/RewindLens) replays events on
+forks to find which ones an incident needs.
 
-Finding the earlier test has a history of its own.
-[detect-test-pollution](https://pypi.org/project/detect-test-pollution/) finds
-failing pairs. [iPFlakies](https://sites.google.com/view/ipflakies/home) also
-looks for tests that restore the state. [PolDet and ODRepair](docs/changes.md#related-work)
-compare test state or repair polluted Java fields.
+Finding the earlier test is not new either.
+[detect-test-pollution](https://pypi.org/project/detect-test-pollution/) and
+[iPFlakies](https://sites.google.com/view/ipflakies/home) do it for Python by
+running tests again, and [PolDet and ODRepair](docs/changes.md#related-work)
+compare or repair the state between Java tests.
 
-Mulligan puts the return point inside a collected pytest session. A trial can
-change Python objects, commit database rows and write files. The
-[notebook](docs/notebook.md) carries the verdict out, then the same machine
-returns to the same session for the next question. That is how we
-[tested a pair of earlier tests](evidence/phase-6/README.md#one-failure-from-its-full-history)
-with PostgreSQL running inside the machine.
+Mulligan joins the two. The mark lies inside a pytest session that has already
+collected its tests, with the database running. One trial can change Python
+objects, commit rows and write files, carry its result out past the rewind, and
+leave the same session ready for the next question.
 
 **Made during the hackathon.** Everything in this repository, from 28 December
 2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...f029a63f7).
@@ -390,6 +371,4 @@ and [patch trials](evidence/repairs/README.md) use `86aaf6015`.
 The code in this repository is under the [Apache License 2.0](LICENSE). Our
 changes to virtax keep the licenses of the files they touch. Most of virtax's
 core is [source available for noncommercial use](https://github.com/hicksonhaziel/virtax/blob/mulligan/LICENSE)
-with exceptions, so read that before you use it at work. The letters in the
-figures come from [National Park](https://github.com/benhoepner/National-Park),
-under the [SIL Open Font License](tools/glyphs.LICENSE).
+with exceptions, so read that before you use it at work.
