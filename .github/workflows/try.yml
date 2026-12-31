@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hicksonhaziel/virtax
-          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          ref: 22a79233fcf6696b88e85a52ba31657e9a0d26f0
           path: virtax
           persist-credentials: false
       - name: Check the host, including the active clock and kernel
@@ -57,7 +57,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hicksonhaziel/virtax
-          ref: 86aaf6015c126653d98b6a36d05c5e0c23f10d75
+          ref: 22a79233fcf6696b88e85a52ba31657e9a0d26f0
           path: virtax
           persist-credentials: false
       - name: Set up the release compilers

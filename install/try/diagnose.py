@@ -79,6 +79,15 @@ RUN_CLUES = (
 )
 
 
+# Where a readback differed. The place is public. The values are not.
+PLACE = re.compile(
+    r"(general registers|special registers|mp state|xsave|xcrs|debug registers"
+    r"|lapic|pending events) byte (0x[0-9a-f]{1,4}): expected"
+    r"|(msr) (0x[0-9a-f]{1,8}): expected"
+    r"|(tsc deadline) expected"
+)
+
+
 def read(path):
     return path.read_bytes() if path.is_file() else b""
 
@@ -133,6 +142,8 @@ def summary(folder):
                 for clue in RUN_CLUES:
                     if clue in line:
                         print(label, "error mentions", clue)
+                for match in PLACE.finditer(line):
+                    print(label, "error names", *filter(None, match.groups()))
     for key in ("machine", "disk", "settings"):
         before, after = (folder / (when + "-" + key) for when in ("begin", "check"))
         if before.exists() and after.exists():

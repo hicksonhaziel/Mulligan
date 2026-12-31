@@ -40,7 +40,9 @@ exit 22
     for name in ("error", "audit.log", "result.jsonl", "kernel", "services"):
         (tmp_path / name).write_bytes(b"\xffuntrusted line\nexit 11\n")
     (tmp_path / "vmm").write_bytes(
-        b"INFO kvm ready\nERROR the local run ended error=checking processor 0 private\n"
+        b"INFO kvm ready\nERROR the local run ended error=checking processor 0: "
+        b"special registers byte 0x25: expected 0xprivate\n"
+        b"ERROR MSR 0x1d9: expected 0xprivate, read 0xprivate\n"
     )
     (tmp_path / "error").write_bytes(b"private: failed to fill whole buffer\n")
     report = subprocess.check_output(
@@ -51,6 +53,8 @@ exit 22
     assert "Suite command exit 11" in report
     assert "VMM error mentions the local run ended" in report
     assert "VMM error mentions checking processor" in report
+    assert "VMM error names special registers 0x25" in report
+    assert "VMM error names msr 0x1d9" in report
     assert "VMM error mentions kvm" not in report
     assert "command mentions end of stream" in report
     assert "machine stop" not in report

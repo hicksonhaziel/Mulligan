@@ -12,7 +12,7 @@ record=$root/receipts
 mkdir "$record"
 cp host.txt clock.txt programs.sha256 "$record/"
 git rev-parse HEAD >"$record/revision.txt"
-echo 86aaf6015c126653d98b6a36d05c5e0c23f10d75 >>"$record/revision.txt"
+echo 22a79233fcf6696b88e85a52ba31657e9a0d26f0 >>"$record/revision.txt"
 
 # Check services before and after each suite. Keep even the installer
 # output in the runner's private directory. Publish only the receipts.
