@@ -1,0 +1,12 @@
+[
+  {"says": "Add Mia to the regulars", "runs": "echo Mia >> /shop/regulars"},
+  {"says": "Open an hour earlier on Saturday", "runs": "sed -i 's/Sat 9/Sat 8/' /shop/hours"},
+  {"says": "Write numbers the German way", "runs": "sed -i 's/=english/=german/' /shop/settings"},
+  {"says": "Empty the old log", "runs": ": > /shop/log"},
+  {"says": "Back up the order", "runs": "cp /shop/order /shop/order.bak"},
+  {"says": "Say goodbye on the receipt", "runs": "sed -i 's/Thank you!/See you soon!/' /shop/settings"},
+  {"says": "Keep a detailed log", "runs": "sed -i 's/log=quiet/log=full/' /shop/settings"},
+  {"says": "Load the supplier's new prices", "runs": "cp /shop/prices-new /shop/prices"},
+  {"says": "Set the clock to Berlin", "runs": "ln -sf /usr/share/zoneinfo/Europe/Berlin /etc/localtime"},
+  {"says": "Tidy the temporary folder", "runs": "rm -rf /tmp/*"}
+]

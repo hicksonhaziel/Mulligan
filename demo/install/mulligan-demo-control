@@ -1,0 +1,5 @@
+#!/bin/bash
+# What the demo's server starts. It passes the order to the root helper.
+# The Python client calls it as `mulligan-demo-control ORDERS MACHINE`.
+[[ $1 == allow ]] && exec sudo -n /usr/local/sbin/mulligan-demo-root allow "$2"
+exec sudo -n /usr/local/sbin/mulligan-demo-root hold "$2"

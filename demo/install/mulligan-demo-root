@@ -1,0 +1,11 @@
+#!/bin/bash
+# The two things the demo's server needs root for, on machines it names.
+#   allow MACHINE   let this machine be marked at its next start
+#   hold MACHINE    mark and rewind it, on orders from standard input
+set -euo pipefail
+[[ $# == 2 && $2 =~ ^mch_[0-9a-zA-Z]+$ ]] || exit 2
+case $1 in
+allow) echo "manual 65536" >"/run/virtax/rewind/$2" ;;
+hold) exec /usr/local/bin/virtax-rewind /run/virtax/vmm "$2" ;;
+*) exit 2 ;;
+esac

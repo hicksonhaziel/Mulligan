@@ -1,0 +1,23 @@
+[Unit]
+Description=The page where strangers break a computer
+After=virtax-worker.service network-online.target
+Wants=network-online.target
+
+[Service]
+User=mulligan-demo
+EnvironmentFile=/etc/mulligan-demo.env
+ExecStart=/opt/mulligan-demo/venv/bin/python /opt/mulligan-demo/demo/server/app.py \
+    --page /opt/mulligan-demo/demo/page --control /usr/local/bin/mulligan-demo-control \
+    --lookout /opt/mulligan-demo/lookout --disk ${DEMO_DISK} --machines ${DEMO_MACHINES} --port 8080
+Restart=always
+RestartSec=3
+# The page has to answer while strangers burn every processor.
+CPUWeight=1000
+Nice=-5
+MemoryMax=2G
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
