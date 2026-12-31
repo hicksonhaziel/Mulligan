@@ -23,15 +23,19 @@ starts() {
 # KVM logs each processor register it lacks when a guest's kernel tries it.
 # KNOWN_WARNINGS names a list of such lines, made on this host by the same
 # guest on the unchanged virtax. Only those exact registers and values count
-# as known. Any other line still ends the audit.
+# as known. After ten such lines in five seconds the kernel prints only how
+# many it left out. Report that number, so that a reader can add it up. Any
+# other line still ends the audit.
+held='^kvm_pr_unimpl_(wr|rd)msr: [0-9]+ callbacks suppressed$'
 fresh() {
-    awk -v list="${KNOWN_WARNINGS:-}" '
+    awk -v list="${KNOWN_WARNINGS:-}" -v held="$held" '
         BEGIN { if (list != "") while ((getline line <list) > 0) known[line] }
         {
             line = $0
             sub(/^\[[ 0-9.]+\] /, "", line)
             sub(/kvm \[[0-9]+\]: vcpu[0-9]+, guest rIP: 0x[0-9a-f]+ /, "", line)
             if (line ~ /^(kvm|kvm_amd|kvm_intel): Unhandled (RD|WR)MSR\(0x[0-9a-f]+\)( = 0x[0-9a-f]+)?$/ && line in known) next
+            if (list != "" && line ~ held) next
             print
         }' "$1"
 }
@@ -62,8 +66,10 @@ case "$1" in
     fresh all-added >added
     fresh all-warnings >added-warnings
     if [[ -n ${KNOWN_WARNINGS:-} ]]; then
-        printf 'Same register warnings as the unchanged virtax %s\n' \
-            "$(($(wc -l <all-warnings)-$(wc -l <added-warnings)))"
+        left=$(sed -E 's/^\[[ 0-9.]+\] //' all-warnings | { grep -E "$held" || true; } |
+            awk '{ n += $2 } END { print NR, n + 0 }')
+        printf 'Same register warnings as the unchanged virtax %s, left out by the kernel %s\n' \
+            "$(($(wc -l <all-warnings)-$(wc -l <added-warnings)-${left% *}))" "${left#* }"
     fi
     printf 'New host warnings %s\n' "$(wc -l <added-warnings)"
     if grep -Eqi 'kvm|virtax_host|BUG|WARNING' added; then

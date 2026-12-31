@@ -57,10 +57,16 @@ def checks(path, code):
     same = "Same register warnings as the unchanged virtax "
     compared = sum(line.startswith(same) for line in audit)
     assert compared <= 1 and len(audit) == 12 + compared
+    return next((line for line in audit if line.startswith(same)), None)
 
 
 def returns(path, count, period, code=0):
-    checks(path, code)
+    known = checks(path, code)
+    if known:
+        # One register for each return and one for each of the two boots.
+        # More would mean that a line the kernel left out was another one.
+        shown, held = map(int, re.findall(r"\d+", known))
+        assert shown + held <= count + 2, (path, known)
     raw = (path / "returns.raw").read_text().splitlines()
     assert count == len(raw) and count > 0
     for i, line in enumerate(raw, 1):

@@ -42,9 +42,14 @@ printf '%s\n[    9.1] eth0: link up\n' "$known" | bash audit.sh registers >regis
 test "$(wc -l <registers)" = 2
 judge() { LINES_NOW=$1$'\n' KNOWN_WARNINGS=$2 bash audit.sh check >log 2>&1; }
 judge "$(say 41 'WRMSR(0xc0010115) = 0x0'; say 42 'RDMSR(0xc0011029)')" registers
-grep -q 'unchanged virtax 2$' log
+grep -q 'unchanged virtax 2, left out by the kernel 0$' log
 grep -q 'New host warnings 0$' log
 echo "passed two known registers"
+limit='[   43.0] kvm_pr_unimpl_wrmsr: 17 callbacks suppressed'
+judge "$(say 41 'RDMSR(0xc0011029)'; echo "$limit"; echo "$limit")" registers
+grep -q 'unchanged virtax 1, left out by the kernel 34$' log
+grep -q 'New host warnings 0$' log
+echo "counted what the kernel left out"
 refuse() {
     if judge "$2" "$3"; then
         echo "missed $1"
@@ -55,5 +60,7 @@ refuse() {
 refuse 'another value' "$(say 41 'WRMSR(0xc0010115) = 0x1')" registers
 refuse 'another register' "$(say 41 'WRMSR(0xc0010116) = 0x0')" registers
 refuse 'a known register without the list' "$(say 41 'RDMSR(0xc0011029)')" ''
+refuse 'a count without the list' "$limit" ''
+refuse 'a count of something else' '[   43.0] net_ratelimit: 17 callbacks suppressed' registers
 refuse 'a kernel bug' '[   41.0] BUG: soft lockup' registers
 refuse 'a longer line' "$(say 41 'RDMSR(0xc0011029) and more')" registers
