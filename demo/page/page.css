@@ -92,17 +92,19 @@ footer > a { white-space: nowrap; }
   header { inset: 24px 24px auto; }
   header nav { gap: 18px; font-size: 16px; }
   header nav a:nth-child(2) { display: none; }
-  #open, #desk { position: static; }
+  #open, #desk { position: relative; inset: auto; z-index: 1; }
   h1 { font-size: clamp(54px, 17vw, 110px); }
-  #said { width: auto; margin-top: 18px; font-size: 19px; }
-  #stage { position: relative; order: 1; inset: auto; height: auto; aspect-ratio: 1.25; width: calc(100% + 48px); margin: -10px -24px 0; }
+  /* Room for the longest line, so that no button moves under a finger. */
+  #said { width: auto; margin-top: 18px; font-size: 19px; min-height: 5.6em; }
+  #stage { position: relative; order: 1; inset: auto; height: auto; aspect-ratio: 1.25; width: calc(100% + 48px); margin: -24px -24px 0; }
   #stage canvas { mask: linear-gradient(transparent, #000 22%, #000 88%, transparent); }
   #screen { position: static; order: 3; width: 100%; height: 230px; padding: 14px; background: var(--glass); border-radius: var(--round); margin: 0; }
   #desk { order: 2; margin-bottom: 24px; }
   #break { display: grid; grid-template-columns: 1fr 1fr; }
   #break .go { order: -1; grid-column: 1 / -1; margin: 0 0 6px; }
   #break button { padding: 0 8px; font-size: 17px; }
-  #pulse { flex-wrap: wrap; gap: 0 16px; }
+  #break button:nth-of-type(3) { grid-column: 1 / -1; }
+  #pulse { gap: 12px; font-size: 16px; white-space: nowrap; }
   #why { padding-top: 90px; }
   #case { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   #changes li { grid-template-columns: minmax(0, 1fr); padding-block: 4px; }
