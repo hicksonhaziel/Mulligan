@@ -102,6 +102,22 @@ out on the host](scripts/scenes.py). PostgreSQL may answer from its own memory. 
 [Log](logs/scenes.log). Each disaster also had to prove its damage, or it
 did not count.
 
+## Again on the fixed core
+
+GitHub's processors showed [two bits](../try/README.md#what-stopped-it) that our
+comparison read too strictly. After that fix, `b273f3592`, we ran part of this
+page again on 31 December 2026. The planted mistakes are the same, on top of the
+fix.
+
+| Run | Result |
+|---|---|
+| [Five disasters, 20 times each](fixed/scenes.log) | 100 of 100 back, all 200 returns compared in full |
+| Ten machines [with](fixed/faults-prove.log) and [without](fixed/faults-plain.log) `--prove` | Each mistake noticed by the same check as before. The missing flush by none, as before |
+| [One big job in 100](fixed/long-prove.log) | 0 wrong answers in 10,000 returns, 500 of them compared in full |
+
+The disk block, the old reply, the two other long runs and the clock question
+did not run again. `python3 scripts/check.py fixed rerun` repeats the counts.
+
 ## What went wrong on the way
 
 * The Python client took a crashed job for a lost run. All 100

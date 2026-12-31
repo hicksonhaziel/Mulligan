@@ -1,0 +1,6 @@
+b4d7832332aa9533ff2cb5b5644497ca01a9db226056dacfe646aff6095a05b4  ./mulligan-agent
+40968f1c25c80f9a55c9e07946ec6f5f07953a9a6de34621aed8390d843868e6  ./mulligan-host
+fdd1d9a212c1b8d22863e83d4ff5050dd73159baaf4c4bf4c20dad71decd07ba  ./rewind
+7a426475f7a1b42b34e33cc4fd17c9dab73356ae2dc6f92ae0f6697482272568  ./single-node.example.toml
+795d1ea2087b01efd1fddc2fb17e79234f9afdcc20cbeed3ba44041412db3ed5  ./virtax-vmm
+bfc7a6cf74a391cc30d6d5c48e4567fd676a0e7ced3f6f041f0fdf2398aaa73f  ./virtax-worker

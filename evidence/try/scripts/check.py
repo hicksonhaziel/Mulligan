@@ -1,10 +1,48 @@
-"""Match the recorded failure with the offline regression and the worker trace."""
+"""Check every hosted run against its log, and the receipts of those that passed."""
 
 import re
+import runpy
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
 LOGS = HERE / "logs"
+RUNS = HERE / "runs"
+SHOP = HERE.parents[0] / "causes/scripts/check.py"
+
+# In the order they started. What ended each run, by a line of its own log.
+ENDS = {
+    "clock": "the processor reads back as marked: XSAVE byte 0x200: expected 0x2, read 0x0",
+    "host log": "added-warnings 3 lines",
+    "one register": "added-warnings 1 lines",
+    "our receipt check": "AssertionError",
+    "guest log": "added-warnings 0 lines",
+    "a count": "host kernel warned: kvm_pr_unimpl_wrmsr: N callbacks suppressed",
+    "passed": "Audited shop",
+}
+LATER = (
+    (53035745015, "AMD EPYC 9V45", "clock"),
+    (53036743761, "INTEL(R) XEON(R) PLATINUM 8573C", "passed"),
+    (53036754793, "AMD EPYC 9V45", "host log"),
+    (53036766789, "INTEL(R) XEON(R) PLATINUM 8573C", "passed"),
+    (53040327075, "AMD EPYC 7763", "host log"),
+    (53040336687, "Intel(R) Xeon(R) 6973P-C", "passed"),
+    (53043418979, "Intel(R) Xeon(R) 6973P-C", "our receipt check"),
+    (53043424347, "AMD EPYC 9V74", "one register"),
+    (53043430534, "AMD EPYC 7763", "one register"),
+    (53043435809, "AMD EPYC 9V74", "one register"),
+    (53045293204, "AMD EPYC 9V74", "guest log"),
+    (53045300465, "AMD EPYC 9V74", "guest log"),
+    (53045306523, "AMD EPYC 7763", "guest log"),
+    (53045312281, "AMD EPYC 9V74", "guest log"),
+    (53046787411, "AMD EPYC 7763", "a count"),
+    (53046793044, "AMD EPYC 9V45", "a count"),
+    (53046799174, "AMD EPYC 9V45", "a count"),
+    (53046806399, "AMD EPYC 9V74", "a count"),
+    (53047945346, "INTEL(R) XEON(R) PLATINUM 8573C", "passed"),
+    (53047951054, "AMD EPYC 9V74", "passed"),
+    (53047956416, "AMD EPYC 7763", "passed"),
+    (53047962416, "AMD EPYC 9V45", "passed"),
+)
 
 
 def actions(path):
@@ -88,7 +126,37 @@ def failure():
     )
 
 
+def later():
+    shop = runpy.run_path(str(SHOP))["shop"]
+    count = 0
+    for number, processor, end in LATER:
+        log = (RUNS / f"{number}.log").read_text()
+        assert f"model name\t: {processor}" in log and "Current clock tsc" in log
+        assert ENDS[end] in log, (number, end)
+        passed = end == "passed"
+        assert passed == ("Process completed with exit code" not in log), number
+        assert passed == (RUNS / str(number)).is_dir() == (ENDS["passed"] in log)
+        if end != "clock":
+            # The two original programs came back, whatever the verdict.
+            assert log.count("the original build is back") == 1
+            for name in ("worker", "vmm"):
+                assert log.count(f"/usr/local/bin/virtax-{name}: OK") == 1
+        if end in ("host log", "one register", "guest log"):
+            # The suite had answered. Only the audit stopped the run.
+            assert "The control audit stopped with status 1" in log
+            assert "live-returns 1 lines" in log and "error 0 lines" in log
+        if end == "a count":
+            assert "Audited control" in log and "error 0 lines" in log
+        print(f"{number}  {processor}  {end}")
+        if passed:
+            count += 1
+            shop(RUNS / str(number) / "control")
+            shop(RUNS / str(number) / "shop")
+    print(f"{count} full runs, {65 * count} returns, one answer")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("run without -O to keep assertions")
     failure()
+    later()

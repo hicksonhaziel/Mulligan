@@ -1,0 +1,2 @@
+kvm: Unhandled WRMSR(0xc0010007) = 0xffff
+kvm_amd: Unhandled WRMSR(0x1d9) = 0x0

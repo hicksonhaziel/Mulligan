@@ -1,110 +1,110 @@
-# The hosted guest stopped at processor verification
+# The demo on GitHub's own machine
 
-**No successful hosted rewind.** The [manual workflow](../../.github/workflows/try.yml)
-builds the worker in release mode, independently tests KVM's clock and
-installs virtax 0.1.25. The [third run](https://github.com/hicksonhaziel/Mulligan/actions/runs/52858288559/job/163642732589)
-at [292fa2e](https://github.com/hicksonhaziel/Mulligan/tree/292fa2e7dd181d1c3268c44a4e0d496c7eedc7d7)
-reached the small control without the sale. The VM monitor refused
-the return. There is no pytest verdict. The shop never ran.
+**It finishes on Intel and AMD.** The [manual workflow](../../.github/workflows/try.yml)
+installs virtax 0.1.25 on a fresh GitHub runner, swaps in our worker and
+monitor, and asks why the shop's receipt fails. Each full run rewinds a real
+machine 65 times and gives the same answer:
 
-[Runner](logs/worker3.log) · [Demo log](logs/hosted-failure3.log) ·
-[Verified installation on a different host](../causes/README.md)
+```text
+test_shop.prices["tea"]  3 -> 2, left by test_sale
+  receipt alone                              passes 5/5
+  sale, then receipt                         fails 5/5
+  sale, restore just the price, receipt      passes 5/5
+  change just the price, receipt             same failure 5/5
+```
 
-The worker had two vCPUs (Intel Xeon Platinum 8370C) on GitHub's
-`ubuntu-26.04` runner with kernel 7.0.0-1024-azure. The active clock
-was TSC. The clock test ran once on that host with no skip. The
-nested guest used `python:3.12-slim`, one CPU, 1 GiB and no network
-device. It never supplied an accepted guest kernel record.
+Then it puts virtax's own programs back and checks their hashes. Everything
+runs inside the job. It needs no server and no secret.
 
-At 23:24:47 UTC on 30 December 2026, the controller saw end of stream.
-The VMM logged `the local run ended` and `checking processor`. The
-[readback](https://github.com/hicksonhaziel/virtax/blob/86aaf6015c126653d98b6a36d05c5e0c23f10d75/worker/vmm/src/vm/rewind.rs#L610-L617)
-runs after restoring the processor and before arming clocks. Both
-a failed read and an unequal value can fail [that check](https://github.com/hicksonhaziel/virtax/blob/86aaf6015c126653d98b6a36d05c5e0c23f10d75/worker/vmm/src/vm/rewind/prove.rs#L23-L72).
-The [outer error](https://github.com/hicksonhaziel/virtax/blob/86aaf6015c126653d98b6a36d05c5e0c23f10d75/worker/vmm/src/orders/run.rs#L95-L102)
-and [published labels](../../install/try/diagnose.py) cannot identify
-a particular field. The runner discarded private diagnostics. The
-earlier two attempts lack enough evidence to attribute their failures
-to this check.
+## Every run
 
-The control exited 2. All 18 completed CLI calls match the repaired
-offline trace below. Machine, disk and setting inventories stayed
-unchanged. The installer put back both original programs and verified
-their hashes. This confirms cleanup on the failure path. The
-[worker gate](../../install/worker.sh) and processor check still apply.
+**The last four runs, on 31 December 2026, all passed**, on one Intel and three
+AMD processors. Together with three earlier ones that is 7 full runs and 455
+returns, on five kinds of processor. Before them 15 runs stopped that evening,
+each at a check, while we fixed what this page describes.
+
+| What ended it | Processors | Logs |
+|---|---|---|
+| Comparison of one processor field | AMD EPYC 9V45 | [45015](runs/53035745015.log) |
+| **Passed** | Intel Xeon 8573C twice, 6973P-C | [43761](runs/53036743761.log), [66789](runs/53036766789.log), [36687](runs/53040336687.log) |
+| Register warnings in the server's kernel log | AMD EPYC 9V45, 7763 | [54793](runs/53036754793.log), [27075](runs/53040327075.log) |
+| A mistake in our new receipt check | Intel Xeon 6973P-C | [18979](runs/53043418979.log) |
+| One register warning still unexplained | AMD EPYC 9V74 twice, 7763 | [24347](runs/53043424347.log), [30534](runs/53043430534.log), [35809](runs/53043435809.log) |
+| A warning in the guest's kernel log | AMD EPYC 9V74 three times, 7763 | [93204](runs/53045293204.log), [00465](runs/53045300465.log), [06523](runs/53045306523.log), [12281](runs/53045312281.log) |
+| The kernel counted warnings instead of printing them | AMD EPYC 7763, 9V45 twice, 9V74 | [87411](runs/53046787411.log), [93044](runs/53046793044.log), [99174](runs/53046799174.log), [06399](runs/53046806399.log) |
+| **Passed** | Intel Xeon 8573C, AMD EPYC 9V74, 7763, 9V45 | [45346](runs/53047945346.log), [51054](runs/53047951054.log), [56416](runs/53047956416.log), [62416](runs/53047962416.log) |
+
+In time order. The log's name is the number of [its run](https://github.com/hicksonhaziel/Mulligan/actions/workflows/try.yml)
+on GitHub, and a run that passed has its receipts in a folder beside it.
+
+A run that stopped does not count here, even where the suite had already
+answered. We cancelled eight more before their demo began, because they had
+started on the wrong commit. The [first three attempts](first-attempts.md)
+were on 30 December and stopped too.
+
+## What stopped it
+
+**Two processors read back differently from how they were written.** After a
+rewind the monitor reads every register back and compares it with the mark.
+[Our lab](../../docs/lab.md) never showed a difference. GitHub's machines did.
+
+* Intel. KVM [marks a segment as accessed](https://github.com/torvalds/linux/blob/v6.18/arch/x86/kvm/vmx/vmx.c)
+  when it writes it, even one that a 64-bit guest does not use. The type of
+  such a segment means nothing to the processor. A [test on the runner](runs/53036743761.log)
+  shows it as `marked=0 read=1`.
+* AMD. The saved area for the SSE registers has a bit that says whether they
+  are in use. For registers that all hold their first value the processor may
+  say either. On an [EPYC 9V45](runs/53035745015.log) it said the other one
+  after the same bytes went back.
+
+The [fixed core](https://github.com/hicksonhaziel/virtax/compare/86aaf6015...b273f3592)
+ignores that one bit, and only in those two cases. All other bytes still
+compare. The [planted mistakes](../phase-7/README.md#again-on-the-fixed-core)
+are still caught.
+
+**The audit read normal warnings as ours.** After each suite the
+[audit](../phase-6/scripts/audit.sh) refuses any new warning in the server's
+kernel log, and any in the guest's. On AMD there are some that have nothing to
+do with Mulligan. We did not want to argue that away, so the job now measures
+it. [Before our programs go in](../../install/try/before.sh), it boots the same
+guest on the released virtax, lets it hibernate and wake, and writes down what
+both kernels say:
+
+| Said by | Line | When |
+|---|---|---|
+| Server | `Unhandled WRMSR(0xc0010007) = 0xffff` | The guest's kernel starts and tries a performance counter |
+| Server | `Unhandled WRMSR(0x1d9) = 0x0` | virtax puts a processor's registers back, as it does to wake a machine |
+| Guest | `Speculative Return Stack Overflow: WARNING: See …` | The guest's kernel starts on this processor |
+
+The audit accepts exactly those lines, with the same register and value.
+Anything else still [ends the run](../phase-6/scripts/audit-test.sh).
+
+When many come quickly, the server's kernel prints some and only counts the
+rest. A counted line could be another one, so the check adds them up. A suite
+may cause one for each return and one for each of its two starts.
+[One run](runs/53047951054/shop/audit.log) printed 26 and counted 40. That is
+66, for 64 returns and two starts.
+
+One Intel run stopped on [our own mistake](runs/53043418979.log). The new line
+in the audit made the receipt longer than its checker expected.
 
 ## Check the record
 
-From the repository root with Python 3.11 or newer, run the command below.
-It checks the failed runs against their logs. It runs no VM.
+From the repository root with Python 3.11 or newer. It runs no machine.
 
 ```sh
 python3 evidence/try/scripts/check.py
 ```
 
-The measurements used manual dispatch of `try` at the revisions shown,
-without inputs. The [worker script](../../install/try/run.sh) requires
-an ephemeral GitHub-hosted runner. Use the [installed worker guide](../../docs/install.md)
-for a disposable server of your own. Hosted trials stopped after the
-refusal.
+It recounts the returns of each full run, follows its trials to the answer,
+and matches every stopped run with the line that stopped it. The logs are
+excerpts of the demo job. We left out setup output, and names of disposable
+machines where they appeared.
 
-## Two earlier attempts
+## Run it yourself
 
-GitHub's manual [clock pilot](https://github.com/hicksonhaziel/Mulligan/actions/runs/52842096184)
-on [975b26c](https://github.com/hicksonhaziel/Mulligan/tree/975b26cc4c3e82ca1aaadeabdeedb40f4479fc90)
-found TSC and [ran the clock test](logs/pilot-clock.log). It requests
-one real KVM test. The workflow rejects a skipped test or `LACKING`.
-A clock pass alone says nothing about a whole rewind.
-
-* [First attempt](https://github.com/hicksonhaziel/Mulligan/actions/runs/52843604882),
-  [b69334a](https://github.com/hicksonhaziel/Mulligan/tree/b69334adb32cb2f64f6ff4352cd31a3ef2608c27).
-  [AMD worker](logs/worker1.log). The shop audit [stopped](logs/hosted-failure1.log).
-  Both original programs were restored. The log cannot tell us why it stopped.
-* [Second attempt](https://github.com/hicksonhaziel/Mulligan/actions/runs/52848322314),
-  [b545c16](https://github.com/hicksonhaziel/Mulligan/tree/b545c1617fb0edfb5adad3048d280e3f5b7241fc).
-  [Intel worker](logs/worker2.log). The small control ran first. The
-  [machine and disk lists changed](logs/hosted-failure2-excerpt.log).
-  Memory inventory also disagreed. The installer refused to replace
-  the running worker. GitHub disposed of that runner.
-
-These are excerpts from the demo jobs, including selected host and
-clock lines. One temporary runner path is omitted from the second
-failure. Both used the same [virtax build](https://github.com/hicksonhaziel/virtax/tree/86aaf6015c126653d98b6a36d05c5e0c23f10d75)
-and requested a nested one-CPU guest with 1 GiB. Neither attempt
-produced an accepted guest kernel record or verdict.
-
-## Why the second run left a machine and disk
-
-The [old audit](https://github.com/hicksonhaziel/Mulligan/blob/b545c1617fb0edfb5adad3048d280e3f5b7241fc/evidence/causes/scripts/watch.sh)
-wrapped `vx machine stop --force`. It tried to run `uname` in the guest
-**before** forwarding the stop. The [monitor can park a guest](https://github.com/hicksonhaziel/virtax/blob/86aaf6015c126653d98b6a36d05c5e0c23f10d75/worker/vmm/src/orders/run.rs#L199-L222)
-when a controller loses its run. A parked guest cannot answer.
-A blocked probe can consume the worker's 120-second stop deadline. Removal of
-the still-attached disk then failed and obscured the original error.
-
-The saved trace shows the ownership read, creation of `guest-errors` in
-the stop branch, no completed guest command or force stop after that
-read, then disk removal with status 4. The audit lasted 144 seconds.
-We can account for the cleanup failure. The earlier error that put
-the run on this path was lost. Zero captured return lines cannot tell
-us how many returns had actually happened.
-
-[The regression](../../pytest-mulligan/tests/test_worker.py) runs both
-real wrappers locally on Linux with a stand-in CLI. It injects a
-controller disconnect and a guest that blocks on `uname`. Only the force
-stop timeout is shortened to one second. The [old trace](logs/red-hosted-steps.txt)
-matches all 16 completed actions and exit codes from GitHub. With
-[292fa2e](https://github.com/hicksonhaziel/Mulligan/tree/292fa2e7dd181d1c3268c44a4e0d496c7eedc7d7)
-the [same test](logs/green-hosted-steps.txt) retains the controller error
-and retires just the owned machine and disk. No guest verdict or
-successful kernel check is allowed in that test.
-
-```sh
-cd pytest-mulligan
-uv run --locked --extra mcp python -m pytest -q tests/test_worker.py -k parked
-```
-
-The [collector](../causes/scripts/watch.sh) now inspects the guest
-after teardown, with bounded reads. The stop path reads local files
-only. A missing kernel check still fails the audit. The inventory
-checks are unchanged.
+Fork the repository, enable Actions, then **Actions → try → Run workflow**.
+Leave the field empty. It takes about 30 minutes, most of it building virtax.
+The [script](../../install/try/run.sh) refuses to run anywhere but on a
+temporary GitHub runner. For a server of your own use
+[the install page](../../docs/install.md).

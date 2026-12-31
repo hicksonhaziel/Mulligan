@@ -131,6 +131,6 @@ counts as a failed collection. The other demos still require a return.
 
 The current audit performs the guest inspection after teardown or at a
 known collection failure. The [older audit could wait on a parked
-guest](../try/README.md#why-the-second-run-left-a-machine-and-disk).
+guest](../try/first-attempts.md#why-the-second-run-left-a-machine-and-disk).
 The recorded inventories and terminal statuses are in each run's
 `audit.log`. Host housekeeping, keys and private paths are excluded.

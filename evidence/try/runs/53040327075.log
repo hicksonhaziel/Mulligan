@@ -1,0 +1,70 @@
+2026-12-31T21:26:47.0618528Z 7.0.0-1024-azure x86_64
+2026-12-31T21:26:47.0655518Z Processors 2
+2026-12-31T21:26:47.0668998Z model name	: AMD EPYC 7763 64-Core Processor
+2026-12-31T21:26:47.1326322Z Current clock tsc
+2026-12-31T21:26:47.5140452Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-31T21:26:47.5152683Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.31s
+2026-12-31T21:26:47.5278422Z test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... xsave parts in use marked=0x2 read=0x2
+2026-12-31T21:26:47.5288335Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T21:26:47.5289458Z xsave parts in use marked=0x2 read=0x0
+2026-12-31T21:26:47.5290202Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T21:26:47.5394780Z ok
+2026-12-31T21:26:47.5396083Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.02s
+2026-12-31T21:27:07.9288287Z Host before the demo, 12737 MiB available
+2026-12-31T21:27:08.1123444Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-31T21:27:11.0583556Z virtax 0.1.25 preview
+2026-12-31T21:27:11.0675864Z virtax 0.1.25 install
+2026-12-31T21:29:00.5713129Z active
+2026-12-31T21:29:00.5721384Z active
+2026-12-31T21:29:00.5721833Z ready, settings in /run/virtax/rewind
+2026-12-31T21:29:00.6409109Z Running control
+2026-12-31T21:29:28.6933859Z The control audit stopped with status 1
+2026-12-31T21:29:28.8683205Z Completed CLI calls 23
+2026-12-31T21:29:28.8683736Z   vx disk from-image 0
+2026-12-31T21:29:28.8684151Z   vx disk wait 0
+2026-12-31T21:29:28.8684549Z   vx machine create 0
+2026-12-31T21:29:28.8684965Z   vx machine wait 0
+2026-12-31T21:29:28.8685335Z   vx machine fs 0
+2026-12-31T21:29:28.8685663Z   vx machine fs 0
+2026-12-31T21:29:28.8686037Z   vx machine exec 0
+2026-12-31T21:29:28.8686406Z   vx machine exec 0
+2026-12-31T21:29:28.8686756Z   vx machine fs 0
+2026-12-31T21:29:28.8687097Z   vx machine exec 0
+2026-12-31T21:29:28.8687461Z   vx machine stop 0
+2026-12-31T21:29:28.8687820Z   vx machine start 0
+2026-12-31T21:29:28.8688225Z   vx machine exec 0
+2026-12-31T21:29:28.8688564Z   vx machine exec 0
+2026-12-31T21:29:28.8688955Z   vx machine exec 0
+2026-12-31T21:29:28.8689327Z   vx machine exec 0
+2026-12-31T21:29:28.8689699Z   vx machine exec 0
+2026-12-31T21:29:28.8690064Z   vx machine logs 0
+2026-12-31T21:29:28.8690428Z   vx machine get 0
+2026-12-31T21:29:28.8690807Z   vx machine stop 0
+2026-12-31T21:29:28.8691183Z   vx machine remove 0
+2026-12-31T21:29:28.8691565Z   vx disk get 0
+2026-12-31T21:29:28.8691928Z   vx disk remove 0
+2026-12-31T21:29:28.8692516Z result.jsonl 1 lines
+2026-12-31T21:29:28.8692824Z error 0 lines
+2026-12-31T21:29:28.8693048Z audit.log 6 lines
+2026-12-31T21:29:28.8693281Z live-returns 1 lines
+2026-12-31T21:29:28.8693527Z added-warnings 3 lines
+2026-12-31T21:29:28.8694053Z vmm 20 lines
+2026-12-31T21:29:28.8694265Z release 1 lines
+2026-12-31T21:29:28.8694485Z kernel 389 lines
+2026-12-31T21:29:28.8694711Z guest-errors 0 lines
+2026-12-31T21:29:28.8694942Z pytest-log 2 lines
+2026-12-31T21:29:28.8695174Z audit mentions worker
+2026-12-31T21:29:28.8695420Z guest mentions unavailable
+2026-12-31T21:29:28.8695672Z guest mentions worker
+2026-12-31T21:29:28.8695909Z guest mentions controller
+2026-12-31T21:29:28.8696171Z guest mentions kernel diagnostic
+2026-12-31T21:29:28.8696534Z services mentions worker
+2026-12-31T21:29:28.8696859Z host kernel warned: kvm: kvm N N guest rIP: N Unhandled N = N
+2026-12-31T21:29:28.8697280Z host kernel warned: kvm: kvm N N guest rIP: N Unhandled N = N
+2026-12-31T21:29:28.8697704Z host kernel warned: kvm_amd: kvm N N guest rIP: N Unhandled N = N
+2026-12-31T21:29:34.0281278Z active
+2026-12-31T21:29:34.0286319Z active
+2026-12-31T21:29:34.0289525Z the original build is back
+2026-12-31T21:29:34.0856450Z /usr/local/bin/virtax-worker: OK
+2026-12-31T21:29:34.0925670Z /usr/local/bin/virtax-vmm: OK
+2026-12-31T21:29:34.0952739Z ##[error]Process completed with exit code 1.

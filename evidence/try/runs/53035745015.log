@@ -1,0 +1,11 @@
+2026-12-31T20:46:28.7009313Z 7.0.0-1024-azure x86_64
+2026-12-31T20:46:28.7035632Z Processors 2
+2026-12-31T20:46:28.7049020Z model name	: AMD EPYC 9V45 96-Core Processor
+2026-12-31T20:46:28.7129075Z Current clock tsc
+2026-12-31T20:49:49.6932790Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-31T20:49:49.6937292Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 391 filtered out; finished in 0.31s
+2026-12-31T20:49:49.7034059Z test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... null ds type marked=0 read=0 raw_equal=true
+2026-12-31T20:49:49.7035498Z thread 'vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked' (7538) panicked at worker/vmm/src/vm/rewind/prove/tests.rs:154:34:
+2026-12-31T20:49:49.7036485Z the processor reads back as marked: XSAVE byte 0x200: expected 0x2, read 0x0
+2026-12-31T20:49:49.7100671Z test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 391 filtered out; finished in 0.01s
+2026-12-31T20:49:49.7129617Z ##[error]Process completed with exit code 101.

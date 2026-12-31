@@ -1,0 +1,76 @@
+2026-12-31T21:51:00.7007168Z 7.0.0-1024-azure x86_64
+2026-12-31T21:51:00.7040576Z Processors 2
+2026-12-31T21:51:00.7054671Z model name	: AMD EPYC 7763 64-Core Processor
+2026-12-31T21:51:00.7463774Z Current clock tsc
+2026-12-31T21:51:01.1415586Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-31T21:51:01.1417416Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.31s
+2026-12-31T21:51:01.1538454Z test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... xsave parts in use marked=0x2 read=0x0
+2026-12-31T21:51:01.1539924Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T21:51:01.1549405Z xsave parts in use marked=0x2 read=0x2
+2026-12-31T21:51:01.1556427Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T21:51:01.1734058Z ok
+2026-12-31T21:51:01.1735143Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.02s
+2026-12-31T21:51:13.6982713Z Host before the demo, 12721 MiB available
+2026-12-31T21:51:13.8793114Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-31T21:51:16.8350269Z virtax 0.1.25 preview
+2026-12-31T21:51:16.8457138Z virtax 0.1.25 install
+2026-12-31T21:53:09.4086138Z │ Waiting for the disk dsk_……
+2026-12-31T21:53:18.2373369Z │ Waiting for the machine mch_… to be running…
+2026-12-31T21:53:19.6322665Z │ Stopping machine mch_…
+2026-12-31T21:53:29.7904470Z │ Starting machine mch_…
+2026-12-31T21:53:31.2447281Z │ Stopping machine mch_…
+2026-12-31T21:53:31.4733921Z Registers the released virtax's guest tries and KVM lacks: 1
+2026-12-31T21:53:31.4759835Z kvm: Unhandled WRMSR(0xc0010007) = 0xffff
+2026-12-31T21:53:36.6990881Z active
+2026-12-31T21:53:36.6995292Z active
+2026-12-31T21:53:36.6995827Z ready, settings in /run/virtax/rewind
+2026-12-31T21:53:36.7417674Z Running control
+2026-12-31T21:54:05.7485735Z The control audit stopped with status 1
+2026-12-31T21:54:05.8452475Z Completed CLI calls 23
+2026-12-31T21:54:05.8462449Z   vx disk from-image 0
+2026-12-31T21:54:05.8463031Z   vx disk wait 0
+2026-12-31T21:54:05.8463525Z   vx machine create 0
+2026-12-31T21:54:05.8464022Z   vx machine wait 0
+2026-12-31T21:54:05.8464514Z   vx machine fs 0
+2026-12-31T21:54:05.8464960Z   vx machine fs 0
+2026-12-31T21:54:05.8465454Z   vx machine exec 0
+2026-12-31T21:54:05.8465955Z   vx machine exec 0
+2026-12-31T21:54:05.8466433Z   vx machine fs 0
+2026-12-31T21:54:05.8466866Z   vx machine exec 0
+2026-12-31T21:54:05.8467328Z   vx machine stop 0
+2026-12-31T21:54:05.8467794Z   vx machine start 0
+2026-12-31T21:54:05.8468291Z   vx machine exec 0
+2026-12-31T21:54:05.8468776Z   vx machine exec 0
+2026-12-31T21:54:05.8469259Z   vx machine exec 0
+2026-12-31T21:54:05.8469748Z   vx machine exec 0
+2026-12-31T21:54:05.8470722Z   vx machine exec 0
+2026-12-31T21:54:05.8471213Z   vx machine logs 0
+2026-12-31T21:54:05.8471914Z   vx machine get 0
+2026-12-31T21:54:05.8472405Z   vx machine stop 0
+2026-12-31T21:54:05.8472999Z   vx machine remove 0
+2026-12-31T21:54:05.8473484Z   vx disk get 0
+2026-12-31T21:54:05.8473944Z   vx disk remove 0
+2026-12-31T21:54:05.8474422Z result.jsonl 1 lines
+2026-12-31T21:54:05.8474899Z error 0 lines
+2026-12-31T21:54:05.8475431Z audit.log 7 lines
+2026-12-31T21:54:05.8475943Z live-returns 1 lines
+2026-12-31T21:54:05.8476497Z added-warnings 1 lines
+2026-12-31T21:54:05.8477050Z vmm 20 lines
+2026-12-31T21:54:05.8477500Z release 1 lines
+2026-12-31T21:54:05.8478048Z kernel 388 lines
+2026-12-31T21:54:05.8478525Z guest-errors 0 lines
+2026-12-31T21:54:05.8479070Z pytest-log 2 lines
+2026-12-31T21:54:05.8479595Z audit mentions worker
+2026-12-31T21:54:05.8480158Z guest mentions unavailable
+2026-12-31T21:54:05.8480736Z guest mentions worker
+2026-12-31T21:54:05.8481264Z guest mentions controller
+2026-12-31T21:54:05.8482008Z guest mentions kernel diagnostic
+2026-12-31T21:54:05.8482597Z services mentions not found
+2026-12-31T21:54:05.8483180Z services mentions worker
+2026-12-31T21:54:05.8484167Z host kernel warned: kvm_amd: kvm N N guest rIP: N Unhandled N = N
+2026-12-31T21:54:11.1451894Z active
+2026-12-31T21:54:11.1452641Z active
+2026-12-31T21:54:11.1453476Z the original build is back
+2026-12-31T21:54:11.2032465Z /usr/local/bin/virtax-worker: OK
+2026-12-31T21:54:11.2096319Z /usr/local/bin/virtax-vmm: OK
+2026-12-31T21:54:11.2119838Z ##[error]Process completed with exit code 1.

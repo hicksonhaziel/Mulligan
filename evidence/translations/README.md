@@ -19,10 +19,16 @@ of [this workflow](../../.github/workflows/machine.yml) on 30 December 2026.
 Each number counts the rounds in which the guest read at least one wrong page.
 These were the first runs of the test on real KVM, and none was left out.
 
+**Again on the fixed core.** The table is from `86aaf6015`. On 31 December 2026
+[the same test](https://github.com/hicksonhaziel/Mulligan/actions/runs/53046784361)
+ran on `b273f3592`, the build you get today, on an
+[Intel Xeon Platinum 8573C](fixed/remap-1.log) and on an
+[AMD EPYC 9V45](fixed/remap-2.log), [9V74](fixed/remap-3.log) and
+[7763](fixed/remap-4.log). All four gave the numbers of the table.
+
 ## What the test does
 
-[The patch](remap_test.patch) adds one test to a copy of our virtax fork at
-`86aaf6015`. The fork itself does not have it. A small guest reads 64 pages,
+[The patch](remap_test.patch) adds one test to a copy of our virtax fork. The fork itself does not have it. A small guest reads 64 pages,
 points its page tables one page on, and reads them again, so that the processor
 remembers the new addresses. The test puts the page tables back and calls the
 function that restores the processor in a rewind. Then the guest reads its 64

@@ -38,10 +38,9 @@ misses and collection failures. Run `python3 scripts/sample.py` from
 
 ## GitHub-hosted worker
 
-[Three attempts stopped](try/README.md). The last reached processor
-verification and refused the return. [Cleanup succeeded](try/logs/hosted-failure3.log).
-Run `python3 scripts/check.py` in `try/` to check the traces. This result
-is separate from the installed measurements.
+[The demo on GitHub's own machine](try/README.md), with every run that
+passed or stopped. Run `python3 scripts/check.py` in `try/` to recount them.
+It is separate from the installed measurements.
 
 ## Clean install
 

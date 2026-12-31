@@ -2,3 +2,47 @@ Clock pilot passed. The first two hosted demos failed.
 Stand-in reproduced all 16 actions and codes. New trace retired machine then disk.
 Third demo stopped at processor verification. No confirmed return.
 All 18 CLI calls match. Inventory unchanged. Release worker and VMM restored.
+53035745015  AMD EPYC 9V45  clock
+53036743761  INTEL(R) XEON(R) PLATINUM 8573C  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53036754793  AMD EPYC 9V45  host log
+53036766789  INTEL(R) XEON(R) PLATINUM 8573C  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53040327075  AMD EPYC 7763  host log
+53040336687  Intel(R) Xeon(R) 6973P-C  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53043418979  Intel(R) Xeon(R) 6973P-C  our receipt check
+53043424347  AMD EPYC 9V74  one register
+53043430534  AMD EPYC 7763  one register
+53043435809  AMD EPYC 9V74  one register
+53045293204  AMD EPYC 9V74  guest log
+53045300465  AMD EPYC 9V74  guest log
+53045306523  AMD EPYC 7763  guest log
+53045312281  AMD EPYC 9V74  guest log
+53046787411  AMD EPYC 7763  a count
+53046793044  AMD EPYC 9V45  a count
+53046799174  AMD EPYC 9V45  a count
+53046806399  AMD EPYC 9V74  a count
+53047945346  INTEL(R) XEON(R) PLATINUM 8573C  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53047951054  AMD EPYC 9V74  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53047956416  AMD EPYC 7763  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53047962416  AMD EPYC 9V45  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+7 full runs, 455 returns, one answer

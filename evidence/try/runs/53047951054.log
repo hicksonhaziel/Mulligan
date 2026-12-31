@@ -1,0 +1,76 @@
+2026-12-31T22:27:10.3800017Z 7.0.0-1024-azure x86_64
+2026-12-31T22:27:10.3832831Z Processors 2
+2026-12-31T22:27:10.3841264Z model name	: AMD EPYC 9V74 80-Core Processor
+2026-12-31T22:27:10.4015060Z Current clock tsc
+2026-12-31T22:27:10.7906510Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-31T22:27:10.7916102Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.31s
+2026-12-31T22:27:10.8039786Z test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... xsave parts in use marked=0x2 read=0x0
+2026-12-31T22:27:10.8040620Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T22:27:10.8041233Z xsave parts in use marked=0x2 read=0x2
+2026-12-31T22:27:10.8041778Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T22:27:10.8117704Z ok
+2026-12-31T22:27:10.8118764Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.01s
+2026-12-31T22:27:26.9747252Z Host before the demo, 12730 MiB available
+2026-12-31T22:27:27.2897914Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-31T22:27:31.0473190Z virtax 0.1.25 preview
+2026-12-31T22:27:31.1085172Z virtax 0.1.25 install
+2026-12-31T22:30:41.5438464Z Registers KVM lacks, tried by the guest or restored by the released virtax: 2
+2026-12-31T22:30:41.5457644Z kvm: Unhandled WRMSR(0xc0010007) = 0xffff
+2026-12-31T22:30:41.5458285Z kvm_amd: Unhandled WRMSR(0x1d9) = 0x0
+2026-12-31T22:30:41.5513485Z Warnings of the guest's kernel on the released virtax: 1
+2026-12-31T22:30:41.5534474Z Speculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.
+2026-12-31T22:30:46.3967973Z active
+2026-12-31T22:30:46.3973271Z active
+2026-12-31T22:30:46.3973609Z ready, settings in /run/virtax/rewind
+2026-12-31T22:30:46.4329048Z Running control
+2026-12-31T22:31:16.5946626Z Audited control
+2026-12-31T22:31:16.6210409Z control    returns 1, full RAM checks 1
+2026-12-31T22:31:16.6470311Z Running shop
+2026-12-31T22:31:53.7143623Z Audited shop
+2026-12-31T22:31:53.7448700Z shop    returns 64, full RAM checks 6
+2026-12-31T22:31:53.7449500Z   shop    29 orders, test_shop.prices["tea"], repair passed
+2026-12-31T22:31:53.7666308Z ## Why did the receipt fail?
+2026-12-31T22:31:53.7667443Z 
+2026-12-31T22:31:53.7667966Z `test_sale` left `prices["tea"]` at **2**. The receipt expected **3**.
+2026-12-31T22:31:53.7668552Z 
+2026-12-31T22:31:53.7668855Z | Start again at the same mark | Outcome |
+2026-12-31T22:31:53.7669697Z |---|---|
+2026-12-31T22:31:53.7670151Z | Receipt alone | passes 5/5 |
+2026-12-31T22:31:53.7670693Z | Sale, then receipt | fails 5/5 |
+2026-12-31T22:31:53.7671312Z | Sale, restore just the price, then receipt | passes 5/5 |
+2026-12-31T22:31:53.7672033Z | Change just the price, then receipt | same failure 5/5 |
+2026-12-31T22:31:53.7672532Z 
+2026-12-31T22:31:53.7672949Z Cleanup after the sale passes the full order. Without the sale, both tests pass.
+2026-12-31T22:31:53.7673515Z 
+2026-12-31T22:31:53.7674038Z **65 recorded VM returns** across the two runs. Download the receipts and VMM lines in `evidence`.
+2026-12-31T22:31:53.7781553Z in_memory=0 room=0 put_away=0
+2026-12-31T22:31:53.7787477Z regions=0 layers=0
+2026-12-31T22:31:58.9682517Z active
+2026-12-31T22:31:58.9683067Z active
+2026-12-31T22:31:58.9685703Z the original build is back
+2026-12-31T22:31:59.0198928Z /usr/local/bin/virtax-worker: OK
+2026-12-31T22:31:59.0260561Z /usr/local/bin/virtax-vmm: OK
+2026-12-31T22:31:59.0327442Z with:
+2026-12-31T22:31:59.0327711Z   name: evidence
+2026-12-31T22:31:59.0338610Z   path: receipts/
+2026-12-31T22:31:59.0338897Z   retention-days: 3
+2026-12-31T22:31:59.0339162Z   if-no-files-found: error
+2026-12-31T22:31:59.0339490Z   compression-level: 6
+2026-12-31T22:31:59.0339740Z   overwrite: false
+2026-12-31T22:31:59.0340005Z   include-hidden-files: false
+2026-12-31T22:31:59.0340303Z   archive: true
+2026-12-31T22:31:59.0340477Z env:
+2026-12-31T22:31:59.0340636Z   CARGO_INCREMENTAL: 0
+2026-12-31T22:31:59.0340823Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T22:31:59.3868595Z With the provided path, there will be 14 files uploaded
+2026-12-31T22:31:59.3869536Z Artifact name is valid!
+2026-12-31T22:31:59.3870000Z Root directory input is valid!
+2026-12-31T22:31:59.6106198Z Uploading artifact: evidence.zip
+2026-12-31T22:31:59.6138425Z Beginning upload of artifact content to blob storage
+2026-12-31T22:31:59.9120331Z Uploaded bytes 5360
+2026-12-31T22:31:59.9239580Z Finished uploading artifact content to blob storage!
+2026-12-31T22:31:59.9241976Z SHA256 digest of uploaded artifact is e03e7a968310c9fb2eb7331c88f8adcfc3e165af24acc8bbcbd1225d9103ffea
+2026-12-31T22:31:59.9242765Z Finalizing artifact upload
+2026-12-31T22:32:00.2754945Z Artifact evidence successfully finalized. Artifact ID 18364587167
+2026-12-31T22:32:00.2755839Z Artifact evidence has been successfully uploaded! Final size is 5360 bytes. Artifact ID is 18364587167
+2026-12-31T22:32:00.2756890Z Artifact download URL: https://github.com/hicksonhaziel/Mulligan/actions/runs/53047951054/artifacts/18364587167

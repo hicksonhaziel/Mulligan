@@ -1,0 +1,73 @@
+2026-12-31T22:27:25.4445789Z 7.0.0-1024-azure x86_64
+2026-12-31T22:27:25.4475542Z Processors 2
+2026-12-31T22:27:25.4486427Z model name	: INTEL(R) XEON(R) PLATINUM 8573C
+2026-12-31T22:27:25.4676494Z Current clock tsc
+2026-12-31T22:27:25.9705675Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-31T22:27:25.9706800Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.31s
+2026-12-31T22:27:25.9800840Z test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... xsave parts in use marked=0x2 read=0x2
+2026-12-31T22:27:25.9802033Z null ds type marked=0 read=1 raw_equal=false
+2026-12-31T22:27:25.9808214Z xsave parts in use marked=0x2 read=0x2
+2026-12-31T22:27:25.9809090Z null ds type marked=0 read=1 raw_equal=false
+2026-12-31T22:27:25.9854126Z ok
+2026-12-31T22:27:25.9860257Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.01s
+2026-12-31T22:27:36.2894179Z Host before the demo, 12730 MiB available
+2026-12-31T22:27:36.5899174Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-31T22:27:39.4862740Z virtax 0.1.25 preview
+2026-12-31T22:27:39.4960492Z virtax 0.1.25 install
+2026-12-31T22:30:01.7877262Z Registers KVM lacks, tried by the guest or restored by the released virtax: 0
+2026-12-31T22:30:01.7937601Z Warnings of the guest's kernel on the released virtax: 0
+2026-12-31T22:30:06.5934672Z active
+2026-12-31T22:30:06.5935032Z active
+2026-12-31T22:30:06.5938471Z ready, settings in /run/virtax/rewind
+2026-12-31T22:30:06.6268143Z Running control
+2026-12-31T22:30:36.1196254Z Audited control
+2026-12-31T22:30:36.1474636Z control    returns 1, full RAM checks 1
+2026-12-31T22:30:36.1685988Z Running shop
+2026-12-31T22:31:14.1480662Z Audited shop
+2026-12-31T22:31:14.1805091Z shop    returns 64, full RAM checks 6
+2026-12-31T22:31:14.1806171Z   shop    29 orders, test_shop.prices["tea"], repair passed
+2026-12-31T22:31:14.2036408Z ## Why did the receipt fail?
+2026-12-31T22:31:14.2037513Z 
+2026-12-31T22:31:14.2038109Z `test_sale` left `prices["tea"]` at **2**. The receipt expected **3**.
+2026-12-31T22:31:14.2038690Z 
+2026-12-31T22:31:14.2039026Z | Start again at the same mark | Outcome |
+2026-12-31T22:31:14.2039613Z |---|---|
+2026-12-31T22:31:14.2040074Z | Receipt alone | passes 5/5 |
+2026-12-31T22:31:14.2040622Z | Sale, then receipt | fails 5/5 |
+2026-12-31T22:31:14.2041331Z | Sale, restore just the price, then receipt | passes 5/5 |
+2026-12-31T22:31:14.2042622Z | Change just the price, then receipt | same failure 5/5 |
+2026-12-31T22:31:14.2043131Z 
+2026-12-31T22:31:14.2043611Z Cleanup after the sale passes the full order. Without the sale, both tests pass.
+2026-12-31T22:31:14.2044209Z 
+2026-12-31T22:31:14.2044733Z **65 recorded VM returns** across the two runs. Download the receipts and VMM lines in `evidence`.
+2026-12-31T22:31:14.2159450Z in_memory=0 room=0 put_away=0
+2026-12-31T22:31:14.2160977Z regions=0 layers=0
+2026-12-31T22:31:18.8514571Z active
+2026-12-31T22:31:18.8514954Z active
+2026-12-31T22:31:18.8542716Z the original build is back
+2026-12-31T22:31:18.9089100Z /usr/local/bin/virtax-worker: OK
+2026-12-31T22:31:18.9157333Z /usr/local/bin/virtax-vmm: OK
+2026-12-31T22:31:18.9230447Z with:
+2026-12-31T22:31:18.9230796Z   name: evidence
+2026-12-31T22:31:18.9231080Z   path: receipts/
+2026-12-31T22:31:18.9231725Z   retention-days: 3
+2026-12-31T22:31:18.9232059Z   if-no-files-found: error
+2026-12-31T22:31:18.9232370Z   compression-level: 6
+2026-12-31T22:31:18.9232710Z   overwrite: false
+2026-12-31T22:31:18.9233009Z   include-hidden-files: false
+2026-12-31T22:31:18.9233351Z   archive: true
+2026-12-31T22:31:18.9233657Z env:
+2026-12-31T22:31:18.9233943Z   CARGO_INCREMENTAL: 0
+2026-12-31T22:31:18.9234235Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-31T22:31:19.0812605Z With the provided path, there will be 14 files uploaded
+2026-12-31T22:31:19.0832662Z Artifact name is valid!
+2026-12-31T22:31:19.0852135Z Root directory input is valid!
+2026-12-31T22:31:19.3364841Z Uploading artifact: evidence.zip
+2026-12-31T22:31:19.3394795Z Beginning upload of artifact content to blob storage
+2026-12-31T22:31:19.5618477Z Uploaded bytes 5222
+2026-12-31T22:31:19.6023589Z Finished uploading artifact content to blob storage!
+2026-12-31T22:31:19.6026587Z SHA256 digest of uploaded artifact is 803d73d4a3147d41efe298accc34024417e58fe3d285daa2ffe189d84d0ccd23
+2026-12-31T22:31:19.6027595Z Finalizing artifact upload
+2026-12-31T22:31:20.0187349Z Artifact evidence successfully finalized. Artifact ID 18363399116
+2026-12-31T22:31:20.0188517Z Artifact evidence has been successfully uploaded! Final size is 5222 bytes. Artifact ID is 18363399116
+2026-12-31T22:31:20.0191202Z Artifact download URL: https://github.com/hicksonhaziel/Mulligan/actions/runs/53047945346/artifacts/18363399116

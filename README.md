@@ -166,8 +166,10 @@ Actions and open **Actions → review → Run workflow**. It tries
 forks, runs each in every order of the tests, and checks them against
 [the recorded machine](evidence/repairs/README.md).
 
-A separate workflow installs virtax on GitHub's own machine for a live rewind.
-It [has not finished a run yet](evidence/try/README.md).
+**On GitHub, with a real virtual machine.** Open **Actions → try → Run
+workflow** and leave the field empty. It installs virtax on GitHub's own
+machine, rewinds a guest 65 times and names the price. That takes about 30
+minutes, or [read a finished run](evidence/try/README.md).
 
 **With a virtual machine.** [Install it on a disposable server](docs/install.md)
 with virtax 0.1.25. The page ends with a first rewind by hand. Then
@@ -359,11 +361,13 @@ objects, commit rows and write files, carry its result out past the rewind, and
 leave the same session ready for the next question.
 
 **Made during the hackathon.** Everything in this repository, from 28 December
-2026, and [our changes to virtax](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...f029a63f7).
-The rest of that fork is virtax's own work, and so is its last commit,
+2026, and our changes to virtax, [the core](https://github.com/hicksonhaziel/virtax/compare/144ec78e8...f029a63f7)
+and [a fix for GitHub's processors](https://github.com/hicksonhaziel/virtax/compare/86aaf6015...b273f3592).
+The rest of that fork is virtax's own work, and so is the commit between the two,
 [their fix for new images](https://github.com/hicksonhaziel/virtax/commit/86aaf6015).
-The [long correctness trials](evidence/phase-7/README.md) ran on
-`f029a63f7`. The [state explanations](evidence/causes/README.md)
+The [long correctness trials](evidence/phase-7/README.md) ran on `f029a63f7`,
+and [part of them again](evidence/phase-7/README.md#again-on-the-fixed-core) on
+`b273f3592`, which you get today. The [state explanations](evidence/causes/README.md)
 and [patch trials](evidence/repairs/README.md) use `86aaf6015`.
 
 ## License

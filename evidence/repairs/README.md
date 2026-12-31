@@ -59,8 +59,8 @@ under the [SIL Open Font License](../../tools/glyphs.LICENSE).
 [open the run](https://github.com/hicksonhaziel/Mulligan/actions/runs/52863438218/job/163650518284).
 The [client](logs/github/result.jsonl) ran the shop against a
 [process server](logs/github/trials.jsonl). The cause and all three
-patch decisions matched the recording. The job started no VM. The
-[separate live VM attempt](../try/README.md) stopped at processor verification.
+patch decisions matched the recording. The job started no VM.
+[Another workflow](../try/README.md) rewinds a real one on GitHub's machine.
 
 We also tested whether a patch works after collecting the edited file
 from scratch. The [review script](../../tools/review.py) applied each

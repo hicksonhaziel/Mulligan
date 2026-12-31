@@ -1,0 +1,68 @@
+2026-12-31T21:14:13.3728483Z 7.0.0-1024-azure x86_64
+2026-12-31T21:14:13.3764516Z Processors 2
+2026-12-31T21:14:13.3781364Z model name	: AMD EPYC 9V45 96-Core Processor
+2026-12-31T21:14:13.3886386Z Current clock tsc
+2026-12-31T21:14:13.7798641Z test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+2026-12-31T21:14:13.7800488Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.31s
+2026-12-31T21:14:13.7940457Z test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... xsave parts in use marked=0x2 read=0x0
+2026-12-31T21:14:13.7941689Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T21:14:13.7954554Z xsave parts in use marked=0x2 read=0x0
+2026-12-31T21:14:13.7964493Z null ds type marked=0 read=0 raw_equal=true
+2026-12-31T21:14:13.8038398Z ok
+2026-12-31T21:14:13.8039380Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.01s
+2026-12-31T21:14:23.7983595Z Host before the demo, 12737 MiB available
+2026-12-31T21:14:24.1586990Z Thin demo volume, 36 GiB logical on 7 GiB reserved
+2026-12-31T21:14:26.5687016Z virtax 0.1.25 preview
+2026-12-31T21:14:26.5750920Z virtax 0.1.25 install
+2026-12-31T21:16:07.1532286Z active
+2026-12-31T21:16:07.1538307Z active
+2026-12-31T21:16:07.1538633Z ready, settings in /run/virtax/rewind
+2026-12-31T21:16:07.2162792Z Running control
+2026-12-31T21:16:35.4546205Z The control audit stopped with status 1
+2026-12-31T21:16:35.5167993Z Completed CLI calls 23
+2026-12-31T21:16:35.5168777Z   vx disk from-image 0
+2026-12-31T21:16:35.5169426Z   vx disk wait 0
+2026-12-31T21:16:35.5179596Z   vx machine create 0
+2026-12-31T21:16:35.5180128Z   vx machine wait 0
+2026-12-31T21:16:35.5180557Z   vx machine fs 0
+2026-12-31T21:16:35.5180981Z   vx machine fs 0
+2026-12-31T21:16:35.5181393Z   vx machine exec 0
+2026-12-31T21:16:35.5181864Z   vx machine exec 0
+2026-12-31T21:16:35.5182257Z   vx machine fs 0
+2026-12-31T21:16:35.5182779Z   vx machine exec 0
+2026-12-31T21:16:35.5190242Z   vx machine stop 0
+2026-12-31T21:16:35.5190726Z   vx machine start 0
+2026-12-31T21:16:35.5191168Z   vx machine exec 0
+2026-12-31T21:16:35.5191582Z   vx machine exec 0
+2026-12-31T21:16:35.5191987Z   vx machine exec 0
+2026-12-31T21:16:35.5192397Z   vx machine exec 0
+2026-12-31T21:16:35.5192807Z   vx machine exec 0
+2026-12-31T21:16:35.5193220Z   vx machine logs 0
+2026-12-31T21:16:35.5193633Z   vx machine get 0
+2026-12-31T21:16:35.5194052Z   vx machine stop 0
+2026-12-31T21:16:35.5194474Z   vx machine remove 0
+2026-12-31T21:16:35.5194905Z   vx disk get 0
+2026-12-31T21:16:35.5195318Z   vx disk remove 0
+2026-12-31T21:16:35.5195996Z result.jsonl 1 lines
+2026-12-31T21:16:35.5196401Z error 0 lines
+2026-12-31T21:16:35.5196791Z audit.log 6 lines
+2026-12-31T21:16:35.5197200Z live-returns 1 lines
+2026-12-31T21:16:35.5197615Z added-warnings 3 lines
+2026-12-31T21:16:35.5198365Z vmm 20 lines
+2026-12-31T21:16:35.5198747Z release 1 lines
+2026-12-31T21:16:35.5199127Z kernel 399 lines
+2026-12-31T21:16:35.5199519Z guest-errors 0 lines
+2026-12-31T21:16:35.5199927Z pytest-log 2 lines
+2026-12-31T21:16:35.5200327Z audit mentions worker
+2026-12-31T21:16:35.5200752Z guest mentions unavailable
+2026-12-31T21:16:35.5201181Z guest mentions worker
+2026-12-31T21:16:35.5201594Z guest mentions controller
+2026-12-31T21:16:35.5202044Z guest mentions kernel diagnostic
+2026-12-31T21:16:35.5202780Z services mentions not found
+2026-12-31T21:16:35.5203234Z services mentions worker
+2026-12-31T21:16:40.6423361Z active
+2026-12-31T21:16:40.6423682Z active
+2026-12-31T21:16:40.6427253Z the original build is back
+2026-12-31T21:16:40.6960804Z /usr/local/bin/virtax-worker: OK
+2026-12-31T21:16:40.7024477Z /usr/local/bin/virtax-vmm: OK
+2026-12-31T21:16:40.7056747Z ##[error]Process completed with exit code 1.

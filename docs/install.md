@@ -5,10 +5,8 @@ mark and rewind. It ends with a first rewind by hand. Use a server that
 holds nothing you need. [The script](../install/worker.sh) keeps the
 original programs and can put them back.
 
-On GitHub's temporary servers, the [latest hosted trial](../evidence/try/README.md)
-passed the KVM clock test but stopped during processor verification.
+To see it work before you install anything, [run it on GitHub's machine](../evidence/try/README.md).
 The server below is the one used for [the installed measurements](../evidence/causes/README.md).
-A matching clock alone cannot establish that a host can rewind.
 
 ## What you need
 

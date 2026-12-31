@@ -1,0 +1,18 @@
+Host before the demo, 12730 MiB available
+Thin demo volume, 36 GiB logical on 7 GiB reserved
+1M-blocks  Avail
+   73318M  5562M
+    6961M  6680M
+   36414M 36396M
+1M-blocks  Avail
+   73318M  5403M
+    6961M  6044M
+   36414M 36122M
+1M-blocks  Avail
+   73318M  5399M
+    6961M  5711M
+   36414M 36112M
+1M-blocks  Avail
+   73318M  5399M
+    6961M  5569M
+   36414M 36112M

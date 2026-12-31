@@ -1,0 +1,30 @@
+created fault-prove-1 docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile commands running
+created fault-prove-2 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-4 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-5 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-7 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-10 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-8 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-6 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-9 docker.io/library/alpine:3.24 1 CPU 1 GiB
+created fault-prove-3 docker.io/library/alpine:3.24 1 CPU 1 GiB
+profile commands running
+profile commands running
+profile commands running
+profile commands running
+profile commands running
+profile commands running
+profile commands running
+profile commands running
+profile commands running
+{"case": "page", "prove": true, "planted_at": 20, "jobs_answered": 19, "noticed": "return 20 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:02.123800Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Page", "2026-12-31T21:52:02.125384Z  WARN virtax_vmm::vm::rewind: PLANTED page not given back page=9356", "2026-12-31T21:52:02.767628Z ERROR virtax_vmm::orders::run: the local run ended error=\"restore: unexpected page 9356 identical but private, allowed {229646}\""], "seconds": 35.5}
+{"case": "hot", "prove": true, "planted_at": 20, "jobs_answered": 19, "noticed": "return 20 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:02.240474Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Hot", "2026-12-31T21:52:02.242722Z  WARN virtax_vmm::vm::rewind::hot: PLANTED hot page not copied back offset=17002496", "2026-12-31T21:52:02.885583Z ERROR virtax_vmm::orders::run: the local run ended error=\"release: RAM page 4151 offset 0xc20 expected 0x7, read 0x9\""], "seconds": 35.6}
+{"case": "register", "prove": true, "planted_at": 20, "jobs_answered": 19, "noticed": "return 20 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:02.819522Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Register", "2026-12-31T21:52:03.466344Z ERROR virtax_vmm::orders::run: the local run ended error=\"restoring processor 0: general register mismatch\""], "seconds": 36.2}
+{"case": "msr", "prove": true, "planted_at": 20, "jobs_answered": 19, "noticed": "return 20 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:02.163151Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Msr", "2026-12-31T21:52:02.824596Z ERROR virtax_vmm::orders::run: the local run ended error=\"checking processor 0: MSR 0xc0000081: expected 0x23001000000000, read 0x23001100000000\""], "seconds": 35.5}
+{"case": "queue", "prove": true, "planted_at": 20, "jobs_answered": 19, "noticed": "return 20 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:01.449617Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Queue", "2026-12-31T21:52:02.111084Z ERROR virtax_vmm::orders::run: the local run ended error=\"boot queue 0: expected Some(Position { next_avail: 232, next_used: 232 }), read Some(Position { next_avail: 233, next_used: 232 })\""], "seconds": 34.8}
+{"case": "tlb", "prove": true, "planted_at": 20, "jobs_answered": 30, "noticed": null, "log": ["2026-12-31T21:52:36.153621Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Translations"], "seconds": 48.4}
+{"case": "still", "prove": true, "planted_at": 20, "jobs_answered": 20, "noticed": "return 21 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:37.452888Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Still", "2026-12-31T21:52:38.736370Z ERROR virtax_vmm::orders::run: the local run ended error=\"TSC deadline expected 222336514580 got 222414661274\""], "seconds": 35.9}
+{"case": "offset", "prove": true, "planted_at": 20, "jobs_answered": 20, "noticed": "return 21 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:37.431389Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=Offset", "2026-12-31T21:52:38.709751Z ERROR virtax_vmm::orders::run: the local run ended error=\"TSC outside host interval: mark=221364399230 now=331617649871 span=43224\""], "seconds": 35.8}
+{"case": "wall", "prove": true, "planted_at": 20, "jobs_answered": 19, "noticed": "return 20 refused, host said: failed to fill whole buffer", "log": ["2026-12-31T21:52:37.419172Z  WARN virtax_vmm::orders::run: PLANTED job=20 fault=WallClock", "2026-12-31T21:52:38.081961Z ERROR virtax_vmm::orders::run: the local run ended error=\"restore: wall clock (0x4b564d00) page 219917 offset 0x8 expected 0x2, read 0x6, allowed {219918}\""], "seconds": 35.1}
+{"case": "clean", "prove": true, "planted_at": null, "jobs_answered": 30, "noticed": null, "log": [], "seconds": 48.4}

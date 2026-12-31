@@ -1,10 +1,13 @@
-"""Recount the runs on GitHub's machines: `python3 check.py`."""
+"""Recount the runs on GitHub's machines: `python3 check.py`, `python3 check.py fixed`."""
 
 import re
+import sys
 from pathlib import Path
 
 shown = 0
-logs = sorted((Path(__file__).parent / "logs").glob("*.log"))
+folder = Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "logs")
+logs = sorted(folder.glob("*.log"))
+assert len(logs) == 4
 for log in logs:
     text = log.read_text()
     assert "test result: ok. 1 passed; 0 failed" in text, log.name
