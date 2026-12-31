@@ -18,8 +18,8 @@ runs inside the job. It needs no server and no secret.
 
 ## Every run
 
-**The last four runs, on 31 December 2026, all passed**, on one Intel and three
-AMD processors. Together with three earlier ones that is 7 full runs and 455
+**The last six runs, on 31 December 2026, all passed**, on one Intel and five
+AMD processors. Together with three earlier ones that is 9 full runs and 585
 returns, on five kinds of processor. Before them 15 runs stopped that evening,
 each at a check, while we fixed what this page describes.
 
@@ -33,6 +33,7 @@ each at a check, while we fixed what this page describes.
 | A warning in the guest's kernel log | AMD EPYC 9V74 three times, 7763 | [93204](runs/53045293204.log), [00465](runs/53045300465.log), [06523](runs/53045306523.log), [12281](runs/53045312281.log) |
 | The kernel counted warnings instead of printing them | AMD EPYC 7763, 9V45 twice, 9V74 | [87411](runs/53046787411.log), [93044](runs/53046793044.log), [99174](runs/53046799174.log), [06399](runs/53046806399.log) |
 | **Passed** | Intel Xeon 8573C, AMD EPYC 9V74, 7763, 9V45 | [45346](runs/53047945346.log), [51054](runs/53047951054.log), [56416](runs/53047956416.log), [62416](runs/53047962416.log) |
+| **Passed**, started with the field empty | AMD EPYC 7763, 9V74 | [98841](runs/53048998841.log), [04221](runs/53049004221.log) |
 
 In time order. The log's name is the number of [its run](https://github.com/hicksonhaziel/Mulligan/actions/workflows/try.yml)
 on GitHub, and a run that passed has its receipts in a folder beside it.
@@ -104,7 +105,7 @@ machines where they appeared.
 ## Run it yourself
 
 Fork the repository, enable Actions, then **Actions → try → Run workflow**.
-Leave the field empty. It takes about 30 minutes, most of it building virtax.
+Leave the field empty. It takes about 30 minutes, most of it building virtax. Our two took 28 and 23.
 The [script](../../install/try/run.sh) refuses to run anywhere but on a
 temporary GitHub runner. For a server of your own use
 [the install page](../../docs/install.md).

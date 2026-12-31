@@ -42,6 +42,8 @@ LATER = (
     (53047951054, "AMD EPYC 9V74", "passed"),
     (53047956416, "AMD EPYC 7763", "passed"),
     (53047962416, "AMD EPYC 9V45", "passed"),
+    (53048998841, "AMD EPYC 7763", "passed"),
+    (53049004221, "AMD EPYC 9V74", "passed"),
 )
 
 

@@ -45,4 +45,12 @@ shop    returns 64, full RAM checks 6
 control    returns 1, full RAM checks 1
 shop    returns 64, full RAM checks 6
   shop    29 orders, test_shop.prices["tea"], repair passed
-7 full runs, 455 returns, one answer
+53048998841  AMD EPYC 7763  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+53049004221  AMD EPYC 9V74  passed
+control    returns 1, full RAM checks 1
+shop    returns 64, full RAM checks 6
+  shop    29 orders, test_shop.prices["tea"], repair passed
+9 full runs, 585 returns, one answer

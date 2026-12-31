@@ -1,0 +1,23 @@
+7.0.0-1024-azure x86_64
+Processors 2
+model name	: AMD EPYC 9V74 80-Core Processor
+MemTotal:        8122052 kB
+Storage for / (MiB)
+1M-blocks  Avail
+   73318M 13038M
+Storage for /mnt (MiB)
+1M-blocks  Avail
+   73318M 13038M
+Storage for /tmp (MiB)
+1M-blocks  Avail
+   73318M 13038M
+Current clock tsc
+Available clocks tsc hyperv_clocksource_tsc_page hyperv_clocksource_msr acpi_pm 
+CONFIG_KVM=m
+CONFIG_MAPPING_DIRTY_HELPERS=y
+CONFIG_BRIDGE=m
+CONFIG_WIREGUARD=m
+CONFIG_VXLAN=m
+CONFIG_TUN=y
+CONFIG_VETH=m
+CONFIG_VHOST_NET=m

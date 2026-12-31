@@ -1,0 +1,16 @@
+
+running 1 test
+test vm::arch::x86_64::state::tests::on_kvm_the_clocks_set_back_after_a_hold_leave_the_hold_out ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.31s
+
+
+running 1 test
+test vm::rewind::prove::tests::a_processor_with_null_segments_reads_back_as_marked ... xsave parts in use marked=0x2 read=0x0
+null ds type marked=0 read=0 raw_equal=true
+xsave parts in use marked=0x2 read=0x2
+null ds type marked=0 read=0 raw_equal=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 392 filtered out; finished in 0.02s
+
