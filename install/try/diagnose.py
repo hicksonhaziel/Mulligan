@@ -88,6 +88,15 @@ PLACE = re.compile(
 )
 
 
+# A new line in the host's kernel log ends the audit. Its words say which
+# driver spoke. Numbers, addresses and names with digits stay private.
+def masked(line):
+    line = re.sub(r"^\[[ 0-9.]+\] *", "", line)
+    line = re.sub(r"(?<!\S)([a-z_]+)[0-9]{1,2}(:?)(?!\S)", r"\1\2", line)
+    line = re.sub(r"\S*[0-9@/]\S*", "N", line)
+    return re.sub(r"[^A-Za-z_:,.()=<>\[\] -]", "?", line)[:160]
+
+
 def read(path):
     return path.read_bytes() if path.is_file() else b""
 
@@ -144,6 +153,8 @@ def summary(folder):
                         print(label, "error mentions", clue)
                 for match in PLACE.finditer(line):
                     print(label, "error names", *filter(None, match.groups()))
+    for line in read(folder / "added-warnings").decode("utf-8", "replace").splitlines():
+        print("host kernel warned:", masked(line))
     for key in ("machine", "disk", "settings"):
         before, after = (folder / (when + "-" + key) for when in ("begin", "check"))
         if before.exists() and after.exists():

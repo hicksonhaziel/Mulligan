@@ -45,6 +45,9 @@ exit 22
         b"ERROR MSR 0x1d9: expected 0xprivate, read 0xprivate\n"
     )
     (tmp_path / "error").write_bytes(b"private: failed to fill whole buffer\n")
+    (tmp_path / "added-warnings").write_text(
+        "[   93.120453] loop0: private-7f3a at 10.1.2.3 took too long (2512 > 2500)\n"
+    )
     report = subprocess.check_output(
         [sys.executable, "-I", DEMO / "diagnose.py", tmp_path], text=True
     )
@@ -57,5 +60,6 @@ exit 22
     assert "VMM error names msr 0x1d9" in report
     assert "VMM error mentions kvm" not in report
     assert "command mentions end of stream" in report
+    assert "host kernel warned: loop: N at N took too long N > N\n" in report
     assert "machine stop" not in report
     assert all(word not in report for word in ("private", "unpublished", "untrusted"))
