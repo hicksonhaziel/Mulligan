@@ -91,6 +91,10 @@ PLACE = re.compile(
 # A new line in the host's kernel log ends the audit. Its words say which
 # driver spoke. Numbers, addresses and names with digits stay private.
 def masked(line):
+    # A register's number and value say nothing about this host.
+    known = re.search(r"Unhandled (RD|WR)MSR\(0x[0-9a-f]+\)( = 0x[0-9a-f]+)?$", line)
+    if known:
+        return "register " + known[0]
     line = re.sub(r"^\[[ 0-9.]+\] *", "", line)
     line = re.sub(r"(?<!\S)([a-z_]+)[0-9]{1,2}(:?)(?!\S)", r"\1\2", line)
     line = re.sub(r"\S*[0-9@/]\S*", "N", line)

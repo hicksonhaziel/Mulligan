@@ -55,7 +55,8 @@ def checks(path, code):
     # Only the hosted demo compares KVM's register warnings with a boot of
     # the same guest on the released virtax. It adds one line.
     same = "Same register warnings as the unchanged virtax "
-    assert len(audit) == 12 + sum(line.startswith(same) for line in audit[:3])
+    compared = sum(line.startswith(same) for line in audit)
+    assert compared <= 1 and len(audit) == 12 + compared
 
 
 def returns(path, count, period, code=0):
