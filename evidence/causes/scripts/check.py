@@ -52,7 +52,10 @@ def checks(path, code):
     assert audit.count("in_memory=0 room=0 put_away=0") == 2
     assert audit.count("regions=0 layers=0") == 2
     assert audit.count("6.18.66") == 1
-    assert len(audit) == 12
+    # Only the hosted demo compares KVM's register warnings with a boot of
+    # the same guest on the released virtax. It adds one line.
+    same = "Same register warnings as the unchanged virtax "
+    assert len(audit) == 12 + sum(line.startswith(same) for line in audit[:3])
 
 
 def returns(path, count, period, code=0):

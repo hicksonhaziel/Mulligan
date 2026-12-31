@@ -28,6 +28,11 @@ bash "$scripts/storage.sh" "$work" | tee "$record/space.txt"
     bash "$scripts/node.sh"
 )
 sha256sum /usr/local/bin/virtax-{worker,vmm} >"$work/original"
+VIRTAX_API=$(python3 -c 'import sys,tomllib;print(tomllib.load(open(sys.argv[1],"rb"))["cluster"]["at"])' "$work/cluster.toml")
+VIRTAX_API_KEY=$(cat "$work/.virtax-state/api-key")
+export VIRTAX_API VIRTAX_API_KEY
+bash "$scripts/before.sh" "$work" "$record"
+export KNOWN_WARNINGS=$work/known-registers
 sudo -n bash install/worker.sh out
 restore() {
     sudo -n bash install/worker.sh --undo
@@ -36,9 +41,6 @@ restore() {
 }
 trap restore EXIT
 sudo -n install -m755 out/mulligan-host /usr/local/bin/mulligan-host
-VIRTAX_API=$(python3 -c 'import sys,tomllib;print(tomllib.load(open(sys.argv[1],"rb"))["cluster"]["at"])' "$work/cluster.toml")
-VIRTAX_API_KEY=$(cat "$work/.virtax-state/api-key")
-export VIRTAX_API VIRTAX_API_KEY
 bash "$scripts/proof.sh" "$work" "$root/out/mulligan-agent" \
     "$root/pytest-mulligan/.venv/bin/python" "$record"
 sudo -n virtax-rewind inventory 0 0 | tee "$record/completed.txt"

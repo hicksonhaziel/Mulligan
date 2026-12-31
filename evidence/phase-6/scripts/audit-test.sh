@@ -32,3 +32,28 @@ for fault in ON=apt-daily.timer ON=apt-daily-upgrade.timer ON=apt-daily-upgrade.
     echo "refused $fault"
 done
 bash audit.sh check >/dev/null
+
+# KVM's register warnings. Only a known register with a known value passes.
+kernel() { printf '#!/bin/sh\ntest "$2" = ./rewind || printf "%%s" "$LINES_NOW"\n' >sudo; }
+kernel
+say() { printf '[%5d.000001] kvm_amd: kvm [%d]: vcpu0, guest rIP: 0x%x Unhandled %s\n' "$1" "$1" "$1" "$2"; }
+known=$(say 7 'WRMSR(0xc0010115) = 0x0'; say 8 'RDMSR(0xc0011029)')
+printf '%s\n[    9.1] eth0: link up\n' "$known" | bash audit.sh registers >registers
+test "$(wc -l <registers)" = 2
+judge() { LINES_NOW=$1$'\n' KNOWN_WARNINGS=$2 bash audit.sh check >log 2>&1; }
+judge "$(say 41 'WRMSR(0xc0010115) = 0x0'; say 42 'RDMSR(0xc0011029)')" registers
+grep -q 'unchanged virtax 2$' log
+grep -q 'New host warnings 0$' log
+echo "passed two known registers"
+refuse() {
+    if judge "$2" "$3"; then
+        echo "missed $1"
+        exit 1
+    fi
+    echo "refused $1"
+}
+refuse 'another value' "$(say 41 'WRMSR(0xc0010115) = 0x1')" registers
+refuse 'another register' "$(say 41 'WRMSR(0xc0010116) = 0x0')" registers
+refuse 'a known register without the list' "$(say 41 'RDMSR(0xc0011029)')" ''
+refuse 'a kernel bug' '[   41.0] BUG: soft lockup' registers
+refuse 'a longer line' "$(say 41 'RDMSR(0xc0011029) and more')" registers
