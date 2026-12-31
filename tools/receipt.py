@@ -1,6 +1,6 @@
 """Render selected trials of the recorded MCP session, in order.
 
-python3 tools/receipt.py          draw the README animation
+python3 tools/receipt.py          draw the recorded trials as an animation
 python3 tools/receipt.py --check  compare it to the trial and VMM logs
 python3 tools/receipt.py --html   write a self-contained player to stdout
 
