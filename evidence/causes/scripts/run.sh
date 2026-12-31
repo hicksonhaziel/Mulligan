@@ -51,6 +51,12 @@ case $name in
         cmd=("$py" -u "$root/evidence/projects/scripts/cases.py"
             "${6:?project}" "$agent" "${bundle:?interpreter}" "${7:?trees}")
         ;;
+    rows)
+        cmd=("$py" -u -m mulligan run docker.io/library/python:3.12-slim
+            examples/shared-rows --agent "$agent" --prove --json --verify-every 3)
+        expect=1
+        ;;
+
     *) exit 2 ;;
 esac
 status=0

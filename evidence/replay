@@ -46,6 +46,7 @@ record causes causes data/summary.txt $p scripts/check.py
 record repairs repairs data/summary.txt $p scripts/check.py
 record hosted-traces try data/summary.txt $p scripts/check.py
 record projects projects data/summary.txt $p scripts/sample.py
+record project-followup projects data/followup.txt $p scripts/followup.py
 record clean-install clean-install - $p scripts/check.py
 record translations translations - $p check.py
 record client phase-6 - $p scripts/live/check_client.py logs/client logs/suite

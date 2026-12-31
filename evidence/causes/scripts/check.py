@@ -84,9 +84,9 @@ def trace(label, names, order, victim, answer, expected, repair="passed"):
     groups = {
         "order": order,
         "repair": order,
-        **dict.fromkeys(("alone", "noise", "replay", "try replay"), given + [victim]),
+        **dict.fromkeys(("alone", "noise", "replay", "try replay"), (*given, victim)),
         **dict.fromkeys(
-            ("short", "observe", "after", "undo", "try undo"), prefix + [victim]
+            ("short", "observe", "after", "undo", "try undo"), (*prefix, victim)
         ),
     }
     identifiers = {
@@ -160,29 +160,43 @@ def trace(label, names, order, victim, answer, expected, repair="passed"):
         "observe",
         "observe",
     ]
+    stages = {
+        "alone": [*alone, "p"],
+        "after": [*short, failure],
+        "undo": [*short, "p"],
+        "replay": [*alone, failure],
+    }
     assert [h["results"] for h in history[1:6]] == [
-        short + [failure],
-        alone + ["p"],
-        alone + ["p"],
-        short + [failure],
-        short + [failure],
+        stages[k] for k in ("after", "alone", "alone", "after", "after")
     ]
     assert not any(h["edits"] for h in history[:6])
     # The search must account for all smaller candidates, including any
     # refused ones. An undo alone does not establish a sufficient change.
     candidates = [c["target"] for c in answer["observed"]]
+    assert len(set(candidates)) == len(candidates)
+    groups = answer.get("aliases", [])
+    shared = {name: group for group in groups for name in group}
+    assert all(len(group) > 1 for group in groups)
+    assert len(shared) == sum(map(len, groups)) and shared.keys() <= set(candidates)
+    assert all(
+        group == [name for name in candidates if name in group] for group in groups
+    )
+    choices = [
+        shared.get(name, [name])
+        for name in candidates
+        if name not in shared or shared[name][0] == name
+    ]
     tried = iter(history[6:-21])
-    for size in range(1, len(actual) + 1):
-        for subset in combinations(candidates, size):
+    for size in range(1, len(choices) + 1):
+        for selection in combinations(choices, size):
+            subset = [name for group in selection for name in group]
             test = next(tried)
-            assert test["stage"] == "try undo" and test["edits"] == list(subset)
-            if test["results"] == short + ["p"]:
+            assert test["stage"] == "try undo" and test["edits"] == subset
+            if test["results"] == stages["undo"]:
                 repeat = next(tried)
-                assert repeat["stage"] == "try replay" and repeat["edits"] == list(
-                    subset
-                )
-                if repeat["results"] == alone + [failure]:
-                    assert actual == list(subset)
+                assert repeat["stage"] == "try replay" and repeat["edits"] == subset
+                if repeat["results"] == stages["replay"]:
+                    assert actual == subset
                     break
         else:
             continue
@@ -190,12 +204,6 @@ def trace(label, names, order, victim, answer, expected, repair="passed"):
     else:
         raise AssertionError(f"{label} missing successful candidate")
     assert next(tried, None) is None
-    stages = {
-        "alone": alone + ["p"],
-        "after": short + [failure],
-        "undo": short + ["p"],
-        "replay": alone + [failure],
-    }
     assert answer["checks"] == dict.fromkeys(stages, 5)
     for entry, stage in zip(history[-21:-1], list(stages) * 5, strict=True):
         assert entry["stage"] == stage and entry["results"] == stages[stage]

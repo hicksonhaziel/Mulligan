@@ -8,7 +8,7 @@ It says little about the frequency of these bugs in other projects.
 
 [Every result](data/summary.txt) · [Pinned inputs](sources.json) ·
 [Worker](logs/host.txt) · [Plain controls](plain/projects) ·
-[Repeat the experiment](repeat.md)
+[Repeat the experiment](repeat.md) · [Two follow-ups](followup.md)
 
 Check the receipts and whole result table offline from the repository root.
 This uses the Python 3.11+ standard library. It never imports the projects.
@@ -56,6 +56,10 @@ two-test order. That covers just these pairs.
 | [uberdict](logs/uberdict/collection.log) | No collection | `collections.Mapping` was missing. |
 | [yamicache](logs/yamicache/collection.log) | No collection | `collections.MutableMapping` was missing. |
 | [yunomi](logs/yunomi/collection.log) | No collection | `collections.MutableMapping` was missing. |
+
+[A later run](followup.md) explained the missing directory in mdutils.
+Grouping shared writes in ljson left a different failure on replay.
+Those runs keep their own counts.
 
 The [summary](data/summary.txt) counts the three proved pairs separately
 from the eight found without proof. The five collection errors are exact

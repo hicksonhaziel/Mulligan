@@ -83,6 +83,12 @@ reproduced the same failure. The victim also passed after cleanup in
 [the full order](evidence/causes/README.md#a-good-explanation-can-still-leave-a-repair-in-doubt),
 but an earlier timing test disagreed. The full repair remains unconfirmed.
 
+We also tried [20 published pairs and 12 release modules](evidence/projects/README.md).
+Eleven pairs reproduced. Three had a two-way explanation on the first
+run. A [fourth](evidence/projects/followup.md#mdutils) left Python inside a
+deleted directory. In [ljson](evidence/projects/followup.md#ljson) every
+undo passed, but replay never produced the same failure.
+
 In a separate experiment, we shuffled the 2,579 tests of [Tortoise ORM](https://github.com/tortoise/tortoise-orm),
 a Python project with a PostgreSQL suite, in two ways.
 

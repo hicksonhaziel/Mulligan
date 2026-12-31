@@ -1,0 +1,7 @@
+mdutils   unlinked current directory, both directions 5/5, repair passed
+mdutils   64 returns, 21 full RAM checks
+ljson     7 undos passed, 6 replays passed, full replay failed differently
+ljson     54 returns, 18 full RAM checks, cause unknown
+  three rows    41 orders, test_rows.a[0]["x"], test_rows.b[0]["x"], test_rows.c[0]["x"], test_rows.a[1]["x"], test_rows.b[1]["x"], test_rows.c[1]["x"], test_rows.a[2]["x"], test_rows.b[2]["x"], test_rows.c[2]["x"], repair passed
+rows    returns 74, full RAM checks 24
+plain     18 fresh collections, every subset and alias matched

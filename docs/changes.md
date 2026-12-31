@@ -94,7 +94,9 @@ directions, and reads back all visible names after every edit. A
 missing alias or an extra effect invalidates the trial. The full list
 of changes stays in the report. The [controls](../pytest-mulligan/tests/test_aliases.py)
 cover three shared rows, equal values that are independent, a broken
-alias and incomplete requests.
+alias and incomplete requests. [On the installed worker](../evidence/projects/followup.md),
+the small example needed all three changes. A published pair with the
+same sharing pattern produced a different failure on replay.
 
 ## What is visible
 
@@ -122,7 +124,8 @@ back to the original directory. Replay enters a new, empty temporary
 directory inside the test tree and removes that directory while still
 inside it. This tests the same condition. Inode identity, past contents
 and parent directory timestamps can differ. The [controls](../pytest-mulligan/tests/test_directory.py)
-include a different inode and an ambiguous lookup.
+include a different inode and an ambiguous lookup. See the
+[mdutils trial](../evidence/projects/followup.md#mdutils) for a real pair.
 
 The [value format](../pytest-mulligan/mulligan/value.py) admits exact
 built-in booleans, numbers, strings, bytes, lists, tuples, sets,
