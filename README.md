@@ -166,10 +166,10 @@ Actions and open **Actions → review → Run workflow**. It tries
 forks, runs each in every order of the tests, and checks them against
 [the recorded machine](evidence/repairs/README.md).
 
-**On GitHub, with a real virtual machine.** Open **Actions → try → Run
-workflow** and leave the field empty. It installs virtax on GitHub's own
-machine, rewinds a guest 65 times and names the price. That takes about 30
-minutes, or [read a finished run](evidence/try/README.md).
+**On GitHub, with a real virtual machine.** In the same fork, open
+**Actions → try → Run workflow** and leave the field empty. It installs virtax
+on GitHub's own machine, rewinds a guest 65 times and names the price. That
+takes about 30 minutes, or [read a finished run](evidence/try/README.md).
 
 **With a virtual machine.** [Install it on a disposable server](docs/install.md)
 with virtax 0.1.25. The page ends with a first rewind by hand. Then
