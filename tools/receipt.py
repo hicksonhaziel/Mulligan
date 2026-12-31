@@ -7,7 +7,6 @@ python3 tools/receipt.py --html   write a self-contained player to stdout
 Each scene holds for reading. The timestamps come from the VMM.
 """
 
-import hashlib
 import json
 import re
 import subprocess
@@ -17,13 +16,15 @@ from datetime import datetime
 from html import escape
 from pathlib import Path
 
+from course import DAY, blob, flag, line, share, text, trees, turf
+
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "evidence/repairs/logs/virtax"
 OUT = ROOT / ".github/assets/receipt.svg"
-PAPER, INK = "#fff9e9", "#10213a"
-BLUE, GRAY = "#84caff", "#9aafc7"
-FONT = "'Inter','Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "'SFMono-Regular',Consolas,'Liberation Mono',monospace"
+# Seven scenes share one hole. Five balls, one for each trial, fly from the tee.
+# They reach the green when the whole order passes, and the pond when it fails.
+TEE, POND, PIN = (92, 372), (356, 372), (574, 372)
+BALLS = ((-34, 6), (-14, -18), (4, 14), (24, -8), (-10, 2))
 
 
 @dataclass(frozen=True)
@@ -37,7 +38,6 @@ class Scene:
     elapsed: float
     sale: str
     receipt: str
-    digest: str
     evidence: str
 
 
@@ -155,128 +155,111 @@ def recording() -> list[Scene]:
                 (stamps[job - 1] - stamps[0]).total_seconds(),
                 expected[-2:-1],
                 expected[-1],
-                hashlib.sha256(lines[job - 1]).hexdigest(),
                 evidence,
             )
         )
     return scenes
 
 
-def text(
-    x: int,
-    y: int,
-    words: str,
-    fill: str,
-    size: int,
-    *,
-    mono: bool = False,
-    end: bool = False,
-    weight: int = 500,
-    tracking: float = 0,
-) -> str:
-    return (
-        f'<text x="{x}" y="{y}" fill="{fill}" font-size="{size}" '
-        f'font-family="{MONO if mono else FONT}" font-weight="{weight}" '
-        f'letter-spacing="{tracking}" text-anchor="{"end" if end else "start"}">'
-        f"{escape(words)}</text>"
-    )
-
-
-def paper() -> str:
-    # A fixed tear line and a cup with a tea bag. No external fonts or images.
+def card() -> str:
+    """The part of the scorecard that never changes."""
+    c = DAY
     return "\n".join(
         [
-            '<rect x="736" y="60" width="372" height="14" rx="7" fill="#050d1c"/>',
-            f'<path fill="{PAPER}" d="M752 67h340v354' + "l-10 -8 -10 8" * 17 + 'Z"/>',
-            '<path d="M752 67h340v8H752z" fill="#dad8cb"/>',
-            f'<g fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">',
-            '<path d="M787 125h35v7a17.5 17.5 0 0 1-35 0z M822 128h3a6 6 0 0 1-5 11 M784 154h43 M797 116c5-5-5-7 0-13 M807 116c5-5-5-7 0-13"/>',
-            "</g>",
-            text(845, 141, "TEA SHOP", INK, 25, weight=800, tracking=1.4),
-            '<path d="M784 174H1060 M784 277H1060 M784 362H1060" stroke="#929382" stroke-width="1.8" stroke-dasharray="5 5"/>',
-            text(784, 214, "test_sale", INK, 20, mono=True),
-            text(784, 253, "test_receipt", INK, 20, mono=True),
-            text(784, 313, "EXPECTED", INK, 17, mono=True, weight=700),
-            text(784, 343, "RECEIPT", INK, 17, mono=True, weight=700),
-            text(1059, 313, "3", INK, 23, mono=True, end=True, weight=700),
+            f'<path fill="{c["shadow"]}" d="M760 59h340v372h-340z"/>',
+            f'<path fill="{c["card"]}" d="M752 50h340v372h-340z"/>',
+            text(780, 98, "Tea shop", c["ink"], 32, 700),
+            line("M780 122h284M780 268h284M780 370h284", c["rule"], 2.5),
+            text(780, 168, "test_sale", c["ink"], 23),
+            text(780, 234, "test_receipt", c["ink"], 23),
+            text(780, 306, "tea should cost", c["soft"], 22),
+            text(780, 344, "the receipt says", c["soft"], 22),
+            text(1064, 306, "3", c["ink"], 26, 700, "end"),
         ]
     )
 
 
-def ticket(scene: Scene) -> str:
-    labels = {"p": ("PASS", "#046951"), "f": ("FAIL", "#b02b28"), "": ("—", "#64716e")}
-    result = []
-    for y, state in ((214, scene.sale), (253, scene.receipt)):
-        word, color = labels[state]
-        result.append(text(1059, y, word, color, 20, mono=True, weight=800, end=True))
-    # Use the first 64 bits of the event's hash as a printer stripe.
-    bits = f"{int(scene.digest[:16], 16):064b}"
-    bars = "".join(f"M{784 + j * 3} 378v17" for j, bit in enumerate(bits) if bit == "1")
-    result.extend(
+def verdict(y: int, state: str) -> str:
+    """A golf card circles a good hole and boxes a bad one."""
+    c = DAY
+    if not state:
+        return text(1064, y + 8, "not run", c["soft"], 22, 500, "end")
+    if state == "p":
+        shape = f'<rect x="994" y="{y - 20}" width="70" height="40" rx="20"'
+        word, color = "pass", c["cut"]
+    else:
+        shape = f'<rect x="994" y="{y - 20}" width="70" height="40"'
+        word, color = "fail", c["flag"]
+    return f'{shape} fill="none" stroke="{color}" stroke-width="4"/>' + text(
+        1029, y + 7, word, c["ink"], 22, 700, "middle"
+    )
+
+
+def hole() -> str:
+    c = DAY
+    (px, py), (gx, gy) = POND, PIN
+    return "\n".join(
         [
-            text(
-                1059,
-                343,
-                scene.prices[-1],
-                labels[scene.receipt][1],
-                23,
-                mono=True,
-                end=True,
-                weight=700,
-            ),
-            f'<path d="{bars}" stroke="{INK}" stroke-width="2"/>',
-            text(
-                1059, 393, f"#{scene.job:03d}", INK, 19, mono=True, end=True, weight=700
-            ),
+            *turf([f"M{TEE[0]},{TEE[1]}H{gx}"], 62, (1160, 530), c),
+            f'<path fill="{c["cut"]}" d="{blob(px, py, 74, 46, 0.09, 2)}"/>',
+            f'<path fill="{c["water"]}" d="{blob(px, py, 66, 38, 0.09, 2)}"/>',
+            line(f"M{px + 26},{py - 18}q6,-5 12,0t12,0", c["wave"], 3),
+            f'<path fill="{c["cut"]}" d="{blob(gx, gy, 72, 52, 0.07, 4)}"/>',
+            f'<path fill="{c["green"]}" d="{blob(gx, gy, 64, 44, 0.07, 4)}"/>',
+            *flag(gx, gy - 14, c),
+            f'<circle cx="{TEE[0]}" cy="{TEE[1] - 17}" r="5" fill="{c["flag"]}"/>',
+            f'<circle cx="{TEE[0]}" cy="{TEE[1] + 17}" r="5" fill="{c["flag"]}"/>',
         ]
     )
-    return "\n".join(result)
+
+
+def ticks(first: int, last: int, color: str) -> str:
+    """One line for each return, longer where the monitor compared all RAM."""
+    marks = "".join(
+        f"M{67 + 8 * (j - 1)} 463v{18 if j % 10 == 0 else 10}"
+        for j in range(first, last + 1)
+    )
+    return f'<path class="ticks" d="{marks}" stroke="{color}" stroke-width="4"/>'
 
 
 def frame(i: int, scene: Scene) -> str:
+    c = DAY
     ok = "f" not in (scene.sale, scene.receipt)
-    accent = "#69e4c0" if ok else "#ff9786"
-    mark = f"{i + 1:02d}  /  {len(CAPTIONS):02d}"
-    ticks = "".join(
-        f"M{67 + 8 * j} 463v{18 if (j + 1) % 10 == 0 else 10}" for j in range(scene.job)
-    )
-    active = 1 if i == 1 else 0
+    x, y = PIN if ok else POND
+    balls = [
+        f'<circle class="trial{j}" style="--x:{TEE[0] - x - dx}px;--y:{TEE[1] - y - dy}px" '
+        f'cx="{x + dx}" cy="{y + dy}" r="8" fill="#fff" stroke="{c["ink"]}" stroke-width="1.5"/>'
+        for j, (dx, dy) in enumerate(BALLS)
+    ]
+    says = DAY["ink"] if scene.receipt == "p" else DAY["flag"]
     return "\n".join(
         [
-            f'<g id="scene{i}" opacity="{active}">',
-            text(67, 135, mark, GRAY, 18, mono=True),
-            text(188, 135, scene.name.upper(), BLUE, 19, weight=700, tracking=2),
-            text(64, 210, scene.first, "#ffffff", 52, weight=700, tracking=-1.5),
-            text(64, 269, scene.second, "#ffffff", 52, weight=700, tracking=-1.5),
-            text(66, 332, 'prices["tea"]', GRAY, 25, mono=True),
-            text(308, 332, scene.prices, "#f6fbff", 28, mono=True, weight=700),
-            *[
-                f'<circle class="trial{j}" cx="{77 + 27 * j}" cy="390" r="8" fill="{accent}"/>'
-                for j in range(5)
-            ],
-            text(225, 398, f"{scene.outcome}  ·  5/5", accent, 24, weight=700),
-            '<g class="slip"><g class="printing">',
-            ticket(scene),
-            "</g></g>",
-            f'<path class="ticks" d="{ticks}" stroke="{BLUE}" stroke-width="4"/>',
+            f'<g id="scene{i}" opacity="{1 if i == 1 else 0}">',
+            text(64, 84, scene.name, c["green"], 27, 700),
+            text(62, 150, scene.first, c["line"], 52, 700),
+            text(62, 208, scene.second, c["line"], 52, 700),
+            text(64, 270, 'prices["tea"]', c["green"], 26),
+            text(222, 270, scene.prices, c["line"], 28, 700),
+            text(620, 84, f"{scene.outcome}, 5 of 5", c["line"], 26, 700, "end"),
+            *balls,
+            '<g class="slip">',
+            verdict(161, scene.sale),
+            verdict(227, scene.receipt),
+            text(1064, 344, scene.prices[-1], says, 26, 700, "end"),
+            text(780, 403, f"return {scene.job}", c["ink"], 23, 700),
+            "</g>",
+            ticks(1, scene.job, c["line"]),
             '<g class="timestamp">',
-            text(
-                1093,
-                479,
-                f"{scene.job:02d} / 96   +{scene.elapsed:.2f} s",
-                "#e4f1ff",
-                19,
-                mono=True,
-                end=True,
-            ),
+            text(1093, 479, f"{scene.job} of 96, +{scene.elapsed:.2f} s", c["line"],
+                 22, 500, "end"),
             "</g></g>",
         ]
-    )
+    )  # fmt: skip
 
 
 def css(n: int) -> str:
     # The second scene stays visible in static viewers and reduced motion.
-    # Crossfade the captions. Bring in one dot for each trial.
+    # Crossfade the captions. Play one ball for each trial.
     end = 100 / n
     duration = 4 * n
     rules = [
@@ -288,61 +271,62 @@ def css(n: int) -> str:
         f"{end * 1.05:g}%, 100% {{ opacity:0 }}",
         "}",
         "@keyframes trial {",
-        "0% { opacity:0 }",
-        f"{end * 0.04:g}%, {end * 1.1:g}% {{ opacity:1 }}",
-        f"{end * 1.12:g}%, 100% {{ opacity:0 }}",
-        "}",
-        "@keyframes feed {",
-        "0% { transform:translateY(-13px) }",
-        f"{end * 0.08:g}%, 100% {{ transform:translateY(0) }}",
+        "0% { opacity:1; transform:translate(var(--x),var(--y)); "
+        "animation-timing-function:cubic-bezier(.2,.6,.4,1) }",
+        f"{end * 0.2:g}%, {end * 1.1:g}% {{ opacity:1; transform:none }}",
+        f"{end * 1.12:g}%, 100% {{ opacity:0; transform:none }}",
         "}",
     ]
     for i in range(n):
         delay = 4 * (i - n) - 0.25
         timing = f"{duration}s {delay}s infinite"
         rules.append(f"#scene{i} {{ animation:show {timing} }}")
-        rules.append(f"#scene{i} .printing {{ animation:feed {timing} }}")
         for j in range(5):
             rules.append(
-                f"#scene{i} .trial{j} {{ animation:trial {duration}s {delay + 0.16 * j:g}s infinite }}"
+                f"#scene{i} .trial{j} {{ animation:trial {duration}s {delay + 0.22 * j:g}s infinite }}"
             )
     return "\n".join([*rules, "}", "</style>"])
 
 
 def draw(scenes: list[Scene]) -> str:
-    ticks = "".join(
-        f"M{67 + 8 * j} 463v{18 if (j + 1) % 10 == 0 else 10}" for j in range(96)
-    )
-    return "\n".join(
-        [
-            '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="530" viewBox="0 0 1160 530" role="img" aria-labelledby="title summary">',
-            '<title id="title">The price left by the sale</title>',
-            '<desc id="summary">Seven selections from 96 returns to one prepared shop. '
-            "Undoing the price change makes the receipt pass. Replaying just that change "
-            "brings back the failure. Restoring the price in finally preserves the sale.</desc>",
-            css(len(scenes)),
-            '<rect width="1160" height="530" fill="#101e34" rx="22"/>',
-            '<path d="M76 71h20a10 10 0 0 0 0-20H80l6-6M80 51l6 6" fill="none" '
-            f'stroke="{BLUE}" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round"/>',
-            f'<path d="M66 71l8-8 8 8-8 8z" fill="{BLUE}"/>',
-            text(126, 69, "MULLIGAN", "#f7faff", 20, weight=800, tracking=2),
-            text(
-                302,
-                69,
-                "VIRTAX   /   ONE MARK   /   REPLAY",
-                GRAY,
-                17,
-                mono=True,
-                tracking=0.4,
-            ),
-            '<g class="slip">',
-            paper(),
-            "</g>",
-            f'<path class="ticks" d="{ticks}" stroke="#3d506b" stroke-width="4"/>',
-            *[frame(i, scene) for i, scene in enumerate(scenes)],
-            "</svg>",
-            "",
-        ]
+    c = DAY
+    return share(
+        "\n".join(
+            [
+                '<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="530" viewBox="0 0 1160 530" role="img" aria-labelledby="title summary">',
+                '<title id="title">The price left by the sale</title>',
+                '<desc id="summary">Seven selections from 96 returns to one prepared shop. '
+                "Undoing the price change makes the receipt pass. Replaying just that change "
+                "brings back the failure. Restoring the price in finally preserves the sale.</desc>",
+                css(len(scenes)),
+                f'<rect width="1160" height="530" fill="{c["rough"]}" rx="20"/>',
+                *[
+                    f'<path fill="none" stroke="{c["contour"]}" stroke-width="2" opacity=".6" '
+                    f'd="{blob(470, 300, reach, reach * 0.42, 0.06, 8)}"/>'
+                    for reach in range(130, 440, 62)
+                ],
+                *trees(
+                    [
+                        (690, 318, 17),
+                        (704, 346, 12),
+                        (682, 428, 15),
+                        (34, 306, 13),
+                        (44, 432, 15),
+                        (1128, 300, 14),
+                        (1124, 330, 10),
+                    ],
+                    c,
+                ),
+                hole(),
+                '<g class="slip">',
+                card(),
+                "</g>",
+                ticks(1, 96, c["cut"]),
+                *[frame(i, scene) for i, scene in enumerate(scenes)],
+                "</svg>",
+                "",
+            ]
+        )
     )
 
 

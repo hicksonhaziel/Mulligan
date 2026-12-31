@@ -25,10 +25,12 @@ return, nine times in this run.
 
 ## Replay the recording
 
-The [moving receipt](../../.github/assets/receipt.svg) shows seven
-selected returns. Each receipt number is the fifth matching trial for
-that scene. The time runs from the first logged return. The scenes hold
-for reading. The price follows the [shop code](../../examples/leaky-suite/test_shop.py),
+![Seven recorded trials from one mark. The sale changes the price. Undo and replay explain the failure. One proposed edit passes the receipt by breaking the sale. Restoring the price in finally passes both.](../../.github/assets/receipt.svg)
+
+The picture shows seven selected returns. The five balls are the five
+matching trials of a scene. They reach the green when the whole order
+passes and the pond when it fails. The return number is the fifth trial.
+The time runs from the first logged return. The scenes hold for reading. The price follows the [shop code](../../examples/leaky-suite/test_shop.py),
 the observed change and the three actual diffs. The test verdicts come
 from the server. Each long bar marks a full RAM check.
 
@@ -46,7 +48,7 @@ Use the arrows to step through the scenes and P to play or pause.
 terminal colours, the test verdicts and any proposed patch. The
 [renderer](../../tools/receipt.py) checks the recording before drawing.
 Run `python3 tools/receipt.py --check` to check the SVG too. With reduced
-motion enabled the README shows the failure as a still.
+motion enabled the picture shows the failure as a still.
 
 ## Every order on GitHub
 

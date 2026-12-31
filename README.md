@@ -104,8 +104,9 @@ also make a failure disappear.
   <img src=".github/assets/runs-light.svg" alt="Every one of 30 rewinds and 30 replacements until a file reads back. Rewind: median 23 ms, the first three about 200 ms. Replacement: median 641 ms.">
 </picture>
 
-<sup>All 60 runs, from the order until a file in the guest reads back. One
-processor, 1 GiB, Alpine, in a nested lab. What this does not say is below.</sup>
+<sup>Each ball is one of 60 runs. It lies as far from the flag as the run took,
+from the order until a file in the guest reads back. One processor, 1 GiB,
+Alpine, in a nested lab. What this does not say is below.</sup>
 
 | Measured | Median | Longest | Runs |
 |---|---:|---:|---:|
@@ -389,4 +390,6 @@ and [patch trials](evidence/repairs/README.md) use `86aaf6015`.
 The code in this repository is under the [Apache License 2.0](LICENSE). Our
 changes to virtax keep the licenses of the files they touch. Most of virtax's
 core is [source available for noncommercial use](https://github.com/hicksonhaziel/virtax/blob/mulligan/LICENSE)
-with exceptions, so read that before you use it at work.
+with exceptions, so read that before you use it at work. The letters in the
+figures come from [National Park](https://github.com/benhoepner/National-Park),
+under the [SIL Open Font License](tools/glyphs.LICENSE).

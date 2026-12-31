@@ -7,58 +7,27 @@ The plot shows every run in the raw logs, not a summary of them.
 """
 
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
 
+from course import (
+    DAY,
+    NIGHT,
+    Colors,
+    blob,
+    flag,
+    line,
+    svg,
+    text,
+    trees,
+    turf,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / ".github/assets"
 LOGS = ROOT / "evidence/phase-6/logs/final"
-FONT = "Inter,-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
-LIGHT = {"paper": "#ffffff", "ink": "#191919", "soft": "#666666", "grid": "#e2e2e2"}
-DARK = {"paper": "#191919", "ink": "#efefef", "soft": "#9c9c9c", "grid": "#383838"}
-LIGHT |= {"blue": "#257de0", "gray": "#8a8a8a"}
-DARK |= {"blue": "#338ced", "gray": "#8a8a8a"}
-Colors = dict[str, str]
-
-
-def svg(width: int, height: int, label: str, body: list[str]) -> str:
-    head = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
-        f'viewBox="0 0 {width} {height}" role="img" aria-label="{label}" '
-        f'font-family="{FONT}">'
-    )
-    return "\n".join([head, *body, "</svg>", ""])
-
-
-def text(
-    x: float,
-    y: float,
-    words: str,
-    color: str,
-    size: int = 17,
-    anchor: str = "start",
-    more: str = "",
-) -> str:
-    return (
-        f'<text x="{x:g}" y="{y:g}" fill="{color}" font-size="{size}" '
-        f'text-anchor="{anchor}"{more}>{words}</text>'
-    )
-
-
-def line(points: str, color: str, more: str = "") -> str:
-    return f'<path d="{points}" fill="none" stroke="{color}" stroke-width="2"{more}/>'
-
-
-def logo(c: Colors) -> str:
-    body = [
-        # A line that leaves the mark and comes back to it.
-        line("M34 60 H74 A20 20 0 0 0 74 20 H44", c["ink"], ' stroke-linecap="round"'),
-        f'<path d="M50 11 L38 20 L50 29 Z" fill="{c["ink"]}"/>',
-        f'<path d="M22 48 L34 60 L22 72 L10 60 Z" fill="{c["blue"]}"/>',
-        text(116, 58, "Mulligan", c["ink"], 50, more=' font-weight="600"'),
-    ]
-    return svg(340, 84, "Mulligan", body)
 
 
 def checked(name: str) -> list[float]:
@@ -68,85 +37,150 @@ def checked(name: str) -> list[float]:
 
 
 def runs(c: Colors) -> str:
-    left, right, top = 40, 1160, 900
+    """Closest to the pin: a ball lies as far from the flag as its run took."""
+    wide, high, pin_x, pin_y, scale = 1760, 500, 190, 262, 1.66
 
-    def x(ms: float) -> float:
-        return left + (right - left) * ms / top
+    def at(ms: float, degrees: float) -> tuple[float, float]:
+        turn = math.radians(degrees)
+        return pin_x + ms * scale * math.cos(turn), pin_y + ms * scale * math.sin(turn)
 
-    body = [f'<rect width="1200" height="330" rx="8" fill="{c["paper"]}"/>']
-    for ms in range(0, top + 1, 100):
-        body.append(line(f"M{x(ms):g} 40 V268", c["grid"], ' opacity="0.8"'))
+    rewinds, replaced = checked("rewind.log"), checked("replacement.log")
+    body = [f'<rect width="{wide}" height="{high}" fill="{c["rough"]}"/>']
+    body += turf([f"M{pin_x},{pin_y}C500,{pin_y - 40} 1200,{pin_y + 40} 1800,{pin_y}"],
+                 200, (wide, high), c)  # fmt: skip
+    body.append(
+        f'<path fill="{c["green"]}" d="{blob(pin_x, pin_y, 118, 104, 0.07, 3)}"/>'
+    )
+    body.append('<clipPath id="below"><path d="M0,122H1760V500H0Z"/></clipPath>')
+    for ms in range(100, 901, 100):
+        reach = ms * scale
         body.append(
-            text(x(ms), 296, f"{ms} ms" if ms else "0", c["soft"], 15, "middle")
+            f'<circle cx="{pin_x}" cy="{pin_y}" r="{reach:.0f}" fill="none" '
+            f'stroke="{c["line"]}" stroke-width="2" opacity=".38" clip-path="url(#below)"/>'
         )
-    rows = [
-        ("Rewind the same machine", "rewind.log", 110, "blue"),
-        ("Replace it from a saved point", "replacement.log", 222, "gray"),
-    ]
-    halo = f' stroke="{c["paper"]}" stroke-width="6" paint-order="stroke"'
-    for title, log, y, color in rows:
-        values = checked(log)
-        middle = statistics.median_low(values)
-        for value in values:
+        x, y = at(ms, math.degrees(math.asin(min(0.86, 204 / reach))))
+        body.append(f'<path fill="{c["rough"]}" d="{blob(x, y - 9, 54, 20, 0, 1)}"/>')
+        body.append(text(x, y, f"{ms} ms", c["line"], 25, 500, "middle"))
+    body += flag(pin_x, pin_y, c)
+    for values, spread in ((replaced, 5.0), (rewinds, 0.0)):
+        for order, value in enumerate(values):
+            # The golden angle keeps neighbours apart; only the distance has a meaning.
+            around = order * 137.508 % 360
+            sweep = spread or (9.0 if value > 100 else 180.0)
+            x, y = at(value, (around / 180 - 1) * sweep)
             body.append(
-                f'<circle cx="{x(value):.1f}" cy="{y}" r="7" fill="{c[color]}" '
-                f'fill-opacity="0.55" stroke="{c["paper"]}" stroke-width="1.5"/>'
+                f'<circle cx="{x + 2:.1f}" cy="{y + 3:.1f}" r="8" fill="{c["ink"]}" opacity=".35"/>'
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="#fff" '
+                f'stroke="{c["ink"]}" stroke-width="1.5"/>'
             )
-        body.append(line(f"M{x(middle):.1f} {y - 17} V{y + 17}", c["ink"]))
-        name = f'{title}, <tspan font-weight="600">median {middle:.0f} ms</tspan>'
-        side = "start" if middle < top / 3 else "end"
-        at = left if side == "start" else x(max(values))
-        body.append(text(at, y - 30, name, c["ink"], 19, side, halo))
-    body.append(text(x(statistics.mean(checked("rewind.log")[:3])) + 34, 116,
-                     "the first three, while it learns", c["soft"], 15))  # fmt: skip
-    label = "Every one of 30 rewinds and 30 replacements, until a file reads back"
-    return svg(1200, 330, label, body)
+    middle = [statistics.median_low(one) for one in (rewinds, replaced)]
+    body += [
+        text(40, 62, f"Rewind the same machine: {middle[0]:.0f} ms", c["line"], 34, 700),
+        text(40, 98, "median of 30, first three near 200 ms", c["line"], 25),
+        text(1720, 62, f"Replace it from a saved point: {middle[1]:.0f} ms",
+             c["line"], 34, 700, "end"),
+        text(1720, 98, "median of 30", c["line"], 25, 500, "end"),
+    ]  # fmt: skip
+    label = (
+        "Thirty rewinds and thirty replacements as golf balls, each as far from the "
+        "flag as it took until a file read back"
+    )
+    return svg(wide, high, label, body)
 
 
 def loop(c: Colors) -> str:
-    caps = ' letter-spacing="2"'
-    body = [
-        f'<rect width="1200" height="380" rx="8" fill="{c["paper"]}"/>',
-        text(40, 68, "PREPARE ONCE", c["soft"], 15, more=caps),
-        text(40, 122, "boot, database, fixtures", c["soft"], 15),
-        line("M40 92 H258", c["ink"]),
-        f'<path d="M276 74 L294 92 L276 110 L258 92 Z" fill="{c["blue"]}"/>',
-        text(276, 56, "MARK", c["ink"], 15, "middle", caps + ' font-weight="600"'),
-        line("M294 92 H440 M360 92 V292 H440 M360 192 H440", c["ink"]),
-        line("M276 336 V124", c["blue"], ' stroke-dasharray="6 5"'),
-        f'<path d="M269 126 L276 113 L283 126 Z" fill="{c["blue"]}"/>',
-        line("M1016 48 H1160 V336 H1016 Z", c["ink"]),
-        text(1016, 34, "NOTEBOOK", c["ink"], 15, more=caps),
-        text(1016, 362, "outside the machine", c["soft"], 15),
+    wide, high, tee_x, tee_y = 1760, 640, 330, 330
+    ends = [(900, 128), (980, 330), (900, 530)]
+
+    def lane(x: float, y: float, lift: float = 0) -> str:
+        bend = y - tee_y
+        return (
+            f"M{tee_x},{tee_y}C{tee_x + 190},{tee_y + bend * 0.25 + lift:.0f} "
+            f"{x - 290},{y + lift:.0f} {x},{y}"
+        )
+
+    body = [f'<rect width="{wide}" height="{high}" fill="{c["rough"]}"/>']
+    for reach in range(120, 1500, 74):
+        body.append(
+            f'<path fill="none" stroke="{c["contour"]}" stroke-width="2" opacity=".6" '
+            f'd="{blob(tee_x + 120, tee_y, reach * 1.25, reach, 0.08, 8)}"/>'
+        )
+    body += trees(
+        [(60, 60, 30), (112, 40, 22), (40, 118, 24), (96, 98, 18), (50, 590, 32),
+         (108, 612, 24), (152, 588, 18), (40, 528, 20), (470, 600, 26), (520, 616, 20),
+         (420, 618, 18), (440, 40, 24), (492, 58, 18), (396, 28, 18), (1150, 216, 20),
+         (1118, 232, 15), (1130, 440, 22), (1166, 456, 16)], c)  # fmt: skip
+    # The road to the tee: everything that has to happen only once.
+    body += [
+        line(f"M-20,{tee_y}H{tee_x}", c["shadow"], 40, ' opacity=".55"'),
+        line(f"M-20,{tee_y}H{tee_x}", c["sand"], 26),
     ]
-    jobs = [
-        (92, "TEST 1", "adds a row", "pass"),
-        (192, "TEST 2", "drops the database", "fail"),
-        (292, "TEST 3", "panics the kernel", "crash"),
+    body += turf([lane(*end) for end in ends], 74, (wide, high), c)
+    rows = [("adds a row", "pass"), ("drops the database", "fail"),
+            ("panics the kernel", "crash")]  # fmt: skip
+    # Where each test comes down.
+    (gx, gy), (sx, sy), (wx, wy) = ends
+    body += [
+        f'<path fill="{c["cut"]}" d="{blob(gx, gy, 92, 74, 0.08, 4)}"/>',
+        f'<path fill="{c["green"]}" d="{blob(gx, gy, 80, 62, 0.08, 4)}"/>',
+        f'<path fill="{c["cut"]}" d="{blob(sx, sy, 88, 66, 0.13, 9)}"/>',
+        f'<path fill="{c["lip"]}" d="{blob(sx, sy, 76, 54, 0.13, 9)}"/>',
+        f'<path fill="{c["sand"]}" d="{blob(sx + 2, sy + 4, 71, 49, 0.13, 9)}"/>',
+        f'<path fill="{c["cut"]}" d="{blob(wx, wy, 96, 72, 0.1, 2)}"/>',
+        f'<path fill="{c["water"]}" d="{blob(wx, wy, 84, 60, 0.1, 2)}"/>',
+        line(f"M{wx + 20},{wy - 30}q8,-7 16,0t16,0M{wx - 50},{wy + 32}q8,-7 16,0t16,0",
+             c["wave"], 4),
+        f'<circle cx="{wx}" cy="{wy}" r="20" fill="none" stroke="{c["line"]}" '
+        'stroke-width="3" opacity=".7"/>',
+    ]  # fmt: skip
+    body += flag(gx + 26, gy - 8, c)
+    for x, y in ends:
+        body.append(line(lane(x, y, -22), c["line"], 5))
+        body.append(line(lane(x, y, 24), c["line"], 5, ' stroke-dasharray="1 13"'))
+        body.append(f'<circle cx="{x}" cy="{y}" r="10" fill="#fff"/>')
+    body += [
+        f'<circle cx="{tee_x}" cy="{tee_y - 24}" r="7" fill="{c["flag"]}"/>',
+        f'<circle cx="{tee_x}" cy="{tee_y + 24}" r="7" fill="{c["flag"]}"/>',
+        f'<circle cx="{tee_x}" cy="{tee_y}" r="12" fill="#fff"/>',
+        text(tee_x - 20, tee_y - 66, "the mark", c["line"], 38, 700, "middle"),
+        text(40, tee_y + 66, "prepare once:", c["line"], 28, 700),
+        text(40, tee_y + 102, "boot, database, fixtures", c["line"], 28),
+        text(545, 122, "test", c["line"], 30, 700),
+        text(545, 556, "rewind", c["line"], 30, 700),
     ]
-    for y, name, does, verdict in jobs:
-        body += [
-            f'<rect x="440" y="{y - 30}" width="300" height="60" fill="none" '
-            f'stroke="{c["ink"]}" stroke-width="2"/>',
-            text(460, y - 5, name, c["ink"], 15, more=caps),
-            text(460, y + 17, does, c["soft"], 15),
-            line(f"M740 {y} H1000", c["ink"]),
-            f'<path d="M1000 {y - 6} L1012 {y} L1000 {y + 6} Z" fill="{c["ink"]}"/>',
-            text(1032, y + 6, verdict, c["ink"], 17),
-            line(f"M590 {y + 30} V{y + 44} H276", c["blue"], ' stroke-dasharray="6 5"'),
-            text(604, y + 49, "rewind", c["soft"], 15),
-        ]
+    # The notebook stays outside the machine, so a rewind cannot change it.
+    left, right, top, bottom = 1220, 1712, 40, 600
+    body += [
+        f'<path fill="{c["shadow"]}" d="M{left + 8},{top + 11}H{right + 8}V{bottom + 11}H{left + 8}Z"/>',
+        f'<path fill="{c["card"]}" d="M{left},{top}H{right}V{bottom}H{left}Z"/>',
+        text(left + 32, top + 54, "Notebook", c["ink"], 38, 700),
+        text(left + 32, top + 90, "outside the machine, never rewound", c["soft"], 25),
+    ]
+    for order, (does, verdict) in enumerate(rows):
+        y = top + 118 + order * 147
+        middle, x = y + 73, right - 86
+        body.append(line(f"M{left + 32},{y}H{right - 32}", c["rule"], 3))
+        body.append(text(left + 32, middle - 6, f"test {order + 1}", c["ink"], 32, 700))
+        body.append(text(left + 32, middle + 30, does, c["soft"], 27))
+        # A golf card circles a good hole and boxes a bad one.
+        body.append(
+            f'<circle cx="{x}" cy="{middle}" r="44" fill="none" stroke="{c["cut"]}" stroke-width="5"/>'
+            if verdict == "pass"
+            else f'<path fill="none" stroke="{c["flag"]}" stroke-width="5" '
+            f'd="M{x - 54},{middle - 34}h108v68h-108z"/>'
+        )
+        body.append(text(x, middle + 9, verdict, c["ink"], 28, 700, "middle"))
     label = (
-        "One prepared machine is marked. Each test starts at the mark, sends its "
-        "result to a notebook outside the machine, and is undone by a rewind."
+        "One prepared machine is marked, like a tee. Each test is a shot from it, and "
+        "a rewind brings the ball back. The results are kept in a notebook outside the machine."
     )
-    return svg(1200, 380, label, body)
+    return svg(wide, high, label, body)
 
 
 def main() -> None:
     old = []
-    for name, draw in (("logo", logo), ("runs", runs), ("loop", loop)):
-        for shade, colors in (("light", LIGHT), ("dark", DARK)):
+    for name, draw in (("runs", runs), ("loop", loop)):
+        for shade, colors in (("light", DAY), ("dark", NIGHT)):
             path, new = OUT / f"{name}-{shade}.svg", draw(colors)
             if "--check" not in sys.argv:
                 path.write_text(new)
