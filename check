@@ -30,12 +30,14 @@ python() {
     (
         cd pytest-mulligan || exit 1
         export UV_PROJECT_ENVIRONMENT=$PWD/../target/python
-        uv sync --quiet --locked --extra mcp &&
-            uv run --no-sync ruff check --config pyproject.toml . ../tools ../examples ../install/try &&
-            uv run --no-sync ruff format --check . ../tools ../examples ../install/try &&
+        uv sync --quiet --locked --extra mcp --group demo &&
+            uv run --no-sync ruff check --config pyproject.toml . ../tools ../examples ../install/try ../demo &&
+            uv run --no-sync ruff format --check . ../tools ../examples ../install/try ../demo &&
             uv run --no-sync mypy &&
             uv run --no-sync mypy --strict ../tools/course.py ../tools/docs.py ../tools/receipt.py ../tools/review.py &&
+            uv run --no-sync mypy --strict ../demo/server/app.py ../demo/record.py &&
             uv run --no-sync python -m pytest -q -n 4 &&
+            uv run --no-sync python -m pytest -q ../demo/server/tests &&
             uv run --no-sync ../examples/leaky-suite/run
     )
 }
@@ -63,6 +65,7 @@ shell() {
     # The archived lab scripts are records. Only what a user runs is linted.
     if command -v shellcheck >/dev/null; then
         shellcheck check evidence/replay examples/leaky-suite/run install/worker.sh install/try/*.sh \
+            demo/static.sh demo/install/setup.sh demo/install/mulligan-demo-root demo/install/mulligan-demo-control \
             sdk/typescript/test/control.sh
     else
         echo "SKIPPED shellcheck, not installed"

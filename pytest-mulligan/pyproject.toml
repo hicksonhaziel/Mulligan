@@ -31,6 +31,10 @@ Documentation = "https://github.com/hicksonhaziel/Mulligan/blob/main/docs/python
 Source = "https://github.com/hicksonhaziel/Mulligan"
 
 [dependency-groups]
+demo = [
+    "aiohttp==3.14.5",
+    "virtax==0.1.25",
+]
 dev = ["mypy==2.5.0", "pytest-xdist>=3.8", "ruff==0.17.8"]
 
 [tool.setuptools]
