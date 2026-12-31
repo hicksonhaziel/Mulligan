@@ -1,0 +1,26 @@
+/* Everything that is a matter of taste: colours, type, corners. page.css has
+   the layout, and map.js reads its colours from here. */
+@font-face { font-family: Familjen; src: url(fonts/familjen-grotesk.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Commit; src: url(fonts/commit-mono.woff2) format("woff2"); font-display: swap; }
+:root {
+  color-scheme: light;
+  --ground: #dfe2e2;
+  --raised: #eceeee;
+  --line: #a9afb2;
+  --ink: #15181a;
+  --soft: #4d5458;
+  --glass: #0b0d0c;
+  --glass-ink: #e9efe6;
+  --go: #ffb800;
+  --go-edge: #c48600;
+  --bad: #ff5a3c;
+  --cell: #15181a;
+  --cell-gone: #c9cdce;
+  --cell-hit: #ff5a3c;
+  --cell-changed: #ff5a3c;
+  --paper: #fdfdfb;
+  --title: Familjen, "Helvetica Neue", Arial, sans-serif;
+  --text: Familjen, "Helvetica Neue", Arial, sans-serif;
+  --code: Commit, ui-monospace, Menlo, Consolas, monospace;
+  --round: 9px;
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#c3c7c8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mulligan: break this computer</title>
+<meta name="description" content="A real computer you may destroy. One button puts it back, the same machine, without a restart.">
+<script src="early.js"></script>
+<link rel="icon" href="icon.svg">
+<link rel="modulepreload" href="machine.js">
+<link rel="modulepreload" href="map.js">
+<link rel="modulepreload" href="why.js">
+<link rel="modulepreload" href="vendor/xterm.mjs">
+<link rel="modulepreload" href="vendor/addon-fit.mjs">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="vendor/xterm.css">
+</head>
+<body>
+<main>
+<section id="top">
+  <div id="stage"><canvas aria-hidden="true"></canvas><button tabindex="-1" aria-hidden="true"></button></div>
+  <div id="screen"><div id="terminal"></div></div>
+  <header><b>mulligan</b><nav><a href="#why">What broke it?</a><a href="#how">How it works</a><a href="https://github.com/hicksonhaziel/Mulligan">GitHub</a></nav></header>
+  <div id="open">
+    <h1>Break this computer.</h1>
+    <p id="said" role="status">It is a real machine. Delete its files, crash it, do your worst. Then press the button, and the same machine carries on as if nothing happened.</p>
+  </div>
+  <div id="desk">
+    <p id="pulse"><b class="state">Real, and ready for you</b><span id="up"></span><span id="left"></span></p>
+    <div id="break">
+      <button data-type="rm -rf /* 2>/dev/null" data-tape="delete">Delete its files</button>
+      <button data-type="echo c > /proc/sysrq-trigger" data-tape="crash">Crash the kernel</button>
+      <button data-type="kill -9 -1" data-tape="kill">Kill every program</button>
+      <button class="go" id="mulligan">Mulligan</button>
+    </div>
+  </div>
+</section>
+<section id="disk" class="wide">
+  <p><b id="files">3,030</b> files on its disk, one square each. A program inside looks at every one of them ten times a second, and this is what it sees.</p>
+  <div id="plan"><canvas aria-label="Every file on the computer's disk"></canvas><span id="name"></span></div>
+</section>
+<section id="why" class="wide">
+  <h2>Now find out what broke it.</h2>
+  <p>This computer prints receipts for a cafe. Two coffees and a cake cost 8.00. Then ten small things change, and the same order costs 6.000,00. Mulligan puts the computer back after every try, so it can test the changes one group at a time.</p>
+  <div id="case">
+    <div id="suspects">
+      <ol id="changes"></ol>
+      <div id="outcomes" aria-hidden="true"></div>
+      <form id="own"><input id="command" maxlength="300" aria-label="A change of your own" placeholder="Add a change of your own, any command" spellcheck="false" autocomplete="off"><button>Add</button></form>
+    </div>
+    <div id="counter">
+      <pre id="receipt">Corner Cafe
+2 Coffee                4.00
+1 Cake                  4.00
+Total                   8.00
+Thank you!</pre>
+      <p id="tries" class="soft">The receipt before anything changed.</p>
+    </div>
+  </div>
+  <div id="answer"><button id="find">Find what broke it</button><p id="verdict" role="status">The two changes to blame look harmless. Can you spot them first?</p></div>
+</section>
+<section id="how" class="wide">
+  <h2>What happens when you press the button</h2>
+  <div id="steps">
+    <div><h3>Before you came</h3><p>We held the computer still for a moment and remembered everything about it: memory, processor, clock and disk. That moment is the mark.</p></div>
+    <div><h3>While you break it</h3><p>What you change goes to new pages, beside the remembered ones. The remembered ones stay as they were, whatever you do inside.</p></div>
+    <div><h3>Mulligan</h3><p>We throw the new pages away and let the same computer run on from the mark. It does not start again, so programs that were open are still open.</p></div>
+  </div>
+  <div id="facts">
+    <div>
+      <h3>Why anybody needs this</h3>
+      <p>Programs are checked by thousands of small tests. Often a test fails only because an earlier one left something behind, and finding which one is slow work. Mulligan gives every test the same untouched computer, then tries the earlier ones in groups until it can name the cause and show it in both directions. In one real project it named <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#one-failure-from-its-full-history">the two tests to blame out of 2,099</a>, after 55 tries.</p>
+    </div>
+    <div>
+      <h3>What we measured</h3>
+      <p>Going back took <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#the-final-build-on-a-clean-install">23 ms, against 641 ms</a> for replacing the computer from a saved copy, until a file could be read again. Both are medians of 30 runs in our nested lab with one processor, and the first three rewinds took about 200 ms.</p>
+      <p>We deleted the files, dropped a database, killed it, crashed the kernel and forced a restart, 20 times each. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-7/README.md#five-disasters-20-times-each">It came back 100 times of 100.</a></p>
+    </div>
+    <div>
+      <h3>What it cannot do yet</h3>
+      <p>The computer has no network, one or two processors and a fixed amount of memory, and it stays on the server it was marked on. Overwrite too much of the disk in one go and we lose the mark. Then you see that here, and get a new computer. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/security.md">All the limits</a></p>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="wide"><p>Mulligan is open source. It adds mark and rewind to <a href="https://virtax.dev">virtax</a>. The computers on this page belong to nobody and hold no real data.</p><a href="https://github.com/hicksonhaziel/Mulligan">Read the code</a></footer>
+<script type="module" src="live.js"></script>
+</body>
+</html>
