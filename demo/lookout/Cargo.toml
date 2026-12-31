@@ -1,0 +1,12 @@
+[package]
+name = "mulligan-lookout"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "Watches every file of the demo machine from inside it"
+
+[lints]
+workspace = true

@@ -1,5 +1,5 @@
 [workspace]
-members = ["notebook", "agent", "runner"]
+members = ["notebook", "agent", "runner", "demo/lookout"]
 resolver = "3"
 
 [workspace.package]
