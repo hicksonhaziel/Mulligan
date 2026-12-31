@@ -303,12 +303,14 @@ fn main() {
         Some("watch") => watch(),
         _ => Err(io::Error::other("usage: mulligan-lookout list | watch")),
     };
-    // The reader of a watch hangs up on a rewind. That is its ordinary end.
-    if let Err(error) = done
-        && error.kind() != io::ErrorKind::BrokenPipe
-    {
-        eprintln!("{error}");
-        std::process::exit(2);
+    match done {
+        Ok(()) => {}
+        // The reader of a watch hangs up on a rewind. That is its ordinary end.
+        Err(error) if error.kind() == io::ErrorKind::BrokenPipe => {}
+        Err(error) => {
+            eprintln!("{error}");
+            std::process::exit(2);
+        }
     }
 }
 
