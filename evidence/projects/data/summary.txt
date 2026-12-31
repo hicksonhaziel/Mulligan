@@ -1,0 +1,37 @@
+dotdot                 proved        103 returns      2 items   sys.path[0]
+pygraph                found          40 returns      2 items   no stable readable change
+pyjsonfriendly         found          40 returns      2 items   no stable readable change
+accessify              proved         63 returns      2 items   os.environ["DISABLE_ACCESSIFY"]
+colltools              found          39 returns      2 items   the shortened order had a different outcome or failure
+config-better          miss           24 returns      2 items   different failure or no comparable verdict
+configparse            miss           37 returns      2 items   predecessor did not pass
+engfmt                 uncollected     0 returns      0 items   failed before the mark
+freezegun              uncollected     0 returns      0 items   failed before the mark
+json-storage-manager   miss           37 returns      2 items   predecessor did not pass
+ljson                  found         168 returns      2 items   subset search budget exhausted
+logzero                found          40 returns      2 items   no stable readable change
+mdutils                found          41 returns      2 items   no tested change worked in both directions
+observed               found          41 returns      2 items   no tested change worked in both directions
+poly_decomp.py         proved         63 returns      2 items   tests.test_poly_decomp.poly
+pythondi               found          40 returns      2 items   no stable readable change
+six                    miss           37 returns      2 items   predecessor did not pass
+uberdict               uncollected     0 returns      0 items   failed before the mark
+yamicache              uncollected     0 returns      0 items   failed before the mark
+yunomi                 uncollected     0 returns      0 items   failed before the mark
+tomli                  module          3 returns      2 items   p=6 f=0 e=0 s=0 x=0 u=0
+tomli-w                module          3 returns    247 items   p=735 f=0 e=0 s=0 x=6 u=0
+iniconfig              module          3 returns     54 items   p=162 f=0 e=0 s=0 x=0 u=0
+platformdirs           module          7 returns    446 items   p=1287 f=12 e=0 s=39 x=0 u=0
+pluggy                 module          3 returns     23 items   p=69 f=0 e=0 s=0 x=0 u=0
+colorama               module          3 returns     23 items   p=69 f=0 e=0 s=0 x=0 u=0
+packaging              module          3 returns  51524 items   p=154572 f=0 e=0 s=0 x=0 u=0
+more-itertools         module          3 returns    145 items   p=435 f=0 e=0 s=0 x=0 u=0
+humanize               module          3 returns    241 items   p=723 f=0 e=0 s=0 x=0 u=0
+pathspec               module          3 returns     37 items   p=111 f=0 e=0 s=0 x=0 u=0
+tabulate               module          3 returns      3 items   p=9 f=0 e=0 s=0 x=0 u=0
+wcwidth                module          3 returns    359 items   p=972 f=0 e=0 s=105 x=0 u=0
+32 projects, 853 returns, 280 full RAM checks
+found=8 miss=4 module=12 proved=3 uncollected=5
+12 modules, 3 orders each    p=159150 f=12 e=0 s=144 x=6 u=0
+Plain QEMU    53134 verdicts matched by ID, 5 did not collect
+Different failure digests    8   config-better=1 ljson=1 observed=1 platformdirs=4 pygraph=1

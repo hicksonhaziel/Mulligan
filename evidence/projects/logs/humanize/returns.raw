@@ -1,0 +1,3 @@
+[2m2026-12-30T22:40:48.768774Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m1 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m0 [3mreleased[0m[2m=[0m3761
+[2m2026-12-30T22:40:50.627552Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m2 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m0 [3mreleased[0m[2m=[0m3761
+[2m2026-12-30T22:40:53.920988Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m3 [3mfull[0m[2m=[0mtrue [3mkept[0m[2m=[0m3591 [3mreleased[0m[2m=[0m81

@@ -28,6 +28,14 @@ MCP server. One hides the problem by breaking a different test.
 paired. [GitHub also ran every order](repairs/README.md#every-order-on-github)
 in plain pytest. Run `python3 scripts/check.py` from `repairs/`.
 
+## Published pairs and release modules
+
+[32 offline project samples](projects/README.md) include 20 published
+iPFlakies pairs. Eleven reproduced and three had a two-way explanation
+in the original run. [Every outcome](projects/data/summary.txt) includes
+misses and collection failures. Run `python3 scripts/sample.py` from
+`projects/` to compare the installed results with plain QEMU.
+
 ## GitHub-hosted worker
 
 [Three attempts stopped](try/README.md). The last reached processor

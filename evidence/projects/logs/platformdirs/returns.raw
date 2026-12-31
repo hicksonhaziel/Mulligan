@@ -1,0 +1,7 @@
+[2m2026-12-30T22:32:18.341118Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m1 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m0 [3mreleased[0m[2m=[0m12392
+[2m2026-12-30T22:32:25.181479Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m2 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m0 [3mreleased[0m[2m=[0m12847
+[2m2026-12-30T22:32:33.522041Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m3 [3mfull[0m[2m=[0mtrue [3mkept[0m[2m=[0m8857 [3mreleased[0m[2m=[0m4584
+[2m2026-12-30T22:32:33.694800Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m4 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m8801 [3mreleased[0m[2m=[0m274
+[2m2026-12-30T22:32:33.848868Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m5 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m8719 [3mreleased[0m[2m=[0m274
+[2m2026-12-30T22:32:35.263068Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m6 [3mfull[0m[2m=[0mtrue [3mkept[0m[2m=[0m8802 [3mreleased[0m[2m=[0m141
+[2m2026-12-30T22:32:35.403660Z[0m [32m INFO[0m [2mvirtax_vmm::orders::run[0m[2m:[0m job rewound [3mjob[0m[2m=[0m7 [3mfull[0m[2m=[0mfalse [3mkept[0m[2m=[0m8766 [3mreleased[0m[2m=[0m230

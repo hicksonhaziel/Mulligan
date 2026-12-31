@@ -1,0 +1,4 @@
+{"project":"tabulate","revision":"0.10.0"}
+{"collection":["test/test_api.py::test_tabulate_formats","test/test_api.py::test_tabulate_signature","test/test_api.py::test_simple_separated_format_signature"],"verify_every":3}
+{"controls":[{"stage":"forward","order":"a9ab2d73250e5e9efd95aa32602c89a4e10f1ce230f6068a8c1d55f2941b5648","results":["p","p","p"],"edits":[],"refused":""},{"stage":"reverse","order":"ababe89523841fe27027a7caa619dfd5720ae2d16cc58977832df7803fd6a9ea","results":["p","p","p"],"edits":[],"refused":""},{"stage":"seed17","order":"a9ab2d73250e5e9efd95aa32602c89a4e10f1ce230f6068a8c1d55f2941b5648","results":["p","p","p"],"edits":[],"refused":""}],"jobs":3}
+{"retired":true}

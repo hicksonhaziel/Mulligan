@@ -47,6 +47,10 @@ case $name in
         cmd=("$py" -u examples/agent/try_shop.py --agent "$agent"
             --record "$dir/private-trials" --json)
         ;;
+    project)
+        cmd=("$py" -u "$root/evidence/projects/scripts/cases.py"
+            "${6:?project}" "$agent" "${bundle:?interpreter}" "${7:?trees}")
+        ;;
     *) exit 2 ;;
 esac
 status=0
@@ -65,22 +69,9 @@ test ! -s "$dir/error"
 test -f "$dir/kernel-checked"
 sudo -n cat "$dir/release" >>"$dir/audit.log"
 echo 'Guest kernel checked' >>"$dir/audit.log"
-python3 - "$dir" <<'PY'
-from pathlib import Path
-from collections import Counter
-import sys
-d = Path(sys.argv[1])
-old = Counter((d / "begin-returns").read_bytes().splitlines(keepends=True))
-new = (d / "live-returns").read_bytes().splitlines(keepends=True)
-lines, logs = [], set()
-for line in new:
-    if old[line]:
-        old[line] -= 1
-    else:
-        path, raw = line.split(b"\t", 1)
-        logs.add(path)
-        lines.append(raw)
-assert not +old and len(logs) == 1 and lines
-(d / "returns.raw").write_bytes(b"".join(lines))
-PY
+if [[ $name == project ]]; then
+    python3 "$tools/capture.py" "$dir" "$6"
+else
+    python3 "$tools/capture.py" "$dir"
+fi
 wc -l "$dir/returns.raw"
