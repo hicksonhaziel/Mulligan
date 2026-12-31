@@ -50,8 +50,10 @@ The page gives everybody root in a machine, so the machine has to be the limit.
 A visitor who writes too much in one go uses up the room beside the mark. The
 rewind then fails, the page says so, and the server builds a new machine.
 
-This is still a kernel and a monitor facing strangers. The
-[limits of Mulligan](../docs/security.md) hold here too. Use a server that you can throw away.
+What stays open: virtax runs its monitor as root and without a sandbox of its
+own. Whoever finds a way out of a machine has the whole server, with the key of
+its control API. So that server should itself be a virtual machine, with no
+other account or key in it. The [limits of Mulligan](../docs/security.md) hold here too.
 
 ## Run it
 
