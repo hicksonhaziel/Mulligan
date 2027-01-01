@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://mulligan.boxd.sh"><strong>Break a real machine</strong></a> ·
-  <a href="#try-it">Try it locally</a> ·
-  <a href="#run-it-on-github">Run it on GitHub</a> ·
+  <a href="https://mulligan.boxd.sh"><strong>Break&nbsp;a&nbsp;real&nbsp;machine</strong></a> ·
+  <a href="#try-it">Try&nbsp;locally</a><br>
+  <a href="#run-it-on-github">Actions</a> ·
   <a href="#a-repair-that-passes-the-wrong-test">MCP</a> ·
-  <a href="#under-the-key">Inside virtax</a> ·
+  <a href="#under-the-key">virtax</a> ·
   <a href="evidence/README.md">Evidence</a>
 </p>
 
@@ -30,8 +30,8 @@ test_shop.py::test_receipt  reproduced
   replay fails the same way  5/5
 ```
 
-[Turn the price dial](https://mulligan.boxd.sh/#proof) to inspect the four
-checks in [the proof](evidence/causes/README.md). If replay trips a different
+[Follow four jobs](#why-the-answer-survives) or [turn the price dial](https://mulligan.boxd.sh/#proof)
+to inspect [the proof](evidence/causes/README.md). If replay trips a different
 assertion, the answer is [**unknown**](#when-the-answer-is-unknown).
 
 Mulligan adds `mark` and `rewind` to [virtax](https://github.com/boxd-sh/virtax).
@@ -93,6 +93,24 @@ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
 `--prove` tests a proposed explanation in both directions.
 `--verify-every 10` independently compares **all guest RAM** with the mark
 on every tenth return. [What gets checked](docs/state.md).
+
+## Why the answer survives
+
+**The machine forgets. The host keeps the receipt.**
+
+[Four consecutive jobs](evidence/repairs/logs/virtax/trials.jsonl)
+started with tea at 3. The receipt passed alone and failed after the
+sale. Job 46 undid just the price change. Job 47 skipped the sale and set
+the price to 2. The same assertion failed.
+
+![From one mark. Job 44 passes alone, 45 fails after the sale, 46 passes on undo and 47 fails on replay.](.github/assets/mark.svg)
+
+A [4 MiB notebook](docs/notebook.md) sits outside the mark. The guest
+writes its answer there and rings a bell. While the guest is parked,
+virtax rewinds and checks it. Only then does the host read the answer
+and write the next question.
+
+[Four returns in the monitor log](evidence/repairs/logs/virtax/returns.raw#L44-L47) · [Follow one job](docs/architecture.md#one-job) · [Check the diagram](tools/receipt.py)
 
 ## A repair that passes the wrong test
 

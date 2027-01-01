@@ -1,7 +1,7 @@
 """Render selected trials of the recorded MCP session, in order.
 
-python3 tools/receipt.py          draw the recorded trials as an animation
-python3 tools/receipt.py --check  compare it to the trial and VMM logs
+python3 tools/receipt.py          draw the animation and the README diagram
+python3 tools/receipt.py --check  compare both to the trial and VMM logs
 python3 tools/receipt.py --html   write a self-contained player to stdout
 
 Each scene holds for reading. The timestamps come from the VMM.
@@ -21,6 +21,7 @@ from course import DAY, blob, flag, line, share, text, trees, turf
 ROOT = Path(__file__).resolve().parents[1]
 LOGS = ROOT / "evidence/repairs/logs/virtax"
 OUT = ROOT / ".github/assets/receipt.svg"
+DIAGRAM = OUT.with_name("mark.svg")
 # Seven scenes share one hole. Five balls, one for each trial, fly from the tee.
 # They reach the green when the whole order passes, and the pond when it fails.
 TEE, POND, PIN = (92, 372), (356, 372), (574, 372)
@@ -34,6 +35,7 @@ class Scene:
     second: str
     prices: str
     outcome: str
+    first_job: int
     job: int
     elapsed: float
     sale: str
@@ -117,6 +119,9 @@ def recording() -> list[Scene]:
             history = proof["trials"]
             end = rows[1]["answer"]["jobs"]
             stage = key
+            # The illustrated price is the value at the receipt test.
+            field = "before" if stage in ("alone", "undo") else "after"
+            assert prices.split()[-1] == change[field]
         else:
             [row] = [r for r in rows[3:6] if r["answer"]["report"]["mode"] == key]
             patch = row["answer"]["report"]["diff"]
@@ -151,6 +156,7 @@ def recording() -> list[Scene]:
                 second,
                 prices,
                 outcome,
+                selected[0][0],
                 job,
                 (stamps[job - 1] - stamps[0]).total_seconds(),
                 expected[-2:-1],
@@ -330,6 +336,53 @@ def draw(scenes: list[Scene]) -> str:
     )
 
 
+def diagram(scenes: list[Scene]) -> str:
+    """The README follows the first set of four checks, in return order."""
+    tests = scenes[:4]
+    assert [t.first_job for t in tests] == [44, 45, 46, 47]
+    assert [t.name for t in tests] == ["Control", "Failure", "Undo", "Replay"]
+    labels = ("Alone", "Sale first", "Undo", "Replay")
+    rows = []
+    for i, (label, trial) in enumerate(zip(labels, tests, strict=True)):
+        price = trial.prices.split()[-1]
+        word, color = (
+            ("PASS", "#215f3a") if trial.receipt == "p" else ("FAIL", "#b32d14")
+        )
+        rows.append(f"""<g transform="translate(0 {110 + 55 * i})">
+<path d="M89 0h16m-6-6 6 6-6 6" stroke="#ffbd0a" fill="none" stroke-width="3"/>
+<text x="121" y="10" text-anchor="start">{label}</text>
+<text x="326" y="10" fill="#ffbd0a" font-weight="700">{price}</text>
+<path d="M355 0h28m-8-8 8 8-8 8" stroke="#acb5ae" fill="none" stroke-width="3"/>
+<text x="444" y="9" fill="#1a1d1b" font-size="25" font-family="monospace">#{trial.first_job}</text>
+<g transform="translate(544 0) rotate(-4)">
+<rect x="-51" y="-22" width="102" height="44" rx="4" stroke="{color}" stroke-width="2.5" fill="none"/>
+<text y="9" font-size="26" font-weight="700" fill="{color}">{word}</text>
+</g>
+</g>""")
+    teeth = "l6 6 6-6" * 18
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" role="img" aria-labelledby="title desc">
+<title id="title">Four jobs from one mark</title>
+<desc id="desc">Each job begins with tea at 3. The host keeps the verdict after each rewind.
+The receipt passes alone, fails after the sale, passes on undo and fails on replay.</desc>
+<rect width="640" height="338" rx="18" fill="#1a1d1b"/>
+<rect x="392" y="9" width="233" height="22" rx="10" fill="#0c0f0e"/>
+<path fill="#fffdf5" d="M400 311{teeth}V21H400Z"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="31" text-anchor="middle" fill="#fffdf5">
+<path fill="#ffbd0a" d="M23 51l15-11v22zm18 0 15-11v22z"/>
+<text x="70" y="61" font-size="29" font-weight="700" text-anchor="start">Same mark</text>
+<text x="326" y="61" font-size="25" fill="#acb5ae">Price</text>
+<text x="508" y="61" font-size="28" font-weight="700" fill="#1a1d1b">Host report</text>
+<path d="M22 79H378" stroke="#5c645e"/><path d="M415 79H599" stroke="#777b71"/>
+<path d="M89 110V275M67 193H89" stroke="#ffbd0a" stroke-width="3"/>
+<rect x="17" y="150" width="55" height="87" rx="8" fill="#ffbd0a"/>
+<text x="44" y="180" fill="#1a1d1b" font-size="23" font-weight="700">Tea</text>
+<text x="44" y="220" fill="#1a1d1b" font-size="36" font-weight="700">{tests[0].prices}</text>
+{chr(10).join(rows)}
+</g>
+</svg>
+"""
+
+
 def player(svg: str, scenes: list[Scene]) -> str:
     panels = []
     for s in scenes:
@@ -354,13 +407,18 @@ if __name__ == "__main__":
     )
     scenes = recording()
     svg = draw(scenes)
+    images = {OUT: svg, DIAGRAM: diagram(scenes)}
     if sys.argv[1:] == ["--check"]:
         player(svg, scenes)
-        if not OUT.exists() or OUT.read_text() != svg:
-            sys.exit("draw again with python3 tools/receipt.py")
+        for path, content in images.items():
+            if not path.exists() or path.read_text() != content:
+                sys.exit(
+                    f"{path.name} changed. Draw again with python3 tools/receipt.py"
+                )
     elif sys.argv[1:] == ["--html"]:
         print(player(svg, scenes))
     elif len(sys.argv) == 1:
-        OUT.write_text(svg)
+        for path, content in images.items():
+            path.write_text(content)
     else:
         sys.exit("usage: python3 tools/receipt.py [--check | --html]")

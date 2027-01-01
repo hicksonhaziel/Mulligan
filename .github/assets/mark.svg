@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" role="img" aria-labelledby="title desc">
+<title id="title">Four jobs from one mark</title>
+<desc id="desc">Each job begins with tea at 3. The host keeps the verdict after each rewind.
+The receipt passes alone, fails after the sale, passes on undo and fails on replay.</desc>
+<rect width="640" height="338" rx="18" fill="#1a1d1b"/>
+<rect x="392" y="9" width="233" height="22" rx="10" fill="#0c0f0e"/>
+<path fill="#fffdf5" d="M400 311l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6l6 6 6-6V21H400Z"/>
+<g font-family="Arial, Helvetica, sans-serif" font-size="31" text-anchor="middle" fill="#fffdf5">
+<path fill="#ffbd0a" d="M23 51l15-11v22zm18 0 15-11v22z"/>
+<text x="70" y="61" font-size="29" font-weight="700" text-anchor="start">Same mark</text>
+<text x="326" y="61" font-size="25" fill="#acb5ae">Price</text>
+<text x="508" y="61" font-size="28" font-weight="700" fill="#1a1d1b">Host report</text>
+<path d="M22 79H378" stroke="#5c645e"/><path d="M415 79H599" stroke="#777b71"/>
+<path d="M89 110V275M67 193H89" stroke="#ffbd0a" stroke-width="3"/>
+<rect x="17" y="150" width="55" height="87" rx="8" fill="#ffbd0a"/>
+<text x="44" y="180" fill="#1a1d1b" font-size="23" font-weight="700">Tea</text>
+<text x="44" y="220" fill="#1a1d1b" font-size="36" font-weight="700">3</text>
+<g transform="translate(0 110)">
+<path d="M89 0h16m-6-6 6 6-6 6" stroke="#ffbd0a" fill="none" stroke-width="3"/>
+<text x="121" y="10" text-anchor="start">Alone</text>
+<text x="326" y="10" fill="#ffbd0a" font-weight="700">3</text>
+<path d="M355 0h28m-8-8 8 8-8 8" stroke="#acb5ae" fill="none" stroke-width="3"/>
+<text x="444" y="9" fill="#1a1d1b" font-size="25" font-family="monospace">#44</text>
+<g transform="translate(544 0) rotate(-4)">
+<rect x="-51" y="-22" width="102" height="44" rx="4" stroke="#215f3a" stroke-width="2.5" fill="none"/>
+<text y="9" font-size="26" font-weight="700" fill="#215f3a">PASS</text>
+</g>
+</g>
+<g transform="translate(0 165)">
+<path d="M89 0h16m-6-6 6 6-6 6" stroke="#ffbd0a" fill="none" stroke-width="3"/>
+<text x="121" y="10" text-anchor="start">Sale first</text>
+<text x="326" y="10" fill="#ffbd0a" font-weight="700">2</text>
+<path d="M355 0h28m-8-8 8 8-8 8" stroke="#acb5ae" fill="none" stroke-width="3"/>
+<text x="444" y="9" fill="#1a1d1b" font-size="25" font-family="monospace">#45</text>
+<g transform="translate(544 0) rotate(-4)">
+<rect x="-51" y="-22" width="102" height="44" rx="4" stroke="#b32d14" stroke-width="2.5" fill="none"/>
+<text y="9" font-size="26" font-weight="700" fill="#b32d14">FAIL</text>
+</g>
+</g>
+<g transform="translate(0 220)">
+<path d="M89 0h16m-6-6 6 6-6 6" stroke="#ffbd0a" fill="none" stroke-width="3"/>
+<text x="121" y="10" text-anchor="start">Undo</text>
+<text x="326" y="10" fill="#ffbd0a" font-weight="700">3</text>
+<path d="M355 0h28m-8-8 8 8-8 8" stroke="#acb5ae" fill="none" stroke-width="3"/>
+<text x="444" y="9" fill="#1a1d1b" font-size="25" font-family="monospace">#46</text>
+<g transform="translate(544 0) rotate(-4)">
+<rect x="-51" y="-22" width="102" height="44" rx="4" stroke="#215f3a" stroke-width="2.5" fill="none"/>
+<text y="9" font-size="26" font-weight="700" fill="#215f3a">PASS</text>
+</g>
+</g>
+<g transform="translate(0 275)">
+<path d="M89 0h16m-6-6 6 6-6 6" stroke="#ffbd0a" fill="none" stroke-width="3"/>
+<text x="121" y="10" text-anchor="start">Replay</text>
+<text x="326" y="10" fill="#ffbd0a" font-weight="700">2</text>
+<path d="M355 0h28m-8-8 8 8-8 8" stroke="#acb5ae" fill="none" stroke-width="3"/>
+<text x="444" y="9" fill="#1a1d1b" font-size="25" font-family="monospace">#47</text>
+<g transform="translate(544 0) rotate(-4)">
+<rect x="-51" y="-22" width="102" height="44" rx="4" stroke="#b32d14" stroke-width="2.5" fill="none"/>
+<text y="9" font-size="26" font-weight="700" fill="#b32d14">FAIL</text>
+</g>
+</g>
+</g>
+</svg>
