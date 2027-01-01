@@ -1,7 +1,7 @@
 """Check the pages of this repository: links, anchors and headline numbers.
 
 Relative links and GitHub links to main must lead to tracked files.
-Check headings, landing page anchors and references to SVG symbols.
+Check headings, landing page anchors, responsive images and CSS assets.
 Links to other sites are not fetched. The timing table on the front page
 is checked against the raw logs, including run counts.
 """
@@ -10,13 +10,18 @@ import re
 import statistics
 import subprocess
 import sys
+from collections.abc import Iterator
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "demo/page/index.html"
 REPO = "https://github.com/hicksonhaziel/Mulligan"
-LINK = re.compile(r"\]\(([^()\s]+(?:\([^()]*\))?)\)|(?:href|src|srcset)=\"([^\"]+)\"")
+LINK = re.compile(
+    r"\]\(([^()\s]+(?:\([^()]*\))?)\)|(?:href|src|data-print)=\"([^\"]+)\""
+)
+CANDIDATES = re.compile(r'\b(?:image)?srcset="([^"]+)"')
+CSS_ASSET = re.compile(r"""url\(["']?([^\s)"']+)["']?\)""")
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
 
 
@@ -51,13 +56,27 @@ def destination(page: Path, path: str) -> Path | None:
     return (page.parent / path).resolve() if path else page
 
 
+def urls(page: Path) -> Iterator[str]:
+    if page.suffix == ".css":
+        yield from CSS_ASSET.findall(page.read_text())
+        return
+    text = FENCE.sub("", page.read_text())
+    for match in LINK.finditer(text):
+        yield match[1] or match[2]
+    # All our responsive candidates are files followed by a width.
+    for sources in CANDIDATES.findall(text):
+        for item in sources.split(","):
+            if item.strip():
+                yield item.split()[0]
+
+
 def links(tracked: set[Path]) -> list[str]:
     folders = {parent for path in tracked for parent in path.parents}
     bad = []
-    for page in sorted(p for p in tracked if p.suffix == ".md" or p == SITE):
-        text = page.read_text()
-        for match in LINK.finditer(FENCE.sub("", text)):
-            link = match[1] or match[2]
+    pages = {p for p in tracked if p.suffix == ".md"}
+    styles = {p for p in tracked if p.suffix == ".css" and p.parent == SITE.parent}
+    for page in sorted(pages | styles | {SITE}):
+        for link in urls(page):
             path, _, anchor = unquote(link).partition("#")
             target = destination(page, path)
             if target is None:
