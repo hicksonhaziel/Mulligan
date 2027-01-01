@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/r5kTlPPUKUo"><b>Watch the film</b></a> ·
   <a href="https://mulligan.boxd.sh"><b>Break a real machine</b></a> ·
   <a href="#try-it">Try it</a> ·
   <a href="#what-it-finds">What it finds</a> ·
@@ -72,6 +73,16 @@ yellow key. The page says the machine is back only after Linux has answered
 recordings, and says so, when no machine is free. [How a visit
 works](demo/README.md).</sup>
 
+## Where the engineering is
+
+| Start with | What you will see |
+|---|---|
+| [Four changes, one failure](#four-changes-one-failure) | A Python value, a file, a committed database row and a database setting, separated by experiment |
+| [What we changed in virtax](https://github.com/hicksonhaziel/virtax/blob/mulligan/MULLIGAN.md) | The monitor and the storage server of our fork, file by file. virtax's kernel module is untouched |
+| [Everything that goes back](docs/state.md) | Registers, interrupt controllers, device queues, clocks, memory and disk, each with its function and its check |
+| [Nine mistakes we planted](#does-it-stay-right) | Which check caught each one, and the one that escaped our lab |
+| [What it cannot do](#limits) | No network, one mark, a small set of machines, and failures it cannot explain |
+
 ## What it finds
 
 **The exact change.** In [three small tests](examples/leaky-suite/test_shop.py),
@@ -94,9 +105,6 @@ it the cause.
 **Or an honest "unknown".** Undo alone can fool you. In one case a flag fixed
 the failure when undone, but replaying it failed at a different assertion, so
 Mulligan [refused the explanation](evidence/causes/README.md#the-cases-that-must-fail).
-In another, a Python value, a file, a PostgreSQL row and a setting
-[caused one failure together](evidence/causes/README.md#four-changes-one-failure).
-Undoing any one hid it. Only all four brought it back.
 
 **Two tests out of 2,099.** In a shuffled [Tortoise ORM](https://github.com/tortoise/tortoise-orm)
 suite with PostgreSQL, one test fails that passes alone. Mulligan searched the
@@ -115,10 +123,31 @@ The last row is how to use it. **Mulligan does not make a suite faster.** It
 tells you which failures to believe, and why. A changed timing can also make a
 failure go away.
 
-**In other people's code.** Of [20 published pairs of tests](evidence/projects/README.md),
-11 still reproduced. Three were explained in both directions on the first run,
+### Four changes, one failure
+
+One earlier test leaves four things behind: a Python value, a file, a committed
+PostgreSQL row and a database setting. The next test fails. Which of them did it?
+
+| Experiment, each from the same mark | Next test |
+|---|---|
+| Undo any of the four, alone or in any combination (all 15 ways) | passes |
+| Start clean and replay one, two or three of them (all 14 ways) | passes |
+| **Start clean and replay all four** | **the same failure, 5 of 5** |
+
+Undoing alone would have blamed whichever change was tried first. It took both
+directions to show that the failure needs all four. This ran in a virtual
+machine with PostgreSQL open, where one rewind has to take back Python's memory,
+a file, a committed row and a live session at once.
+[The experiment](evidence/causes/README.md#four-changes-one-failure) ·
+[the tests](examples/postgres/test_prices.py) ·
+[every trial](evidence/causes/logs/postgres/result.jsonl)
+
+### In other people's code
+
+Of [20 published pairs of tests](evidence/projects/README.md),
+11 still reproduced. Three of those were explained in both directions on the first run,
 and [a fourth](evidence/projects/followup.md#mdutils) after we taught it to
-watch the working directory. In Tortoise ORM, a migration test
+watch the working directory. The other seven stay unexplained. In Tortoise ORM, a migration test
 [left a temporary package](evidence/causes/README.md#a-package-in-the-wrong-temporary-directory)
 in `sys.modules`. Without that entry, 16 of 16 command line tests pass. A timing
 test changed too in the full order, so the [repair stays
@@ -236,7 +265,7 @@ the function that does it.
 | The notebook | 4 MiB of memory that both can write and no rewind touches | [`notebook/`](notebook) |
 | `pytest-mulligan` | Python client, pytest plugin, MCP server and `why` | [`pytest-mulligan/`](pytest-mulligan) |
 | `mulligan` | TypeScript client | [`sdk/typescript/`](sdk/typescript) |
-| `virtax-vmm`, `virtax-worker` | the server. `mark`, `rewind` and the scratch disk | [our virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) |
+| `virtax-vmm`, `virtax-worker` | the server. `mark`, `rewind` and the scratch disk | [our virtax fork](https://github.com/hicksonhaziel/virtax/blob/mulligan/MULLIGAN.md) |
 
 virtax's memory module is used unchanged.
 

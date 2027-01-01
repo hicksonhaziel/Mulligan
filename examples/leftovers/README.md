@@ -7,7 +7,7 @@ Choose a pair and try the [experiment](../../docs/changes.md).
 ```bash
 case_dir=$(mktemp -d)
 printf '%s\n' '["test_counter.py::test_class_change","test_counter.py::test_class_read"]' >"$case_dir/order.json"
-mulligan local examples/leftovers --order "$case_dir/order.json" --prove
+.venv/bin/mulligan local examples/leftovers --order "$case_dir/order.json" --prove
 ```
 
 Expect exit 1. Both prices changed. Only the tea price should matter.

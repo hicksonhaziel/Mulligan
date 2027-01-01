@@ -13,7 +13,7 @@ From a checkout with the [package installed](pytest.md), use a process
 control, or run on the single [installed worker](install.md).
 
 ```sh
-mulligan local examples/leaky-suite --prove
+.venv/bin/mulligan local examples/leaky-suite --prove
 sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
   .venv/bin/mulligan run docker.io/library/python:3.12-slim examples/leaky-suite \
   --agent ~/mulligan/mulligan-agent --prove

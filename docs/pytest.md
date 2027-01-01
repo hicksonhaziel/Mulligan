@@ -54,7 +54,7 @@ Run this from the repository root after installing the package. The
 receipt is supposed to fail. That gives exit 1.
 
 ```sh
-mulligan local examples/leaky-suite
+.venv/bin/mulligan local examples/leaky-suite
 ```
 
 The [process control](../pytest-mulligan/mulligan/local.py) accepts the
