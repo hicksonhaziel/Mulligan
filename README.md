@@ -1,267 +1,32 @@
-<h1 align="center">Mulligan</h1>
-
 <p align="center">
-  <strong>Rewind a whole computer to find the change that broke one test.</strong>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.svg">
+    <img src=".github/assets/logo-light.svg" alt="Mulligan" width="330">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://mulligan.boxd.sh"><strong>Break&nbsp;a&nbsp;real&nbsp;machine</strong></a> ·
-  <a href="#try-it">Try&nbsp;locally</a><br>
-  <a href="#run-it-on-github">Actions</a> ·
-  <a href="#a-repair-that-passes-the-wrong-test">MCP</a> ·
-  <a href="#under-the-key">virtax</a> ·
+  <b>Rewind a whole computer to find the change that broke one test.</b><br>
+  Memory, processors, devices, clocks and disk go back together. No reboot, no new machine.
+</p>
+
+<p align="center">
+  <a href="https://mulligan.boxd.sh"><b>Break a real machine</b></a> ·
+  <a href="#try-it">Try it</a> ·
+  <a href="#what-it-finds">What it finds</a> ·
+  <a href="#give-it-to-your-coding-agent">MCP</a> ·
+  <a href="#what-a-rewind-costs">Cost</a> ·
+  <a href="#use-it-from-code">SDK</a> ·
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="docs/security.md">Security</a> ·
   <a href="evidence/README.md">Evidence</a>
 </p>
 
-**Tea costs 3. The sale is over. Why does the receipt still say 2?**
+<br>
 
-In [three small Python tests](examples/leaky-suite/test_shop.py), the receipt
-passes on its own. Run the sale first and it fails. Mulligan finds the test
-that changed the price, puts back **just the price**, then asks a harder
-question. Can that one change break the receipt again, starting clean?
-
-```text
-test_shop.py::test_receipt  reproduced
-  after  test_shop.py::test_sale
-  test_shop.prices["tea"]  3 -> 2
-  alone passes  5/5
-  after fails  5/5
-  undo passes  5/5
-  replay fails the same way  5/5
-```
-
-[Follow four jobs](#why-the-answer-survives) or [turn the price dial](https://mulligan.boxd.sh/#proof)
-to inspect [the proof](evidence/causes/README.md). If replay trips a different
-assertion, the answer is [**unknown**](#when-the-answer-is-unknown).
-
-Mulligan adds `mark` and `rewind` to [virtax](https://github.com/boxd-sh/virtax).
-Mark a running virtual machine **inside pytest**, with its tests collected
-and its database open. Try an order. Rewind memory, processors, devices,
-clocks and disk together. A notebook outside the guest keeps the answer.
-The next experiment starts in the same session, on the same boot.
-
-## Try it
-
-**Linux, Python 3.11 or newer.** From an unprivileged account, run the shop.
-Debian and Ubuntu may need `sudo apt install python3-venv` first.
-
-```sh
-git clone https://github.com/hicksonhaziel/Mulligan.git && cd Mulligan
-python3 -m venv .venv
-.venv/bin/python -m pip install ./pytest-mulligan
-.venv/bin/mulligan local examples/leaky-suite --prove
-```
-
-Expect the report above and **exit 1**. The original order really failed.
-Now give each test its own process with the [pytest plugin](docs/pytest.md#run-each-test-in-its-own-process).
-
-```sh
-.venv/bin/python -m pytest -p mulligan.plugin --mulligan-fork -q examples/leaky-suite/
-```
-
-All three pass. Both commands use [process forks](docs/pytest.md#without-a-machine).
-The first also copies the test tree for each order. They run trusted code
-on your computer. External state, including open database connections, can
-still be shared.
-
-### Run it on GitHub
-
-Fork the repo, enable Actions in your fork and pick **Run workflow**.
-Neither workflow needs a server or secrets from you.
-
-- [**try**](.github/workflows/try.yml) · Leave the field empty. GitHub installs
-  virtax, rewinds a **real VM 65 times**, finds the price and puts the original
-  programs back. Allow about 30 minutes. [Intel and AMD logs, including the runs that stopped](evidence/try/README.md).
-- [**review**](.github/workflows/review.yml) · Bet on a repair. The MCP client
-  tries patches with process forks. The workflow checks its answers against a VM
-  recording, then runs [all 24 orders](evidence/repairs/README.md#every-order-on-github)
-  from scratch with plain pytest.
-
-### Run your own machine
-
-[Install on a disposable server](docs/install.md) with virtax 0.1.25.
-Use [trusted tests](docs/security.md). From this repository on that worker,
-[one command](docs/pytest.md) prepares a guest, runs the suite, investigates
-the failures and removes the guest.
-
-```sh
-sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
-  .venv/bin/mulligan run docker.io/library/python:3.12-slim examples/leaky-suite \
-  --agent ~/mulligan/mulligan-agent --prove --verify-every 10
-```
-
-`--prove` tests a proposed explanation in both directions.
-`--verify-every 10` independently compares **all guest RAM** with the mark
-on every tenth return. [What gets checked](docs/state.md).
-
-## Why the answer survives
-
-**The machine forgets. The host keeps the receipt.**
-
-[Four consecutive jobs](evidence/repairs/logs/virtax/trials.jsonl)
-started with tea at 3. The receipt passed alone and failed after the
-sale. Job 46 undid just the price change. Job 47 skipped the sale and set
-the price to 2. The same assertion failed.
-
-![From one mark. Job 44 passes alone, 45 fails after the sale, 46 passes on undo and 47 fails on replay.](.github/assets/mark.svg)
-
-A [4 MiB notebook](docs/notebook.md) sits outside the mark. The guest
-writes its answer there and rings a bell. While the guest is parked,
-virtax rewinds and checks it. Only then does the host read the answer
-and write the next question.
-
-[Four returns in the monitor log](evidence/repairs/logs/virtax/returns.raw#L44-L47) · [Follow one job](docs/architecture.md#one-job) · [Check the diagram](tools/receipt.py)
-
-## A repair that passes the wrong test
-
-The [Model Context Protocol server](docs/mcp.md) gives a coding agent a way to test a patch
-without editing your checkout. It can explain a failure, try several edits
-from one mark and compare **every test in the order** with an unedited run.
-
-The obvious way to stop charging 2 is to charge 3. It fixes every receipt.
-[Compare the three patches](https://mulligan.boxd.sh/#agent) over five runs each.
-
-| Edit | Receipt | Sale |
-|---|---:|---:|
-| Charge 3 | 5/5 | **0/5** |
-| Leave 4 at the end | **0/5** | 5/5 |
-| Restore the old price in `finally` | 5/5 | 5/5 |
-
-Only the last edit keeps the discount and fixes the receipt in this order.
-
-[96 VM returns](evidence/repairs/README.md) · [Exact diffs](evidence/repairs/logs/virtax/result.jsonl) · [Every trial](evidence/repairs/logs/virtax/trials.jsonl)
-
-[Connect your agent](docs/mcp.md#connect-a-client) or try the example locally. A [short rule](examples/agent/try_shop.py)
-chooses the edits from the two prices. No model or API key is required.
-
-```sh
-.venv/bin/python -m pip install './pytest-mulligan[mcp]'
-.venv/bin/python examples/agent/try_shop.py --local
-```
-
-The client checks the untouched suite again. The original failure still
-reproduces. It closes the session and prints the surviving diff.
-
-<details>
-<summary><b>See the change that keeps the discount</b></summary>
-
-```diff
- def test_sale():
--    prices["tea"] -= 1
--    assert prices["tea"] == 2
-+    previous_value = prices["tea"]
-+    try:
-+        prices["tea"] -= 1
-+        assert prices["tea"] == 2
-+    finally:
-+        prices["tea"] = previous_value
-```
-
-</details>
-
-When collected from scratch, the repair passes [all six orders](evidence/repairs/README.md#every-order-on-github).
-
-## From 2,099 earlier tests to two
-
-In a shuffled [Tortoise ORM](https://github.com/tortoise/tortoise-orm)
-suite with PostgreSQL, `test_explain_format_text` fails. It passes alone
-20 times. Which earlier tests does it need to fail?
-
-```text
-test_explain_option_false
-  ↓ opens a shared context
-test_schema
-  ↓ resets it
-test_explain_format_text
-  × no default connection
-```
-
-[Step through the search](https://mulligan.boxd.sh/#scale). It took
-[55 trials and 469 seconds](evidence/phase-6/README.md#one-failure-from-its-full-history)
-on one machine. Remove either earlier test and the failure disappears.
-Swap them and it disappears again. [Plain QEMU](evidence/phase-6/logs/suite/alone-qemu.log)
-reproduced that result without a mark.
-
-| How we ran the 2,579 tests | What we learned | Time |
-|---|---|---:|
-| One process | [19 verdicts change](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) in each shuffle. One test uses a timer. | 72 s |
-| Rewind before every test | [Two orders agree](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) on all verdicts. | 48 and 55 min |
-| Same, after tuning | One order on six machines. | [15 min](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) |
-| **Rewind for failures** | [14 of 29 no longer fail](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) on one machine. 13 pass and one skips. | 122 s |
-
-**Run plain first.** Rewinding costs time. A changed verdict tells you
-where to look. It can also come from timing. And if an earlier test *hides*
-a bug, retrying failures will miss it.
-
-### When the answer is unknown
-
-Undo alone can fool you. A visible flag fixed one failure when undone.
-Replaying it alone failed at a **different assertion**. Mulligan
-[refused the explanation](evidence/causes/README.md#the-cases-that-must-fail).
-[Compare the two failures](https://mulligan.boxd.sh/#unknown). The
-[original test](examples/leftovers/test_counter.py#L111-L124) stops at
-line 122. The replay stops at line 124.
-
-<details>
-<summary><b>Make Mulligan say unknown</b></summary>
-
-After the [local setup](#try-it), try this order.
-
-```sh
-.venv/bin/mulligan local examples/leftovers --order /dev/stdin --prove <<'JSON'
-["test_counter.py::test_wrong_change", "test_counter.py::test_wrong_read"]
-JSON
-```
-
-Expect exit 1 and these lines in the report.
-
-```text
-test_counter.py::test_wrong_read  reproduced
-  after  test_counter.py::test_wrong_change
-  cause unknown  no tested change worked in both directions
-```
-
-Mulligan can see the flag `reduced`. The first test also changes a value
-inside an object the observer cannot read. That value decides which
-assertion runs. [Other orders to try](examples/leftovers).
-
-</details>
-
-- [Four changes, one failure](evidence/causes/README.md#four-changes-one-failure).
-  Undoing any one of a Python value, a file, a PostgreSQL row and a setting
-  hid the failure. It took all four together to bring it back.
-- [The wrong package](evidence/causes/README.md#a-package-in-the-wrong-temporary-directory).
-  A migration test left an entry in `sys.modules`. Removing it let 16 of
-  16 command-line tests pass. A timing test changed too in the full order,
-  so the [repair stayed unconfirmed](evidence/causes/README.md#a-good-explanation-can-still-leave-a-repair-in-doubt).
-- [20 published Python pairs](evidence/projects/README.md).
-  Eleven reproduced. Three yielded a two-way explanation on the first run.
-  [A fourth](evidence/projects/followup.md#mdutils) did once we watched
-  changes to the working directory.
-
-[How the search works](docs/why.md) · [What the observer can see and change](docs/changes.md)
-
-## Under the key
-
-The [live demo](https://mulligan.boxd.sh) lets you delete files, crash a
-kernel or use a shell in a disposable guest. The page waits for an answer
-**from inside** before it says the guest is back. [How a visit works](demo/README.md).
-
-**What comes after 57?** We marked a machine while a program in it
-showed 28. We deleted its files and let it count to 57. After rewind,
-the next number it printed was **29**.
-
-[![Guest counter rises to 57, then resumes at 29 on the same boot.](.github/assets/counter.svg)](evidence/film/README.md)
-
-Each dot is one count in the [original terminal recordings](evidence/film/README.md).
-The horizontal axis is time in the recording. The boot ID, root listing
-and host process match before and after.
-
-<details>
-<summary><b>See a file come back</b></summary>
-
-Here is a separate [recorded run](evidence/phase-6/logs/final/first.log),
-shortened. We wrote `after` and removed `/etc` and `/usr` after the mark.
+Mulligan adds two operations, `mark` and `rewind`, to
+[virtax](https://github.com/boxd-sh/virtax), a platform for fast microVMs.
+Delete `/usr` in a marked machine, type `rewind`, and it is back:
 
 ```text
 $ vx machine exec MACHINE -- sh -c 'cat /root/note; ls /etc | wc -l'
@@ -275,25 +40,162 @@ before
 35
 ```
 
-</details>
+<sup>Shortened from [the recorded run](evidence/phase-6/logs/final/first.log).</sup>
 
-1. **Mark.** Park the processors. Save CPU and device state. Freeze memory
-   as a layer. Later writes get private pages. Disk writes go to a scratch
-   map in the storage server.
-2. **Run.** A job can drop the database or panic the kernel. A 4 MiB
-   [notebook](docs/notebook.md) carries requests and replies across rewinds.
-3. **Rewind.** Park again. Drop private pages. Copy marked bytes back into
-   pages worth keeping hot. Clear the scratch map. Restore the processors,
-   devices and clocks.
-4. **Check.** Compare processors, devices and kept pages with the mark.
-   Optionally compare all RAM. If a step fails after parking, the machine
-   stays parked. A half-restored guest never gets another job.
+Then it puts that to work. It finds the earlier test that broke yours, names
+**the exact change** it left behind, and proves it in both directions.
 
-[Turn the machine](https://mulligan.boxd.sh/#how) · [Follow one job](docs/architecture.md) · [Rewind step by step](docs/design.md) · [Every restored field](docs/state.md)
+## Why
+
+A test passes alone and fails in the suite, because an earlier test left
+something behind: a row, a file, a changed setting. The usual cure is a clean
+machine for every test. That is right and slow, so most suites share one
+machine and live with failures that nobody can repeat.
+
+Mulligan marks a running machine **inside pytest**, with the tests collected
+and the database open. Every experiment starts from that same instant, on the
+same boot, whatever the one before it destroyed. **The machine forgets. The
+host keeps the receipt.**
+
+## Break it yourself
+
+The [live demo](https://mulligan.boxd.sh) gives you a disposable Linux machine.
+Delete its files, crash its kernel or open a shell and do worse. Then press the
+yellow key. The page says the machine is back only after Linux has answered
+**from inside**, and shows how long that took.
+
+<a href="https://mulligan.boxd.sh">
+  <img src=".github/assets/demo.webp" alt="The Mulligan demo page after deleting a machine's files. The computer on the page has burst apart. The text says that 3,023 of 3,030 watched files are gone and 7 are left. A yellow button says Rewind.">
+</a>
+
+<sup>The page playing back a real visit from 31 December 2026. It shows
+recordings, and says so, when no machine is free. [How a visit
+works](demo/README.md).</sup>
+
+## What it finds
+
+**The exact change.** In [three small tests](examples/leaky-suite/test_shop.py),
+tea costs 3. The sale is over, and the receipt still says 2. Mulligan says why:
+
+```text
+test_shop.py::test_receipt  reproduced
+  after  test_shop.py::test_sale
+  test_shop.prices["tea"]  3 -> 2
+  alone passes  5/5
+  after fails  5/5
+  undo passes  5/5
+  replay fails the same way  5/5
+```
+
+Put back **just the price** and the test passes. Start clean, change **just the
+price**, and the same failure returns. Both must hold before Mulligan calls
+it the cause.
+
+**Or an honest "unknown".** Undo alone can fool you. In one case a flag fixed
+the failure when undone, but replaying it failed at a different assertion, so
+Mulligan [refused the explanation](evidence/causes/README.md#the-cases-that-must-fail).
+In another, a Python value, a file, a PostgreSQL row and a setting
+[caused one failure together](evidence/causes/README.md#four-changes-one-failure).
+Undoing any one hid it. Only all four brought it back.
+
+**Two tests out of 2,099.** In a shuffled [Tortoise ORM](https://github.com/tortoise/tortoise-orm)
+suite with PostgreSQL, one test fails that passes alone. Mulligan searched the
+2,099 tests before it and [found the two that cause it](evidence/phase-6/README.md#one-failure-from-its-full-history),
+in 55 tries and 469 seconds on one machine. Remove either one, or swap them,
+and the failure is gone.
+
+| All 2,579 Tortoise tests, shuffled | Result | Time |
+|---|---|---:|
+| Plain run, one process | [19 results change](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) in each order. One is a stopwatch test, 18 depend on earlier tests | 72 s |
+| Rewind before every test | [Two orders agree](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) on all 2,579 results | 48 and 55 min |
+| The same, after tuning | One order, on six machines | [15 min](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) |
+| **Plain run, then rewind for its 29 failures** | [14 no longer fail](evidence/phase-6/README.md#a-higher-limit-for-hot-pages). 13 pass, and one is normally skipped | 122 s on one machine |
+
+The last row is how to use it. **Mulligan does not make a suite faster.** It
+tells you which failures to believe, and why. A changed timing can also make a
+failure go away.
+
+**In other people's code.** Of [20 published pairs of tests](evidence/projects/README.md),
+11 still reproduced. Three were explained in both directions on the first run,
+and [a fourth](evidence/projects/followup.md#mdutils) after we taught it to
+watch the working directory. In Tortoise ORM, a migration test
+[left a temporary package](evidence/causes/README.md#a-package-in-the-wrong-temporary-directory)
+in `sys.modules`. Without that entry, 16 of 16 command line tests pass. A timing
+test changed too in the full order, so the [repair stays
+unconfirmed](evidence/causes/README.md#a-good-explanation-can-still-leave-a-repair-in-doubt).
+
+## Give it to your coding agent
+
+The obvious way to stop charging 2 is to charge 3. It fixes the receipt and
+breaks the sale. The [MCP server](docs/mcp.md) lets an agent ask for the cause,
+try several edits from the same mark, and see **every test in the order**, without
+touching your checkout:
+
+| Edit | Receipt | Sale |
+|---|---:|---:|
+| Charge 3 | 5/5 | **0/5** |
+| Leave 4 at the end | **0/5** | 5/5 |
+| **Restore the old price in `finally`** | 5/5 | 5/5 |
+
+Only the last one fixes the receipt and keeps the discount.
+[The recorded run](evidence/repairs/README.md) took 96 rewinds of a virtual
+machine. Its client picks the edits with a [short rule](examples/agent/try_shop.py),
+not a language model. Try the same thing locally after the [setup](#try-it), with no
+API key:
+
+```sh
+.venv/bin/python -m pip install './pytest-mulligan[mcp]'
+.venv/bin/python examples/agent/try_shop.py --local
+```
+
+[Connect your own agent](docs/mcp.md#connect-a-client).
+
+## Try it
+
+**In a minute, without a virtual machine.** Needs Linux and Python 3.11 or
+later, and an account without root. On Ubuntu and Debian, `sudo apt install python3-venv` first.
+
+```sh
+git clone https://github.com/hicksonhaziel/Mulligan.git && cd Mulligan
+python3 -m venv .venv
+.venv/bin/python -m pip install ./pytest-mulligan
+.venv/bin/mulligan local examples/leaky-suite --prove
+```
+
+It prints the report [above](#what-it-finds) and ends with exit code 1, because
+the suite really contains a failing test. Here each test runs in a fork of the
+prepared process. A fork undoes process memory only. The machine's memory,
+database and files need the real thing.
+
+**On GitHub, without installing anything.** Fork this repository, enable
+Actions and open **Actions → review → Run workflow**. It tries
+[three repairs](docs/mcp.md#run-the-review-on-github) of the shop with process
+forks, runs each in every order of the tests, and checks them against
+[the recorded machine](evidence/repairs/README.md).
+
+**On GitHub, with a real virtual machine.** In the same fork, open
+**Actions → try → Run workflow** and leave the field empty. It installs virtax
+on GitHub's own machine, rewinds a guest 65 times and names the price. That
+takes about 30 minutes, or [read a finished run](evidence/try/README.md).
+
+**With a virtual machine.** [Install it on a disposable server](docs/install.md)
+with virtax 0.1.25. The page ends with a first rewind by hand. Then
+[one command](docs/pytest.md) prepares a machine, runs a suite in it, explains
+the failures and removes it:
+
+```sh
+sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
+  .venv/bin/mulligan run docker.io/library/python:3.12-slim examples/leaky-suite \
+  --agent ~/mulligan/mulligan-agent --prove --verify-every 10
+```
+
+`--prove` tests a change in both directions. `--verify-every 10` compares all of
+the machine's memory with the mark at every tenth rewind. Run only
+[tests you trust](docs/security.md).
 
 ## What a rewind costs
 
-We timed virtax’s own rollback example and our in-place rewind through
+We timed virtax's own rollback example and our in-place rewind through
 the same check. The guest had to read back a small file. One processor,
 1 GiB, Alpine, in a nested lab on the [earlier core](evidence/phase-6/README.md#the-final-build-on-a-clean-install).
 
@@ -304,12 +206,18 @@ the same check. The guest had to read back a small file. One processor,
 | [Rewind alone](evidence/phase-6/logs/final/rewind.log) in those same trials · 30 runs | 7 | 11 |
 | [Small job plus rewind](evidence/phase-6/README.md#installed-trial) after five warm-ups · 95 runs | 14 | 28 |
 
-These are different operations. A replacement can move to another server
-and keep a network. The first three in-place rewinds took about 200 ms
-while the monitor learned which pages to keep. The file was small and in
-memory. [Heavy writes cost more](evidence/phase-5/README.md). The nested
-lab handles about [5,000 new pages a second](evidence/phase-6/README.md#when-do-more-forks-pay).
-We have no bare-metal timings.
+What that does not say:
+
+- **It is a nested lab**, a virtual machine inside a virtual machine inside a
+  virtual machine. New pages come slowly there, at about
+  [5,000 a second](evidence/phase-6/README.md#when-do-more-forks-pay). We have
+  no numbers from a plain server.
+- **The two do different jobs.** A replacement can start on another server and
+  keeps networks. A rewind can do neither.
+- **The first three rewinds took about 200 ms**, while the monitor learned
+  which pages to keep.
+- The file is small and in memory. A test that writes a lot
+  [costs more to undo](evidence/phase-5/README.md).
 
 ## Does it stay right?
 
@@ -343,7 +251,7 @@ probably hides the mistake in the nested lab.
 | A disk queue one place off | [Checking the device position](evidence/phase-7/logs/faults-plain.log#L5) |
 | Clock restored wrongly, three ways | [Clock and memory checks](evidence/phase-7/logs/faults-plain.log#L7-L9) before the next job |
 | A reply from an older job | [Checking the job number](evidence/phase-7/logs/faults-other.log#L2-L3) |
-| A stale disk block | [The next job’s disk read](evidence/phase-7/logs/faults-scratch.log), outside the rewind checks |
+| A stale disk block | [The next job's disk read](evidence/phase-7/logs/faults-scratch.log), outside the rewind checks |
 | No translation flush | [Nothing in the lab](evidence/phase-7/logs/faults-plain.log#L6). [All four GitHub machines](evidence/translations/README.md) showed wrong reads in the separate test. |
 
 We repeated the monitor checks on the current core
@@ -352,6 +260,26 @@ We repeated the monitor checks on the current core
 The same fault escaped both times.
 
 </details>
+
+## How it works
+
+1. **Mark.** The monitor parks the processors, saves them and the devices, and
+   freezes memory as a layer. Later writes go to private pages. Disk writes go
+   to a scratch map in the storage server.
+2. **Run.** The test may drop the database or panic the kernel. Its result goes
+   to a notebook that is not part of the machine's memory.
+3. **Rewind.** The monitor parks the processors and drops the private pages.
+   Pages that every test writes stay, with their marked bytes copied back. The
+   scratch map is emptied. Processors, devices and clocks are put back, and the
+   processors run on.
+4. **Check.** Every rewind compares processors, devices and the pages it kept
+   with the mark. On request it compares all of memory too. At the first
+   difference the machine stays parked.
+
+If any step of a rewind fails after parking, the machine never runs again. It
+stays parked, not half restored. [Architecture](docs/architecture.md) follows one job through
+all the parts, and [State](docs/state.md) lists everything that goes back, with
+the function that does it.
 
 ## Use it from code
 
@@ -401,34 +329,37 @@ them. [TypeScript](docs/typescript.md) has the calls above. Both have small
 
 ## The parts
 
-| Part | Responsibility |
-|---|---|
-| [`mulligan-host`](runner) | Runs beside virtax. Owns the job queue, deadlines and report |
-| [`mulligan-agent`](agent) | Runs one job per mark inside the guest |
-| [Notebook](notebook) | 4 MiB of shared memory that survives rewind |
-| [`pytest-mulligan`](pytest-mulligan) | Python client, pytest plugin, MCP server and `why` |
-| [`mulligan`](sdk/typescript) | TypeScript client |
-| [virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) | `virtax-vmm` and `virtax-worker` implement `mark`, `rewind` and the scratch disk |
+| Part | Where it runs | Directory |
+|---|---|---|
+| `mulligan-host` | the server, beside virtax. Owns the job queue, the deadlines and the report | [`runner/`](runner) |
+| `mulligan-agent` | inside the machine. Runs one job per mark | [`agent/`](agent) |
+| The notebook | 4 MiB of memory that both can write and no rewind touches | [`notebook/`](notebook) |
+| `pytest-mulligan` | Python client, pytest plugin, MCP server and `why` | [`pytest-mulligan/`](pytest-mulligan) |
+| `mulligan` | TypeScript client | [`sdk/typescript/`](sdk/typescript) |
+| `virtax-vmm`, `virtax-worker` | the server. `mark`, `rewind` and the scratch disk | [our virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) |
 
-virtax's memory module is used unchanged. See the [engineering decisions](docs/decisions).
+virtax's memory module is used unchanged.
+
+## Documentation
+
+- **Start:** [Install](docs/install.md) · [Python](docs/python.md) · [TypeScript](docs/typescript.md) · [pytest](docs/pytest.md) · [MCP](docs/mcp.md)
+- **Understand:** [Architecture](docs/architecture.md) · [Rewind, step by step](docs/design.md) · [State that goes back](docs/state.md) · [Notebook](docs/notebook.md) · [`why`](docs/why.md) · [Proving a change](docs/changes.md)
+- **Judge:** [Security](docs/security.md) · [Benchmarks](docs/benchmarks.md) · [Evidence](evidence/README.md) · [Decisions](docs/decisions)
+- **Work on it:** [Contributing](CONTRIBUTING.md) · [The lab](docs/lab.md)
 
 ## Check it yourself
 
-With the [build tools](CONTRIBUTING.md) installed, run `./check`.
-It builds the components here, runs the tests and
-[recounts the evidence](evidence/README.md) from the raw logs. It needs no
-VM. To check just the logs, run `evidence/replay` with Bash and Python 3.11.
+```sh
+./check
+```
 
-[Build the lab](docs/lab.md) · [Read the benchmarks](docs/benchmarks.md) · [Contribute](CONTRIBUTING.md)
+One command builds everything here, runs the tests and
+[recomputes the published results](evidence/README.md) from their raw logs. It
+needs the [build tools](CONTRIBUTING.md) and no virtual machine, and it cannot
+replace one: the logs come from [the lab](docs/lab.md). For the logs alone,
+`evidence/replay` needs only Bash and Python 3.11.
 
 ## Limits
-
-Single host, one mark, no network. A return also rolls back time and
-random state. Read the [security notes](docs/security.md) before running
-anything outside the examples.
-
-<details>
-<summary><b>Machine requirements, side effects and failure modes</b></summary>
 
 **What a machine must look like**
 
@@ -463,17 +394,20 @@ anything outside the examples.
   [1.55 times the work on eight machines](evidence/phase-6/README.md#when-do-more-forks-pay)
   for tests that touch new memory, and nothing for tiny ones.
 
+**What the checks cover**
+
+- The full comparison does not look at the disk. [Separate full reads](evidence/phase-3/README.md)
+  checked that the disk comes back.
+
 **When something breaks**
 
 - A failed or unanswered rewind means the machine is thrown away.
-- A previously marked machine loses access to its disk when the storage
-  server restarts, [even after unmark](evidence/phase-6/README.md#a-lost-connection-after-a-mark).
+- A machine that was ever marked does not get its disk back when the storage
+  server restarts, [not after unmark either](evidence/phase-6/README.md#a-lost-connection-after-a-mark).
   An ordinary machine reconnects.
 - If the program that controls a run disappears, its machine is lost.
 - The guest is trusted to report its own result.
   [Security](docs/security.md) says what a hostile test could do.
-
-</details>
 
 ## Prior work and our contribution
 

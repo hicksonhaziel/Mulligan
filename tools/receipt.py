@@ -1,6 +1,6 @@
 """Render selected trials of the recorded MCP session, in order.
 
-python3 tools/receipt.py          draw the animation and the README diagram
+python3 tools/receipt.py          draw the animation and the diagram
 python3 tools/receipt.py --check  compare both to the trial and VMM logs
 python3 tools/receipt.py --html   write a self-contained player to stdout
 
@@ -337,7 +337,7 @@ def draw(scenes: list[Scene]) -> str:
 
 
 def diagram(scenes: list[Scene]) -> str:
-    """The README follows the first set of four checks, in return order."""
+    """The evidence page shows the first set of four checks, in return order."""
     tests = scenes[:4]
     assert [t.first_job for t in tests] == [44, 45, 46, 47]
     assert [t.name for t in tests] == ["Control", "Failure", "Undo", "Replay"]

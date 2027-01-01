@@ -5,6 +5,8 @@ recordings share a clock. Run `python3 scripts/check.py` here to read the
 output without running any of the commands. The deletion belongs inside
 a disposable guest.
 
+![Guest counter rises to 57, then resumes at 29 on the same boot.](../../.github/assets/counter.svg)
+
 | Time in the take | Host | Guest |
 |---|---|---|
 | 16.514 s | Confirms the mark | Counter shows 28 |

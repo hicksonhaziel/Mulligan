@@ -27,11 +27,12 @@ return, nine times in this run.
 
 ![Seven recorded trials from one mark. The sale changes the price. Undo and replay explain the failure. One proposed edit passes the receipt by breaking the sale. Restoring the price in finally passes both.](../../.github/assets/receipt.svg)
 
-The [main diagram](../../README.md#why-the-answer-survives) follows
-jobs 44 to 47, the first set of four checks in the
-[trial log](logs/virtax/trials.jsonl).
+Jobs 44 to 47 are the first set of four checks in the
+[trial log](logs/virtax/trials.jsonl). All four started from one mark.
 
-This picture shows seven selected returns. The five balls are the five
+![From one mark. Job 44 passes alone, 45 fails after the sale, 46 passes on undo and 47 fails on replay.](../../.github/assets/mark.svg)
+
+The first picture shows seven selected returns. The five balls are the five
 matching trials of a scene. They reach the green when the whole order
 passes and the pond when it fails. The return number is the fifth trial.
 The time runs from the first logged return. The scenes hold for reading.
