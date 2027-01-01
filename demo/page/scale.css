@@ -4,7 +4,6 @@
 .scale-title { display: grid; grid-template-columns: 54% 46%; align-items: end; }
 .scale-title .lead { font-size: clamp(20px, 1.6vw, 26px); max-width: 26em; }
 .scale-title .eyebrow { font-size: 16px; gap: 12px; }
-.scale-title .eyebrow img { object-fit: contain; }
 .hunt {
   padding-top: clamp(32px, 4vw, 75px);
   margin: 0;
@@ -21,7 +20,7 @@
   flex-wrap: wrap;
   letter-spacing: -.015em;
 }
-.hunt figcaption .mono { color: var(--muted); }
+figcaption .mono { color: var(--muted); }
 .scope {
   display: grid;
   grid-template-columns: 63% 33%;
@@ -68,8 +67,8 @@
   border: 1px solid var(--line);
   border-radius: 50%;
 }
-.scrub button:not(:disabled):hover { border-color: currentColor; }
 .scrub button:disabled { opacity: .4; }
+.scrub button:not(:disabled):hover { border-color: currentColor; }
 .scrub button:first-child svg { transform: rotate(180deg); }
 .scrub input { accent-color: var(--ink); margin: 0; flex: 1; min-height: 40px; cursor: ew-resize; }
 .steps { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }

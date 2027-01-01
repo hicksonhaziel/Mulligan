@@ -10,7 +10,6 @@
 .case .lead { font-size: clamp(19px, 1.48vw, 25px); max-width: 25em; }
 .proof-grid { grid-template-rows: 1fr auto auto 1fr; }
 .proof-grid .case { grid-area: 2/2; }
-.proof-grid .eyebrow img { object-fit: contain; }
 .proof-tests { grid-area: 3/2; align-self: start; width: min(100%, 655px); }
 .balance {
   grid-area: 1/1/-1/2;
@@ -88,7 +87,7 @@
   color: #ff401d;
 }
 #lights.pass { color: #6df291; }
-#lights i {
+.reader i {
   display: block;
   width: 1.08cqw;
   aspect-ratio: 1;
@@ -153,7 +152,7 @@
 }
 #proof-choices button:hover { background: #191a180b; }
 #proof-choices .mono { font-size: .72em; }
-#proof-choices button > span:first-child { opacity: .75; }
+#proof-choices button > :first-child { opacity: .75; }
 #proof-choices strong.mono { font-size: .93em; font-weight: 500; }
 #proof-choices small { font: .78em var(--code); text-align: right; }
 #proof-choices .pass { color: var(--good); }
@@ -299,7 +298,6 @@
   color: #c1c4bf;
 }
 .review a { display: inline-flex; align-items: center; gap: 5px; }
-.review a:hover { color: white; text-decoration: underline; }
 .review header svg { width: 1em; height: 1em; }
 #diff {
   padding-block: .95em 1.25em;
@@ -309,7 +307,7 @@
   line-height: 1.52;
   font-variant-ligatures: none;
 }
-#diff span { display: block; padding-inline: .4em; width: fit-content; min-width: 100%; }
+.review pre span { display: block; padding-inline: .4em; width: fit-content; min-width: 100%; }
 #diff .remove { color: #ffb19c; background: #d348231a; }
 #diff .insert { color: #b7facb; background: #36bd6421; }
 .checks { display: flex; flex-direction: column; gap: .45em; }
@@ -352,7 +350,8 @@
   font-size: .93em;
 }
 .fresh a { display: flex; align-items: center; gap: .55em; text-decoration: none; }
-.fresh strong { margin-left: auto; font: .95em var(--code); }
+.review a:hover { color: white; text-decoration: underline; }
+#orders { margin-left: auto; font: .95em var(--code); }
 .fresh img { flex: none; }
 .review-notes { grid-column: 2; margin-top: 28px; max-width: 36em; font-size: clamp(16px, 1.26vw, 20px); text-wrap: pretty; color: var(--muted); }
 
@@ -424,7 +423,7 @@
 }
 @media (max-width: 360px) {
   #proof-choices button { grid-template-columns: 1fr 1em 4.35em; }
-  #proof-choices button > span:first-child { display: none; }
+  #proof-choices button > :first-child { display: none; }
   .eyebrow { font-size: 12px; }
   #failures { width: 97%; }
   .card-result { font-size: 10px; }

@@ -44,8 +44,8 @@
 #chapters button:hover { border-color: #fff; }
 #chapters [aria-pressed=true] { border-color: var(--key); background: var(--key); color: var(--ink); }
 #chapter { min-height: clamp(156px, 12.5vw, 201px); max-width: 30em; }
-#chapter h3 { font-size: clamp(28px, 2.28vw, 40px); letter-spacing: -.038em; }
-#chapter p, .conditions p:not(.eyebrow) {
+.lesson h3 { font-size: clamp(28px, 2.28vw, 40px); letter-spacing: -.038em; }
+:where(#chapter, .conditions) p:not(.eyebrow) {
   color: #d4d6d1;
   max-width: 27em;
   text-wrap: pretty;
@@ -63,10 +63,10 @@
   align-items: center;
 }
 .conditions h3 { margin-bottom: 24px; }
-.conditions p:last-child { margin-bottom: 0; }
+.conditions > :last-child { margin-bottom: 0; }
 .conditions .eyebrow { color: var(--muted); }
 .medians { display: grid; grid-template-columns: 48% 52%; font-size: clamp(21px, 2vw, 34px); }
-.medians > div:first-child, #fast { color: var(--key); }
+.medians > :first-child { color: var(--key); }
 .medians p { font-size: .82em; line-height: 1.05; font-weight: 500; }
 .medians strong { font-size: 2.35em; letter-spacing: -.033em; }
 .medians small { color: var(--muted); font-size: clamp(13px, 1vw, 17px); }
@@ -103,7 +103,7 @@
   align-items: center;
   gap: 16px;
 }
-.recipe h3 img { object-fit: contain; }
+.recipe img { object-fit: contain; }
 .recipe pre {
   background: #e8e7df;
   color: #262923;
@@ -120,7 +120,7 @@
 .recipe code { font: inherit; letter-spacing: -.018em; }
 .recipe p { font-size: clamp(17px, 1.24vw, 22px); max-width: 34em; color: var(--muted); text-wrap: pretty; }
 #copy-code { margin-top: 14px; font-size: 17px; }
-#copy-code svg { width: 1.15em; }
+.recipes .text-button svg { width: 1.15em; }
 .limits {
   margin-top: clamp(35px, 4.34vw, 74px);
   border-top: 1px solid var(--line);
@@ -171,7 +171,7 @@
   .machine-story h2 { font-size: clamp(44px, 11vw, 74px); }
   .machine-story h2 br { display: none; }
   .machine-story .eyebrow { margin-bottom: 19px; }
-  .machine-story h2 + p { margin-top: 21px; }
+  .machine-story .lead { margin-top: 21px; }
   .model figcaption { width: 100%; max-width: 390px; }
   .lesson { margin-top: 20px; }
   .options button { flex: 1 0 auto; padding-inline: 7px; font-size: clamp(14px, 3.98vw, 16px); }

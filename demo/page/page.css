@@ -12,17 +12,13 @@
    the text disappear while the machine breaks apart. */
 :where(#studio) button { transition: box-shadow .15s, transform .15s; }
 :where(#studio) .key { transition: transform .16s, box-shadow .16s; }
-#studio.loading-failed :is(.controls, .utilities button, #disk-open, #physical) { visibility: hidden; }
-#studio.loading-failed .controls { display: none; }
-#studio.loading-failed #notice { margin-top: 20px; }
-#studio.loading-failed #dots { background: url(studio/files.svg) center / 100% 100% no-repeat; }
 .mast, .mast nav, .utilities, .hero, .controls, .ledge { display: flex; align-items: center; }
 .mast, .ledge { justify-content: space-between; }
 .mast { height: var(--head); position: relative; z-index: 5; }
 .mast nav { gap: clamp(22px, 2.6vw, 48px); letter-spacing: -.018em; }
 .mast nav a, #sound, #menu, .github { min-height: 44px; }
 .mast nav a { display: flex; align-items: center; }
-.mast nav a:hover, .ledge a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.ledge a:hover, .mast nav a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .utilities { gap: 26px; }
 .github {
   font-size: 16px;
@@ -36,6 +32,9 @@
 .github svg { width: 16px; height: 16px; }
 #sound { font-size: 16px; letter-spacing: -.012em; }
 #sound:hover { color: var(--muted); }
+.continue svg { width: 20px; height: 20px; transition: transform .25s; }
+.on-virtax svg { width: 81px; height: 25px; stroke: none; }
+.continue:hover svg { transform: translateY(3px); }
 #sound svg { width: 22px; height: 22px; stroke-width: 1.7; }
 #sound[data-audible] .muted, #sound:not([data-audible]) .audible, #menu { display: none; }
 #jump, .popover {
@@ -55,7 +54,7 @@
   justify-content: flex-start;
   column-gap: 14px;
 }
-#jump a:hover, .popover button:hover { background: var(--paper); text-decoration: none; }
+#jump a:hover, :where(.popover) button:hover { background: var(--paper); text-decoration: none; }
 .hero { position: relative; min-height: clamp(536px, 100svh - var(--head) - var(--foot), 900px); }
 .intro { padding: 40px 0 56px 2.8%; width: 50%; z-index: 2; pointer-events: none; }
 .intro > * { pointer-events: auto; }
@@ -74,8 +73,8 @@
   flex: none;
   box-shadow: inset 0 0 0 1px #0001;
 }
-#remaining:empty { display: none; }
 #remaining { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#remaining:empty { display: none; }
 #remaining::before { content: "·"; margin-right: .65em; }
 #headline {
   font-size: clamp(72px, min(8.8vw, 14.3svh), 159px);
@@ -90,11 +89,11 @@
 .split { position: relative; }
 #more { min-width: 44px; padding-inline: 15px; border-top-left-radius: 0; border-bottom-left-radius: 0; position: relative; }
 #more::before { content: ""; position: absolute; left: 0; height: 46%; border-left: 1px solid #fff5; }
-#more[aria-expanded=true] svg { transform: rotate(180deg); }
 #more:hover { background-color: #ffffff18; }
 #action { white-space: nowrap; }
 #actions { display: grid; width: min(245px, 82vw); left: 0; bottom: calc(100% + 13px); }
 #actions svg { width: 20px; height: 20px; }
+#more[aria-expanded=true] svg { transform: rotate(180deg); }
 #actions button:hover svg { color: var(--rust); }
 #machine .gold #action { padding-inline: 34px; gap: 13px; }
 #machine .gold #action svg { width: 1.36em; }
@@ -160,7 +159,6 @@
   border-radius: 9%;
   box-shadow: 2px 5px 0 #aea99d;
 }
-.no-photo:not(.apart) #physical { background: var(--key) url(icon.svg) center/contain no-repeat; }
 #face {
   position: absolute;
   top: 46.8%;
@@ -200,11 +198,7 @@
   transform: skew(-19deg);
 }
 #physical:focus-visible { outline-offset: 2px; }
-#machine[data-phase=broken] #physical:not(:hover)::after { animation: locate 1.5s .8s 2; }
-@keyframes locate {
-  0%, 85%, 100% { box-shadow: 0 0 0 0 transparent; }
-  35% { border-color: #ffe17aaf; box-shadow: 0 0 18px 3px #ffbd0a80; }
-}
+.no-photo:not(.apart) #physical { background: var(--key) url(icon.svg) center/contain no-repeat; }
 @media (hover: hover) {
   #physical:not(:disabled):hover::after {
     background: #ffeb5d30;
@@ -213,6 +207,11 @@
   }
 }
 #physical:active::after, .depressed #physical::after { background-color: #b76d092a; }
+#machine[data-phase=broken] #physical:not(:hover)::after { animation: locate 1.5s .8s 2; }
+@keyframes locate {
+  0%, 85%, 100% { box-shadow: 0 0 0 0 transparent; }
+  35% { border-color: #ffe17aaf; box-shadow: 0 0 18px 3px #ffbd0a80; }
+}
 .ledge {
   position: relative;
   height: var(--foot);
@@ -220,15 +219,12 @@
   font-size: 16px;
   letter-spacing: -.015em;
 }
-.continue svg { width: 20px; height: 20px; transition: transform .25s; }
-.continue:hover svg { transform: translateY(3px); }
 #disk-open { white-space: nowrap; flex: none; min-height: 44px; font: 13px var(--code); gap: 13px; letter-spacing: -.04em; }
 #disk-open:hover #file-count { text-decoration: underline; text-underline-offset: .22em; }
 .meter { width: 86px; height: 16px; display: flex; align-items: center; gap: 2px; }
 .meter i { background-color: #71736c; flex: 1; height: 100%; transition: opacity .2s; }
 .meter i.missing { background-color: #b53219; opacity: .35; height: 5px; }
 .on-virtax { gap: 10px; }
-.on-virtax svg { width: 81px; height: 25px; stroke: none; }
 
 @media (min-width: 721px) and (max-width: 1110px) {
   :root { --margin: 3.9vw; }
@@ -371,13 +367,13 @@
 #studio.dark #machine .led { border-color: var(--paper); }
 #studio.dark .github { border-color: #ffffff57; }
 #studio.dark .github:hover { background: #ffffff1a; }
-.github img + img, .dark .github img:first-child { display: none; }
+.github img + img { display: none; }
 .dark .github img + img { display: block; }
+.dark .github img:first-child { display: none; }
 #studio.dark .ledge { border-color: #ffffff3b; }
 #studio.dark .meter i { background: #b8b9b5; }
 #studio.dark .meter i.missing { background: #ff765e; opacity: .65; }
 #studio.dark .popover, #studio.dark #jump { color: var(--ink); }
-#studio.dark .notice button:hover { color: var(--key); }
 #studio .continue { font-size: clamp(16px, 1.32vw, 22px); }
 .continue .short { display: none; }
 @media (max-width: 1050px) {
@@ -449,6 +445,7 @@
 #result .unverified { color: var(--rust); }
 #machine[data-phase=back] .notice { display: flex; gap: 22px; margin-top: 12px; }
 #machine[data-phase=back] .notice button { margin-left: 0; }
+#studio.dark .notice button:hover { color: var(--key); }
 #machine[data-phase=back] #message { display: none; }
 @keyframes issue-result {
   from { opacity: 0; transform: translateY(-.7em) rotate(-6deg); }
@@ -469,10 +466,14 @@
   #result { margin-block: .95em .3em; }
 }
 
+#studio.loading-failed :is(.controls, .utilities button, #disk-open, #physical) { visibility: hidden; }
+#studio.loading-failed .controls { display: none; }
+#studio.loading-failed #notice { margin-top: 20px; }
+#studio.loading-failed #dots { background: url(studio/files.svg) center / 100% 100% no-repeat; }
 /* A phone on its side needs the key beside the invitation. */
 @media (min-width: 540px) and (max-height: 540px) {
   #studio { --head: clamp(52px, 13.8svh, 70px); --foot: 48px; --margin: 4vw; }
-  .mast nav:not(#jump), #sound span, .github span, .github svg, .on-virtax, #disk-open .meter { display: none; }
+  .github span, .github svg, .on-virtax, .mast nav:not(#jump), #sound span, #disk-open .meter { display: none; }
   .mast .brand { font-size: 23px; }
   #sound, #menu, .github { min-width: 44px; padding: 0; border: 0; display: inline-flex; }
   .utilities { gap: 7px; }
@@ -489,8 +490,8 @@
   #action, #more { padding: 0 11px; gap: 6px; }
   #machine .gold #action { padding-inline: 18px; }
   #result { margin-bottom: 1.2em; gap: .9em; font-size: clamp(9.5px, 1.5vw, 13px); padding: 1em; }
-  #machine[data-phase=back] .notice { margin: 4px 0 -12px; font-size: 14px; }
   .notice { margin-top: 15px; font-size: 14px; }
+  #machine[data-phase=back] .notice { margin: 4px 0 -12px; font-size: 14px; }
   #studio .continue { font-size: 15px; }
 }
 @media (min-width: 540px) and (max-width: 640px) and (max-height: 540px) {

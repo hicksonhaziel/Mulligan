@@ -63,8 +63,7 @@ a svg, button svg, .icon {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible,
-[tabindex]:focus-visible { outline: 3px solid #236ee5; outline-offset: 5px; }
+:is(a, button, input, summary, [tabindex]):focus-visible { outline: 3px solid #236ee5; outline-offset: 5px; }
 button, input { font: inherit; color: inherit; letter-spacing: inherit; min-width: 0; }
 button {
   background: none;
@@ -75,7 +74,6 @@ button {
   transition: color .15s, background-color .15s, box-shadow .15s, transform .15s;
 }
 button, summary { cursor: pointer; }
-button:disabled { cursor: default; }
 button svg { pointer-events: none; }
 button, .line-link, .brand, .github, .continue, .on-virtax, .status {
   display: inline-flex;
@@ -83,7 +81,7 @@ button, .line-link, .brand, .github, .continue, .on-virtax, .status {
   justify-content: center;
   gap: .5em;
 }
-button:active:not(:disabled) { transition-duration: 0s; }
+button:disabled { cursor: default; }
 .skip {
   position: fixed;
   left: 12px;
@@ -105,7 +103,7 @@ code { overflow-wrap: anywhere; }
 .inline:hover, p a:hover { text-decoration-thickness: 2px; }
 .load-note { margin-block: 18px; font-size: 17px; line-height: 1.32; }
 .load-note button { min-height: 44px; }
-.load-note button:disabled { opacity: .6; }
+.load-note :disabled { opacity: .6; }
 .text-button, .line-link { font-size: 18px; letter-spacing: -.023em; font-weight: 550; min-height: 44px; }
 .text-button:not(:disabled):hover span, .line-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 .text-button svg { width: 1.23em; height: 1.23em; stroke-width: 2.2; }
@@ -161,6 +159,7 @@ button.key, .key > button { padding: 0 23px; }
 }
 .options button:hover { border-color: var(--ink); }
 .options [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+button:active:not(:disabled) { transition-duration: 0s; }
 @media (max-width: 720px) {
   :root { --margin: clamp(18px, 5.6vw, 36px); }
   .brand { font-size: 25px; }
