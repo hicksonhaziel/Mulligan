@@ -48,46 +48,46 @@ def chart() -> str:
     assert points[56][0] < rewind < points[57][0]
 
     def x(seconds: float) -> int:
-        return round(30 + seconds * 20)
+        return round(seconds * 13.4)
 
     def y(n: int) -> int:
-        return 332 - n * 4
+        return round(289 - n * 3.35)
 
     # Mark the last count before each host reply, then the first new count.
-    dots = "\n".join(f'<circle cx="{x(t)}" cy="{y(n)}" r="4.3"/>' for t, n in points)
+    dots = "\n".join(f'<circle cx="{x(t)}" cy="{y(n)}" r="2.65"/>' for t, n in points)
     guides = "\n".join(
-        f'<path d="M{x(t)} 58V340" stroke="#3d423f" stroke-dasharray="3 7"/>'
-        f'<text x="{x(t)}" y="382">{t}s</text>'
+        f'<path d="M{x(t)} 72V298" stroke="#3d423f" stroke-dasharray="3 7"/>'
+        f'<text x="{x(t)}" y="332">{t}s</text>'
         for t in (5, 15, 25, 35, 45)
     )
     labels = []
-    for i, word, offset in (
-        (27, "Mark at", -47),
-        (56, "Rewind at", -44),
-        (57, "Next tick", 76),
+    for i, word, dx, dy in (
+        (27, "Mark at", -57, -42),
+        (56, "Rewind at", 0, -41),
+        (57, "Next tick", 59, 78),
     ):
         seconds, n = points[i]
         u, v = x(seconds), y(n)
         labels.append(f"""<g transform="translate({u} {v})">
-<circle r="9" fill="#1b1e1d" stroke="#ffbd0a" stroke-width="4"/>
-<path d="M0 {12 if offset > 0 else -12}V{offset * 0.45:.0f}" stroke="#ffbd0a" stroke-width="2"/>
-<text y="{offset}" font-size="29">{word} <tspan font-size="42" font-weight="bold">{n}</tspan></text>
+<circle r="3.4" fill="#1a1d1b" stroke="#fffdf5" stroke-width="2.1"/>
+<path d="M0 {5 if dy > 0 else -5}V{42 if dy > 0 else -30}" stroke="#ffbd0a" stroke-width="2.5"/>
+<text x="{dx}" y="{dy}" font-size="29">{word} <tspan font-size="42" font-weight="700">{n}</tspan></text>
 </g>""")
     a, b = x(points[56][0]), x(points[57][0])
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-labelledby="title desc">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 355" role="img" aria-labelledby="title desc">
 <title id="title">The next number after 57 was 29</title>
 <desc id="desc">Counter in a Linux guest by seconds of recorded output.
 The mark was at 28. After 57 the guest rewound and counted on from 29.</desc>
-<rect width="1000" height="410" rx="20" fill="#1b1e1d"/>
-<g font-family="Arial, sans-serif" text-anchor="middle" fill="#f5f4ef">
-<path d="M46 48l15 -11v22zm18 0 15 -11v22z" fill="#ffbd0a"/>
-<text x="94" y="55" font-size="22" fill="#f5f4ef" text-anchor="start">Guest counter</text>
-<g font-size="22" fill="#c7cbc5">
+<rect width="640" height="355" rx="18" fill="#1a1d1b"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#fffdf5">
+<path d="M23 44l15 -11v22zm18 0 15 -11v22z" fill="#ffbd0a"/>
+<text x="68" y="53" font-size="28" font-weight="700" text-anchor="start">Guest counter</text>
+<g font-size="26" fill="#c7cbc5">
 {guides}
 </g>
-<path d="M48 348H952" stroke="#646864"/>
+<path d="M28 298H615" stroke="#646864"/>
 <path d="M{x(mark)} {y(28)}H{b}" stroke="#9a8650" stroke-width="2" stroke-dasharray="5 6"/>
-<path d="M{a} {y(57) + 12}L{b} {y(29) - 12}" stroke="#ffbd0a" stroke-width="3" stroke-dasharray="4 6"/>
+<path d="M{a} {y(57) + 5}L{b} {y(29) - 5}" stroke="#ffbd0a" stroke-width="3" stroke-dasharray="4 6"/>
 <g fill="#ffbd0a">
 {dots}
 </g>
@@ -98,6 +98,8 @@ The mark was at 28. After 57 the guest rewound and counted on from 29.</desc>
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("run without -O to check the recording")
     svg = chart()
     if sys.argv[1:] == ["--check"]:
         if OUT.read_text() != svg:

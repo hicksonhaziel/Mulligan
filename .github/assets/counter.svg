@@ -1,124 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 355" role="img" aria-labelledby="title desc">
 <title id="title">The next number after 57 was 29</title>
 <desc id="desc">Counter in a Linux guest by seconds of recorded output.
 The mark was at 28. After 57 the guest rewound and counted on from 29.</desc>
-<rect width="1000" height="410" rx="20" fill="#1b1e1d"/>
-<g font-family="Arial, sans-serif" text-anchor="middle" fill="#f5f4ef">
-<path d="M46 48l15 -11v22zm18 0 15 -11v22z" fill="#ffbd0a"/>
-<text x="94" y="55" font-size="22" fill="#f5f4ef" text-anchor="start">Guest counter</text>
-<g font-size="22" fill="#c7cbc5">
-<path d="M130 58V340" stroke="#3d423f" stroke-dasharray="3 7"/><text x="130" y="382">5s</text>
-<path d="M330 58V340" stroke="#3d423f" stroke-dasharray="3 7"/><text x="330" y="382">15s</text>
-<path d="M530 58V340" stroke="#3d423f" stroke-dasharray="3 7"/><text x="530" y="382">25s</text>
-<path d="M730 58V340" stroke="#3d423f" stroke-dasharray="3 7"/><text x="730" y="382">35s</text>
-<path d="M930 58V340" stroke="#3d423f" stroke-dasharray="3 7"/><text x="930" y="382">45s</text>
+<rect width="640" height="355" rx="18" fill="#1a1d1b"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#fffdf5">
+<path d="M23 44l15 -11v22zm18 0 15 -11v22z" fill="#ffbd0a"/>
+<text x="68" y="53" font-size="28" font-weight="700" text-anchor="start">Guest counter</text>
+<g font-size="26" fill="#c7cbc5">
+<path d="M67 72V298" stroke="#3d423f" stroke-dasharray="3 7"/><text x="67" y="332">5s</text>
+<path d="M201 72V298" stroke="#3d423f" stroke-dasharray="3 7"/><text x="201" y="332">15s</text>
+<path d="M335 72V298" stroke="#3d423f" stroke-dasharray="3 7"/><text x="335" y="332">25s</text>
+<path d="M469 72V298" stroke="#3d423f" stroke-dasharray="3 7"/><text x="469" y="332">35s</text>
+<path d="M603 72V298" stroke="#3d423f" stroke-dasharray="3 7"/><text x="603" y="332">45s</text>
 </g>
-<path d="M48 348H952" stroke="#646864"/>
-<path d="M360 220H655" stroke="#9a8650" stroke-width="2" stroke-dasharray="5 6"/>
-<path d="M646 116L655 204" stroke="#ffbd0a" stroke-width="3" stroke-dasharray="4 6"/>
+<path d="M28 298H615" stroke="#646864"/>
+<path d="M221 195H419" stroke="#9a8650" stroke-width="2" stroke-dasharray="5 6"/>
+<path d="M413 103L419 187" stroke="#ffbd0a" stroke-width="3" stroke-dasharray="4 6"/>
 <g fill="#ffbd0a">
-<circle cx="82" cy="328" r="4.3"/>
-<circle cx="92" cy="324" r="4.3"/>
-<circle cx="102" cy="320" r="4.3"/>
-<circle cx="112" cy="316" r="4.3"/>
-<circle cx="122" cy="312" r="4.3"/>
-<circle cx="132" cy="308" r="4.3"/>
-<circle cx="142" cy="304" r="4.3"/>
-<circle cx="152" cy="300" r="4.3"/>
-<circle cx="162" cy="296" r="4.3"/>
-<circle cx="172" cy="292" r="4.3"/>
-<circle cx="182" cy="288" r="4.3"/>
-<circle cx="192" cy="284" r="4.3"/>
-<circle cx="202" cy="280" r="4.3"/>
-<circle cx="212" cy="276" r="4.3"/>
-<circle cx="222" cy="272" r="4.3"/>
-<circle cx="233" cy="268" r="4.3"/>
-<circle cx="243" cy="264" r="4.3"/>
-<circle cx="253" cy="260" r="4.3"/>
-<circle cx="263" cy="256" r="4.3"/>
-<circle cx="273" cy="252" r="4.3"/>
-<circle cx="283" cy="248" r="4.3"/>
-<circle cx="293" cy="244" r="4.3"/>
-<circle cx="303" cy="240" r="4.3"/>
-<circle cx="313" cy="236" r="4.3"/>
-<circle cx="323" cy="232" r="4.3"/>
-<circle cx="333" cy="228" r="4.3"/>
-<circle cx="343" cy="224" r="4.3"/>
-<circle cx="353" cy="220" r="4.3"/>
-<circle cx="364" cy="216" r="4.3"/>
-<circle cx="375" cy="212" r="4.3"/>
-<circle cx="385" cy="208" r="4.3"/>
-<circle cx="395" cy="204" r="4.3"/>
-<circle cx="405" cy="200" r="4.3"/>
-<circle cx="415" cy="196" r="4.3"/>
-<circle cx="425" cy="192" r="4.3"/>
-<circle cx="435" cy="188" r="4.3"/>
-<circle cx="445" cy="184" r="4.3"/>
-<circle cx="455" cy="180" r="4.3"/>
-<circle cx="465" cy="176" r="4.3"/>
-<circle cx="476" cy="172" r="4.3"/>
-<circle cx="486" cy="168" r="4.3"/>
-<circle cx="496" cy="164" r="4.3"/>
-<circle cx="506" cy="160" r="4.3"/>
-<circle cx="516" cy="156" r="4.3"/>
-<circle cx="526" cy="152" r="4.3"/>
-<circle cx="536" cy="148" r="4.3"/>
-<circle cx="546" cy="144" r="4.3"/>
-<circle cx="556" cy="140" r="4.3"/>
-<circle cx="566" cy="136" r="4.3"/>
-<circle cx="576" cy="132" r="4.3"/>
-<circle cx="586" cy="128" r="4.3"/>
-<circle cx="596" cy="124" r="4.3"/>
-<circle cx="606" cy="120" r="4.3"/>
-<circle cx="616" cy="116" r="4.3"/>
-<circle cx="626" cy="112" r="4.3"/>
-<circle cx="636" cy="108" r="4.3"/>
-<circle cx="646" cy="104" r="4.3"/>
-<circle cx="655" cy="216" r="4.3"/>
-<circle cx="665" cy="212" r="4.3"/>
-<circle cx="675" cy="208" r="4.3"/>
-<circle cx="685" cy="204" r="4.3"/>
-<circle cx="695" cy="200" r="4.3"/>
-<circle cx="706" cy="196" r="4.3"/>
-<circle cx="716" cy="192" r="4.3"/>
-<circle cx="726" cy="188" r="4.3"/>
-<circle cx="736" cy="184" r="4.3"/>
-<circle cx="746" cy="180" r="4.3"/>
-<circle cx="756" cy="176" r="4.3"/>
-<circle cx="766" cy="172" r="4.3"/>
-<circle cx="776" cy="168" r="4.3"/>
-<circle cx="786" cy="164" r="4.3"/>
-<circle cx="796" cy="160" r="4.3"/>
-<circle cx="806" cy="156" r="4.3"/>
-<circle cx="816" cy="152" r="4.3"/>
-<circle cx="826" cy="148" r="4.3"/>
-<circle cx="836" cy="144" r="4.3"/>
-<circle cx="846" cy="140" r="4.3"/>
-<circle cx="856" cy="136" r="4.3"/>
-<circle cx="867" cy="132" r="4.3"/>
-<circle cx="877" cy="128" r="4.3"/>
-<circle cx="887" cy="124" r="4.3"/>
-<circle cx="897" cy="120" r="4.3"/>
-<circle cx="907" cy="116" r="4.3"/>
-<circle cx="917" cy="112" r="4.3"/>
-<circle cx="927" cy="108" r="4.3"/>
-<circle cx="937" cy="104" r="4.3"/>
-<circle cx="947" cy="100" r="4.3"/>
+<circle cx="35" cy="286" r="2.65"/>
+<circle cx="41" cy="282" r="2.65"/>
+<circle cx="48" cy="279" r="2.65"/>
+<circle cx="55" cy="276" r="2.65"/>
+<circle cx="62" cy="272" r="2.65"/>
+<circle cx="68" cy="269" r="2.65"/>
+<circle cx="75" cy="266" r="2.65"/>
+<circle cx="82" cy="262" r="2.65"/>
+<circle cx="89" cy="259" r="2.65"/>
+<circle cx="95" cy="256" r="2.65"/>
+<circle cx="102" cy="252" r="2.65"/>
+<circle cx="109" cy="249" r="2.65"/>
+<circle cx="116" cy="245" r="2.65"/>
+<circle cx="122" cy="242" r="2.65"/>
+<circle cx="129" cy="239" r="2.65"/>
+<circle cx="136" cy="235" r="2.65"/>
+<circle cx="142" cy="232" r="2.65"/>
+<circle cx="149" cy="229" r="2.65"/>
+<circle cx="156" cy="225" r="2.65"/>
+<circle cx="163" cy="222" r="2.65"/>
+<circle cx="169" cy="219" r="2.65"/>
+<circle cx="176" cy="215" r="2.65"/>
+<circle cx="183" cy="212" r="2.65"/>
+<circle cx="189" cy="209" r="2.65"/>
+<circle cx="196" cy="205" r="2.65"/>
+<circle cx="203" cy="202" r="2.65"/>
+<circle cx="210" cy="199" r="2.65"/>
+<circle cx="216" cy="195" r="2.65"/>
+<circle cx="224" cy="192" r="2.65"/>
+<circle cx="231" cy="188" r="2.65"/>
+<circle cx="238" cy="185" r="2.65"/>
+<circle cx="244" cy="182" r="2.65"/>
+<circle cx="251" cy="178" r="2.65"/>
+<circle cx="258" cy="175" r="2.65"/>
+<circle cx="264" cy="172" r="2.65"/>
+<circle cx="271" cy="168" r="2.65"/>
+<circle cx="278" cy="165" r="2.65"/>
+<circle cx="285" cy="162" r="2.65"/>
+<circle cx="292" cy="158" r="2.65"/>
+<circle cx="298" cy="155" r="2.65"/>
+<circle cx="305" cy="152" r="2.65"/>
+<circle cx="312" cy="148" r="2.65"/>
+<circle cx="319" cy="145" r="2.65"/>
+<circle cx="325" cy="142" r="2.65"/>
+<circle cx="332" cy="138" r="2.65"/>
+<circle cx="339" cy="135" r="2.65"/>
+<circle cx="346" cy="132" r="2.65"/>
+<circle cx="352" cy="128" r="2.65"/>
+<circle cx="359" cy="125" r="2.65"/>
+<circle cx="366" cy="122" r="2.65"/>
+<circle cx="373" cy="118" r="2.65"/>
+<circle cx="379" cy="115" r="2.65"/>
+<circle cx="386" cy="111" r="2.65"/>
+<circle cx="393" cy="108" r="2.65"/>
+<circle cx="400" cy="105" r="2.65"/>
+<circle cx="406" cy="101" r="2.65"/>
+<circle cx="413" cy="98" r="2.65"/>
+<circle cx="419" cy="192" r="2.65"/>
+<circle cx="426" cy="188" r="2.65"/>
+<circle cx="432" cy="185" r="2.65"/>
+<circle cx="439" cy="182" r="2.65"/>
+<circle cx="446" cy="178" r="2.65"/>
+<circle cx="453" cy="175" r="2.65"/>
+<circle cx="459" cy="172" r="2.65"/>
+<circle cx="466" cy="168" r="2.65"/>
+<circle cx="473" cy="165" r="2.65"/>
+<circle cx="480" cy="162" r="2.65"/>
+<circle cx="486" cy="158" r="2.65"/>
+<circle cx="493" cy="155" r="2.65"/>
+<circle cx="500" cy="152" r="2.65"/>
+<circle cx="507" cy="148" r="2.65"/>
+<circle cx="513" cy="145" r="2.65"/>
+<circle cx="520" cy="142" r="2.65"/>
+<circle cx="527" cy="138" r="2.65"/>
+<circle cx="534" cy="135" r="2.65"/>
+<circle cx="540" cy="132" r="2.65"/>
+<circle cx="547" cy="128" r="2.65"/>
+<circle cx="554" cy="125" r="2.65"/>
+<circle cx="561" cy="122" r="2.65"/>
+<circle cx="567" cy="118" r="2.65"/>
+<circle cx="574" cy="115" r="2.65"/>
+<circle cx="581" cy="111" r="2.65"/>
+<circle cx="587" cy="108" r="2.65"/>
+<circle cx="594" cy="105" r="2.65"/>
+<circle cx="601" cy="101" r="2.65"/>
+<circle cx="608" cy="98" r="2.65"/>
+<circle cx="614" cy="95" r="2.65"/>
 </g>
-<g transform="translate(353 220)">
-<circle r="9" fill="#1b1e1d" stroke="#ffbd0a" stroke-width="4"/>
-<path d="M0 -12V-21" stroke="#ffbd0a" stroke-width="2"/>
-<text y="-47" font-size="29">Mark at <tspan font-size="42" font-weight="bold">28</tspan></text>
+<g transform="translate(216 195)">
+<circle r="3.4" fill="#1a1d1b" stroke="#fffdf5" stroke-width="2.1"/>
+<path d="M0 -5V-30" stroke="#ffbd0a" stroke-width="2.5"/>
+<text x="-57" y="-42" font-size="29">Mark at <tspan font-size="42" font-weight="700">28</tspan></text>
 </g>
-<g transform="translate(646 104)">
-<circle r="9" fill="#1b1e1d" stroke="#ffbd0a" stroke-width="4"/>
-<path d="M0 -12V-20" stroke="#ffbd0a" stroke-width="2"/>
-<text y="-44" font-size="29">Rewind at <tspan font-size="42" font-weight="bold">57</tspan></text>
+<g transform="translate(413 98)">
+<circle r="3.4" fill="#1a1d1b" stroke="#fffdf5" stroke-width="2.1"/>
+<path d="M0 -5V-30" stroke="#ffbd0a" stroke-width="2.5"/>
+<text x="0" y="-41" font-size="29">Rewind at <tspan font-size="42" font-weight="700">57</tspan></text>
 </g>
-<g transform="translate(655 216)">
-<circle r="9" fill="#1b1e1d" stroke="#ffbd0a" stroke-width="4"/>
-<path d="M0 12V34" stroke="#ffbd0a" stroke-width="2"/>
-<text y="76" font-size="29">Next tick <tspan font-size="42" font-weight="bold">29</tspan></text>
+<g transform="translate(419 192)">
+<circle r="3.4" fill="#1a1d1b" stroke="#fffdf5" stroke-width="2.1"/>
+<path d="M0 5V42" stroke="#ffbd0a" stroke-width="2.5"/>
+<text x="59" y="78" font-size="29">Next tick <tspan font-size="42" font-weight="700">29</tspan></text>
 </g>
 </g>
 </svg>
