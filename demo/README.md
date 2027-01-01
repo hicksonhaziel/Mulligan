@@ -196,6 +196,13 @@ before the controls load. It disables the live shell, custom changes and
 WebSocket connection. The copy and its controls share the `data-recorded`
 labels in [the page](page/index.html).
 
+With scripting disabled, [the reading view](page/reading.css) removes
+buttons that need a script. A native disclosure under the café bill links
+to the [recorded trials](page/recorded/why.json) and [price parser](shop/receipt.py).
+The local commands, source links and proof remain readable. A
+[static print](page/studio/files.svg) puts each dot in the same place as
+the [live file map’s cover](page/files.js).
+
 ## Third-party assets
 
 [xterm.js](page/vendor/LICENSE) is under the MIT licence.

@@ -63,6 +63,25 @@ test("one distinct spot per watched file in both halves of the rewind mark", () 
   }
 });
 
+test("the script-free print puts every file in the same place", () => {
+  const svg = readFileSync(new URL("../page/studio/files.svg", import.meta.url), "utf8");
+  const [, width, height] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  const [, shift] = svg.match(/<use href="#half" x="([\d.]+)"/);
+  assert.match(svg, /stroke-dasharray="\.01 \.99"/);
+  const places = dots(paths.length);
+  let n = 0;
+  for (const offset of [0, Number(shift)]) {
+    for (const [, x, y, length] of svg.matchAll(/M([\d.]+) (\d+)v([\d.]+)/g)) {
+      for (let row = 0; row < Number(length); row++) {
+        const point = places[n++];
+        assert.ok(Math.abs(Number(x) + offset - point.x * width / 2) < .002);
+        assert.ok(Math.abs(Number(y) + row - point.y * height) < .002);
+      }
+    }
+  }
+  assert.equal(n, paths.length);
+});
+
 test("the print loses precisely the dots reported in the recorded deletion", () => {
   const map = plan(0, 0);
   map.show(paths);

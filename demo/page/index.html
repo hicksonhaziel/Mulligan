@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="shop.css">
   <link rel="stylesheet" href="scale.css">
   <link rel="stylesheet" href="technical.css">
+  <noscript><link rel="stylesheet" href="reading.css"></noscript>
   <script type="module" src="live.js" fetchpriority="high"></script>
 </head>
 
@@ -110,7 +111,10 @@
       </button>
       <span id="summary" class="sr-only" role="status"></span>
       <p id="pitch" data-recorded="Play a real Linux visit. Press the yellow key to see the recorded rewind.">Five minutes on a real Linux machine. One yellow key to undo it all.</p>
-      <noscript><p>Enable JavaScript to use this demo, or <a href="https://github.com/hicksonhaziel/Mulligan#try-it">try the local example</a>.</p></noscript>
+      <noscript>
+        <p>Turn on JavaScript to rewind Linux here, or <a href="https://github.com/hicksonhaziel/Mulligan#try-it">try the local example</a>.</p>
+        <a href="#why" class="key"><svg aria-hidden="true"><use href="#down"/></svg>Why 6,000 for coffee?</a>
+      </noscript>
       <div class="controls">
         <div class="split">
           <div class="key">
@@ -238,6 +242,13 @@
           <h2 id="question" tabindex="-1" aria-live="polite" aria-describedby="challenge">6,000 for <br>coffee?</h2>
           <p class="lead" id="setup">Two coffees and a slice of cake should cost 8.00. The café changes ten things. Now the register wants six thousand.</p>
           <p class="lead" id="challenge">A test catches the bad total. Which changes caused it? Mulligan rewinds the machine between guesses and tries a different set each time.</p>
+          <noscript>
+            <details>
+              <summary>See what broke the bill</summary>
+              <p>The supplier wrote <strong>1.250</strong> for a coffee. The German number format read the dot as a thousands separator. Instead of 1.25, it charged 1,250.</p>
+              <p>On 31 December 2026, <a href="recorded/why.json">Mulligan ran 46 trials</a>. The two changes together broke the bill. Each passed on its own. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/demo/shop/receipt.py">Read the price parser</a></p>
+            </details>
+          </noscript>
           <div id="bill-pair" role="group" aria-label="Compare trials with just these changes" hidden>
             <div class="switches">
               <button type="button" role="switch" aria-checked="false" id="new-prices">

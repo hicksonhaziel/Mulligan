@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.663 78" preserveAspectRatio="none">
+  <!-- One round dash per path in recorded/files.json, in the same order as files.js. -->
+  <g id="half" fill="none" stroke="#ffbd0a" stroke-linecap="round" stroke-dasharray=".01 .99">
+    <path stroke-width="0.868" d="M1.362 39v0.1M2.723 38v2.1M4.085 37v4.1M5.447 36v6.1M6.809 35v8.1"/>
+    <path stroke-width="0.918" d="M8.170 34v10.1M9.532 33v12.1M10.894 32v14.1M12.256 31v16.1M13.617 30v18.1"/>
+    <path stroke-width="0.968" d="M14.979 29v20.1M16.341 28v22.1M17.703 27v24.1M19.064 26v26.1M20.426 25v28.1"/>
+    <path stroke-width="1.018" d="M21.788 24v30.1M23.150 23v32.1M24.511 22v34.1M25.873 21v36.1M27.235 20v38.1"/>
+    <path stroke-width="1.068" d="M28.597 19v40.1M29.958 18v42.1M31.320 17v44.1M32.682 16v46.1M34.044 15v48.1"/>
+    <path stroke-width="1.118" d="M35.405 14v50.1M36.767 13v52.1M38.129 12v54.1M39.491 11v56.1M40.852 10v58.1"/>
+    <path stroke-width="1.168" d="M42.214 9v60.1M43.576 8v62.1M44.938 7v64.1M46.299 6v66.1M47.661 5v68.1"/>
+    <path stroke-width="1.218" d="M49.023 4v70.1M50.385 3v72.1M51.746 2v74.1M53.108 4v70.1"/>
+  </g>
+  <use href="#half" x="55.832"/>
+</svg>

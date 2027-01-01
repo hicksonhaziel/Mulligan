@@ -15,6 +15,7 @@
 #studio.loading-failed :is(.controls, .utilities button, #disk-open, #physical) { visibility: hidden; }
 #studio.loading-failed .controls { display: none; }
 #studio.loading-failed #notice { margin-top: 20px; }
+#studio.loading-failed #dots { background: url(studio/files.svg) center / 100% 100% no-repeat; }
 .mast, .mast nav, .utilities, .hero, .controls, .ledge { display: flex; align-items: center; }
 .mast, .ledge { justify-content: space-between; }
 .mast { height: var(--head); position: relative; z-index: 5; }

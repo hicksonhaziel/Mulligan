@@ -1,0 +1,24 @@
+/* The document can tell the story without offering controls that need a script. */
+#studio button, #pitch, .controls, .experiment-info, #feed, #dial { display: none; }
+.intro noscript { display: contents; }
+.intro noscript > * { pointer-events: auto; position: relative; z-index: 2; }
+.intro noscript p {
+  max-width: 18.5em;
+  font-size: clamp(17px, 1.72vw, 28px);
+  text-wrap: balance;
+  margin-top: 14px;
+}
+.intro noscript .key {
+  order: 2;
+  gap: .5em;
+  padding-inline: 1.25em;
+  margin-block: clamp(15px, 3.5svh, 36px) 24px;
+}
+.mystery details { margin: 20px 0 10px; max-width: 24em; text-align: left; }
+.mystery summary { padding: 11px 0; font-weight: 650; }
+.mystery details p + p, #chapter > div + div { margin-top: 1em; }
+#proof-jobs:empty { display: none; }
+@media (max-height: 540px) {
+  .intro noscript .key { margin-block: 12px; font-size: 16px; min-height: 44px; }
+}
+#dots { background: url(studio/files.svg) center / 100% 100% no-repeat; }
