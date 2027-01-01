@@ -35,6 +35,8 @@ def test_all_orders_and_the_bad_patch(tmp_path):
     assert text.count("(your pick)") == 1
     assert "**(your pick)** | 0/5 | 5/5 | rejected | 0/6" in text
     assert "This job starts no VM" in text
+    assert "separate `try` workflow" in text
+    assert "github.com/hicksonhaziel/Mulligan/blob/main/evidence/try/README.md" in text
 
 
 @pytest.mark.parametrize("mutation", ["patch", "verdict", "backend", "missing"])

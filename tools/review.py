@@ -199,7 +199,7 @@ def summary(
             "The checked recording contains 96 VM returns and nine full RAM comparisons. "
             "The cause, test order, three diffs and patch decisions match the live process run.",
             "",
-            "This review starts no VM. For a live VM, run the separate `try` workflow on GitHub. "
+            "This job starts no VM. For a live VM, run the separate `try` workflow on GitHub. "
             "[Intel and AMD runs, including the ones that stopped]"
             "(https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/try/README.md).",
             "",
