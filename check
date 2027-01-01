@@ -54,6 +54,7 @@ evidence() { evidence/replay; }
 
 docs() {
     python3 tools/docs.py &&
+        python3 demo/evidence.py --check &&
         python3 tools/receipt.py --check
 }
 

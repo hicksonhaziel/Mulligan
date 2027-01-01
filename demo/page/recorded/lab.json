@@ -1,0 +1,451 @@
+{
+  "shop": {
+    "change": {
+      "kind": "global",
+      "target": "test_shop.prices[\"tea\"]",
+      "before": "3",
+      "after": "2"
+    },
+    "alone": {
+      "jobs": [
+        44,
+        48,
+        52,
+        56,
+        60
+      ],
+      "result": "p"
+    },
+    "after": {
+      "jobs": [
+        45,
+        49,
+        53,
+        57,
+        61
+      ],
+      "result": "f1b474096fe8a4b34c1b1f36bcded534cdbc61f09451194562fdf54a969b7b62b"
+    },
+    "undo": {
+      "jobs": [
+        46,
+        50,
+        54,
+        58,
+        62
+      ],
+      "result": "p"
+    },
+    "replay": {
+      "jobs": [
+        47,
+        51,
+        55,
+        59,
+        63
+      ],
+      "result": "f1b474096fe8a4b34c1b1f36bcded534cdbc61f09451194562fdf54a969b7b62b"
+    },
+    "replace": {
+      "diff": "--- a/test_shop.py\n+++ b/test_shop.py\n@@ -8,7 +8,7 @@\n \n \n def test_sale():\n-    prices[\"tea\"] -= 1\n+    prices[\"tea\"] = 3\n     assert prices[\"tea\"] == 2\n \n \n",
+      "status": "rejected",
+      "reason": "another test changed verdict",
+      "sale": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "receipt": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "orders": 0
+    },
+    "append": {
+      "diff": "--- a/test_shop.py\n+++ b/test_shop.py\n@@ -10,6 +10,7 @@\n def test_sale():\n     prices[\"tea\"] -= 1\n     assert prices[\"tea\"] == 2\n+    prices[\"tea\"] = 4\n \n \n def test_receipt():\n",
+      "status": "rejected",
+      "reason": "the victim did not pass",
+      "sale": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "receipt": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "orders": 2
+    },
+    "restore": {
+      "diff": "--- a/test_shop.py\n+++ b/test_shop.py\n@@ -8,8 +8,12 @@\n \n \n def test_sale():\n-    prices[\"tea\"] -= 1\n-    assert prices[\"tea\"] == 2\n+    previous_value = prices[\"tea\"]\n+    try:\n+        prices[\"tea\"] -= 1\n+        assert prices[\"tea\"] == 2\n+    finally:\n+        prices[\"tea\"] = previous_value\n \n \n def test_receipt():\n",
+      "status": "passed",
+      "reason": "only the intended failure changed to a pass",
+      "sale": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "receipt": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "orders": 6
+    }
+  },
+  "search": [
+    {
+      "count": 0,
+      "passed": true,
+      "us": 8990341
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 7395958
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 7616847
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 7374833
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2896756
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2750643
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2891517
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2974405
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3138616
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3097093
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2895771
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2968667
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3004439
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2954366
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 2850494
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3003079
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3073599
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3144892
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3086697
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 3042088
+    },
+    {
+      "count": 2099,
+      "passed": false,
+      "us": 56142387
+    },
+    {
+      "count": 1049,
+      "passed": true,
+      "us": 32278103
+    },
+    {
+      "count": 1050,
+      "passed": false,
+      "us": 38812735
+    },
+    {
+      "count": 525,
+      "passed": true,
+      "us": 21652251
+    },
+    {
+      "count": 525,
+      "passed": false,
+      "us": 24318683
+    },
+    {
+      "count": 262,
+      "passed": true,
+      "us": 19128079
+    },
+    {
+      "count": 263,
+      "passed": false,
+      "us": 13872478
+    },
+    {
+      "count": 131,
+      "passed": true,
+      "us": 7627766
+    },
+    {
+      "count": 132,
+      "passed": false,
+      "us": 11795071
+    },
+    {
+      "count": 66,
+      "passed": true,
+      "us": 6899892
+    },
+    {
+      "count": 66,
+      "passed": false,
+      "us": 9894863
+    },
+    {
+      "count": 33,
+      "passed": true,
+      "us": 4744212
+    },
+    {
+      "count": 33,
+      "passed": false,
+      "us": 9040421
+    },
+    {
+      "count": 16,
+      "passed": true,
+      "us": 4267680
+    },
+    {
+      "count": 17,
+      "passed": false,
+      "us": 8614938
+    },
+    {
+      "count": 8,
+      "passed": true,
+      "us": 4364583
+    },
+    {
+      "count": 9,
+      "passed": false,
+      "us": 9333758
+    },
+    {
+      "count": 4,
+      "passed": false,
+      "us": 9564280
+    },
+    {
+      "count": 5,
+      "passed": true,
+      "us": 4156648
+    },
+    {
+      "count": 2,
+      "passed": true,
+      "us": 3211616
+    },
+    {
+      "count": 2,
+      "passed": false,
+      "us": 9094906
+    },
+    {
+      "count": 1,
+      "passed": true,
+      "us": 4155534
+    },
+    {
+      "count": 1,
+      "passed": true,
+      "us": 4168251
+    },
+    {
+      "count": 1,
+      "passed": true,
+      "us": 4159974
+    },
+    {
+      "count": 1,
+      "passed": true,
+      "us": 3284729
+    },
+    {
+      "count": 2,
+      "passed": false,
+      "us": 8983719
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 4077066
+    },
+    {
+      "count": 2,
+      "passed": false,
+      "us": 8987038
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 4084427
+    },
+    {
+      "count": 2,
+      "passed": false,
+      "us": 9003247
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 4063988
+    },
+    {
+      "count": 2,
+      "passed": false,
+      "us": 9027986
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 4074537
+    },
+    {
+      "count": 2,
+      "passed": false,
+      "us": 8927103
+    },
+    {
+      "count": 0,
+      "passed": true,
+      "us": 4136508
+    }
+  ],
+  "rewind": [
+    205416,
+    187204,
+    215586,
+    50739,
+    25568,
+    22691,
+    21918,
+    37002,
+    27122,
+    25799,
+    24264,
+    24519,
+    23907,
+    20883,
+    19837,
+    22562,
+    25304,
+    25488,
+    21371,
+    20546,
+    21189,
+    22157,
+    21000,
+    22154,
+    19467,
+    23541,
+    23941,
+    23067,
+    21302,
+    17273
+  ],
+  "replacement": [
+    866641,
+    680737,
+    621598,
+    772003,
+    680587,
+    805667,
+    609663,
+    567077,
+    575006,
+    607247,
+    651000,
+    594698,
+    594228,
+    614976,
+    687271,
+    640657,
+    743326,
+    632591,
+    795184,
+    696393,
+    672213,
+    719374,
+    541020,
+    519103,
+    597717,
+    643516,
+    554510,
+    618211,
+    827121,
+    739735
+  ]
+}

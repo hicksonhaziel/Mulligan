@@ -33,6 +33,18 @@ The search is [the one from the Python package](../docs/why.md). Each trial
 starts with a rewind and really runs its changes and the check. The page draws
 one column for each trial.
 
+## Read the lab results offline
+
+[The page data](page/recorded/lab.json) comes from three separate experiments.
+[Shop](../evidence/repairs/README.md) pairs the MCP trials on virtax with
+the fresh orders on GitHub. [Search](../evidence/phase-6/README.md#one-failure-from-its-full-history)
+contains every Tortoise trial in run order. [Timing](../evidence/phase-6/README.md#the-final-build-on-a-clean-install)
+runs from the order until the guest file reads back, in microseconds.
+None of these numbers comes from the current visitor.
+
+Run `python3 demo/evidence.py` from the repository root to rebuild the file.
+`./check docs` compares it to the logs without writing.
+
 ## Strangers run commands here
 
 The page gives everybody root in a machine, so the machine has to be the limit.
