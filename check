@@ -34,7 +34,7 @@ python() {
             uv run --no-sync ruff check --config pyproject.toml . ../tools ../examples ../install/try ../demo &&
             uv run --no-sync ruff format --check . ../tools ../examples ../install/try ../demo &&
             uv run --no-sync mypy &&
-            uv run --no-sync mypy --strict ../tools/course.py ../tools/docs.py ../tools/receipt.py ../tools/review.py &&
+            uv run --no-sync mypy --strict ../tools/counter.py ../tools/course.py ../tools/docs.py ../tools/receipt.py ../tools/review.py &&
             uv run --no-sync mypy --strict ../demo/server/app.py ../demo/record.py ../demo/evidence.py &&
             uv run --no-sync python -m pytest -q -n 4 &&
             uv run --no-sync python -m pytest -q ../demo/server/tests &&
@@ -57,6 +57,7 @@ evidence() { evidence/replay; }
 docs() {
     python3 tools/docs.py &&
         python3 demo/evidence.py --check &&
+        python3 tools/counter.py --check &&
         python3 tools/receipt.py --check
 }
 

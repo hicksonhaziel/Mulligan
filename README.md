@@ -186,8 +186,21 @@ It also refused a case where the change was inside an object it could not see.
 ## Under the key
 
 The [live demo](https://mulligan.boxd.sh) lets you delete files, crash a
-kernel or use a shell in an disposable guest. The page waits for an answer
+kernel or use a shell in a disposable guest. The page waits for an answer
 **from inside** before it says the guest is back. [How a visit works](demo/README.md).
+
+**What comes after 57?** We marked a machine while a program in it
+showed 28. We deleted its files and let it count to 57. After rewind,
+the next number it printed was **29**.
+
+[![Guest counter rises to 57, then resumes at 29 on the same boot.](.github/assets/counter.svg)](evidence/film/README.md)
+
+Each dot is one count in the [original terminal recordings](evidence/film/README.md).
+The horizontal axis is time in the recording. The boot ID, root listing
+and host process match before and after.
+
+<details>
+<summary><b>See a file come back</b></summary>
 
 Here is a separate [recorded run](evidence/phase-6/logs/final/first.log),
 shortened. We wrote `after` and removed `/etc` and `/usr` after the mark.
@@ -203,6 +216,8 @@ $ vx machine exec MACHINE -- sh -c 'cat /root/note; ls /etc | wc -l'
 before
 35
 ```
+
+</details>
 
 1. **Mark.** Park the processors. Save CPU and device state. Freeze memory
    as a layer. Later writes get private pages. Disk writes go to a scratch
