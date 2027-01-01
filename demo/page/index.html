@@ -1,8 +1,8 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Break a real Linux computer. Rewind it on the same boot. Then see how Mulligan finds the exact change that broke a test and proves it both ways.">
   <meta name="theme-color" content="#f5f4ef">
   <link rel="canonical" href="https://mulligan.boxd.sh/">
@@ -21,85 +21,422 @@
   <meta name="twitter:image:alt" content="A computer in pieces around one yellow rewind key.">
   <title>Mulligan — Break this computer.</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg">
-<script src="early.js"></script>
-<link rel="modulepreload" href="machine.js">
-<link rel="modulepreload" href="map.js">
-<link rel="modulepreload" href="why.js">
-<link rel="modulepreload" href="vendor/xterm.mjs">
-<link rel="modulepreload" href="vendor/addon-fit.mjs">
-<link rel="stylesheet" href="look.css">
-<link rel="stylesheet" href="page.css">
-<link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="studio/00.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="files.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="ui.js">
+  <link rel="modulepreload" href="replay.js">
+  <link rel="modulepreload" href="visit.js">
+  <link rel="modulepreload" href="machine.js">
+  <link rel="modulepreload" href="inspector.js">
+  <link rel="modulepreload" href="why.js">
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="inspector.css">
+  <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="technical.css">
+  <script defer src="early.js"></script>
+  <script type="module" src="live.js"></script>
+  <script type="module" src="lab.js"></script>
 </head>
-<body>
+
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="rewind" viewBox="0 0 32 24"><path fill="currentColor" stroke="none" d="M0 12 15 1v22zm17 0L32 1v22z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5H7m12 0v12"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="shell" viewBox="0 0 24 24"><path d="m3 6 6 6-6 6m9-1h9"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="new" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM6 21h12m-6-4v4m0-14v7m-3.5-3.5h7"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2zM9 9h6m-6 5h4"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="crash" viewBox="0 0 24 24"><path d="m13 2-10 12h8l-1 8 11-13h-9z"/></symbol>
+  <symbol id="kill" viewBox="0 0 24 24"><path d="M2 13h5l3-10 5 18 3-8h4"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/></symbol>
+</svg>
+
+<a class="skip" href="#why">Skip to the test</a>
+<div id="studio">
+  <header class="wide mast" aria-label="Mulligan">
+    <a class="brand" href="#top" aria-label="Mulligan home"><svg aria-hidden="true"><use href="#rewind"/></svg>Mulligan</a>
+    <nav aria-label="Main">
+      <a href="#why">Find the cause</a>
+      <a href="#how">How it works</a>
+      <a href="#developers">Developers</a>
+    </nav>
+    <div class="utilities">
+      <button type="button" id="sound" aria-pressed="false" aria-label="Sound" data-early>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#speaker"/><path class="muted" d="m17 10 5 5m-5 0 5-5"/><path class="audible" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg>
+        <span id="sound-label">Sound off</span>
+      </button>
+      <a class="github" href="https://github.com/hicksonhaziel/Mulligan" target="_blank" rel="noopener" aria-label="GitHub repository">
+        <img src="marks/github.svg" alt="" width="20" height="20"><span>GitHub</span><svg aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <button type="button" id="menu" data-early aria-label="Navigation" aria-expanded="false" aria-controls="jump">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
+      </button>
+      <nav id="jump" aria-label="Sections" hidden>
+        <a href="#why">Find the cause</a>
+        <a href="#how">How it works</a><a href="#measure">Measurements</a><a href="#developers">Developers</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="wide hero" id="machine" aria-label="Rewind a Linux machine" data-phase="ready">
+    <div class="intro">
+      <div class="status" role="status">
+        <i class="led"></i><span id="state">A rewind key for failing tests</span>
+        <span id="remaining" aria-hidden="true"></span>
+      </div>
+      <h1 id="headline"><span>Break this</span> <span>computer.</span></h1>
+      <button type="button" id="result" aria-label="Open the rewind receipt" aria-describedby="summary" hidden>
+        <span class="reading"><small>Rewind order</small><b id="result-order"></b></span>
+        <span class="reading"><small>Linux reply</small><b id="result-answer"></b></span>
+        <span class="stamp" id="result-boot"></span>
+      </button>
+      <span id="summary" class="sr-only" role="status"></span>
+      <p id="pitch">Five minutes on a real Linux machine. One yellow key to undo it all.</p>
+      <noscript><p>Enable JavaScript to use the live machine, or <a href="https://github.com/hicksonhaziel/Mulligan#try-it">try the local example</a>.</p></noscript>
+      <div class="controls">
+        <div class="split">
+          <div class="key">
+            <button type="button" id="action" data-early>
+              <svg aria-hidden="true"><use id="action-icon" href="#trash"/></svg><span id="action-word">Delete its files</span>
+            </button>
+            <button type="button" id="more" aria-label="Other ways to break it" aria-expanded="false" aria-controls="actions" data-early>
+              <svg aria-hidden="true"><use href="#chevron"/></svg>
+            </button>
+          </div>
+          <div id="actions" class="popover" hidden>
+            <button type="button" data-incident="delete"><svg aria-hidden="true"><use href="#trash"/></svg>Delete its files</button>
+            <button type="button" data-incident="crash"><svg aria-hidden="true"><use href="#crash"/></svg>Crash the kernel</button>
+            <button type="button" data-incident="kill"><svg aria-hidden="true"><use href="#kill"/></svg>Kill all processes</button>
+          </div>
+        </div>
+        <button type="button" class="text-button" id="secondary" data-early>
+          <svg aria-hidden="true"><use id="second-icon" href="#shell"/></svg><span id="second-word">Open terminal</span>
+        </button>
+      </div>
+      <div class="notice" id="notice" hidden>
+        <span id="message" role="status"></span>
+        <button type="button" class="inline" id="next" hidden></button>
+        <button type="button" class="inline" id="resume" hidden></button>
+      </div>
+    </div>
+    <div class="stage">
+      <canvas id="dots" width="1360" height="950" aria-hidden="true"></canvas>
+      <div id="device">
+        <img id="whole" src="studio/00.webp" width="2256" height="1927" fetchpriority="high" alt="An ivory computer with a smiling amber screen and one big yellow rewind key.">
+        <canvas id="flight" width="1032" height="882" aria-label="The computer in pieces around the rewind key." role="img"></canvas>
+        <svg id="face" viewBox="0 0 13 10" aria-hidden="true">
+          <g class="smile">
+            <g id="eyes"><path d="M1 0h2v4H1zm9 0h2v4h-2z"/></g>
+            <path d="M0 6h1v1H0zM1 7h2v1H1zM3 8h7v1H3zm7-1h2v1h-2zm2-1h1v1h-1z"/>
+          </g>
+          <path class="frown" d="M0 0h1v1H0zm1 1h1v1H1zm1 1h1v1H2zm1 1h1v1H3zm1 1h1v1H4zM4 0h1v1H4zM3 1h1v1H3zM1 3h1v1H1zM0 4h1v1H0zM8 0h1v1H8zm1 1h1v1H9zm1 1h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zM12 0h1v1h-1zM11 1h1v1h-1zM9 3h1v1H9zM8 4h1v1H8zM3 7h7v1H3zM1 8h2v1H1zm9 0h2v1h-2z"/>
+        </svg>
+        <button type="button" aria-label="Press the yellow rewind key" id="physical" data-early></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wide ledge">
+    <a class="continue" href="#why"><svg aria-hidden="true"><use href="#down"/></svg><span class="long">Rewind a whole computer to find the change that broke one test.</span><span class="short">Rewind to find what broke a test.</span></a>
+    <button type="button" id="disk-open" data-early title="Open the file map. Each dot in the print stands for one watched file."><span class="meter" aria-hidden="true"></span><span id="file-count">File map</span></button>
+    <a class="on-virtax" href="https://virtax.dev" target="_blank" rel="noopener">Built on
+      <svg viewBox="0 0 890 264.5" role="img" aria-label="virtax"><use href="marks/virtax.svg#lock_wave" width="890" height="264.5"/></svg>
+    </a>
+  </div>
+</div>
+
+<dialog id="inspector" aria-label="Machine inspector">
+  <header aria-label="Inspector views">
+    <div class="switcher">
+      <button type="button" data-view="terminal" aria-pressed="true"><svg aria-hidden="true"><use href="#shell"/></svg>Terminal</button>
+      <button type="button" data-view="map" aria-pressed="false">File map</button>
+      <button type="button" data-view="receipt" aria-pressed="false" disabled>Receipt</button>
+    </div>
+    <button type="button" id="dismiss" aria-label="Close inspector" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <div id="instrument-label"><span id="source"></span><span id="system"></span></div>
+  <div class="instruments">
+    <section id="terminal-view" aria-label="Linux terminal">
+      <div id="terminal"></div>
+      <p id="shell-info">No network. This shell is disposable. Never paste secrets.</p>
+    </section>
+    <section id="map-view" aria-label="File activity" hidden>
+      <div class="legend">
+        <span id="there">At mark</span><span id="missing">Missing</span>
+        <span id="modified">Changed</span><span id="fresh">New</span>
+      </div>
+      <p class="map-note">One square per watched file, just like the dots behind the computer. Watched paths exclude /tmp, /run, /dev, /proc, /sys and the monitor.</p>
+      <canvas id="plan" role="img" aria-label="One square per watched file, grouped by folder."></canvas>
+      <div class="filename"><span id="name"></span></div>
+      <details id="arrivals" hidden><summary>New paths</summary><pre id="paths"></pre></details>
+    </section>
+    <section id="receipt-view" aria-label="Rewind receipt" hidden>
+      <div class="slip">
+        <div class="brand"><svg aria-hidden="true"><use href="#rewind"/></svg>Mulligan</div>
+        <p id="issue"></p>
+        <h3 id="incident">Rewind</h3>
+        <dl>
+          <div><dt>Rewind order</dt><dd id="order"></dd></div>
+          <div><dt>Guest reply</dt><dd id="answer"></dd></div>
+          <div><dt>Pages released</dt><dd id="pages"></dd></div>
+        </dl>
+        <strong id="same"></strong>
+        <p id="boot"></p>
+      </div>
+      <div class="receipt-notes">
+        <h3>Keep the receipt.</h3>
+        <p>The clock starts when the server sends the order. The guest reply time includes the rewind.</p>
+        <a id="save" class="key" hidden><svg aria-hidden="true"><use href="#down"/></svg>Save PNG</a>
+        <p class="small">The image leaves out commands, paths and the boot ID.</p>
+      </div>
+    </section>
+  </div>
+  <div class="inspector-line" role="status"><span id="log"></span><span id="limited"></span></div>
+  <footer aria-label="Visit controls">
+    <button type="button" class="key gold" id="undo"><svg aria-hidden="true"><use href="#rewind"/></svg><span>Rewind</span></button>
+    <button type="button" id="release" class="inline">End visit</button>
+  </footer>
+</dialog>
+
 <main>
-<section id="top">
-  <div id="stage"><canvas aria-hidden="true"></canvas><button tabindex="-1" aria-hidden="true"></button></div>
-  <div id="screen"><div id="terminal"></div></div>
-  <header><b>mulligan</b><nav><a href="#why">What broke it?</a><a href="#how">How it works</a><a href="https://github.com/hicksonhaziel/Mulligan">GitHub</a></nav></header>
-  <div id="open">
-    <h1>Break this computer.</h1>
-    <p id="said" role="status">It is a real machine. Delete its files, crash it, do your worst. Then press the button, and the same machine carries on as if nothing happened.</p>
-  </div>
-  <div id="desk">
-    <p id="pulse"><b class="state">Real, and ready for you</b><span id="up"></span><span id="left"></span></p>
-    <div id="break">
-      <button data-type="rm -rf /* 2>/dev/null" data-tape="delete">Delete its files</button>
-      <button data-type="echo c > /proc/sysrq-trigger" data-tape="crash">Crash the kernel</button>
-      <button data-type="kill -9 -1" data-tape="kill">Kill every program</button>
-      <button class="go" id="mulligan">Mulligan</button>
+  <section id="why" class="cafe" aria-labelledby="question">
+    <div class="wide">
+      <div class="cafe-set">
+        <div class="mystery">
+          <p class="eyebrow" id="cafe-source"><i></i>Find the cause</p>
+          <h2 id="question" tabindex="-1" aria-live="polite" aria-describedby="challenge">6,000 for <br>coffee?</h2>
+          <p class="lead" id="setup">Two coffees and a slice of cake should cost 8.00. The café changes ten things. Now the register wants six thousand.</p>
+          <p class="lead" id="challenge">A test catches the bad total. Which changes caused it? Mulligan rewinds the machine between guesses and tries a different set each time.</p>
+          <div class="controls">
+            <button type="button" class="key" id="find" disabled><span>Find the cause</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span>Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          </div>
+          <div class="experiment-info">
+            <p id="availability">Each trial rewinds your machine, undoing any terminal edits.</p>
+            <button type="button" class="inline" id="give-up" hidden>Cancel</button>
+            <button type="button" class="inline" id="live-again" hidden>Try live</button>
+            <button type="button" class="inline" id="watch" hidden>Leave line and watch a recording</button>
+          </div>
+        </div>
+        <div class="printer">
+          <img src="studio/printer.webp" alt="Mulligan thermal printer" width="1820" height="824" loading="lazy">
+          <button type="button" id="feed" aria-label="Feed next receipt" title="Feed next receipt" disabled></button>
+          <div class="print-window">
+            <div id="print">
+              <h3>Corner Cafe</h3>
+              <p id="edition">Example order</p>
+              <dl id="items">
+                <div><dt>2 Coffee</dt><dd id="coffee">2.500,00</dd></div>
+                <div><dt>1 Cake</dt><dd id="cake">3.500,00</dd></div>
+                <div><dt>Total</dt><dd id="total">6.000,00</dd></div>
+              </dl>
+              <pre id="output" hidden></pre>
+              <p id="farewell">See you soon!</p>
+              <span id="stamp">Failed</span>
+            </div>
+          </div>
+          <div id="counter" class="toggle">
+            <button type="button" id="regular" aria-pressed="false">Before</button>
+            <button type="button" id="wrong" aria-pressed="true">After</button>
+          </div>
+          <p class="origin" id="paper-source"></p>
+        </div>
+      </div>
+
+      <div id="edits" hidden>
+        <div class="group-heading">
+          <h3>Pick the changes</h3>
+          <div class="edit-buttons">
+            <button class="inline" type="button" id="reveal">Show commands</button>
+            <button class="inline" type="button" id="reset">Reset</button>
+          </div>
+        </div>
+        <p>Choose up to 14 steps. Each trial runs a selection in this order, then runs the receipt check.</p>
+        <fieldset id="steps"><legend class="sr-only">Changes to test</legend></fieldset>
+        <form id="own">
+          <label for="command">Add a shell command</label>
+          <div><input type="text" id="command" placeholder="e.g. echo Mia >> /shop/regulars" maxlength="300" spellcheck="false" autocomplete="off" autocapitalize="off"><button class="key" type="submit">Add</button></div>
+          <p>Runs inside your guest. Never include secrets. A nonzero exit or no reply counts as a failed check.</p>
+        </form>
+        <button id="test-edits" type="button" class="key">Test selection<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+
+      <div id="trial-room" hidden>
+        <header class="group-heading">
+          <h3 id="finding">Finding the cause…</h3>
+          <span class="mono" id="trial-source"></span>
+        </header>
+        <p id="verdict"></p>
+        <div class="trace">
+          <div class="track">
+            <div class="bars" id="trials" aria-hidden="true"></div>
+            <input type="range" id="choose" min="1" value="1" max="1" aria-label="Inspect a trial">
+          </div>
+          <div class="readout">
+            <button type="button" aria-label="Previous trial" id="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span id="sequence"></span>
+            <button type="button" aria-label="Next trial" id="after"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <span id="outcome"></span>
+            <span id="trial-total"></span><span id="duration"></span>
+          </div>
+          <p id="tried"></p>
+        </div>
+        <div id="compare" hidden>
+          <span>Inspect</span>
+          <div id="examples"></div>
+        </div>
+        <p class="fine-print">Every trial starts at the same mark. The café accepts a total greater than zero and less than 50. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/demo/shop/receipt.py">Read the check</a></p>
+      </div>
     </div>
-  </div>
-</section>
-<section id="disk" class="wide">
-  <p><b id="files">3,030</b> files on its disk, one square each. A program inside looks at every one of them ten times a second, and this is what it sees.</p>
-  <div id="plan"><canvas aria-label="Every file on the computer's disk"></canvas><span id="name"></span></div>
-</section>
-<section id="why" class="wide">
-  <h2>Now find out what broke it.</h2>
-  <p>This computer prints receipts for a cafe. Two coffees and a cake cost 8.00. Then ten small things change, and the same order costs 6.000,00. Mulligan puts the computer back after every try, so it can test the changes one group at a time.</p>
-  <div id="case">
-    <div id="suspects">
-      <ol id="changes"></ol>
-      <div id="outcomes" aria-hidden="true"></div>
-      <form id="own"><input id="command" maxlength="300" aria-label="A change of your own" placeholder="Add a change of your own, any command" spellcheck="false" autocomplete="off"><button>Add</button></form>
+  </section>
+
+  <section class="mechanism" id="how" aria-labelledby="how-title">
+    <div class="wide">
+      <div class="inside">
+        <div class="machine-story">
+          <p class="eyebrow">Inside
+            <svg viewBox="0 0 890 264.5" role="img" aria-label="virtax"><use href="marks/virtax.svg#lock_wave" width="890" height="264.5"/></svg>
+          </p>
+          <h2 id="how-title">What the key<br> puts back.</h2>
+          <p class="lead">Mulligan adds two operations to virtax. Mark a running machine. Rewind it in place, right down to an open database connection inside it.</p>
+        </div>
+        <figure class="model" hidden>
+          <canvas id="cutaway" width="810" height="710" role="img" aria-label="Three layers of a machine and a separate yellow notebook."></canvas>
+          <figcaption>
+            <label for="angle">Turn the model</label>
+            <input type="range" id="angle" min="-40" max="40" value="27">
+            <span>Illustration</span>
+          </figcaption>
+        </figure>
+        <div class="lesson">
+          <div class="options" id="chapters" role="group" aria-label="Rewind steps" hidden>
+            <button type="button" aria-pressed="true">Mark</button>
+            <button type="button" aria-pressed="false">Run</button>
+            <button type="button" aria-pressed="false">Rewind</button>
+            <button type="button" aria-pressed="false">Check</button>
+          </div>
+          <div id="chapter" aria-live="polite">
+            <div>
+              <h3>Save the moment.</h3>
+              <p>Park the processors and settle device traffic. Save the clocks, CPU and devices. Freeze memory as a layer. Give disk writes a scratch map.</p>
+            </div>
+            <div>
+              <h3>Let the job break things.</h3>
+              <p>Writes get private memory pages or scratch disk blocks. A shared 4 MiB notebook outside the mark carries the request and reply.</p>
+            </div>
+            <div>
+              <h3>Keep the answer.</h3>
+              <p>Park again. Clear scratch, release private pages and copy the original bytes back to busy pages. Restore devices, processors and clocks. Leave the notebook alone.</p>
+            </div>
+            <div>
+              <h3>Read the state back.</h3>
+              <p>Check processor, device and kept page state before the next job. Optionally compare all RAM. Disk needs its own read tests. A failed restore leaves the guest parked.</p>
+            </div>
+          </div>
+          <p class="reading"><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/design.md">Inside the monitor</a> · <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/notebook.md">The notebook</a></p>
+        </div>
+      </div>
+      <div id="measure" class="measure">
+        <div class="conditions">
+          <p class="eyebrow">Nested lab · 30 runs of each</p>
+          <h3>How fast is back?</h3>
+          <p>From the order until a small, cached file read back correctly. One CPU, 1 GiB, Alpine, on the <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#the-final-build-on-a-clean-install">earlier build</a>.</p>
+          <p>The first three rewinds took about 200 ms while the monitor learned which pages to keep. Replacing a machine can move it to another host and keep a network. Rewind can’t.</p>
+        </div>
+        <div class="plot">
+          <div class="medians">
+            <div><p>Rewind in place</p><strong id="fast">23</strong> ms <small>median</small></div>
+            <div><p>Replace from a mark</p><strong id="slow">641</strong> ms <small>median</small></div>
+          </div>
+          <div id="timings" hidden>
+            <div class="bars-pair" id="runs" aria-hidden="true"></div>
+            <input id="measure-at" type="range" min="1" max="30" value="1" aria-label="Inspect timing by run number">
+            <p class="mono" id="one-run"></p>
+          </div>
+        </div>
+      </div>
+      <p class="reliability">On the <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-7/README.md#again-on-the-fixed-core">current build</a>, <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-7/fixed/scenes.log">100 of 100 deliberate disasters</a> came back. A separate <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-7/fixed/long-prove.log">10,000 rewinds</a> gave zero wrong answers, with 500 full comparisons.</p>
     </div>
-    <div id="counter">
-      <pre id="receipt">Corner Cafe
-2 Coffee                4.00
-1 Cake                  4.00
-Total                   8.00
-Thank you!</pre>
-      <p id="tries" class="soft">The receipt before anything changed.</p>
+  </section>
+
+  <section class="developers wide" id="developers" aria-labelledby="dev-title">
+    <div class="make">
+      <div>
+        <p class="eyebrow">For developers</p>
+        <h2 id="dev-title">Your turn.</h2>
+        <p class="lead">Run the little tea shop on Linux with Python 3.11 or newer. The local examples use process forks and run trusted code on your computer.</p>
+        <p class="lead">Want the whole machine? <a href="https://github.com/hicksonhaziel/Mulligan/fork">Fork Mulligan</a>, enable GitHub Actions and run <strong>try</strong> with the field empty.</p>
+        <p class="lead"><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/try/README.md">65 real VM rewinds</a> on a GitHub runner. Allow about 30 minutes. Or run <strong>review</strong> to test the three patches with plain pytest.</p>
+      </div>
+      <div class="recipes">
+        <div id="languages" class="options" role="group" aria-label="Choose instructions" hidden>
+          <button type="button" aria-pressed="true">Find the price</button>
+          <button type="button" aria-pressed="false">pytest</button>
+          <button type="button" aria-pressed="false">MCP</button>
+          <button type="button" aria-pressed="false">virtax</button>
+        </div>
+        <div class="recipe">
+          <h3><img loading="lazy" src="marks/python.svg" width="42" height="42" alt="Python">Find the price</h3>
+          <pre tabindex="0"><code>git clone https://github.com/hicksonhaziel/Mulligan.git &amp;&amp; cd Mulligan
+python3 -m venv .venv
+.venv/bin/python -m pip install ./pytest-mulligan
+.venv/bin/mulligan local examples/leaky-suite --prove</code></pre>
+          <p>Expect exit 1. The receipt really failed. You’ll see the price change, five passes after undo and five matching failures on replay. <a href="https://github.com/hicksonhaziel/Mulligan#try-it">See the report</a></p>
+        </div>
+        <div class="recipe">
+          <h3><img loading="lazy" src="marks/pytest.svg" width="58" height="58" alt="pytest">Separate the tests</h3>
+          <pre tabindex="0"><code>.venv/bin/python -m pytest -p mulligan.plugin --mulligan-fork -q examples/leaky-suite/</code></pre>
+          <p>Run after the first example. All three tests pass when each gets its own process. Open connections can still leak state. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/pytest.md">Read the plugin guide</a></p>
+        </div>
+        <div class="recipe">
+          <h3>Try all three repairs</h3>
+          <pre tabindex="0"><code>.venv/bin/python -m pip install './pytest-mulligan[mcp]'
+.venv/bin/python examples/agent/try_shop.py --local</code></pre>
+          <p>Run after the first example. A client tests patches over MCP, double-checks the original failure and prints the surviving diff. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/mcp.md#connect-a-client">Connect your agent</a></p>
+        </div>
+        <div class="recipe">
+          <h3>Use a whole machine</h3>
+          <pre tabindex="0"><code>from mulligan import Machine
+
+machine = Machine("mch_...")
+with machine.mark() as mark:
+    # Run your experiment here.
+    mark.rewind()</code></pre>
+          <p>API example. On an <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/install.md">isolated virtax worker</a> with Mulligan installed, use a running machine’s ID. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/python.md">Python</a> · <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/typescript.md">TypeScript</a></p>
+        </div>
+        <button type="button" id="copy-code" class="text-button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy commands</span></button>
+      </div>
     </div>
-  </div>
-  <div id="answer"><button id="find">Find what broke it</button><p id="verdict" role="status">The two changes to blame look harmless. Can you spot them first?</p></div>
-</section>
-<section id="how" class="wide">
-  <h2>What happens when you press the button</h2>
-  <div id="steps">
-    <div><h3>Before you came</h3><p>We held the computer still for a moment and remembered everything about it: memory, processor, clock and disk. That moment is the mark.</p></div>
-    <div><h3>While you break it</h3><p>What you change goes to new pages, beside the remembered ones. The remembered ones stay as they were, whatever you do inside.</p></div>
-    <div><h3>Mulligan</h3><p>We throw the new pages away and let the same computer run on from the mark. It does not start again, so programs that were open are still open.</p></div>
-  </div>
-  <div id="facts">
-    <div>
-      <h3>Why anybody needs this</h3>
-      <p>Programs are checked by thousands of small tests. Often a test fails only because an earlier one left something behind, and finding which one is slow work. Mulligan gives every test the same untouched computer, then tries the earlier ones in groups until it can name the cause and show it in both directions. In one real project it named <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#one-failure-from-its-full-history">the two tests to blame out of 2,099</a>, after 55 tries.</p>
-    </div>
-    <div>
-      <h3>What we measured</h3>
-      <p>Going back took <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#the-final-build-on-a-clean-install">23 ms, against 641 ms</a> for replacing the computer from a saved copy, until a file could be read again. Both are medians of 30 runs in our nested lab with one processor, and the first three rewinds took about 200 ms.</p>
-      <p>We deleted the files, dropped a database, killed it, crashed the kernel and forced a restart, 20 times each. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-7/README.md#five-disasters-20-times-each">It came back 100 times of 100.</a></p>
-    </div>
-    <div>
-      <h3>What it cannot do yet</h3>
-      <p>The computer has no network, one or two processors and a fixed amount of memory, and it stays on the server it was marked on. Overwrite too much of the disk in one go and we lose the mark. Then you see that here, and get a new computer. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/security.md">All the limits</a></p>
-    </div>
-  </div>
-</section>
+    <p class="limits"><strong>Before you run it</strong> &nbsp; One mark, one host, no guest network. Time and random state roll back. The virtax monitor runs as root without a sandbox. Use a disposable host and trusted tests. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/docs/security.md">Read the limits</a></p>
+  </section>
 </main>
-<footer class="wide"><p>Mulligan is open source. It adds mark and rewind to <a href="https://virtax.dev">virtax</a>. The computers on this page belong to nobody and hold no real data.</p><a href="https://github.com/hicksonhaziel/Mulligan">Read the code</a></footer>
-<script type="module" src="live.js"></script>
+<footer class="signoff" aria-label="Project links">
+  <div class="wide">
+    <div class="endline">
+      <h2>The machine forgets.<br>You keep the receipt.</h2>
+      <a href="#top" class="key"><svg aria-hidden="true"><use href="#rewind"/></svg>Break it again</a>
+    </div>
+    <div class="credits">
+      <a class="brand" href="#top"><svg aria-hidden="true"><use href="#rewind"/></svg>Mulligan</a>
+      <div>
+        <a href="https://github.com/hicksonhaziel/Mulligan#prior-work-and-our-contribution">Prior work</a>
+        <a href="https://github.com/hicksonhaziel/Mulligan/tree/main/evidence">Evidence</a>
+        <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/film/README.md">Film logs</a>
+        <a href="https://github.com/hicksonhaziel/Mulligan">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <a class="event" href="https://virtax.dev/hackathon/">Built for the <img loading="lazy" src="marks/boxd.svg" width="22" height="22" alt="">boxd virtax hackathon</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

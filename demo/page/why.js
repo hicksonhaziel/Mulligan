@@ -1,108 +1,313 @@
-// The second half: many small changes, one wrong receipt, and the search for
-// the change that did it. Each column is one real run on the visitor's machine.
+import { $, node, read, sound, time } from "./ui.js";
+import { explanation, sameSteps, total } from "./trials.js";
 
-const $ = (id) => document.getElementById(id);
+const limit = 14;
+const question = $("challenge").textContent;
+const print = $("print");
+
+function ticket(trial, label, custom) {
+  const lines = trial.says.trim().split("\n");
+  const amount = total(trial);
+  const standard = !custom && lines[0] === "Corner Cafe" && lines.length === 5 && amount;
+  $("edition").textContent = label;
+  $("items").hidden = !standard;
+  $("farewell").hidden = !standard;
+  $("output").hidden = Boolean(standard);
+  if (standard) {
+    $("coffee").textContent = lines[1].split(/ +/).pop();
+    $("cake").textContent = lines[2].split(/ +/).pop();
+    $("total").textContent = amount;
+    $("farewell").textContent = lines[4];
+  } else {
+    $("output").textContent = trial.says || "No output";
+  }
+  print.classList.toggle("ok", trial.fine);
+  $("stamp").textContent = trial.fine ? "Passed" : "Failed";
+}
+
+function feed() {
+  print.classList.remove("printing");
+  void print.offsetWidth;
+  print.classList.add("printing");
+  sound("paper");
+}
 
 export class Search {
-  constructor(ask) {
-    this.ask = ask; // sends the steps to the visitor's machine
+  constructor(ask, cancel, watch, recordingsOnly) {
+    this.ask = ask;
     this.rows = [];
-    $("find").addEventListener("click", () => this.start());
-    $("own").addEventListener("submit", (event) => {
+    this.recordingsOnly = recordingsOnly;
+    if (recordingsOnly) {
+      $("availability").textContent = "This copy plays a recorded search. Open the live demo to try your own changes.";
+      $("customise").querySelector("span").textContent = "See changes";
+      $("edits").querySelector("h3").textContent = "The ten changes";
+      $("edits").querySelector("p").textContent = "Each trial tests a selection of these changes in order.";
+      $("reset").hidden = $("own").hidden = $("test-edits").hidden = true;
+      $("live-again").textContent = "Open live demo";
+    }
+    this.initial = $("availability").textContent;
+    this.trials = [];
+    $("find").onclick = () => this.start();
+    $("give-up").onclick = cancel;
+    $("live-again").onclick = () => {
+      if (recordingsOnly) return location.assign("https://mulligan.boxd.sh/#why");
+      cancel();
+      this.start();
+    };
+    $("watch").onclick = watch;
+    $("customise").onclick = () => {
+      const opening = $("edits").hidden;
+      $("edits").hidden = !opening;
+      $("customise").setAttribute("aria-expanded", opening);
+      if (opening) $("edits").scrollIntoView({ block: "nearest" });
+    };
+    $("own").onsubmit = (event) => {
       event.preventDefault();
-      const text = $("command").value.trim();
-      if (!text || this.busy || this.rows.length >= 14) return;
-      this.add({ says: text, runs: text }, true);
-      $("command").value = "";
-    });
+      const command = $("command").value.trim();
+      if (command && this.rows.length < limit && !this.busy && Array.from(command).length <= 300) {
+        this.add({ says: command, runs: command }, true);
+        $("command").value = "";
+        this.enable();
+      }
+    };
+    $("test-edits").onclick = () => this.start();
+    $("reset").onclick = () => this.show(this.changes);
+    $("reveal").onclick = () => {
+      const visible = $("steps").classList.toggle("commands");
+      $("reveal").textContent = visible ? "Hide commands" : "Show commands";
+    };
+    $("choose").oninput = () => this.inspect(Number($("choose").value) - 1);
+    $("prev").onclick = () => this.inspect(this.at - 1);
+    $("after").onclick = () => this.inspect(this.at + 1);
+    $("feed").onclick = () => {
+      if (!this.trials.length) this.sample(!this.wrong);
+      else this.inspect((this.at + 1) % this.trials.length, true);
+    };
+    $("regular").onclick = () => this.sample(false);
+    $("wrong").onclick = () => this.sample(true);
+    $("counter").hidden = true;
+    this.samples();
+  }
+
+  async samples() {
+    try {
+      const record = await read("recorded/why.json");
+      if (this.started || this.pending) return;
+      const trials = record.events.map(([, e]) => e).filter((e) => e.kind === "trial");
+      this.baseline = trials[0];
+      this.failure = trials.find((e) => e.kept.length === 10);
+      $("paper-source").textContent = `Recording · ${record.date}`;
+      $("counter").hidden = false;
+      this.sample(true, false);
+    } catch {
+      if (!this.started) $("paper-source").textContent = "Example order";
+    }
+  }
+
+  sample(wrong, animate = true) {
+    this.wrong = wrong;
+    $("regular").setAttribute("aria-pressed", !wrong);
+    $("wrong").setAttribute("aria-pressed", wrong);
+    ticket(wrong ? this.failure : this.baseline, wrong ? "All 10 changes" : "At the mark", false);
+    $("feed").disabled = false;
+    if (animate) feed();
+  }
+
+  add(change, custom = false) {
+    const row = node("label");
+    const input = node("input");
+    input.type = "checkbox";
+    input.checked = true;
+    input.onchange = () => this.enable();
+    const text = node("span", change.says);
+    row.append(input, text);
+    if (!custom) text.append(node("code", change.runs));
+    else text.className = "mono";
+    $("steps").append(row);
+    this.rows.push({ input, row, change, custom });
   }
 
   show(changes) {
-    for (const change of changes) this.add(change);
+    this.changes = changes;
+    if (!this.started && !this.pending) $("availability").textContent = this.initial;
+    this.rows = [];
+    $("steps").replaceChildren($("steps").querySelector("legend"));
+    changes.forEach((entry) => this.add(entry));
+    $("command").value = "";
+    this.enable();
   }
 
-  add({ says, runs }, own = false) {
-    const row = document.createElement("li");
-    const label = document.createElement("label");
-    const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: true });
-    const text = document.createElement(own ? "code" : "span");
-    text.textContent = says;
-    label.title = runs;
-    label.append(box, text);
-    const runsHere = document.createElement("div");
-    runsHere.className = "runs";
-    if (!own) runsHere.append(Object.assign(document.createElement("code"), { textContent: runs }));
-    row.append(label, runsHere);
-    $("changes").append(row);
-    this.rows.push({ row, box, runs, runsHere });
+  enable() {
+    const n = this.rows.filter(({ input }) => input.checked).length;
+    const disabled = !n || this.busy;
+    $("find").disabled = $("test-edits").disabled = disabled;
+    $("test-edits").firstChild.nodeValue = n ? `Test ${n} ${n === 1 ? "change" : "changes"}` : "Choose a change";
+    $("steps").disabled = $("reset").disabled = this.recordingsOnly || Boolean(this.busy);
+    $("command").disabled = $("own").querySelector("button").disabled = this.busy || this.rows.length >= limit;
+    $("customise").disabled = !this.rows.length || Boolean(this.busy);
+    if (!this.busy && n) $("find").querySelector("span").textContent = this.started ? "Run again" : "Find the cause";
+  }
+
+  unavailable(load) {
+    const retry = node("button", "Try again", "inline");
+    $("availability").textContent = "The café could not load. ";
+    $("availability").append(retry);
+    retry.onclick = () => {
+      $("availability").textContent = "Loading changes…";
+      load();
+    };
+    $("customise").disabled = true;
+  }
+
+  lock(busy, source) {
+    this.busy = busy;
+    if (this.pending && !this.active) this.wait(source);
+    this.enable();
   }
 
   start() {
-    this.used = this.rows.filter(({ box }) => box.checked);
-    if (!this.used.length) return this.say("Choose at least one change first.");
-    this.say("Getting the computer ready.");
-    this.wait(true);
-    this.ask(this.used.map(({ runs }) => runs));
+    const chosen = this.rows.filter(({ input }) => input.checked);
+    if (this.busy || !chosen.length) return false;
+    this.used = chosen.map(({ change }) => change);
+    this.custom = this.used.length !== this.changes.length || chosen.some(({ custom }) => custom);
+    this.manual = chosen.some(({ custom }) => custom);
+    $("edits").hidden = true;
+    $("customise").setAttribute("aria-expanded", "false");
+    this.pending = true;
+    $("live-again").hidden = true;
+    // Keep the feedback in view for visitors arriving from the edit list.
+    // Once the run starts they can scroll and follow any trial themselves.
+    const question = $("question");
+    if (document.activeElement.matches(":focus-visible")) question.focus({ preventScroll: true });
+    if (question.getBoundingClientRect().top < 0) question.scrollIntoView();
+    return this.ask({ name: "why", steps: this.used.map(({ runs }) => runs), custom: this.custom });
   }
 
-  wait(busy) {
-    this.busy = busy;
-    $("find").disabled = busy;
-    for (const { box } of this.rows) box.disabled = busy;
+  wait(text, canWatch = false) {
+    $("availability").textContent = text;
+    $("find").querySelector("span").textContent = "Connecting…";
+    $("give-up").hidden = false;
+    $("watch").hidden = !canWatch;
   }
 
-  say(text) {
-    $("verdict").textContent = text;
+  begin(date) {
+    this.pending = false;
+    this.started = this.active = true;
+    this.trials = [];
+    this.date = date;
+    $("question").classList.remove("answer");
+    this.rows.forEach(({ row }) => row.classList.remove("cause"));
+    const label = date ? `Recording · ${date}` : "Live · Your machine";
+    $("cafe-source").textContent = $("trial-source").textContent = label;
+    $("question").textContent = "Testing…";
+    $("setup").hidden = true;
+    $("challenge").textContent = "First, run the check 20 times at the clean mark. Then try the changes in smaller groups.";
+    $("finding").textContent = "Starting from clean…";
+    $("verdict").textContent = "";
+    $("trials").replaceChildren();
+    $("choose").value = 1;
+    $("counter").hidden = $("compare").hidden = $("give-up").hidden = $("watch").hidden = true;
+    $("feed").disabled = true;
+    $("paper-source").textContent = label;
+    $("trial-room").hidden = true;
+    $("availability").textContent = date ? "Playing the recorded search…" : "Rewinding between trials…";
+    $("find").querySelector("span").textContent = "Testing…";
+    feed();
   }
 
-  searching() {
-    this.count = 0;
-    this.wait(true);
-    for (const { row, runsHere } of this.rows) {
-      row.className = "";
-      runsHere.replaceChildren();
+  trial(event) {
+    this.trials.push(event);
+    const n = this.trials.length;
+    $("trial-room").hidden = false;
+    $("trials").append(node("i", "", event.fine ? "pass" : "fail"));
+    $("choose").max = n;
+    $("finding").textContent = n <= 20 ? `Clean check ${n} / 20` : `Trial ${n}`;
+    if (n === 21) $("challenge").textContent = "Try every change. Take some out and test again until removing any more makes the check pass.";
+    $("find").querySelector("span").textContent = `Trial ${String(n).padStart(2, "0")}`;
+    this.inspect(n - 1);
+  }
+
+  inspect(index, animate = false) {
+    const event = this.trials[index];
+    if (!event) return;
+    this.at = index;
+    const { kept, fine, took } = event;
+    const number = index + 1;
+    $("choose").value = number;
+    $("trials").querySelector(".picked")?.classList.remove("picked");
+    $("trials").children[index].classList.add("picked");
+    $("prev").disabled = index === 0;
+    $("after").disabled = number === this.trials.length;
+    $("sequence").textContent = `${number} / ${this.trials.length}`;
+    $("outcome").textContent = fine ? "Pass" : "Fail";
+    $("duration").textContent = time(took);
+    $("trial-total").textContent = this.manual ? "" : total(event) || "";
+    $("tried").textContent = kept.length ? kept.map((i) => this.used[i].says).join(" · ") : "Clean mark · No changes";
+    $("choose").setAttribute("aria-valuetext", `Trial ${number}, ${fine ? "passed" : "failed"}, ${kept.length} changes`);
+    for (const example of $("examples").children) example.setAttribute("aria-pressed", Number(example.dataset.at) === index);
+    ticket(event, `Trial ${String(number).padStart(2, "0")} · ${kept.length} ${kept.length === 1 ? "step" : "steps"}`, this.manual);
+    if (animate) feed();
+  }
+
+  found(event) {
+    this.active = false;
+    const [title, why, verdict, cause] = explanation(this.used, this.trials, event, !this.custom);
+    $("question").textContent = title;
+    $("question").classList.add("answer");
+    $("challenge").textContent = why;
+    $("finding").textContent = `${this.trials.length} trials, one mark.`;
+    $("verdict").textContent = verdict || why;
+    $("examples").replaceChildren();
+    $("feed").disabled = !this.trials.length;
+    $("availability").textContent = "Inspect any trial below.";
+    if (cause) {
+      const picked = this.rows.filter(({ input }) => input.checked);
+      cause.forEach((i) => picked[i].row.classList.add("cause"));
+      $("compare").hidden = false;
+      const add = (word, steps) => {
+        const at = this.trials.findIndex((trial) => sameSteps(trial.kept, steps));
+        if (at < 0) return;
+        const button = node("button", word);
+        button.dataset.at = at;
+        button.onclick = () => this.inspect(at, true);
+        $("examples").append(button);
+      };
+      add("Clean", []);
+      if (cause.length === 2 && !this.custom) {
+        add("Just the setting", [2]);
+        add("Just the prices", [7]);
+      }
+      add("Cause", cause);
+      add("Remaining steps", this.trials.at(-1).kept);
+      const index = this.trials.findIndex((trial) => sameSteps(trial.kept, cause));
+      this.inspect(index, true);
     }
-    $("outcomes").replaceChildren();
-    this.say("Trying the changes in different combinations.");
+    if (this.date) this.complete();
+    $("live-again").hidden = !this.date;
+    if (!this.date) {
+      $("cafe-source").textContent = $("trial-source").textContent = $("paper-source").textContent = "Your live run";
+    }
   }
 
-  trial({ kept, fine, says, took }) {
-    this.count += 1;
-    const inside = new Set(kept);
-    this.rows.forEach(({ runsHere }) => runsHere.append(document.createElement("i")));
-    this.used.forEach(({ runsHere }, n) => {
-      if (inside.has(n)) runsHere.lastChild.className = fine ? "in" : "in bad";
-    });
-    const mark = document.createElement("i");
-    mark.className = fine ? "fine" : "bad";
-    mark.title = `${kept.length} changes, receipt ${fine ? "right" : "wrong"}, ${Math.round(took)} ms`;
-    $("outcomes").append(mark);
-    this.print(says, fine);
-    $("tries").textContent = `Run ${this.count}. ${kept.length} of ${this.used.length} changes made. ${Math.round(took)} ms.`;
+  complete() {
+    this.active = false;
+    this.enable();
   }
 
-  print(text, fine) {
-    $("receipt").textContent = text.trim() || "No receipt came out.";
-    $("receipt").className = fine ? "" : "bad";
-  }
-
-  found({ reason, cause, without }) {
-    this.wait(false);
-    if (reason !== "reproduced")
-      return this.say(
-        {
-          "not reproduced": "The receipt is right with these changes. Nothing to blame.",
-          "fails alone": "The receipt is wrong without any change, so none of them is to blame.",
-        }[reason] ?? "The receipt was right one time and wrong the next. We name nobody without proof.",
-      );
-    this.used.forEach(({ row }, n) => (row.className = cause.includes(n) ? "cause" : "cleared"));
-    const who = cause.length === 1 ? "This one change broke it." : `These ${cause.length} changes broke it, together.`;
-    const back = without ? " With all the others but not " + (cause.length === 1 ? "this one" : "these") + ", the receipt is right." : " But with all the others it is wrong too, so there is a second cause. Untick " + (cause.length === 1 ? "this one" : "these") + " and search again.";
-    this.say(`${who} With only ${cause.length === 1 ? "it" : "them"}, the receipt was wrong 5 times of 5. Without, right 5 of 5.${back}`);
-  }
-
-  stop() {
-    if (this.busy) this.say("The computer went back before the search ended. Press the button to try again.");
-    this.wait(false);
+  stop(text) {
+    if (this.active || this.pending) {
+      $("availability").textContent = text || "Search cancelled. Try again when ready.";
+      $("give-up").hidden = $("watch").hidden = true;
+      this.pending = this.active = false;
+      $("question").textContent = "Try again.";
+      $("challenge").textContent = question;
+      $("finding").textContent = "Search interrupted.";
+      $("live-again").hidden = !text || !this.recordingsOnly;
+      if (this.started && !this.date) {
+        $("cafe-source").textContent = $("trial-source").textContent = $("paper-source").textContent = "Interrupted live run";
+      }
+    } else if (!this.started && this.rows.length) $("availability").textContent = this.initial;
+    this.busy = false;
+    this.enable();
   }
 }

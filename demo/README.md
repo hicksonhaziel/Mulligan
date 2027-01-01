@@ -1,12 +1,17 @@
 # Break this computer
 
-The page of Mulligan. A visitor gets a real virtax machine and may destroy it.
-One button takes the same machine back, without a restart. Below that, ten
-small changes break a receipt, and the page finds the two that did it.
+[Open Mulligan](https://mulligan.boxd.sh/). Delete the files in a disposable
+Linux guest or choose a crash from the arrow menu. Press the yellow key.
+The guest answers from the same boot. Click the receipt for the two times.
 
-Everything a visitor sees comes from the machine or from the server that takes
-it back. When no machine can be had, the page plays a [recording](record.py)
-of a real visit and says that it is one.
+**Find a bug** takes you to a café. Ten things changed before the till
+charged 6,000 for an order that costs 8.00. Ask Mulligan to find the
+cause. You can inspect each trial, pick different changes and add your own.
+
+The guest and the café can run live. If a machine is unavailable, the page
+can play a [dated recording](record.py) for the built-in examples.
+It never substitutes a recording for a command or a custom search.
+The proof and measurements further down come from the linked lab runs.
 
 | Part | What it does |
 |---|---|
@@ -23,11 +28,17 @@ of a real visit and says that it is one.
 1. The server starts a machine from a fresh copy of one disk, reads what a first
    command would read, and marks it. It rewinds a few times before the first
    visitor, because the monitor [learns which pages to keep](../docs/design.md).
-2. A visitor gets the next free machine, or a place in the queue. They have five
-   minutes, and 75 seconds without a key or a click.
-3. "Mulligan" sends a rewind to the monitor. The page says "back" only after
-   a program inside has answered. It shows both times, as the server measured them.
-4. After each visitor the machine is rewound before anybody else gets it.
+2. Choosing an action asks for a machine. Visitors get the next free one
+   or a place in the queue. They can leave the queue for a recording.
+   Each live visit lasts at most five minutes, with a 75 second idle limit.
+3. The yellow key sends a rewind to the monitor. The [client](page/visit.js)
+   waits for the program inside to answer before it says the guest is back.
+   The server measures both times from the same start. The guest reply
+   includes the rewind. Neither includes the trip to the browser.
+4. If the connection or machine is lost, that ends the visit. The page
+   never resends a command on its own. A fresh visit starts separately.
+5. The server rewinds a guest before the next visitor can use it. A failed
+   guest is taken out of the pool.
 
 The search is [the one from the Python package](../docs/why.md). Each trial
 starts with a rewind and really runs its changes and the check. The page draws
@@ -43,6 +54,19 @@ same list of watched paths. A report can arrive before that list has
 downloaded. Keep the changes by index so the names can arrive later.
 [File tests](tests/files.mjs) check every cell against its path and replay
 the [recorded deletion](page/recorded/delete.json) through both views.
+
+## The page
+
+The [machine](page/machine.js) uses two stills and three sheets of
+intermediate poses. The first sheet covers the whole motion. The other
+two add frames on larger devices when the visitor reaches for a control.
+With reduced motion, it switches between stills. Sound is off until asked.
+
+Opening the [inspector](page/inspector.js) lets you use the shell, watch the
+files or read the last receipt. The terminal loads only when requested.
+The [PNG](page/slip.js) is drawn in the browser. It names the action and
+shows the measured times, released pages and boot comparison. A recording
+also carries its date. The image leaves out terminal text, paths and boot IDs.
 
 ## Read the lab results offline
 
@@ -73,15 +97,16 @@ The page gives everybody root in a machine, so the machine has to be the limit.
 - Messages from inside a machine count as written by a stranger. The server
   passes on only fields it knows, and the page never puts them in as HTML.
 - Terminal output above 256 KB a second is left out, and the page says how much.
-- One address gets two visits at once and 40 an hour.
+- One address gets two visits at once and 40 an hour. The queue holds up
+  to 200. Only the page’s own origin can open the socket.
 
 A visitor who writes too much in one go uses up the room beside the mark. The
 rewind then fails, the page says so, and the server builds a new machine.
 
-What stays open: virtax runs its monitor as root and without a sandbox of its
-own. Whoever finds a way out of a machine has the whole server, with the key of
-its control API. So that server should itself be a virtual machine, with no
-other account or key in it. The [limits of Mulligan](../docs/security.md) hold here too.
+The virtax monitor runs as root, without a sandbox of its own. Anyone
+who escapes a guest controls the server, including its API key. Run the
+server in its own virtual machine, with no other account or key in it.
+The [limits of Mulligan](../docs/security.md) hold here too.
 
 ## Run it
 
@@ -98,10 +123,26 @@ curl localhost:8080/state.json
 The first start takes some seconds for each machine. The page is on port 8080.
 
 `python demo/record.py http://localhost:8080 demo/page/recorded` makes the
-recordings again. [static.sh](static.sh) makes a copy of the page for any web
-server, so that it opens even when the machines are off.
+recordings again. For a local, recordings-only copy, run the following from
+the repository root, then open [the page](http://127.0.0.1:8000).
 
-## Not ours
+```sh
+demo/static.sh target/demo
+python3 -m http.server --bind 127.0.0.1 --directory target/demo 8000
+```
+
+The [static script](static.sh) includes the recordings and the list of
+changes. Without a server address it disables the live shell, custom
+changes and WebSocket connection.
+
+## Third-party assets
 
 [xterm.js](page/vendor/LICENSE) is under the MIT licence.
 [Familjen Grotesk and Commit Mono](page/fonts/OFL.txt) are under the SIL Open Font License.
+
+The marks identify the projects used here. They belong to their respective
+owners and imply no endorsement. Sources include [boxd](https://boxd.sh/favicon.svg),
+[virtax](https://virtax.dev/shared/logo-sprite.svg),
+[GitHub](https://brand.github.com/foundations/logo),
+[Python](https://www.python.org/community/logos/) and
+[pytest](https://github.com/pytest-dev/pytest/blob/main/doc/en/img/pytest_logo_curves.svg).

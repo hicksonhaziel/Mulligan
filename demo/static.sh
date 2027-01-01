@@ -14,6 +14,8 @@ mkdir -p "$out"
 cp -R "$here/page/." "$out"
 cp "$here/shop/changes.json" "$out"
 cp "$here/page/recorded/files.json" "$out"
-if [[ -n $server ]]; then
+if [[ -z $server ]]; then
+    sed -i 's|<meta charset="utf-8">|&\n  <meta name="recordings" content="only">|' "$out/index.html"
+else
     sed -i "s|<meta charset=\"utf-8\">|&\n<meta name=\"live\" content=\"$server\">|" "$out/index.html"
 fi
