@@ -197,8 +197,11 @@ def summary(
             "## Recorded on the installed virtax worker",
             "",
             "The checked recording contains 96 VM returns and nine full RAM comparisons. "
-            "The cause, test order, three diffs and patch decisions match the live process run. "
-            "This job starts no VM. The separate hosted VM trial stopped at processor verification.",
+            "The cause, test order, three diffs and patch decisions match the live process run.",
+            "",
+            "This review starts no VM. For a live VM, run the separate `try` workflow on GitHub. "
+            "[Intel and AMD runs, including the ones that stopped]"
+            "(https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/try/README.md).",
             "",
             "Open `shop.html` in the output directory (the `shop-review` artifact on GitHub) to step through the recording. "
             "The live answers, trials, three diffs and all 24 pytest orders are alongside it.",

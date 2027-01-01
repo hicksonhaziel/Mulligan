@@ -31,8 +31,10 @@ shows how often each edit preserves the sale and the receipt. Download
 The artifact also includes the live answers, diffs and each order's failures.
 
 The workflow needs no server or secrets. It starts no virtual machine.
-[Another workflow](../evidence/try/README.md) does, on GitHub's own machine,
-without the MCP client.
+A separate [`try` workflow](../.github/workflows/try.yml) runs a VM
+on GitHub's own machine without the MCP client. The review summary
+links to the [Intel and AMD runs](../evidence/try/README.md), including
+the ones that stopped.
 
 ## Try it on Linux
 
