@@ -32,7 +32,7 @@
 #sound { font-size: 16px; letter-spacing: -.012em; }
 #sound:hover { color: var(--muted); }
 #sound svg { width: 22px; height: 22px; stroke-width: 1.7; }
-#sound[aria-pressed=true] .muted, #sound[aria-pressed=false] .audible, #menu { display: none; }
+#sound[data-audible] .muted, #sound:not([data-audible]) .audible, #menu { display: none; }
 #jump, .popover {
   position: absolute;
   border-radius: 18px;

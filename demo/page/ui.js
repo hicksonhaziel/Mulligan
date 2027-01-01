@@ -41,16 +41,14 @@ export function setupSound() {
         }
       } else await context.suspend();
       on = !on;
-      button.setAttribute("aria-pressed", on);
-      $("sound-label").textContent = on ? "Sound on" : "Sound off";
+      button.toggleAttribute("data-audible", on);
+      $("sound-label").textContent = on ? "Mute sound" : "Enable sound";
       button.removeAttribute("title");
       sound("key");
     } catch {
-      $("sound-label").textContent = "No audio";
+      $("sound-label").textContent = "Retry sound";
       button.title = "Audio unavailable. Press to try again.";
-      button.setAttribute("aria-label", "Sound unavailable. Try again");
     } finally {
-      if (on) button.setAttribute("aria-label", "Sound");
       button.disabled = false;
     }
   });

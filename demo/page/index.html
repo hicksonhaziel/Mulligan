@@ -72,9 +72,9 @@
       <a href="#developers">Developers</a>
     </nav>
     <div class="utilities">
-      <button type="button" id="sound" aria-pressed="false" aria-label="Sound" data-early>
+      <button type="button" id="sound" aria-labelledby="sound-label" data-early>
         <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#speaker"/><path class="muted" d="m17 10 5 5m-5 0 5-5"/><path class="audible" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg>
-        <span id="sound-label">Sound off</span>
+        <span id="sound-label">Enable sound</span>
       </button>
       <a class="github" href="https://github.com/hicksonhaziel/Mulligan" target="_blank" rel="noopener" aria-label="GitHub repository">
         <img src="marks/github.svg" alt="" width="20" height="20">
@@ -98,10 +98,11 @@
         <span id="remaining" aria-hidden="true"></span>
       </div>
       <h1 id="headline"><span>Break this</span> <span>computer.</span></h1>
-      <button type="button" id="result" aria-label="Open the rewind receipt" aria-describedby="summary" hidden>
+      <button type="button" id="result" hidden>
         <span class="reading"><small>Rewind order</small><b id="result-order"></b></span>
         <span class="reading"><small>Linux reply</small><b id="result-answer"></b></span>
         <span class="stamp" id="result-boot"></span>
+        <span class="sr-only">Open the rewind receipt</span>
       </button>
       <span id="summary" class="sr-only" role="status"></span>
       <p id="pitch">Five minutes on a real Linux machine. One yellow key to undo it all.</p>
@@ -149,13 +150,13 @@
     </div>
   </section>
 
-  <div class="wide ledge">
+  <nav class="wide ledge" aria-label="Explore the machine">
     <a class="continue" href="#why"><svg aria-hidden="true"><use href="#down"/></svg><span class="long">Rewind a whole computer to find the change that broke one test.</span><span class="short">Rewind to find what broke a test.</span></a>
     <button type="button" id="disk-open" data-early title="Open the file map. Each dot in the print stands for one watched file."><span class="meter" aria-hidden="true"></span><span id="file-count">File map</span></button>
     <a class="on-virtax" href="https://virtax.dev" target="_blank" rel="noopener">Built on
       <svg viewBox="0 0 890 264.5" role="img" aria-label="virtax"><use href="marks/virtax.svg#lock_wave" width="890" height="264.5"/></svg>
     </a>
-  </div>
+  </nav>
 </div>
 
 <dialog id="inspector" aria-label="Machine inspector">
@@ -372,7 +373,7 @@
           <span class="mono">test_shop.py</span>
           <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/logs/virtax/result.jsonl">Full diffs <svg aria-hidden="true"><use href="#external"/></svg></a>
         </header>
-        <pre id="diff" aria-label="Patch" tabindex="0">-    prices["tea"] -= 1
+        <pre id="diff" role="group" aria-label="Patch" tabindex="0">-    prices["tea"] -= 1
 +    prices["tea"] = 3
      assert prices["tea"] == 2</pre>
         <p class="fresh">

@@ -66,7 +66,8 @@ Retrying an illustration or its data never sends a command to a machine.
 The [machine](page/machine.js) uses two stills and three sheets of
 intermediate poses. The first sheet covers the whole motion. The other
 two add frames on larger devices when the visitor reaches for a control.
-With reduced motion, it switches between stills. Sound is off until asked.
+With reduced motion, it switches between stills. **Enable sound** loads the
+mechanical effects. **Mute sound** turns them off again.
 The [server](server/app.py) labels WebP images and WOFF2 fonts explicitly,
 even on a minimal host and when serving a precompressed copy.
 
