@@ -121,6 +121,7 @@ export class Inspector {
   async load(path) {
     if (this.path === path && this.request) return;
     this.path = path;
+    if (!this.plan.files.length) $("name").textContent = "Loading file names…";
     const request = (this.request = {});
     try {
       const files = await read(path);
@@ -160,7 +161,8 @@ export class Inspector {
     if (!this.plan.files.length && this.path) this.load(this.path);
     this.fresh = 0;
     this.plan.back();
-    $("name").textContent = $("system").textContent = "";
+    $("name").textContent = this.request && !this.plan.files.length ? "Loading file names…" : "";
+    $("system").textContent = "";
     this.meter();
   }
 

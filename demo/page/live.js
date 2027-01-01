@@ -319,6 +319,7 @@ function receive(event) {
   switch (kind) {
     case "connecting":
       clearVisit();
+      if (!inspector.path) inspector.load("files.json");
       inspector.forgetReceipt();
       if ($("machine").dataset.phase === "lost") {
         words("One", "moment.", "The last visit ended. Waiting for a new machine to answer.");
@@ -491,7 +492,9 @@ setInterval(() => {
 
 window.addEventListener("pagehide", () => visit.end("release"));
 ready();
-inspector.load("files.json");
+// The live path list is large. It is needed only after a visitor starts.
+// A static reader can open the recorded map without ever starting a visit.
+if (recordingsOnly) inspector.load("files.json");
 function loadChanges() {
   read("changes.json").then((list) => search.show(list)).catch(() => search.unavailable(loadChanges));
 }

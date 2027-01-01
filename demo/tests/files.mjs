@@ -73,6 +73,8 @@ test("the print loses precisely the dots reported in the recorded deletion", () 
       beginPath() {}, moveTo() {}, arc() { shown++; }, fill() {},
     }),
   });
+  assert.equal(shown, paths.length, "opening artwork reflects the recorded file count");
+  assert.equal(map.gone(), 0);
   for (const [, e] of read("delete").events) {
     if (e.kind === "press") break;
     if (e.kind === "look") map.report(e);

@@ -1,3 +1,7 @@
+// The opening print is based on recorded/files.json. It has no say in
+// the live counter. That starts with the first watch report or path list.
+const recordedCount = 3030;
+
 // 1 + 3 + 5 + ... dots make a triangle. Centre a short last column
 // on the base so every interior point represents a file at the mark.
 export function dots(total) {
@@ -23,6 +27,7 @@ export class Print {
   constructor(canvas) {
     this.ctx = canvas.getContext("2d");
     this.points = [];
+    this.paint(new Uint8Array(recordedCount));
   }
 
   // Already-hidden, changed or removed files never invent a new dot.
@@ -38,7 +43,7 @@ export class Print {
       if (state[i] === 1) return;
       const w = 680 * x;
       const h = 950 * y;
-      const r = (5.1 + 2.5 * (x % 1)) * Math.sqrt(3030 / state.length);
+      const r = (5.1 + 2.5 * (x % 1)) * Math.sqrt(recordedCount / state.length);
       this.ctx.moveTo(w + r, h);
       this.ctx.arc(w, h, r, 0, Math.PI * 2);
     });

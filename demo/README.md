@@ -49,9 +49,11 @@ replays the four dated recordings. It checks that a delayed message cannot
 answer a later request. The [café tests](tests/trials.mjs) distinguish the
 five clean checks from the one trial with the remaining changes.
 
-The [file map](page/map.js) and [rewind symbol](page/files.js) use the
-same list of watched paths. A report can arrive before that list has
-downloaded. Keep the changes by index so the names can arrive later.
+Before a visit, the [rewind symbol](page/files.js) has one dot per
+[recorded path](page/recorded/files.json). The live path list downloads
+only when a visitor starts. The guest supplies the count and the changes
+for both the dots and the [file map](page/map.js). A report can arrive
+before the list, so the map keeps changes by index until the names arrive.
 [File tests](tests/files.mjs) check every cell against its path and replay
 the [recorded deletion](page/recorded/delete.json) through both views.
 
