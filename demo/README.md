@@ -55,7 +55,9 @@ runs an extra command or makes up a total.
 `./check page` tests the [visit](page/visit.js) with a simulated socket and
 replays the four dated recordings. It checks that a delayed message cannot
 answer a later request. The [café tests](tests/trials.mjs) distinguish the
-five clean checks from the one trial with the remaining changes.
+five clean checks from the one trial with the remaining changes. The
+[printer tests](tests/search.mjs) check that changing the selection and
+cancelling a queued search leave the previous trial labels intact.
 
 Before a visit, the [rewind symbol](page/files.js) has one dot per
 [recorded path](page/recorded/files.json). The live path list downloads

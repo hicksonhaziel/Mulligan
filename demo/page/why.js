@@ -9,6 +9,7 @@ function ticket(trial, label, custom) {
   const lines = trial.says.trim().split("\n");
   const amount = total(trial);
   const standard = !custom && lines[0] === "Corner Cafe" && lines.length === 5 && amount;
+  $("stamp").hidden = false;
   $("edition").textContent = label;
   $("items").hidden = !standard;
   $("farewell").hidden = !standard;
@@ -23,6 +24,19 @@ function ticket(trial, label, custom) {
   }
   print.classList.toggle("ok", trial.fine);
   $("stamp").textContent = trial.fine ? "Passed" : "Failed";
+}
+
+// Keep the current trial reader intact until the next search actually
+// begins. A different selection gives the same indices different names.
+function setAside() {
+  const visible = ["bill-pair", "inspect-all", "live-again", "trial-room", "counter", "feed"]
+    .map($).filter((field) => !field.hidden);
+  const prompt = ["cafe-source", "question", "challenge"].map((id) => [$(id), [...$(id).childNodes]]);
+  for (const field of visible) field.hidden = true;
+  return () => {
+    for (const field of visible) field.hidden = false;
+    for (const [field, content] of prompt) field.replaceChildren(...content);
+  };
 }
 
 function feed() {
@@ -122,16 +136,22 @@ export class Search {
   async samples() {
     try {
       const record = await read("recorded/why.json");
-      if (this.started || this.pending) return;
+      if (this.started) return;
       const trials = record.events.map(([, e]) => e).filter((e) => e.kind === "trial");
       this.baseline = trials[0];
       this.failure = trials.find((e) => e.kept.length === 10);
-      $("paper-source").textContent = `Recording · ${record.date}`;
-      $("counter").hidden = false;
-      this.sample(true, false);
+      if (!record.date || !this.failure || !this.baseline?.fine) throw new Error("Incomplete example");
+      this.sampleDate = record.date;
+      if (!this.pending) this.showSamples();
     } catch {
       if (!this.started) $("paper-source").textContent = "Example order";
     }
+  }
+
+  showSamples() {
+    $("paper-source").textContent = `Recording · ${this.sampleDate}`;
+    $("counter").hidden = false;
+    this.sample(true, false);
   }
 
   sample(wrong, animate = true) {
@@ -191,21 +211,21 @@ export class Search {
 
   start() {
     const chosen = this.rows.filter(({ input }) => input.checked);
-    if (this.busy || !chosen.length) return false;
-    this.used = chosen.map(({ change }) => change);
-    this.custom = this.used.length !== this.changes.length || chosen.some(({ custom }) => custom);
-    this.manual = chosen.some(({ custom }) => custom);
+    if (this.busy || this.pending || !chosen.length) return false;
+    const used = chosen.map(({ change }) => change);
+    const manual = chosen.some(({ custom }) => custom);
+    const custom = manual || used.length !== this.changes.length;
     $("edits").hidden = true;
     $("customise").setAttribute("aria-expanded", "false");
-    this.pending = true;
-    $("bill-pair").hidden = $("inspect-all").hidden = true;
-    $("live-again").hidden = true;
+    this.pending = { used, custom, manual, restore: setAside() };
     // Keep the feedback in view for visitors arriving from the edit list.
     // Once the run starts they can scroll and follow any trial themselves.
     const question = $("question");
     if (document.activeElement.matches(":focus-visible")) question.focus({ preventScroll: true });
     if (question.getBoundingClientRect().top < 0) question.scrollIntoView();
-    return this.ask({ name: "why", steps: this.used.map(({ runs }) => runs), custom: this.custom });
+    const accepted = this.ask({ name: "why", steps: used.map(({ runs }) => runs), custom });
+    if (!accepted) this.stop();
+    return accepted;
   }
 
   wait(text, ticket = null) {
@@ -232,7 +252,10 @@ export class Search {
   }
 
   begin(date) {
-    this.pending = false;
+    this.used = this.pending.used;
+    this.custom = this.pending.custom;
+    this.manual = this.pending.manual;
+    this.pending = null;
     this.started = this.active = true;
     this.trials = [];
     this.date = date;
@@ -248,7 +271,11 @@ export class Search {
     $("trials").replaceChildren();
     $("choose").value = 1;
     $("counter").hidden = $("compare").hidden = $("give-up").hidden = $("watch").hidden = true;
+    $("queue-paper").hidden = true;
+    $("feed").hidden = false;
     $("feed").disabled = true;
+    $("edition").textContent = "Waiting for the first trial";
+    $("items").hidden = $("output").hidden = $("farewell").hidden = $("stamp").hidden = true;
     $("paper-source").textContent = label;
     $("trial-room").hidden = true;
     $("availability").textContent = date ? "Playing the recorded search…" : "Rewinding between trials…";
@@ -355,13 +382,20 @@ export class Search {
       $("setup").hidden = Boolean(this.started);
       $("availability").textContent = text || "Search cancelled. Try again when ready.";
       $("give-up").hidden = $("watch").hidden = true;
-      this.pending = this.active = false;
-      $("question").textContent = "Try again.";
-      $("challenge").textContent = question;
-      $("finding").textContent = "Search interrupted.";
-      $("live-again").hidden = !text || !this.recordingsOnly;
-      if (this.started && !this.date) {
-        $("cafe-source").textContent = $("trial-source").textContent = $("paper-source").textContent = "Interrupted live run";
+      if (this.pending) {
+        this.pending.restore();
+        this.pending = null;
+        if (!this.started && this.sampleDate && $("counter").hidden) this.showSamples();
+      } else {
+        this.active = false;
+        $("question").textContent = "Try again.";
+        $("challenge").textContent = question;
+        $("finding").textContent = "Search interrupted.";
+        $("live-again").hidden = !text || !this.recordingsOnly;
+        if (!this.trials.length) $("edition").textContent = "No result";
+        if (!this.date) {
+          $("cafe-source").textContent = $("trial-source").textContent = $("paper-source").textContent = "Interrupted live run";
+        }
       }
     } else if (!this.started && this.rows.length) $("availability").textContent = this.initial;
     this.busy = false;
