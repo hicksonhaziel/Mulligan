@@ -57,6 +57,12 @@ the [recorded deletion](page/recorded/delete.json) through both views.
 
 ## The page
 
+The [startup script](page/early.js) remembers one early press while the
+controls load. Hiding the tab, leaving the page or waiting 12 seconds
+cancels it. [Startup tests](tests/start.mjs) cover these cases and direct
+links into the page. The [recorded views](page/lab.js) load separately.
+Retrying an illustration or its data never sends a command to a machine.
+
 The [machine](page/machine.js) uses two stills and three sheets of
 intermediate poses. The first sheet covers the whole motion. The other
 two add frames on larger devices when the visitor reaches for a control.

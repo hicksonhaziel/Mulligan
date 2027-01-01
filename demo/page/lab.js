@@ -1,6 +1,4 @@
 import { $, node, read } from "./ui.js";
-import { shopDemo } from "./shop.js";
-import { suite } from "./scale.js";
 
 function recipes() {
   const samples = [...document.querySelectorAll(".recipe")];
@@ -75,26 +73,64 @@ function timings({ replacement, rewind }) {
   inspect(0);
 }
 
-async function evidence() {
-  let data;
-  try {
-    data = await read("recorded/lab.json");
-  } catch {
-    const error = node("p", "The recorded trials could not load. ");
-    const retry = node("button", "Try again", "inline");
-    error.setAttribute("role", "alert");
-    error.append(retry);
-    $("proof-choices").append(error);
-    retry.onclick = () => {
-      error.remove();
-      evidence();
-    };
-    return;
+// A retry of the shared data restores every experiment that needs it.
+// After that each illustration has its own download and retry control.
+// None of these actions ever opens a socket or sends a guest command.
+function loadView(notes, label, load, show) {
+  let attempt = 0;
+  for (const p of notes) p.removeAttribute("data-lab");
+
+  function loading() {
+    for (const p of notes) {
+      p.textContent = `Loading ${label}…`;
+      p.hidden = false;
+    }
   }
-  shopDemo(data.shop);
-  timings(data);
-  suite(data.search);
+
+  async function open() {
+    // A failed module URL can stay failed until navigation. Use a fresh
+    // URL on an explicit retry and leave the running guest alone.
+    const suffix = attempt ? "?retry=" + attempt : "";
+    if (attempt) loading();
+    const timer = setTimeout(loading, 1800);
+    try {
+      const result = await load(suffix);
+      for (const p of notes) p.hidden = true;
+      show(result);
+    } catch {
+      attempt++;
+      for (const p of notes) {
+        const retry = node("button", "Try again", "inline");
+        retry.onclick = open;
+        p.replaceChildren(`Couldn’t load ${label}. `, retry);
+        p.hidden = false;
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  open();
 }
 
 recipes();
-evidence();
+const notices = (name) => [...document.querySelectorAll(`[data-lab="${name}"]`)];
+const shop = notices("shop");
+const search = notices("search");
+const timing = notices("timing");
+
+loadView([...timing, ...shop, ...search], "the recorded trials",
+  () => read("recorded/lab.json"),
+  (data) => {
+    timings(data);
+    loadView(shop, "the shop experiments",
+      (suffix) => import("./shop.js" + suffix),
+      (code) => code.shopDemo(data.shop));
+    loadView(search, "the search trials",
+      (suffix) => import("./scale.js" + suffix),
+      (code) => code.suite(data.search));
+  });
+
+loadView(notices("model"), "the 3D view",
+  (suffix) => import("./cutaway.js" + suffix),
+  (code) => code.illustration());

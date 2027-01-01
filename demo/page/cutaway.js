@@ -269,7 +269,7 @@ function cutaway(canvas, angle) {
   };
 }
 
-function illustration() {
+export function illustration() {
   const canvas = $("cutaway");
   const paint = cutaway(canvas, $("angle"));
   if (!paint) return;
@@ -287,5 +287,3 @@ function illustration() {
   $("chapters").hidden = canvas.parentElement.hidden = false;
   display(0);
 }
-
-illustration();

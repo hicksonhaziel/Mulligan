@@ -40,8 +40,6 @@
   <link rel="stylesheet" href="technical.css">
   <script defer src="early.js"></script>
   <script type="module" src="live.js"></script>
-  <script type="module" src="lab.js"></script>
-  <script type="module" src="cutaway.js"></script>
 </head>
 
 <body id="top">
@@ -224,6 +222,7 @@
             <button type="button" class="key" id="find" disabled><span>Find the cause</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span>Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div>
+          <p class="load-note" id="cafe-offline" hidden>The controls couldn’t load. <button type="button" class="inline">Reload the page</button></p>
           <div class="experiment-info">
             <p id="availability">Each trial rewinds your machine, undoing any terminal edits.</p>
             <button type="button" class="inline" id="give-up" hidden>Cancel</button>
@@ -248,7 +247,7 @@
               <span id="stamp">Failed</span>
             </div>
           </div>
-          <div id="counter" class="toggle">
+          <div id="counter" class="toggle" hidden>
             <button type="button" id="regular" aria-pressed="false">Before</button>
             <button type="button" id="wrong" aria-pressed="true">After</button>
           </div>
@@ -323,6 +322,7 @@
         <p class="price mono">test_shop.prices["tea"] = <strong id="price">2</strong></p>
       </div>
       <div class="proof-tests">
+        <p class="load-note" data-lab="shop" role="status" hidden></p>
         <div id="proof-choices" role="group" aria-label="Receipt experiments"></div>
         <p class="proof-answer" id="observation" role="status">Put just the price back and the test passes. Start clean, set just the price to 2 and the same assertion fails again.</p>
         <details>
@@ -347,7 +347,8 @@
         <h2 id="agent-title">Would you<br> merge this?</h2>
         <p class="lead">Your coding agent has a patch. Every receipt passes now. What happened to the sale?</p>
         <p class="lead">Mulligan’s MCP server lets the agent try all three patches from the same mark and check both tests. Your checkout stays untouched.</p>
-        <div class="options" id="patches" role="group" aria-label="Compare patches">
+        <p class="load-note" data-lab="shop" role="status" hidden></p>
+        <div class="options" id="patches" hidden role="group" aria-label="Compare patches">
           <button type="button" data-edit="replace" aria-pressed="true" disabled>Charge 3</button>
           <button type="button" data-edit="append" aria-pressed="false" disabled>Leave 4</button>
           <button type="button" data-edit="restore" aria-pressed="false" disabled>Restore in finally</button>
@@ -388,6 +389,7 @@
           <p class="lead">One test failed after 2,099 others. It passed 20 times alone. Mulligan cut the list in half, again and again.</p>
         </div>
       </div>
+      <p class="load-note" data-lab="search" role="status" hidden></p>
       <figure class="hunt" id="hunt" hidden>
         <figcaption>
           <span>Each dot is an earlier test, in run order.</span>
@@ -457,6 +459,7 @@
           </figcaption>
         </figure>
         <div class="lesson">
+          <p class="load-note" data-lab="model" role="status" hidden></p>
           <div class="options" id="chapters" role="group" aria-label="Rewind steps" hidden>
             <button type="button" aria-pressed="true">Mark</button>
             <button type="button" aria-pressed="false">Run</button>
@@ -496,6 +499,7 @@
             <div><p>Rewind in place</p><strong id="fast">23</strong> ms <small>median</small></div>
             <div><p>Replace from a mark</p><strong id="slow">641</strong> ms <small>median</small></div>
           </div>
+          <p class="load-note" data-lab="timing" role="status" hidden></p>
           <div id="timings" hidden>
             <div class="bars-pair" id="runs" aria-hidden="true"></div>
             <input id="measure-at" type="range" min="1" max="30" value="1" aria-label="Inspect timing by run number">
@@ -576,5 +580,6 @@ with machine.mark() as mark:
     </div>
   </div>
 </footer>
+<script type="module" async src="lab.js"></script>
 </body>
 </html>

@@ -94,6 +94,7 @@ function repairs(shop) {
     };
   }
   choose("replace");
+  $("patches").hidden = false;
 }
 
 export function shopDemo(shop) {

@@ -26,6 +26,7 @@ h2 + .lead { margin-top: 30px; }
   line-height: 1.2;
   color: #4a3507;
 }
+#why:has(#cafe-offline:not([hidden])) :is(.controls, .experiment-info) { display: none; }
 #customise svg { width: 15px; }
 #customise[aria-expanded=true] svg { transform: rotate(180deg); }
 #cafe-source { margin-bottom: 20px; }

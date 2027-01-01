@@ -100,6 +100,9 @@ code, pre, .mono { font: .87em/1.5 var(--code); letter-spacing: -.025em; }
 code { overflow-wrap: anywhere; }
 .inline, p a { text-decoration: underline; text-underline-offset: .19em; text-decoration-thickness: 1px; }
 .inline:hover, p a:hover { text-decoration-thickness: 2px; }
+.load-note { margin-block: 18px; font-size: 17px; line-height: 1.32; }
+.load-note button { min-height: 44px; }
+.load-note button:disabled { opacity: .6; }
 .text-button, .line-link { font-size: 18px; letter-spacing: -.023em; font-weight: 550; min-height: 44px; }
 .text-button:not(:disabled):hover span, .line-link:hover { text-decoration: underline; text-underline-offset: .25em; }
 .text-button svg { width: 1.23em; height: 1.23em; stroke-width: 2.2; }
