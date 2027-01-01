@@ -98,7 +98,7 @@
   <section class="wide hero" id="machine" aria-label="Rewind a Linux machine" data-phase="ready">
     <div class="intro">
       <div class="status" role="status">
-        <i class="led"></i><span id="state">A rewind key for failing tests</span>
+        <i class="led"></i><span id="state" data-recorded="Recorded demo · Linux">A rewind key for failing tests</span>
         <span id="remaining" aria-hidden="true"></span>
       </div>
       <h1 id="headline"><span>Break this</span> <span>computer.</span></h1>
@@ -109,8 +109,8 @@
         <span class="sr-only">Open the rewind receipt</span>
       </button>
       <span id="summary" class="sr-only" role="status"></span>
-      <p id="pitch">Five minutes on a real Linux machine. One yellow key to undo it all.</p>
-      <noscript><p>Enable JavaScript to use the live machine, or <a href="https://github.com/hicksonhaziel/Mulligan#try-it">try the local example</a>.</p></noscript>
+      <p id="pitch" data-recorded="Play a real Linux visit. Press the yellow key to see the recorded rewind.">Five minutes on a real Linux machine. One yellow key to undo it all.</p>
+      <noscript><p>Enable JavaScript to use this demo, or <a href="https://github.com/hicksonhaziel/Mulligan#try-it">try the local example</a>.</p></noscript>
       <div class="controls">
         <div class="split">
           <div class="key">
@@ -128,7 +128,7 @@
           </div>
         </div>
         <button type="button" class="text-button" id="secondary" data-early>
-          <svg aria-hidden="true"><use id="second-icon" href="#shell"/></svg><span id="second-word">Open terminal</span>
+          <svg aria-hidden="true"><use id="second-icon" href="#shell"/></svg><span id="second-word" data-recorded="Watch shell">Open terminal</span>
         </button>
       </div>
       <div class="notice" id="notice" hidden>
@@ -256,11 +256,11 @@
             <button type="button" id="give-up" class="text-button" hidden aria-label="Cancel search">
               <svg aria-hidden="true"><use href="#close"/></svg><span>Cancel</span>
             </button>
-            <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span>Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+            <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span data-recorded="See changes">Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div>
           <p class="load-note" id="cafe-offline" hidden>The controls couldn’t load. <button type="button" class="inline">Reload the page</button></p>
           <div class="experiment-info">
-            <p id="availability" role="status">Each trial rewinds your machine, undoing any terminal edits.</p>
+            <p id="availability" role="status" data-recorded="This copy plays a recorded search. Open the live demo to try your own changes.">Each trial rewinds your machine, undoing any terminal edits.</p>
             <button type="button" class="inline" id="inspect-all" hidden></button>
             <button type="button" class="inline" id="live-again" hidden>Try live</button>
             <button type="button" class="inline" id="watch" hidden>Leave line and play a recording</button>

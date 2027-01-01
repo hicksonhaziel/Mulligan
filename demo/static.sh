@@ -15,7 +15,14 @@ cp -R "$here/page/." "$out"
 cp "$here/shop/changes.json" "$out"
 cp "$here/page/recorded/files.json" "$out"
 if [[ -z $server ]]; then
-    sed -i 's|<meta charset="utf-8">|&\n  <meta name="recordings" content="only">|' "$out/index.html"
+    # Use the same labels the controls will restore after a recording.
+    # They must already be visible while the modules are still loading.
+    sed -E '
+        s|<meta charset="utf-8">|&\n  <meta name="recordings" content="only">|
+        s|data-phase="ready"|data-phase="off"|
+        s|(data-recorded="([^"]+)">)[^<]*<|\1\2<|g
+    ' "$here/page/index.html" >"$out/index.html"
 else
-    sed -i "s|<meta charset=\"utf-8\">|&\n<meta name=\"live\" content=\"$server\">|" "$out/index.html"
+    sed "s|<meta charset=\"utf-8\">|&\n  <meta name=\"live\" content=\"$server\">|" \
+        "$here/page/index.html" >"$out/index.html"
 fi

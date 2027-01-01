@@ -52,8 +52,9 @@ export class Search {
     this.rows = [];
     this.recordingsOnly = recordingsOnly;
     if (recordingsOnly) {
-      $("availability").textContent = "This copy plays a recorded search. Open the live demo to try your own changes.";
-      $("customise").querySelector("span").textContent = "See changes";
+      for (const label of [$("availability"), $("customise").querySelector("span")]) {
+        label.textContent = label.dataset.recorded;
+      }
       $("edits").querySelector("h3").textContent = "The ten changes";
       $("edits").querySelector("p").textContent = "Each trial tests a selection of these changes in order.";
       $("reset").hidden = $("own").hidden = $("test-edits").hidden = true;

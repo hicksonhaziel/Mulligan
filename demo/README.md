@@ -191,8 +191,10 @@ python3 -m http.server --bind 127.0.0.1 --directory target/demo 8000
 ```
 
 The [static script](static.sh) includes the recordings and the list of
-changes. Without a server address it disables the live shell, custom
-changes and WebSocket connection.
+changes. Without a server address it labels the recording in the HTML
+before the controls load. It disables the live shell, custom changes and
+WebSocket connection. The copy and its controls share the `data-recorded`
+labels in [the page](page/index.html).
 
 ## Third-party assets
 

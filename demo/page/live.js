@@ -88,16 +88,15 @@ function openTerminal() {
 
 function startButtons() {
   primary(selected === "delete" ? "trash" : selected, labels[selected], () => run({ name: selected }), true);
-  secondary("shell", recordingsOnly ? "Watch shell" : "Open terminal", openTerminal);
+  secondary("shell", recordingsOnly ? $("second-word").dataset.recorded : "Open terminal", openTerminal);
 }
 
 function ready() {
-  words("Break this", "computer.", recordingsOnly || date
-    ? "Play a real Linux visit. Press the yellow key to see the recorded rewind." : invitation);
+  words("Break this", "computer.", recordingsOnly || date ? $("pitch").dataset.recorded : invitation);
   startButtons();
   note();
   show(recordingsOnly ? "off" : "ready",
-    recordingsOnly ? "Recorded demo · Linux" : active ? "Live · Linux" : "A rewind key for failing tests");
+    recordingsOnly ? $("state").dataset.recorded : active ? "Live · Linux" : "A rewind key for failing tests");
 }
 
 function clearVisit(lost = false) {
