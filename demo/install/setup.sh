@@ -22,7 +22,7 @@ install -d "$to/demo"
     "$to/venv/bin/pip" install -q aiohttp==3.14.5 virtax==0.1.25 "$here/../../pytest-mulligan"
 for part in page server shop; do
     rm -rf "${to:?}/demo/$part"
-    cp -r "$here/../$part" "$to/demo/"
+    cp -R "$here/../$part" "$to/demo/"
 done
 install -m755 "$3" "$to/lookout"
 # aiohttp sends the packed copy beside a file to every browser that takes it.

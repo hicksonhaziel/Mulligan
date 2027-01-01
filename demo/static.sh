@@ -11,7 +11,7 @@ out=${1:?give a folder to write to}
 server=${2:-}
 
 mkdir -p "$out"
-cp -r "$here/page/." "$out"
+cp -R "$here/page/." "$out"
 cp "$here/shop/changes.json" "$out"
 cp "$here/page/recorded/files.json" "$out"
 if [[ -n $server ]]; then
