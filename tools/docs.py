@@ -2,8 +2,8 @@
 
 Relative links and GitHub links to main must lead to tracked files.
 Check headings, landing page anchors and references to SVG symbols.
-Links to other sites are not fetched. The numbers on the front page are
-computed again from the raw logs, so an old one cannot stay there.
+Links to other sites are not fetched. The timing table on the front page
+is checked against the raw logs, including run counts.
 """
 
 import re
@@ -91,16 +91,22 @@ def numbers() -> list[str]:
     def row(values: list[int]) -> str:
         # Nearest rank, as in the evidence pages.
         middle = statistics.median_low(values)
-        return f"{middle / 1000:.0f} ms | {max(values) / 1000:.0f} ms | {len(values)} |"
+        return f"{len(values)} runs | {middle / 1000:.0f} | {max(values) / 1000:.0f} |"
 
     jobs = microseconds("phase-6/logs/installed/commands.log", "elapsed_us")
     want = [
         row(microseconds("phase-6/logs/final/replacement.log", "checked_us")),
         row(microseconds("phase-6/logs/final/rewind.log", "checked_us")),
+        row(microseconds("phase-6/logs/final/rewind.log", "returned_us")),
         row(jobs[5:]),
     ]
     page = (ROOT / "README.md").read_text()
-    return [f"README.md: the logs say {text!r}" for text in want if text not in page]
+    # Match whole cells in order. A substring would accept 17 ms in place of 7 ms.
+    heading = "| Task | Median (ms) | Max (ms) |"
+    actual = re.findall(r"^\| [^|\n]+ · (\d+ runs \| \d+ \| \d+ \|)$", page, re.M)
+    if heading in page and actual == want:
+        return []
+    return ["README.md: expected timings in ms\n" + "\n".join([heading, *want])]
 
 
 def main() -> None:

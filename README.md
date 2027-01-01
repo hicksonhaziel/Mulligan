@@ -69,10 +69,13 @@ still be shared.
 Fork the repo, enable Actions in your fork and pick **Run workflow**.
 Neither workflow needs a server or secrets from you.
 
-| Pick | What runs | See a finished run |
-|---|---|---|
-| [**try**](.github/workflows/try.yml) · leave the field empty | Installs virtax on a GitHub runner. Rewinds a **real VM 65 times**, finds the price, puts the original programs back. Allow about 30 minutes. | [Intel and AMD, including the runs that stopped](evidence/try/README.md) |
-| [**review**](.github/workflows/review.yml) · bet on a repair | Runs the MCP client with process forks, checks its answers against a VM recording, then runs every order from scratch with plain pytest. | [All 24 orders](evidence/repairs/README.md#every-order-on-github) |
+- [**try**](.github/workflows/try.yml) · Leave the field empty. GitHub installs
+  virtax, rewinds a **real VM 65 times**, finds the price and puts the original
+  programs back. Allow about 30 minutes. [Intel and AMD logs, including the runs that stopped](evidence/try/README.md).
+- [**review**](.github/workflows/review.yml) · Bet on a repair. The MCP client
+  tries patches with process forks. The workflow checks its answers against a VM
+  recording, then runs [all 24 orders](evidence/repairs/README.md#every-order-on-github)
+  from scratch with plain pytest.
 
 ### Run your own machine
 
@@ -100,11 +103,13 @@ from one mark and compare **every test in the order** with an unedited run.
 The obvious way to stop charging 2 is to charge 3. It fixes every receipt.
 [Compare the three patches](https://mulligan.boxd.sh/#agent) over five runs each.
 
-| Edit | Receipt | Sale | Keep? |
-|---|---:|---:|---|
-| Charge 3 | 5/5 | **0/5** | No |
-| Leave 4 at the end | 0/5 | 5/5 | No |
-| Restore the old price in `finally` | 5/5 | 5/5 | Yes, for this order |
+| Edit | Receipt | Sale |
+|---|---:|---:|
+| Charge 3 | 5/5 | **0/5** |
+| Leave 4 at the end | **0/5** | 5/5 |
+| Restore the old price in `finally` | 5/5 | 5/5 |
+
+Only the last edit keeps the discount and fixes the receipt in this order.
 
 [96 VM returns](evidence/repairs/README.md) · [Exact diffs](evidence/repairs/logs/virtax/result.jsonl) · [Every trial](evidence/repairs/logs/virtax/trials.jsonl)
 
@@ -161,9 +166,10 @@ reproduced that result without a mark.
 
 | How we ran the 2,579 tests | What we learned | Time |
 |---|---|---:|
-| One process | [19 verdicts change](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) in each shuffle. One is a stopwatch test. | 72 s |
-| A rewind before every test | [Two orders agree](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) on all verdicts. Those runs took 48 and 55 minutes. | [15 min](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) for one order on six machines after tuning |
-| **Plain first, rewind for failures** | [14 of 29 no longer fail](evidence/phase-6/README.md#a-higher-limit-for-hot-pages), including one normally skipped test. | 122 s on one machine |
+| One process | [19 verdicts change](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) in each shuffle. One test uses a timer. | 72 s |
+| Rewind before every test | [Two orders agree](evidence/phase-6/README.md#the-whole-tortoise-orm-suite) on all verdicts. | 48 and 55 min |
+| Same, after tuning | One order on six machines. | [15 min](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) |
+| **Rewind for failures** | [14 of 29 no longer fail](evidence/phase-6/README.md#a-higher-limit-for-hot-pages) on one machine. 13 pass and one skips. | 122 s |
 
 **Run plain first.** Rewinding costs time. A changed verdict tells you
 where to look. It can also come from timing. And if an earlier test *hides*
@@ -242,15 +248,16 @@ before
 
 ## What a rewind costs
 
-Time from the order to reading a small file in the guest. One processor,
+We timed virtax’s own rollback example and our in-place rewind through
+the same check. The guest had to read back a small file. One processor,
 1 GiB, Alpine, in a nested lab on the [earlier core](evidence/phase-6/README.md#the-final-build-on-a-clean-install).
 
-| Task | Median | Max | Runs |
-|---|---:|---:|---:|
-| [Replace the machine from a saved point](evidence/phase-6/README.md#the-final-build-on-a-clean-install), virtax's own way, until a file reads back | 641 ms | 867 ms | 30 |
-| [Rewind the same machine](evidence/phase-6/README.md#the-final-build-on-a-clean-install), until the same file reads back | 23 ms | 216 ms | 30 |
-| The rewind order alone, in the same runs | 7 ms | 11 ms | 30 |
-| [A small command job](evidence/phase-6/README.md#installed-trial) including its rewind, after the first five | 14 ms | 28 ms | 95 |
+| Task | Median (ms) | Max (ms) |
+|---|---:|---:|
+| [Replace and read](evidence/phase-6/logs/final/replacement.log) · 30 runs | 641 | 867 |
+| [Rewind and read](evidence/phase-6/logs/final/rewind.log) · 30 runs | 23 | 216 |
+| [Rewind alone](evidence/phase-6/logs/final/rewind.log) in those same trials · 30 runs | 7 | 11 |
+| [Small job plus rewind](evidence/phase-6/README.md#installed-trial) after five warm-ups · 95 runs | 14 | 28 |
 
 These are different operations. A replacement can move to another server
 and keep a network. The first three in-place rewinds took about 200 ms
