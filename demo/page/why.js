@@ -1,5 +1,5 @@
 import { $, node, read, sound, time } from "./ui.js";
-import { explanation, sameSteps, total } from "./trials.js";
+import { explanation, flip, format, prices, sameSteps, total } from "./trials.js";
 
 const limit = 14;
 const question = $("challenge").textContent;
@@ -77,6 +77,14 @@ export class Search {
       $("reveal").textContent = visible ? "Hide commands" : "Show commands";
     };
     $("choose").oninput = () => this.inspect(Number($("choose").value) - 1);
+    $("inspect-all").onclick = () => {
+      $("finding").focus({ preventScroll: true });
+      $("trial-room").scrollIntoView();
+    };
+    this.switches = [[$("new-prices"), prices], [$("german"), format]];
+    for (const [button, step] of this.switches) {
+      button.onclick = () => this.inspect(flip(this.trials, this.trials[this.at].kept, step), true);
+    }
     $("prev").onclick = () => this.inspect(this.at - 1);
     $("after").onclick = () => this.inspect(this.at + 1);
     $("feed").onclick = () => {
@@ -174,6 +182,7 @@ export class Search {
     $("edits").hidden = true;
     $("customise").setAttribute("aria-expanded", "false");
     this.pending = true;
+    $("bill-pair").hidden = $("inspect-all").hidden = true;
     $("live-again").hidden = true;
     // Keep the feedback in view for visitors arriving from the edit list.
     // Once the run starts they can scroll and follow any trial themselves.
@@ -245,21 +254,35 @@ export class Search {
     $("tried").textContent = kept.length ? kept.map((i) => this.used[i].says).join(" · ") : "Clean mark · No changes";
     $("choose").setAttribute("aria-valuetext", `Trial ${number}, ${fine ? "passed" : "failed"}, ${kept.length} changes`);
     for (const example of $("examples").children) example.setAttribute("aria-pressed", Number(example.dataset.at) === index);
-    ticket(event, `Trial ${String(number).padStart(2, "0")} · ${kept.length} ${kept.length === 1 ? "step" : "steps"}`, this.manual);
+    const label = `Trial ${String(number).padStart(2, "0")} · ${kept.length} ${kept.length === 1 ? "step" : "steps"}`;
+    if (!$("bill-pair").hidden) {
+      for (const [button, step] of this.switches) {
+        button.setAttribute("aria-checked", kept.includes(step));
+      }
+      $("picked-trial").textContent = label;
+      $("picked-total").textContent = total(event) || "";
+      $("picked-outcome").textContent = fine ? "Passed" : "Failed";
+      $("picked-outcome").classList.toggle("pass", fine);
+    }
+    ticket(event, label, this.manual);
     if (animate) feed();
   }
 
   found(event) {
     this.active = false;
-    const [title, why, verdict, cause] = explanation(this.used, this.trials, event, !this.custom);
+    const { title, why, verdict, cause, compare } = explanation(this.used, this.trials, event, !this.custom);
     $("question").textContent = title;
     $("question").classList.add("answer");
     $("challenge").textContent = why;
-    $("finding").textContent = `${this.trials.length} trials, one mark.`;
+    $("finding").textContent = this.trials.length === 1 ? "One trial." : `${this.trials.length} trials, one mark.`;
     $("verdict").textContent = verdict || why;
     $("examples").replaceChildren();
     $("feed").disabled = !this.trials.length;
-    $("availability").textContent = "Inspect any trial below.";
+    $("availability").textContent = "";
+    const n = this.trials.length;
+    $("inspect-all").textContent = n === 1 ? "Inspect the trial ↓" : `Inspect all ${n} trials ↓`;
+    $("inspect-all").hidden = !n;
+    $("bill-pair").hidden = !compare;
     if (cause) {
       const picked = this.rows.filter(({ input }) => input.checked);
       cause.forEach((i) => picked[i].row.classList.add("cause"));
@@ -273,9 +296,9 @@ export class Search {
         $("examples").append(button);
       };
       add("Clean", []);
-      if (cause.length === 2 && !this.custom) {
-        add("Just the setting", [2]);
-        add("Just the prices", [7]);
+      if (compare) {
+        add("Just the setting", [format]);
+        add("Just the prices", [prices]);
       }
       add("Cause", cause);
       add("Remaining steps", this.trials.at(-1).kept);

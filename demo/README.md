@@ -42,7 +42,11 @@ The proof and measurements further down come from the linked lab runs.
 
 The search is [the one from the Python package](../docs/why.md). Each trial
 starts with a rewind and really runs its changes and the check. The page draws
-one column for each trial.
+one column for each trial. Once the search finds the two changes, flip the
+switches beside the printer. Each position points to a real trial. The
+[comparison](page/trials.js) needs four receipts that agree with the
+outcomes for the clean mark, each change alone and the pair. It never
+runs an extra command or makes up a total.
 
 `./check page` tests the [visit](page/visit.js) with a simulated socket and
 replays the four dated recordings. It checks that a delayed message cannot

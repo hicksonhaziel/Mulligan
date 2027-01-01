@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { explanation, total } from "../page/trials.js";
+import { explanation, flip, total } from "../page/trials.js";
 
 const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const used = read("../shop/changes.json");
@@ -12,7 +12,7 @@ const [, found] = events.at(-1);
 test("show the confirmations separately from the single remaining-steps trial", () => {
   assert.deepEqual(found.cause, [2, 7]);
   assert.equal(trials.length, 46);
-  const [title, why, verdict, cause] = explanation(used, trials, found, true);
+  const { title, why, verdict, cause } = explanation(used, trials, found, true);
   assert.deepEqual(cause, [2, 7]);
   assert.match(title, /Two changes/);
   assert.match(why, /German/);
@@ -27,17 +27,50 @@ test("show the confirmations separately from the single remaining-steps trial", 
 test("never infer an answer from an incomplete or contradictory sequence", () => {
   const broken = [...trials.slice(0, -4), ...trials.slice(-3)];
   for (const trace of [broken, [], trials.slice(0, -1)]) {
-    assert.equal(explanation(used, trace, found, true)[0], "Incomplete record");
+    assert.equal(explanation(used, trace, found, true).title, "Incomplete record");
   }
-  assert.equal(explanation(used, trials, { ...found, without: false }, true)[0], "Incomplete record");
+  assert.equal(explanation(used, trials, { ...found, without: false }, true).title, "Incomplete record");
   for (const reason of ["race or timing", "unstable confirmation"]) {
-    assert.equal(explanation(used, trials, { reason }, true)[0], "Unknown");
+    assert.equal(explanation(used, trials, { reason }, true).title, "Unknown");
   }
 });
 
 test("custom steps use the submitted labels, even with the same indices", () => {
   const steps = used.map((_, i) => ({ says: "step " + i }));
-  const [, why] = explanation(steps, trials, found, false);
+  const { why, compare } = explanation(steps, trials, found, false);
+  assert.ok(!compare);
   assert.equal(why, "step 2 → step 7");
   assert.equal(total({ says: "Done" }), undefined);
+});
+
+test("the two switches lead to four real trials and stay in sync with the graph", () => {
+  const { compare } = explanation(used, trials, found, true);
+  assert.ok(compare);
+  for (const trial of trials) {
+    for (const switchIndex of [2, 7]) {
+      const at = flip(trials, trial.kept, switchIndex);
+      const retained = [2, 7].filter((i) => (i === switchIndex) !== trial.kept.includes(i));
+      assert.deepEqual(trials[at].kept, retained);
+      assert.equal(trials[at].fine, retained.length !== 2);
+    }
+  }
+  assert.equal(flip(trials, [2, 7], 2) + 1, 34);
+  assert.equal(flip(trials, [2, 7], 7) + 1, 35);
+  assert.equal(flip(trials, [7], 7) + 1, 1);
+  assert.equal(flip(trials, [2], 7) + 1, 33);
+});
+
+test("no switch panel or claim about the individual changes without all four results", () => {
+  const price = trials.find((t) => t.kept.join() === "7");
+  for (const trace of [
+    trials.filter((t) => t !== price),
+    trials.map((t) => t === price ? { ...price, fine: false } : t),
+    trials.map((t) => t === price ? { ...price, says: "timeout" } : t),
+    trials.map((t, i) => i === 0 ? { ...t, fine: false } : t),
+    [{ ...price, says: "Total 100.00" }, ...trials],
+  ]) {
+    const answer = explanation(used, trace, found, true);
+    assert.ok(!answer.compare);
+    assert.doesNotMatch(answer.why, /either|separately|on its own/i);
+  }
 });

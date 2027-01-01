@@ -232,6 +232,19 @@
           <h2 id="question" tabindex="-1" aria-live="polite" aria-describedby="challenge">6,000 for <br>coffee?</h2>
           <p class="lead" id="setup">Two coffees and a slice of cake should cost 8.00. The café changes ten things. Now the register wants six thousand.</p>
           <p class="lead" id="challenge">A test catches the bad total. Which changes caused it? Mulligan rewinds the machine between guesses and tries a different set each time.</p>
+          <div id="bill-pair" role="group" aria-label="Compare trials with just these changes" hidden>
+            <div class="switches">
+              <button type="button" role="switch" aria-checked="false" id="new-prices">
+                <i aria-hidden="true"></i>New prices
+              </button>
+              <button type="button" role="switch" aria-checked="false" id="german">
+                <i aria-hidden="true"></i>German format
+              </button>
+            </div>
+            <p role="status" class="mono" id="picked-bill">
+              <span id="picked-trial"></span><b id="picked-total"></b><strong id="picked-outcome"></strong>
+            </p>
+          </div>
           <div class="controls">
             <button type="button" class="key" id="find" disabled><span>Find the cause</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
             <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span>Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
@@ -239,6 +252,7 @@
           <p class="load-note" id="cafe-offline" hidden>The controls couldn’t load. <button type="button" class="inline">Reload the page</button></p>
           <div class="experiment-info">
             <p id="availability">Each trial rewinds your machine, undoing any terminal edits.</p>
+            <button type="button" class="inline" id="inspect-all" hidden></button>
             <button type="button" class="inline" id="give-up" hidden>Cancel</button>
             <button type="button" class="inline" id="live-again" hidden>Try live</button>
             <button type="button" class="inline" id="watch" hidden>Leave line and watch a recording</button>
@@ -289,7 +303,7 @@
 
       <div id="trial-room" hidden>
         <header class="group-heading">
-          <h3 id="finding">Finding the cause…</h3>
+          <h3 id="finding" tabindex="-1">Finding the cause…</h3>
           <span class="mono" id="trial-source"></span>
         </header>
         <p id="verdict"></p>
@@ -305,11 +319,11 @@
             <span id="outcome"></span>
             <span id="trial-total"></span><span id="duration"></span>
           </div>
+          <div id="compare" hidden>
+            <span>Inspect</span>
+            <div id="examples"></div>
+          </div>
           <p id="tried"></p>
-        </div>
-        <div id="compare" hidden>
-          <span>Inspect</span>
-          <div id="examples"></div>
         </div>
         <p class="fine-print">Every trial starts at the same mark. The café accepts a total greater than zero and less than 50. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/demo/shop/receipt.py">Read the check</a></p>
       </div>
