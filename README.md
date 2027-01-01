@@ -193,6 +193,53 @@ sudo --preserve-env=VIRTAX_API,VIRTAX_API_KEY \
 the machine's memory with the mark at every tenth rewind. Run only
 [tests you trust](docs/security.md).
 
+## How it works
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/rewind-dark.svg">
+  <img src=".github/assets/rewind-light.svg" alt="A table in three steps: mark, one job, rewind. The job changes processors, devices, clocks, memory and disk, and the rewind puts all of them back. The notebook is outside the mark and keeps the result of the job.">
+</picture>
+</p>
+
+1. **Mark.** The monitor parks the processors, saves them and the devices, and
+   freezes memory as a layer. Later writes go to private pages. Disk writes go
+   to a scratch map in the storage server.
+2. **Run.** The test may drop the database or panic the kernel. Its result goes
+   to a notebook that is not part of the machine's memory.
+3. **Rewind.** The monitor parks the processors and drops the private pages.
+   Pages that every test writes stay, with their marked bytes copied back. The
+   scratch map is emptied. Processors, devices and clocks are put back, and the
+   processors run on.
+4. **Check.** Every rewind compares processors, devices and the pages it kept
+   with the mark. On request it compares all of memory too. At the first
+   difference the machine stays parked.
+
+If any step of a rewind fails after parking, the machine never runs again. It
+stays parked, not half restored. [Architecture](docs/architecture.md) follows one job through
+all the parts, and [State](docs/state.md) lists everything that goes back, with
+the function that does it.
+
+## The parts
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/parts-dark.svg">
+  <img src=".github/assets/parts-light.svg" alt="Your program sends jobs to mulligan-host, which writes them to the notebook. The agent in the machine reads them there, runs one job and rings the monitor, virtax-vmm. The monitor rewinds the machine with the kernel module for memory and the storage server for the disk.">
+</picture>
+</p>
+
+| Part | Where it runs | Directory |
+|---|---|---|
+| `mulligan-host` | the server, beside virtax. Owns the job queue, the deadlines and the report | [`runner/`](runner) |
+| `mulligan-agent` | inside the machine. Runs one job per mark | [`agent/`](agent) |
+| The notebook | 4 MiB of memory that both can write and no rewind touches | [`notebook/`](notebook) |
+| `pytest-mulligan` | Python client, pytest plugin, MCP server and `why` | [`pytest-mulligan/`](pytest-mulligan) |
+| `mulligan` | TypeScript client | [`sdk/typescript/`](sdk/typescript) |
+| `virtax-vmm`, `virtax-worker` | the server. `mark`, `rewind` and the scratch disk | [our virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) |
+
+virtax's memory module is used unchanged.
+
 ## What a rewind costs
 
 We timed virtax's own rollback example and our in-place rewind through
@@ -261,26 +308,6 @@ The same fault escaped both times.
 
 </details>
 
-## How it works
-
-1. **Mark.** The monitor parks the processors, saves them and the devices, and
-   freezes memory as a layer. Later writes go to private pages. Disk writes go
-   to a scratch map in the storage server.
-2. **Run.** The test may drop the database or panic the kernel. Its result goes
-   to a notebook that is not part of the machine's memory.
-3. **Rewind.** The monitor parks the processors and drops the private pages.
-   Pages that every test writes stay, with their marked bytes copied back. The
-   scratch map is emptied. Processors, devices and clocks are put back, and the
-   processors run on.
-4. **Check.** Every rewind compares processors, devices and the pages it kept
-   with the mark. On request it compares all of memory too. At the first
-   difference the machine stays parked.
-
-If any step of a rewind fails after parking, the machine never runs again. It
-stays parked, not half restored. [Architecture](docs/architecture.md) follows one job through
-all the parts, and [State](docs/state.md) lists everything that goes back, with
-the function that does it.
-
 ## Use it from code
 
 The same three calls in both languages, on the server that runs the machine,
@@ -326,19 +353,6 @@ const reply = await machine.jobs(
 them. [TypeScript](docs/typescript.md) has the calls above. Both have small
 [examples](examples). Any other language can speak
 [the line protocol](docs/notebook.md#adaptive-orders) of `mulligan-host`.
-
-## The parts
-
-| Part | Where it runs | Directory |
-|---|---|---|
-| `mulligan-host` | the server, beside virtax. Owns the job queue, the deadlines and the report | [`runner/`](runner) |
-| `mulligan-agent` | inside the machine. Runs one job per mark | [`agent/`](agent) |
-| The notebook | 4 MiB of memory that both can write and no rewind touches | [`notebook/`](notebook) |
-| `pytest-mulligan` | Python client, pytest plugin, MCP server and `why` | [`pytest-mulligan/`](pytest-mulligan) |
-| `mulligan` | TypeScript client | [`sdk/typescript/`](sdk/typescript) |
-| `virtax-vmm`, `virtax-worker` | the server. `mark`, `rewind` and the scratch disk | [our virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) |
-
-virtax's memory module is used unchanged.
 
 ## Documentation
 
