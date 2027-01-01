@@ -183,9 +183,9 @@ export class Search {
     else if (!this.pending && !this.active) label.textContent = "Machine busy";
   }
 
-  lock(busy, source) {
+  lock(busy, source, ticket) {
     this.busy = busy;
-    if (this.pending && !this.active) this.wait(source);
+    if (this.pending && !this.active) this.wait(source, ticket);
     this.enable();
   }
 
@@ -208,11 +208,27 @@ export class Search {
     return this.ask({ name: "why", steps: this.used.map(({ runs }) => runs), custom: this.custom });
   }
 
-  wait(text, canWatch = false) {
-    $("availability").textContent = text;
-    $("find").querySelector("span").textContent = "Connecting…";
+  wait(text, ticket = null) {
+    const slip = $("queue-paper");
+    if (ticket) {
+      $("queue-position").textContent = "#" + ticket.place;
+      $("queue-time").textContent = ticket.estimate;
+      if (slip.hidden) {
+        $("cafe-source").textContent = "Find the cause";
+        $("setup").hidden = true;
+        $("question").textContent = "In line.";
+        $("challenge").textContent = "Your search starts as soon as a machine is free.";
+        feed();
+      }
+    } else if (!slip.hidden) {
+      $("question").textContent = "One moment.";
+      $("challenge").textContent = question;
+    }
+    slip.hidden = !ticket;
+    $("availability").textContent = ticket ? `${ticket.line}. ${ticket.estimate}.` : text;
+    $("find").querySelector("span").textContent = ticket ? "Waiting…" : "Connecting…";
     $("give-up").hidden = false;
-    $("watch").hidden = !canWatch;
+    $("watch").hidden = !ticket?.canWatch;
   }
 
   begin(date) {
@@ -335,6 +351,8 @@ export class Search {
 
   stop(text) {
     if (this.active || this.pending) {
+      $("queue-paper").hidden = true;
+      $("setup").hidden = Boolean(this.started);
       $("availability").textContent = text || "Search cancelled. Try again when ready.";
       $("give-up").hidden = $("watch").hidden = true;
       this.pending = this.active = false;

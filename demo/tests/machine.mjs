@@ -28,6 +28,7 @@ function page({ phone, reduce, connection } = {}) {
     style: { setProperty() {} },
   };
   const elements = {
+    "queue-digits": { setAttribute(name, value) { this[name] = value; } },
     whole: { complete: true, naturalWidth: 1200, addEventListener() {} },
     flight: { getContext: () => ({ drawImage: (img) => frames.push(img.src) }) },
     studio: { addEventListener() {} },
@@ -39,7 +40,7 @@ function page({ phone, reduce, connection } = {}) {
   globalThis.document = { getElementById: (id) => elements[id] };
   loads = new Map();
   const machine = new Machine();
-  return { machine, frames };
+  return { machine, frames, digits: elements["queue-digits"] };
 }
 
 after(() => {
@@ -92,4 +93,15 @@ test("reduced motion uses stills, the large one always wins in either order", as
     }
     assert.deepEqual(frames, order[0] === print ? [print, photo] : [photo]);
   }
+});
+
+test("each of the two hundred places has a distinct display on the glass", () => {
+  const { machine, digits } = page();
+  const pictures = new Set();
+  for (let place = 1; place <= 200; place++) {
+    machine.showPlace(place);
+    assert.match(digits.d, /^(M\d+ \dh1v1h-1Z)+$/);
+    pictures.add(digits.d);
+  }
+  assert.equal(pictures.size, 200);
 });

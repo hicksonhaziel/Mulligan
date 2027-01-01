@@ -146,6 +146,7 @@
              data-print="studio/00-print.webp" alt="An ivory computer with a smiling amber screen and one big yellow rewind key.">
         <canvas id="flight" width="1032" height="882" aria-label="The computer in pieces around the rewind key." role="img"></canvas>
         <svg id="face" viewBox="0 0 13 10" aria-hidden="true">
+          <path id="queue-digits"/>
           <g class="smile">
             <g id="eyes"><path d="M1 0h2v4H1zm9 0h2v4h-2z"/></g>
             <path d="M0 6h1v1H0zM1 7h2v1H1zM3 8h7v1H3zm7-1h2v1h-2zm2-1h1v1h-1z"/>
@@ -178,6 +179,10 @@
   <div id="instrument-label"><span id="source"></span><span id="system"></span></div>
   <div class="instruments">
     <section id="terminal-view" aria-label="Linux terminal">
+      <div id="terminal-queue" hidden>
+        <svg viewBox="-2.5 0 18 10" aria-hidden="true"><use href="#queue-digits"/></svg>
+        <p>In line for a Linux machine</p>
+      </div>
       <div id="terminal"></div>
       <p id="shell-info">No network. This shell is disposable. Never paste secrets.</p>
     </section>
@@ -248,15 +253,17 @@
           </div>
           <div class="controls">
             <button type="button" class="key" id="find" disabled aria-busy="true"><span>Loading…</span><svg aria-hidden="true"><use href="#again"/></svg></button>
+            <button type="button" id="give-up" class="text-button" hidden aria-label="Cancel search">
+              <svg aria-hidden="true"><use href="#close"/></svg><span>Cancel</span>
+            </button>
             <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span>Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div>
           <p class="load-note" id="cafe-offline" hidden>The controls couldn’t load. <button type="button" class="inline">Reload the page</button></p>
           <div class="experiment-info">
             <p id="availability" role="status">Each trial rewinds your machine, undoing any terminal edits.</p>
             <button type="button" class="inline" id="inspect-all" hidden></button>
-            <button type="button" class="inline" id="give-up" hidden>Cancel</button>
             <button type="button" class="inline" id="live-again" hidden>Try live</button>
-            <button type="button" class="inline" id="watch" hidden>Leave line and watch a recording</button>
+            <button type="button" class="inline" id="watch" hidden>Leave line and play a recording</button>
           </div>
         </div>
         <div class="printer">
@@ -265,6 +272,11 @@
           <div class="print-window">
             <div id="print">
               <h3>Corner Cafe</h3>
+              <div id="queue-paper" hidden aria-hidden="true">
+                <p>Machine queue</p>
+                <b id="queue-position"></b>
+                <p id="queue-time"></p>
+              </div>
               <p id="edition">Example order</p>
               <dl id="items">
                 <div><dt>2 Coffee</dt><dd id="coffee">2.500,00</dd></div>

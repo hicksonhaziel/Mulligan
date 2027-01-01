@@ -96,12 +96,12 @@
 .notice { margin-top: 23px; max-width: 27em; font-size: 16px; line-height: 1.36; }
 .notice button { margin-left: .3em; }
 #machine:is([data-phase=broken],[data-phase=lost]) .led { background: var(--hurt); }
-#machine[data-phase=working] .led { background: #e39c06; animation: pulse .8s infinite alternate; }
+#machine:is([data-phase=working],[data-phase=queued]) .led { background: #e39c06; animation: pulse .8s infinite alternate; }
 #machine[data-phase=off] .led { background: #797b76; }
 #machine.recorded .led { background-color: transparent; border: 2px solid var(--ink); }
 #machine.recorded .status { font-weight: 600; }
 @keyframes pulse { to { opacity: .35; } }
-#machine[data-phase=working] #action:has([href="#again"]) svg { transform-origin: center; animation: spin 1.25s linear infinite; }
+#machine:is([data-phase=working],[data-phase=queued]) #action:has([href="#again"]) svg { transform-origin: center; animation: spin 1.25s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .stage {
@@ -167,6 +167,10 @@
   overflow: visible;
   filter: drop-shadow(0 0 4px #ffad232d);
 }
+#machine:not([data-phase=queued]) #queue-digits,
+#machine[data-phase=queued] :is(.smile, .frown) { display: none; }
+#machine[data-phase=queued] .notice { margin-block-start: .9em; }
+#machine[data-phase=queued] #next { display: block; min-height: 44px; margin-inline: 0; font-weight: 550; }
 #eyes { transition: transform .18s ease-out; }
 #eyes path { transform-origin: center 2px; animation: blink 6.4s infinite; }
 @keyframes blink { 0%, 28%, 31%, 81%, 84%, 100% { transform: none; } 29.5%, 82.5% { transform: scaleY(.09); } }
@@ -301,6 +305,8 @@
   #machine .gold #action { padding-inline: clamp(18px, 6.25vw, 34px); }
   #actions { text-align: left; }
   .notice { order: 3; margin: -4px auto 23px; width: 100%; font-size: 15px; text-wrap: balance; }
+  #machine[data-phase=queued] .notice { margin-block: -6px 10px; }
+  #machine[data-phase=queued] #next { margin-inline: auto; }
   .ledge { font-size: 14px; }
   .continue { gap: 6px; }
   .continue svg { width: 17px; height: 17px; }

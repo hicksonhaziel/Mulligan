@@ -43,7 +43,20 @@ body:has(dialog[open]) { overflow: hidden; }
 #source { color: white; }
 .instruments { flex: 1; min-height: 180px; position: relative; margin: 0 30px; }
 .instruments section { position: absolute; inset: 0; display: flex; flex-direction: column; }
+#terminal-queue {
+  position: absolute;
+  inset: 0 0 2.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: 16px var(--code);
+  text-align: center;
+}
+#terminal-queue svg { width: min(62%, 260px, 30dvh); fill: #ffc551; }
 #terminal { min-height: 0; flex: 1; }
+#terminal-queue:not([hidden]) + #terminal { visibility: hidden; }
 #terminal .xterm { height: 100%; }
 #terminal .xterm-viewport { background-color: var(--glass); scrollbar-color: #5c625e var(--glass); }
 #shell-info, .inspector-line { font-size: 16px; color: #c8cac7; font-weight: 400; }

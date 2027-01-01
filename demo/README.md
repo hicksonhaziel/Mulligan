@@ -29,7 +29,11 @@ The proof and measurements further down come from the linked lab runs.
    command would read, and marks it. It rewinds a few times before the first
    visitor, because the monitor [learns which pages to keep](../docs/design.md).
 2. Choosing an action asks for a machine. Visitors get the next free one
-   or a place in the queue. They can leave the queue for a recording.
+   or a place in the queue. The amber display and terminal show the place
+   reported by the server. A queued café search prints it on the paper.
+   The estimate assumes everyone uses all their time. It can change as
+   people leave. A visitor can give up their place to play a recording,
+   except for an interactive shell or a custom search.
    Each live visit lasts at most five minutes, with a 75 second idle limit.
 3. The yellow key sends a rewind to the monitor. The [client](page/visit.js)
    waits for the program inside to answer before it says the guest is back.

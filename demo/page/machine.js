@@ -11,6 +11,21 @@ const sheets = [
 const constrained = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
 const spare = () => navigator.deviceMemory <= 4 || matchMedia("(max-width: 700px)").matches;
 
+// Match the five-row pixels on the face. The # sign is two dots wider.
+const glyphs = {
+  "#": "01010/11111/01010/11111/01010",
+  0: "111/101/101/101/111",
+  1: "010/110/010/010/111",
+  2: "111/001/111/100/111",
+  3: "111/001/111/001/111",
+  4: "101/101/111/001/001",
+  5: "111/100/111/001/111",
+  6: "111/100/111/101/111",
+  7: "111/001/010/010/010",
+  8: "111/101/111/101/111",
+  9: "111/101/111/001/111",
+};
+
 export class Machine {
   constructor() {
     this.stage = $("device");
@@ -39,6 +54,24 @@ export class Machine {
     poster.addEventListener("error", prepare);
     still.addEventListener("change", () => this.go(this.target));
     this.gaze();
+  }
+
+  showPlace(place) {
+    const digits = `#${place}`;
+    const width = 1 + 4 * digits.length;
+    let x = 0, path = "";
+    for (const digit of digits) {
+      const rows = glyphs[digit].split("/");
+      rows.forEach((row, y) => {
+        for (let i = 0; i < row.length; i++) {
+          if (row[i] === "1") path += `M${x + i} ${y}h1v1h-1Z`;
+        }
+      });
+      x += rows[0].length + 1;
+    }
+    const scale = Math.min(1.38, 17 / width);
+    $("queue-digits").setAttribute("transform", `translate(6.5 5) scale(${scale}) translate(${-width / 2} -2.5)`);
+    $("queue-digits").setAttribute("d", path);
   }
 
   async fetch(n) {

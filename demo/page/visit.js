@@ -8,6 +8,18 @@ export const commands = {
   kill: "kill -9 -1",
 };
 
+// Positions and estimates come from the desk. A place can change
+// between reports. Never count down to a promised start in the browser.
+export function queueTicket({ place, seconds }, action) {
+  if (!Number.isSafeInteger(place) || place < 1 || !Number.isFinite(seconds) || seconds < 0) return null;
+  return {
+    place,
+    line: place === 1 ? "You’re next" : `No. ${place} in line`,
+    estimate: seconds < 60 ? "Estimated wait under 1 min" : `Estimated wait up to ${Math.ceil(seconds / 60)} min`,
+    canWatch: !action.custom && action.name !== "terminal",
+  };
+}
+
 const bytes = new TextEncoder();
 
 // A tape omits the actual boot ID. A live receipt can also check that

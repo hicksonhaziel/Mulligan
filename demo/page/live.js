@@ -1,7 +1,7 @@
 import { $, clock, count, setupSound, sound, time } from "./ui.js";
 import { Machine } from "./machine.js";
 import { Inspector } from "./inspector.js";
-import { Visit } from "./visit.js";
+import { queueTicket, Visit } from "./visit.js";
 import { Search } from "./why.js";
 
 const recordingsOnly = Boolean(document.querySelector("meta[name=recordings]"));
@@ -27,7 +27,7 @@ function words(first, last, body) {
   $("pitch").textContent = body;
 }
 
-function show(phase, status, message = "") {
+function show(phase, status, message = "", ticket = null) {
   source = date ? `Recording · ${date}` : status;
   notice = message || $("pitch").textContent;
   $("studio").classList.toggle("engaged", active || Boolean(date));
@@ -39,7 +39,7 @@ function show(phase, status, message = "") {
   if (visit.busy && $("physical").matches(":focus-visible")) awaitingKey = true;
   $("physical").disabled = visit.busy || phase === "lost";
   $("physical").setAttribute("aria-label", phase === "back" ? "Show the last rewind receipt" : "Press the yellow rewind key");
-  search.lock(visit.busy, source);
+  search.lock(visit.busy, source, ticket);
 }
 
 function primary(icon, text, click, more = false) {
@@ -331,14 +331,15 @@ function receive(event) {
       show("working", "Getting a computer…", "Waiting for a live machine.");
       break;
     case "queue": {
-      const { place, seconds } = event;
-      const line = place === 1 ? "You’re next" : `No. ${place} in line`;
-      const estimate = `All machines are busy. Estimated wait up to ${Math.ceil(seconds / 60)} min.`;
-      show("working", line, estimate);
-      const canWatch = !action.custom && action.name !== "terminal";
-      note(estimate, canWatch ? "Leave line and play a recording" : "", canWatch ? () => visit.record() : null);
+      const ticket = queueTicket(event, action);
+      if (!ticket) return visit.end("disconnected");
+      const { line, estimate, canWatch } = ticket;
+      // The heartbeat keeps the socket alive. Only announce a change.
+      if (source === line && notice === estimate) break;
+      machine.showPlace(ticket.place);
+      show("queued", line, estimate, ticket);
+      note(estimate + ".", canWatch ? "Leave line and play a recording" : "", canWatch ? () => visit.record() : null);
       primary("again", "Waiting…", null);
-      if (action.name === "why") search.wait(`${line}. ${estimate}`, canWatch);
       break;
     }
     case "yours":

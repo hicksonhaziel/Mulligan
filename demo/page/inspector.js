@@ -180,7 +180,9 @@ export class Inspector {
     const recorded = this.visit.mode === "tape";
     const canRewind = this.visit.phase === "ready" && (!recorded || this.canPlay);
     $("undo").disabled = !canRewind;
-    $("release").textContent = recorded ? "Leave recording" : "End visit";
+    const queued = this.visit.phase === "queued";
+    $("terminal-queue").hidden = !queued;
+    $("release").textContent = recorded ? "Leave recording" : queued ? "Leave line" : "End visit";
     $("release").hidden = ["ended", "idle"].includes(this.visit.phase);
     $("shell-info").textContent = recorded ? "Recorded output. This shell is read-only."
       : "Disposable Linux guest. No network. Never paste secrets.";

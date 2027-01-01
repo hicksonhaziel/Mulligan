@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, test } from "node:test";
-import { Visit, bootResult } from "../page/visit.js";
+import { Visit, bootResult, queueTicket } from "../page/visit.js";
 
 const original = { WebSocket, fetch, setTimeout, clearTimeout };
 const ready = { kind: "back", why: "start", same: true, order: 2, answer: 10 };
@@ -60,6 +60,28 @@ beforeEach(() => {
 afterEach(() => {
   visit.reset();
   Object.assign(globalThis, original);
+});
+
+test("queue estimates round up, with no promise of an immediate start", () => {
+  const guest = { name: "delete" };
+  assert.deepEqual(queueTicket({ place: 7, seconds: 313 }, guest), {
+    place: 7, line: "No. 7 in line", estimate: "Estimated wait up to 6 min", canWatch: true,
+  });
+  for (const seconds of [0, 1, 59]) {
+    const ticket = queueTicket({ place: 1, seconds }, guest);
+    assert.equal(ticket.line, "You’re next");
+    assert.equal(ticket.estimate, "Estimated wait under 1 min");
+  }
+  for (const [place, seconds] of [[0, 2], [1.5, 3], [1, -1], [1, NaN], [null, 0]]) {
+    assert.equal(queueTicket({ place, seconds }, guest), null);
+  }
+});
+
+test("a place in line cannot offer a recording for a custom search or interactive shell", () => {
+  const event = { place: 2, seconds: 60 };
+  assert.ok(queueTicket(event, { name: "why" }).canWatch);
+  assert.equal(queueTicket(event, { name: "why", custom: true }).canWatch, false);
+  assert.equal(queueTicket(event, { name: "terminal" }).canWatch, false);
 });
 
 function queue(action) {
