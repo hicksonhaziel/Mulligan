@@ -43,6 +43,7 @@ record suite phase-6 - $p scripts/live/check_suite.py logs/suite \
 record hot-limit phase-6 - $p scripts/live/check_limit.py logs/limit logs/suite/names.json
 record phase-7 phase-7 - $p scripts/check.py logs
 record phase-7-fixed phase-7 - $p scripts/check.py fixed rerun
+record film film - $p scripts/check.py
 record causes causes data/summary.txt $p scripts/check.py
 record repairs repairs data/summary.txt $p scripts/check.py
 record hosted-traces try data/summary.txt $p scripts/check.py

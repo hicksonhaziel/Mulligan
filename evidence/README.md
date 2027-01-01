@@ -3,6 +3,8 @@
 Each record links the raw observations to the environment that produced them.
 `./replay` in this directory recomputes the results from the raw logs, in a few
 seconds and without a virtual machine.
+The [film guide](film/README.md) matches the two terminals by timestamp
+and links each result to its log.
 Run the commands from the record directory. The two rollback rows use the same
 [release, guest and nesting](phase-0/README.md). Times include a checked guest read.
 
