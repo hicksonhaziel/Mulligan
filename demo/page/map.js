@@ -54,19 +54,29 @@ export class Plan {
     this.asleep = true;
     new ResizeObserver(() => this.lay()).observe(canvas);
     canvas.addEventListener("pointermove", (event) => this.point(event));
+    canvas.addEventListener("pointerdown", (event) => this.point(event));
     canvas.addEventListener("pointerleave", () => (label.textContent = ""));
   }
 
+  // The first report gives the number of watched files. Its deltas may
+  // arrive before the HTTP request for their names finishes.
+  expect(size) {
+    if (!Number.isSafeInteger(size) || size < 0 || size > 100000) return;
+    if (this.state.length === size) return;
+    this.state = new Uint8Array(size);
+    this.since = new Float64Array(size).fill(-1e9);
+    if (size !== this.files.length) this.files = [];
+  }
+
   show(files) {
+    this.expect(files.length);
     this.files = files;
-    this.state = new Uint8Array(files.length);
-    this.since = new Float64Array(files.length).fill(-1e9);
     this.lay();
   }
 
   lay() {
     const { clientWidth: w, clientHeight: h } = this.canvas;
-    if (!w || !this.files.length) return;
+    if (!this.draw || !w || !h || !this.files.length) return;
     const scale = devicePixelRatio || 1;
     this.canvas.width = w * scale;
     this.canvas.height = h * scale;
@@ -75,16 +85,16 @@ export class Plan {
     this.names = [];
     const items = blocks(this.files).map((one) => ({ ...one, weight: one.inside.length + 14 }));
     lay(items, 8, 8, w - 16, h - 16, (one, x, y, bw, bh) => {
-      const top = 17, pad = 5;
-      const iw = bw - pad * 2, ih = bh - pad - top;
+      const top = bh > 48 && bw > 40 ? 17 : 1, pad = top === 1 ? 1 : 5;
+      const iw = Math.max(1, bw - pad * 2), ih = Math.max(1, bh - pad - top);
       let step = Math.min(14, Math.sqrt((iw * ih) / one.inside.length));
-      while (step > 2 && Math.floor(iw / step) * Math.floor(ih / step) < one.inside.length) step -= 0.1;
+      while (step > 0.75 && Math.floor(iw / step) * Math.floor(ih / step) < one.inside.length) step -= 0.1;
       const across = Math.max(1, Math.floor(iw / step));
       const side = Math.max(1, step - Math.max(1, step * 0.18));
       one.inside.forEach((number, i) => {
         this.spots[number] = [x + pad + (i % across) * step, y + top + Math.floor(i / across) * step, side];
       });
-      this.names.push({ text: one.name, x: x + pad, y: y + 12, room: iw });
+      if (top > 1) this.names.push({ text: one.name, x: x + pad, y: y + 12, room: iw });
     });
     this.wake();
   }
@@ -98,7 +108,7 @@ export class Plan {
       });
     }
     if (names) this.fresh = names;
-    this.wake();
+    if (gone.length || changed.length || same.length) this.wake();
   }
 
   /** The machine is at its mark again. */
@@ -121,7 +131,7 @@ export class Plan {
   }
 
   wake() {
-    if (!this.asleep) return;
+    if (!this.draw || !this.asleep || !this.canvas.clientWidth) return;
     this.asleep = false;
     requestAnimationFrame((now) => this.paint(now));
   }
