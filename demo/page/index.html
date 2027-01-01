@@ -33,6 +33,7 @@
   <link rel="modulepreload" href="machine.js">
   <link rel="modulepreload" href="inspector.js">
   <link rel="modulepreload" href="why.js">
+  <link rel="preload" href="changes.json" as="fetch" crossorigin fetchpriority="low">
   <link rel="stylesheet" href="look.css">
   <link rel="stylesheet" href="page.css">
   <link rel="stylesheet" href="vendor/xterm.css">
@@ -246,12 +247,12 @@
             </p>
           </div>
           <div class="controls">
-            <button type="button" class="key" id="find" disabled><span>Find the cause</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="key" id="find" disabled aria-busy="true"><span>Loading…</span><svg aria-hidden="true"><use href="#again"/></svg></button>
             <button type="button" id="customise" disabled class="text-button" aria-expanded="false" aria-controls="edits"><span>Edit changes</span><svg aria-hidden="true"><use href="#chevron"/></svg></button>
           </div>
           <p class="load-note" id="cafe-offline" hidden>The controls couldn’t load. <button type="button" class="inline">Reload the page</button></p>
           <div class="experiment-info">
-            <p id="availability">Each trial rewinds your machine, undoing any terminal edits.</p>
+            <p id="availability" role="status">Each trial rewinds your machine, undoing any terminal edits.</p>
             <button type="button" class="inline" id="inspect-all" hidden></button>
             <button type="button" class="inline" id="give-up" hidden>Cancel</button>
             <button type="button" class="inline" id="live-again" hidden>Try live</button>

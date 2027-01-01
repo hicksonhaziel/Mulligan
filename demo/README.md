@@ -69,6 +69,10 @@ cancels it. [Startup tests](tests/start.mjs) cover these cases and direct
 links into the page. The [recorded views](page/lab.js) load separately.
 Retrying an illustration or its data never sends a command to a machine.
 
+The café preloads the [ten changes](shop/changes.json). A missing or
+incomplete list offers **Retry loading** on the main key. This fetches
+only the list. Press **Find the cause** to start a search.
+
 The [machine](page/machine.js) uses two stills and three sheets of
 intermediate poses. Small prints from the same camera sit under the face
 and the price wheel while the photographs load. If a photograph fails,

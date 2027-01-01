@@ -50,9 +50,12 @@ def destination(page: Path, path: str) -> Path | None:
             return (ROOT / path.removeprefix(prefix)).resolve()
     if re.match(r"[a-z]+:", path):
         return None
-    if page == SITE and path == "files.json":
-        # Served by the live machine or copied from the tape by static.sh.
-        path = "recorded/files.json"
+    if page == SITE:
+        # Both endpoints are also copied into static builds by demo/static.sh.
+        if path == "files.json":
+            path = "recorded/files.json"
+        elif path == "changes.json":
+            return ROOT / "demo/shop/changes.json"
     return (page.parent / path).resolve() if path else page
 
 

@@ -1,5 +1,5 @@
 import { $, node, read, sound, time } from "./ui.js";
-import { explanation, flip, format, prices, sameSteps, total } from "./trials.js";
+import { explanation, flip, format, prices, sameSteps, total, validChanges } from "./trials.js";
 
 const limit = 14;
 const question = $("challenge").textContent;
@@ -47,7 +47,7 @@ export class Search {
     }
     this.initial = $("availability").textContent;
     this.trials = [];
-    $("find").onclick = () => this.start();
+    $("find").onclick = () => this.changes ? this.start() : this.loadChanges();
     $("give-up").onclick = cancel;
     $("live-again").onclick = () => {
       if (recordingsOnly) return location.assign("https://mulligan.boxd.sh/#why");
@@ -94,7 +94,29 @@ export class Search {
     $("regular").onclick = () => this.sample(false);
     $("wrong").onclick = () => this.sample(true);
     $("counter").hidden = true;
+    this.loadChanges();
     this.samples();
+  }
+
+  async loadChanges() {
+    const find = $("find");
+    const label = find.querySelector("span");
+    const focused = find.matches(":focus-visible");
+    find.disabled = true;
+    find.setAttribute("aria-busy", "true");
+    label.textContent = "Loading…";
+    $("availability").textContent = this.initial;
+    const list = await read("changes.json").catch(() => null);
+    find.removeAttribute("aria-busy");
+    if (validChanges(list)) {
+      find.querySelector("use").setAttribute("href", "#arrow");
+      this.show(list);
+    } else {
+      $("availability").textContent = "The ten changes didn’t load. Check your connection.";
+      label.textContent = "Retry loading";
+      find.disabled = false;
+    }
+    if (focused && document.activeElement === document.body) find.focus({ preventScroll: true });
   }
 
   async samples() {
@@ -146,6 +168,8 @@ export class Search {
   }
 
   enable() {
+    // A visit starting or ending must leave the download button alone.
+    if (!this.changes) return;
     const n = this.rows.filter(({ input }) => input.checked).length;
     const disabled = !n || this.busy;
     $("find").disabled = $("test-edits").disabled = disabled;
@@ -153,18 +177,10 @@ export class Search {
     $("steps").disabled = $("reset").disabled = this.recordingsOnly || Boolean(this.busy);
     $("command").disabled = $("own").querySelector("button").disabled = this.busy || this.rows.length >= limit;
     $("customise").disabled = !this.rows.length || Boolean(this.busy);
-    if (!this.busy && n) $("find").querySelector("span").textContent = this.started ? "Run again" : "Find the cause";
-  }
-
-  unavailable(load) {
-    const retry = node("button", "Try again", "inline");
-    $("availability").textContent = "The café could not load. ";
-    $("availability").append(retry);
-    retry.onclick = () => {
-      $("availability").textContent = "Loading changes…";
-      load();
-    };
-    $("customise").disabled = true;
+    const label = $("find").querySelector("span");
+    if (!n) label.textContent = "Choose a step";
+    else if (!this.busy) label.textContent = this.started ? "Run again" : "Find the cause";
+    else if (!this.pending && !this.active) label.textContent = "Machine busy";
   }
 
   lock(busy, source) {

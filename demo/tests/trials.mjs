@@ -1,13 +1,29 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { explanation, flip, total } from "../page/trials.js";
+import { explanation, flip, total, validChanges } from "../page/trials.js";
 
 const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url)));
 const used = read("../shop/changes.json");
 const { events } = read("../page/recorded/why.json");
 const trials = events.map(([, event]) => event).filter((e) => e.kind === "trial");
 const [, found] = events.at(-1);
+
+test("the café needs all ten labelled commands before offering the search", () => {
+  assert.ok(validChanges(used));
+  for (const bad of [null, {}, [], used.slice(1), [...used, used[0]]]) {
+    assert.equal(validChanges(bad), false);
+  }
+  const step = used[4];
+  for (const row of [
+    null, {}, { ...step, says: 2 }, { ...step, says: " " },
+    { ...step, runs: {} }, { ...step, runs: "" }, { ...step, runs: "x".repeat(301) },
+  ]) {
+    const list = [...used];
+    list[4] = row;
+    assert.equal(validChanges(list), false);
+  }
+});
 
 test("show the confirmations separately from the single remaining-steps trial", () => {
   assert.deepEqual(found.cause, [2, 7]);

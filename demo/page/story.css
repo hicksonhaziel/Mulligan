@@ -37,6 +37,9 @@ h2 + .lead { margin-top: 30px; }
 #customise[aria-expanded=true] svg { transform: rotate(180deg); }
 #cafe-source { margin-bottom: 20px; }
 #find { min-width: 9.9em; }
+#find[aria-busy] { cursor: progress; }
+#find[aria-busy] svg { animation: spin 1.25s linear infinite; }
+#customise:disabled { color: #684800; }
 .printer {
   width: min(103%, 765px);
   justify-self: center;

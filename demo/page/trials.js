@@ -8,6 +8,14 @@ export function sameSteps(a, b) {
   return a.length === b.length && a.every((value, i) => b[i] === value);
 }
 
+// The ten presets also index the dated recording. A short list could
+// give a real trial the wrong label, even if every command were valid.
+export function validChanges(list) {
+  const text = (s) => typeof s === "string" && s.trim().length > 0;
+  return Array.isArray(list) && list.length === 10 &&
+    list.every((step) => text(step?.says) && text(step.runs) && Array.from(step.runs).length <= 300);
+}
+
 // In shop/changes.json these are the number format and the price list.
 // Only offer a switch when all four combinations have a matching receipt.
 export const format = 2, prices = 7;

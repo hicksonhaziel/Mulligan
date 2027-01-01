@@ -1,4 +1,4 @@
-import { $, clock, count, read, setupSound, sound, time } from "./ui.js";
+import { $, clock, count, setupSound, sound, time } from "./ui.js";
 import { Machine } from "./machine.js";
 import { Inspector } from "./inspector.js";
 import { Visit } from "./visit.js";
@@ -495,8 +495,4 @@ ready();
 // The live path list is large. It is needed only after a visitor starts.
 // A static reader can open the recorded map without ever starting a visit.
 if (recordingsOnly) inspector.load("files.json");
-function loadChanges() {
-  read("changes.json").then((list) => search.show(list)).catch(() => search.unavailable(loadChanges));
-}
-loadChanges();
 window.controlsReady?.();
