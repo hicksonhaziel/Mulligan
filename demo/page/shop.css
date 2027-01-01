@@ -177,10 +177,13 @@
 .repair-grid { grid-template-columns: 47% 53%; }
 .repair-grid .case { padding-right: 7%; }
 .protocol {
+  display: flex;
+  align-items: center;
   width: min(240px, 93%);
-  height: auto;
-  margin-bottom: 28px;
+  min-height: 44px;
+  margin-bottom: 24px;
 }
+.protocol img { width: 100%; height: auto; }
 #patches { margin: 32px 0 16px; }
 .repair-grid .fine-print { max-width: 27em; }
 .review {
@@ -256,9 +259,9 @@
   align-items: center;
   font-size: .93em;
 }
-.fresh a { text-decoration: none; }
+.fresh a { display: flex; align-items: center; gap: .55em; text-decoration: none; }
 .fresh strong { margin-left: auto; font: .95em var(--code); }
-.fresh img { filter: invert(1); }
+.fresh img { flex: none; }
 .review-notes { grid-column: 2; margin-top: 28px; max-width: 36em; font-size: clamp(16px, 1.26vw, 20px); color: var(--muted); }
 
 @media (max-width: 1060px) {

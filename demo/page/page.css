@@ -356,7 +356,8 @@
 #studio.dark #machine .led { border-color: var(--paper); }
 #studio.dark .github { border-color: #ffffff57; }
 #studio.dark .github:hover { background: #ffffff1a; }
-#studio.dark .github img { filter: invert(1); }
+.github img + img, .dark .github img:first-child { display: none; }
+.dark .github img + img { display: block; }
 #studio.dark .ledge { border-color: #ffffff3b; }
 #studio.dark .meter i { background: #b8b9b5; }
 #studio.dark .meter i.missing { background: #ff765e; opacity: .65; }

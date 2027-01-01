@@ -77,7 +77,9 @@
         <span id="sound-label">Sound off</span>
       </button>
       <a class="github" href="https://github.com/hicksonhaziel/Mulligan" target="_blank" rel="noopener" aria-label="GitHub repository">
-        <img src="marks/github.svg" alt="" width="20" height="20"><span>GitHub</span><svg aria-hidden="true"><use href="#external"/></svg>
+        <img src="marks/github.svg" alt="" width="20" height="20">
+        <img src="marks/github-white.svg" alt="" width="20" height="20">
+        <span>GitHub</span><svg aria-hidden="true"><use href="#external"/></svg>
       </a>
       <button type="button" id="menu" data-early aria-label="Navigation" aria-expanded="false" aria-controls="jump">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
@@ -343,7 +345,9 @@
   <section id="agent" class="repair" aria-labelledby="agent-title">
     <div class="wide repair-grid">
       <div class="case">
-        <img loading="lazy" src="marks/mcp.svg" alt="Model Context Protocol" width="267" height="39" class="protocol">
+        <a class="protocol" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">
+          <img loading="lazy" src="marks/mcp.svg" alt="Model Context Protocol" width="267" height="39">
+        </a>
         <h2 id="agent-title">Would you<br> merge this?</h2>
         <p class="lead">Your coding agent has a patch. Every receipt passes now. What happened to the sale?</p>
         <p class="lead">Mulligan’s MCP server lets the agent try all three patches from the same mark and check both tests. Your checkout stays untouched.</p>
@@ -371,7 +375,12 @@
         <pre id="diff" aria-label="Patch" tabindex="0">-    prices["tea"] -= 1
 +    prices["tea"] = 3
      assert prices["tea"] == 2</pre>
-        <p class="fresh"><img src="marks/github.svg" alt="" width="20" height="20"><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md#every-order-on-github">Fresh pytest orders on GitHub</a> <strong id="orders">0/6</strong></p>
+        <p class="fresh">
+          <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md#every-order-on-github">
+            <img src="marks/github-white.svg" alt="" width="20" height="20">Fresh pytest orders on GitHub
+          </a>
+          <strong id="orders">0/6</strong>
+        </p>
       </div>
       <p class="review-notes">The agent compares five edited runs to five untouched runs of the same order. Then a separate GitHub job runs every order in a fresh interpreter. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md">Follow all 96 VM returns</a></p>
     </div>
@@ -574,6 +583,7 @@ with machine.mark() as mark:
         <a href="https://github.com/hicksonhaziel/Mulligan#prior-work-and-our-contribution">Prior work</a>
         <a href="https://github.com/hicksonhaziel/Mulligan/tree/main/evidence">Evidence</a>
         <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/film/README.md">Film logs</a>
+        <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/demo/README.md#third-party-assets">Credits</a>
         <a href="https://github.com/hicksonhaziel/Mulligan">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <a class="event" href="https://virtax.dev/hackathon/">Built for the <img loading="lazy" src="marks/boxd.svg" width="22" height="22" alt="">boxd virtax hackathon</a>

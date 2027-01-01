@@ -147,11 +147,11 @@
   gap: 12px 26px;
   flex-wrap: wrap;
 }
-.credits > div { gap: clamp(16px, 2.4vw, 35px); }
+.credits > div { flex-wrap: wrap; gap: 2px clamp(14px, 1.8vw, 30px); }
 .credits a:not(.brand) { gap: 5px; letter-spacing: -.025em; min-height: 44px; }
 .credits a:not(.brand):hover { text-decoration: underline; text-underline-offset: .23em; }
 .credits a:not(.brand) svg { width: 1em; height: 1em; }
-.credits img { filter: brightness(.1); width: 1.06em; height: 1.06em; margin-left: 3px; }
+.credits img { background: var(--ink); border-radius: .28em; width: 1.28em; height: 1.28em; margin-left: 3px; padding: .1em; }
 @media (max-width: 1060px) {
   .mechanism .wide, .developers, .signoff .wide { padding-inline: 0; }
   .inside { grid-template-columns: 46% 54%; }
@@ -188,7 +188,14 @@
   .endline { align-items: flex-start; gap: 31px; flex-direction: column; }
   .endline h2 { font-size: clamp(30px, 8.59vw, 60px); }
   .credits { flex-direction: column; align-items: flex-start; }
-  .credits > div { gap: 24px; }
+  .credits > div { gap: 0 18px; }
+}
+@media (max-width: 490px) {
+  .credits > div {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: clamp(12px, 5.6vw, 28px);
+  }
 }
 @media (max-width: 360px) {
   .model figcaption { font-size: 11px; }

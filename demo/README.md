@@ -162,11 +162,12 @@ changes and WebSocket connection.
 [xterm.js](page/vendor/LICENSE) is under the MIT licence.
 [Familjen Grotesk and Commit Mono](page/fonts/OFL.txt) are under the SIL Open Font License.
 
-The marks identify the projects used here. They belong to their respective
-owners and imply no endorsement. Sources include [boxd](https://boxd.sh/favicon.svg),
-[virtax](https://virtax.dev/shared/logo-sprite.svg),
-[GitHub](https://brand.github.com/foundations/logo),
-[Python](https://www.python.org/community/logos/),
-[Model Context Protocol](https://modelcontextprotocol.io/),
-[PostgreSQL](https://www.postgresql.org/about/policies/trademarks/) and
-[pytest](https://github.com/pytest-dev/pytest/blob/main/doc/en/img/pytest_logo_curves.svg).
+These marks identify the projects used here. Each belongs to its owner.
+None implies sponsorship or endorsement.
+
+- [boxd](https://boxd.sh/favicon.svg) and [virtax](https://virtax.dev/shared/logo-sprite.svg) provide the machine and virtualisation platform.
+- The [Invertocat](https://brand.github.com/foundations/logo) links to the repository and the run results on GitHub.
+- Python and the [Python logo](https://www.python.org/community/logos/) are trademarks of the Python Software Foundation.
+- The [pytest logo](https://github.com/pytest-dev/pytest/blob/main/doc/en/img/pytest_logo_curves.svg) appears unchanged. © 2016–2017 Vasily Kuznetsov and [other members of the pytest design team](https://github.com/pytest-dev/design/blob/43bbb9b7c2fd484a60c6922b903ca76796b3f45b/AUTHORS), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- The [Model Context Protocol](https://modelcontextprotocol.io/) logo links to the project, under the [LF Projects trademark policy](https://lfprojects.org/policies/trademark-policy/).
+- PostgreSQL and the elephant logo (Slonik) are registered trademarks of the PostgreSQL Community Association of Canada. The logo identifies the database used in the Tortoise experiment under the [project’s trademark policy](https://www.postgresql.org/about/policies/trademarks/).
