@@ -1,6 +1,7 @@
 """Check the pages of this repository: links, anchors and headline numbers.
 
-A relative link must lead to a tracked file, and its anchor to a heading.
+Relative links and GitHub links to main must lead to tracked files.
+Check headings, landing page anchors and references to SVG symbols.
 Links to other sites are not fetched. The numbers on the front page are
 computed again from the raw logs, so an old one cannot stay there.
 """
@@ -13,6 +14,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "demo/page/index.html"
+REPO = "https://github.com/hicksonhaziel/Mulligan"
 LINK = re.compile(r"\]\(([^()\s]+(?:\([^()]*\))?)\)|(?:href|src|srcset)=\"([^\"]+)\"")
 FENCE = re.compile(r"^(```|~~~).*?^\1", re.S | re.M)
 
@@ -31,23 +34,45 @@ def anchors(text: str) -> set[str]:
     return found
 
 
+def destination(page: Path, path: str) -> Path | None:
+    """Resolve links to this checkout without fetching an external site."""
+    if path.rstrip("/") == "https://mulligan.boxd.sh":
+        return SITE
+    if path.rstrip("/") == REPO:
+        return ROOT / "README.md"
+    for prefix in (REPO + "/blob/main/", REPO + "/tree/main/"):
+        if path.startswith(prefix):
+            return (ROOT / path.removeprefix(prefix)).resolve()
+    if re.match(r"[a-z]+:", path):
+        return None
+    if page == SITE and path == "files.json":
+        # Served by the live machine or copied from the tape by static.sh.
+        path = "recorded/files.json"
+    return (page.parent / path).resolve() if path else page
+
+
 def links(tracked: set[Path]) -> list[str]:
     folders = {parent for path in tracked for parent in path.parents}
     bad = []
-    for page in sorted(p for p in tracked if p.suffix == ".md"):
+    for page in sorted(p for p in tracked if p.suffix == ".md" or p == SITE):
         text = page.read_text()
         for match in LINK.finditer(FENCE.sub("", text)):
             link = match[1] or match[2]
-            if re.match(r"[a-z]+:", link):
-                continue
             path, _, anchor = unquote(link).partition("#")
-            target = (page.parent / path).resolve() if path else page
+            target = destination(page, path)
+            if target is None:
+                continue
             where = f"{page.relative_to(ROOT)}: {link}"
             if target not in tracked and target not in folders:
                 bad.append(f"{where}: no such file in Git")
             elif anchor and target.suffix == ".md":
                 if anchor not in anchors(target.read_text()):
                     bad.append(f"{where}: no such heading")
+            elif anchor and target.suffix in {".html", ".svg"}:
+                if not re.search(
+                    rf"""\sid=["']{re.escape(anchor)}["']""", target.read_text()
+                ):
+                    bad.append(f"{where}: no such id")
             elif re.fullmatch(r"L\d+(-L\d+)?", anchor):
                 last = int(anchor.rpartition("L")[2])
                 if last > len(target.read_bytes().splitlines()):
@@ -84,10 +109,8 @@ def main() -> None:
     )
     tracked = {ROOT / name for name in listed.stdout.split("\0") if name}
     bad = links(tracked) + numbers()
-    print(
-        "\n".join(bad)
-        or f"{sum(p.suffix == '.md' for p in tracked)} pages, no bad link"
-    )
+    count = sum(p.suffix == ".md" for p in tracked)
+    print("\n".join(bad) or f"{count} Markdown pages and the demo, no bad link")
     sys.exit(bool(bad))
 
 

@@ -30,7 +30,8 @@ test_shop.py::test_receipt  reproduced
   replay fails the same way  5/5
 ```
 
-That is [the proof](evidence/causes/README.md). If replay trips a different
+[Turn the price dial](https://mulligan.boxd.sh/#proof) to inspect the four
+checks in [the proof](evidence/causes/README.md). If replay trips a different
 assertion, the answer is [**unknown**](#when-the-answer-is-unknown).
 
 Mulligan adds `mark` and `rewind` to [virtax](https://github.com/boxd-sh/virtax).
@@ -97,7 +98,7 @@ without editing your checkout. It can explain a failure, try several edits
 from one mark and compare **every test in the order** with an unedited run.
 
 The obvious way to stop charging 2 is to charge 3. It fixes every receipt.
-Look at how often the two tests pass over five runs per edit.
+[Compare the three patches](https://mulligan.boxd.sh/#agent) over five runs each.
 
 | Edit | Receipt | Sale | Keep? |
 |---|---:|---:|---|
@@ -152,7 +153,8 @@ test_explain_format_text
   × no default connection
 ```
 
-[55 trials, 469 seconds](evidence/phase-6/README.md#one-failure-from-its-full-history)
+[Step through the search](https://mulligan.boxd.sh/#scale). It took
+[55 trials and 469 seconds](evidence/phase-6/README.md#one-failure-from-its-full-history)
 on one machine. Remove either earlier test and the failure disappears.
 Swap them and it disappears again. [Plain QEMU](evidence/phase-6/logs/suite/alone-qemu.log)
 reproduced that result without a mark.
@@ -236,7 +238,7 @@ before
    Optionally compare all RAM. If a step fails after parking, the machine
    stays parked. A half-restored guest never gets another job.
 
-[Follow one job](docs/architecture.md) · [Rewind step by step](docs/design.md) · [Every restored field](docs/state.md)
+[Turn the machine](https://mulligan.boxd.sh/#how) · [Follow one job](docs/architecture.md) · [Rewind step by step](docs/design.md) · [Every restored field](docs/state.md)
 
 ## What a rewind costs
 
