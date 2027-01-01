@@ -125,7 +125,7 @@ loadView([...timing, ...shop, ...search], "the recorded trials",
     timings(data);
     loadView(shop, "the shop experiments",
       (suffix) => import("./shop.js" + suffix),
-      (code) => code.shopDemo(data.shop));
+      (code) => code.shopDemo(data.shop, data.flag));
     loadView(search, "the search trials",
       (suffix) => import("./scale.js" + suffix),
       (code) => code.suite(data.search));

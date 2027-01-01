@@ -103,8 +103,13 @@ and demo link. Both the image and the text omit commands, paths and boot IDs.
 
 **Who left the sale on?** lets you undo or replay just the price in
 [a recorded session](page/shop.js). Inspect the jobs and the failure
-fingerprint. **Would you merge this?** compares three repairs by the
-same agent. It shows the verdict for each test in the order and the
+fingerprint. **Same test. Same failure?** compares that pair with a
+[discount flag](../examples/leftovers/test_counter.py#L111-L124) that
+led to a different assertion on replay. Each vertical column on the
+yellow card represents one hex digit of the failure ID. A dot marks
+a one, high bit first. The [test](tests/failures.mjs) reads the pattern
+back. **Would you merge this?** compares three repairs by the same
+agent. It shows the verdict for each test in the order and the
 number of fresh orders that pass on GitHub.
 
 **2,099 suspects** plays the [search](page/scale.js) by trial, in the
@@ -119,9 +124,14 @@ back. Without the drawing the four steps stay visible as text.
 
 ## Read the lab results offline
 
-[The page data](page/recorded/lab.json) comes from three separate experiments.
+[The page data](page/recorded/lab.json) keeps four experiments separate.
 [Shop](../evidence/repairs/README.md) pairs the MCP trials on virtax with
-the fresh orders on GitHub. [Search](../evidence/phase-6/README.md#one-failure-from-its-full-history)
+the fresh orders on GitHub. [Flag](../evidence/causes/logs/leftovers/result.jsonl#L11)
+has one successful undo and a replay with a different failure ID.
+The IDs come from the logs. The line numbers come from the assertions
+in the two examples. Compare IDs within one run. Even a different file
+path can change [the result](../docs/changes.md).
+[Search](../evidence/phase-6/README.md#one-failure-from-its-full-history)
 contains every Tortoise trial in run order. [The 2,099 names](page/recorded/order.json)
 come from the plain shuffled run. Positions distinguish repeated names.
 The page leaves out test parameters. The search log gives the first four IDs

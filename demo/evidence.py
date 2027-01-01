@@ -6,6 +6,7 @@ microseconds here and round only when displaying a time.
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -79,12 +80,68 @@ def search(index: list[int]) -> list[dict[str, object]]:
     return jobs
 
 
+def assertion_line(example: str, expression: str) -> int:
+    # A trial stores a failure ID, not a traceback. Use the source for
+    # the line numbers printed beside it, and require a unique match.
+    path = HERE.parent / "examples" / example
+    [number] = [
+        i
+        for i, line in enumerate(path.read_text().splitlines(), 1)
+        if line.strip() == "assert " + expression
+    ]
+    return number
+
+
+def flag() -> dict[str, object]:
+    path = HERE.parent / "evidence/causes/logs/leftovers/result.jsonl"
+    rows = map(json.loads, path.read_bytes().splitlines())
+    [row] = [r for r in rows if r.get("label") == "wrong"]
+    proof = row["proof"]
+    assert row["victim"] == "test_counter.py::test_wrong_read"
+    assert proof["verdict"] == "unknown" and not proof["changes"]
+    assert proof["before"] == ["test_counter.py::test_wrong_change"]
+    [observed] = proof["observed"]
+    target = "test_counter.reduced"
+    assert observed["target"] == target
+    assert (observed["before"], observed["after"]) == ("false", "true")
+    trials = proof["trials"]
+    [original] = [t for t in trials if t["stage"] == "order"]
+    [undo] = [t for t in trials if t["stage"] == "try undo"]
+    [replay] = [t for t in trials if t["stage"] == "try replay"]
+    assert all(not t["refused"] for t in (original, undo, replay))
+    assert not original["edits"] and undo["edits"] == replay["edits"] == [target]
+    assert undo["results"] == ["p", "p"]
+    passed, first = original["results"]
+    [second] = replay["results"]
+    assert passed == "p" and first != second
+    assert all(re.fullmatch(r"f[0-9a-f]{64}", bit) for bit in (first, second))
+    # The original order also sets hidden.discount. The replay sets
+    # reduced alone and therefore takes the other arm of the test.
+    source = "leftovers/test_counter.py"
+    return {
+        "after": {
+            "result": first,
+            "line": assertion_line(source, 'not reduced, "failure in the order"'),
+        },
+        "replay": {
+            "result": second,
+            "line": assertion_line(
+                source, 'not reduced, "different failure after replay"'
+            ),
+        },
+    }
+
+
 def shop() -> dict[str, object]:
     path = SHOP / "virtax/trials.jsonl"
     rows = list(map(json.loads, path.read_bytes().splitlines()))
     proof = rows[1]["proof"]
     assert proof["verdict"] == "proved"
     [change] = proof["changes"]
+    assert proof["before"] == ["test_shop.py::test_sale"]
+    assert change["target"] == 'test_shop.prices["tea"]'
+    assert (change["before"], change["after"]) == ("3", "2")
+    line = assertion_line("leaky-suite/test_shop.py", "sum(prices.values()) == 3")
     result: dict[str, object] = {"change": change}
     # A different assertion has a different fingerprint, even if it failed.
     for step in ("alone", "after", "undo", "replay"):
@@ -97,11 +154,14 @@ def shop() -> dict[str, object]:
         ]
         assert len(chosen) == 5 and len({verdict for _, verdict in chosen}) == 1
         verdict = chosen[-1][1]
+        sample: dict[str, object] = {"jobs": [i for i, _ in chosen], "result": verdict}
         if step in ("after", "replay"):
-            assert verdict.startswith("f") and verdict == trials[0]["results"][-1]
+            assert re.fullmatch(r"f[0-9a-f]{64}", verdict)
+            assert verdict == trials[0]["results"][-1]
+            sample["line"] = line
         else:
             assert verdict == "p"
-        result[step] = {"jobs": [i for i, _ in chosen], "result": verdict}
+        result[step] = sample
 
     orders = list(
         map(json.loads, (SHOP / "github/orders.jsonl").read_bytes().splitlines())
@@ -131,6 +191,7 @@ def main() -> None:
     index, names = history()
     snapshot = {
         "shop": shop(),
+        "flag": flag(),
         "search": search(index),
         "rewind": timing("rewind"),
         "replacement": timing("replacement"),
@@ -147,7 +208,7 @@ def main() -> None:
                 )
         else:
             path.write_text(body)
-    print("Page evidence agrees with the shop, search and timing logs.")
+    print("Page evidence agrees with the shop, flag, search and timing logs.")
 
 
 if __name__ == "__main__":

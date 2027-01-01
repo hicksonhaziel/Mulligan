@@ -377,11 +377,52 @@
         </details>
       </div>
     </div>
-    <div class="unknown">
-      <h3>Sometimes the answer is <em>unknown.</em></h3>
-      <p>Undoing a flag rescued one test. Replaying that flag tripped a <strong>different</strong> assertion. The flag looked guilty. Mulligan refused to name it. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/causes/README.md#the-cases-that-must-fail">See that case</a></p>
-      <p>On <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/projects/README.md">20 published Python cases</a>, 11 failures reproduced. Three yielded a two-way proof. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/projects/followup.md#mdutils">A fourth</a> needed a new way to watch the working directory.</p>
-    </div>
+    <section id="unknown" aria-labelledby="match-title">
+      <div class="case comparison">
+        <p class="eyebrow">Recorded failures · 30 Dec 2026</p>
+        <h3 id="match-title">Same test.<br>Same failure?</h3>
+        <p class="lead">Undo a change and the test passes. Replay it and the test fails. Mulligan checks the line and the error message.</p>
+        <div id="compare-failures" class="toggle" role="group" aria-label="Compare the original failure and the replay" hidden>
+          <button type="button" class="case-choice" aria-pressed="true" id="flag-case">Discount flag</button>
+          <button type="button" class="case-choice" aria-pressed="false" id="price-case">Tea price</button>
+        </div>
+        <p class="load-note" data-lab="shop" role="status" hidden></p>
+      </div>
+      <div id="failures" hidden>
+        <div class="punch-card" role="img">
+          <div class="card-head">
+            <svg aria-hidden="true" viewBox="0 0 32 24"><use href="#rewind"/></svg>
+            <span id="test-name"></span>
+          </div>
+          <div class="strip"><div>Original<small class="prefix"></small><strong></strong></div>
+            <svg aria-hidden="true" viewBox="-.5 -.5 64 4"><path/></svg>
+          </div>
+          <div class="strip"><div>Replay<small class="prefix"></small><strong></strong></div>
+            <svg aria-hidden="true" viewBox="-.5 -.5 64 4"><path/></svg>
+          </div>
+          <div class="card-result"><span></span><b class="verdict"></b></div>
+        </div>
+      </div>
+      <div class="match-note">
+        <p id="match-answer" role="status">No. Replaying just the discount flag tripped a different assertion. Mulligan reported <strong>unknown</strong>.</p>
+        <details id="failure-details" hidden>
+          <summary>Inspect the failures</summary>
+          <p>The first <code>f</code> means failure. The dots show the rest of the ID, made from the <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/pytest-mulligan/mulligan/probe.py#L42-L49">stage, file, line and message</a> reported by pytest.</p>
+          <dl class="mono">
+            <dt>Original</dt><dd></dd>
+            <dt>Replay</dt><dd></dd>
+          </dl>
+          <p id="flag-links">The first test also set <code>hidden.discount</code>. Mulligan could see only <code>reduced</code>. Replaying it alone took the other branch.
+            <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/examples/leftovers/test_counter.py#L111-L124">Read the test</a> ·
+            <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/causes/logs/leftovers/result.jsonl#L11">Check the run</a></p>
+          <p id="price-links" hidden>The receipt expects the prices to add up to 3. Setting tea to 2 brought back the failure without running the sale.
+            <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/examples/leaky-suite/test_shop.py#L15-L16">Read the test</a> ·
+            <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/logs/virtax/trials.jsonl#L2">Check the run</a></p>
+        </details>
+        <p id="false-lead"><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/causes/README.md#the-cases-that-must-fail">See that case</a></p>
+      </div>
+    </section>
+    <p class="published">Of <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/projects/README.md">20 published Python cases</a>, 11 failures reproduced. Three yielded a two-way proof. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/projects/followup.md#mdutils">A fourth</a> needed a new way to watch the working directory.</p>
   </section>
 
   <section id="agent" class="repair" aria-labelledby="agent-title">

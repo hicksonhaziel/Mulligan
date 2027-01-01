@@ -24,7 +24,8 @@
         57,
         61
       ],
-      "result": "f1b474096fe8a4b34c1b1f36bcded534cdbc61f09451194562fdf54a969b7b62b"
+      "result": "f1b474096fe8a4b34c1b1f36bcded534cdbc61f09451194562fdf54a969b7b62b",
+      "line": 16
     },
     "undo": {
       "jobs": [
@@ -44,7 +45,8 @@
         59,
         63
       ],
-      "result": "f1b474096fe8a4b34c1b1f36bcded534cdbc61f09451194562fdf54a969b7b62b"
+      "result": "f1b474096fe8a4b34c1b1f36bcded534cdbc61f09451194562fdf54a969b7b62b",
+      "line": 16
     },
     "replace": {
       "diff": "--- a/test_shop.py\n+++ b/test_shop.py\n@@ -8,7 +8,7 @@\n \n \n def test_sale():\n-    prices[\"tea\"] -= 1\n+    prices[\"tea\"] = 3\n     assert prices[\"tea\"] == 2\n \n \n",
@@ -105,6 +107,16 @@
         true
       ],
       "orders": 6
+    }
+  },
+  "flag": {
+    "after": {
+      "result": "f2648cadbac710fc46213b2238a7b6e651d19a98486fb3bcf86c0b168aff99e8f",
+      "line": 122
+    },
+    "replay": {
+      "result": "f41611dbd384047fb7996d50a9c2efcacaf6476fad99b121d4d616b5b6ad11a21",
+      "line": 124
     }
   },
   "search": [

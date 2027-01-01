@@ -198,7 +198,34 @@ a bug, retrying failures will miss it.
 Undo alone can fool you. A visible flag fixed one failure when undone.
 Replaying it alone failed at a **different assertion**. Mulligan
 [refused the explanation](evidence/causes/README.md#the-cases-that-must-fail).
-It also refused a case where the change was inside an object it could not see.
+[Compare the two failures](https://mulligan.boxd.sh/#unknown). The
+[original test](examples/leftovers/test_counter.py#L111-L124) stops at
+line 122. The replay stops at line 124.
+
+<details>
+<summary><b>Make Mulligan say unknown</b></summary>
+
+After the [local setup](#try-it), try this order.
+
+```sh
+.venv/bin/mulligan local examples/leftovers --order /dev/stdin --prove <<'JSON'
+["test_counter.py::test_wrong_change", "test_counter.py::test_wrong_read"]
+JSON
+```
+
+Expect exit 1 and these lines in the report.
+
+```text
+test_counter.py::test_wrong_read  reproduced
+  after  test_counter.py::test_wrong_change
+  cause unknown  no tested change worked in both directions
+```
+
+Mulligan can see the flag `reduced`. The first test also changes a value
+inside an object the observer cannot read. That value decides which
+assertion runs. [Other orders to try](examples/leftovers).
+
+</details>
 
 - [Four changes, one failure](evidence/causes/README.md#four-changes-one-failure).
   Undoing any one of a Python value, a file, a PostgreSQL row and a setting
