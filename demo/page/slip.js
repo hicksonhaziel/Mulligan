@@ -3,17 +3,25 @@
 const ink = "#1c1d19";
 const stock = "#fffdf3";
 
+// A responsive image reports density-adjusted dimensions. Scale the
+// entire frame into the plate and let the canvas clip its margins.
+export function drawPoster(out, photo) {
+  if (!out || !photo.complete || !photo.naturalWidth) return false;
+  const w = out.canvas.width / .655;
+  const h = w * photo.naturalHeight / photo.naturalWidth;
+  out.fillStyle = "white";
+  out.fillRect(0, 0, out.canvas.width, out.canvas.height);
+  out.drawImage(photo, -w * .176, -h * .18, w, h);
+  return true;
+}
+
 function halftone(ctx, photo, x, y, width) {
   const plate = document.createElement("canvas");
   const cols = 144, rows = 133;
   plate.width = cols;
   plate.height = rows;
   const out = plate.getContext("2d");
-  if (!out || !photo.naturalWidth) return false;
-  const w = photo.naturalWidth * .655;
-  out.fillStyle = "white";
-  out.fillRect(0, 0, cols, rows);
-  out.drawImage(photo, photo.naturalWidth * .176, photo.naturalHeight * .18, w, w * rows / cols, 0, 0, cols, rows);
+  if (!drawPoster(out, photo)) return false;
   const data = out.getImageData(0, 0, cols, rows).data;
   const step = width / cols;
   ctx.beginPath();

@@ -6,7 +6,7 @@ import { runInNewContext } from "node:vm";
 // Run the small, dependency-free startup script with the clock stopped.
 // Never dispatch a real command, even for a click remembered during load.
 const source = readFileSync(new URL("../page/early.js", import.meta.url), "utf8");
-function page(hash = "", type = "navigate") {
+function page(hash = "", type = "navigate", prints = []) {
   const clicks = [], events = {}, timers = new Map(), window = {};
   let layout;
   const fields = {
@@ -24,7 +24,7 @@ function page(hash = "", type = "navigate") {
   };
   const document = {
     getElementById: (id) => fields[id],
-    querySelectorAll: () => [],
+    querySelectorAll: (selector) => selector.includes("img[data-print]") ? prints : [],
     addEventListener: listen,
   };
   runInNewContext(source, {
@@ -100,5 +100,39 @@ test("new links align through layout changes until the reader takes control", ()
     const view = page("#proof", type);
     view.resize();
     assert.deepEqual(view.clicks, []);
+  }
+});
+
+test("the ink print covers a late picture and substitutes for a missing one", () => {
+  function photo(complete, naturalWidth) {
+    const events = {};
+    const drawing = new Set();
+    return {
+      complete, naturalWidth, src: "photo.webp", srcset: "photo.webp 900w", dataset: { print: "ink.webp" },
+      events, drawing,
+      addEventListener: (name, fn) => { events[name] = fn; },
+      removeAttribute(name) { delete this[name]; },
+      style: { removeProperty() { delete this.backgroundImage; } },
+      classList: { add: (name) => drawing.add(name), remove: (name) => drawing.delete(name) },
+    };
+  }
+
+  const ready = photo(true, 900), late = photo(false, 0);
+  const absent = photo(true, 0), lost = photo(false, 0);
+  page("", "navigate", [ready, late, absent, lost]);
+  assert.equal(ready.src, "photo.webp");
+  assert.equal(ready.drawing.size, 0);
+  assert.equal(late.style.backgroundImage, 'url("ink.webp")');
+  assert.ok(late.drawing.has("printing"));
+  late.events.load();
+  assert.equal(late.style.backgroundImage, undefined);
+  assert.equal(late.drawing.size, 0);
+  assert.equal(late.srcset, "photo.webp 900w");
+  lost.events.error();
+  lost.events.error();
+  assert.ok(lost.drawing.has("paper-only"));
+  for (const image of [absent, lost]) {
+    assert.equal(image.src, "ink.webp");
+    assert.equal(image.srcset, undefined);
   }
 });

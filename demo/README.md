@@ -64,8 +64,14 @@ links into the page. The [recorded views](page/lab.js) load separately.
 Retrying an illustration or its data never sends a command to a machine.
 
 The [machine](page/machine.js) uses two stills and three sheets of
-intermediate poses. The first sheet covers the whole motion. The other
-two add frames on larger devices when the visitor reaches for a control.
+intermediate poses. Small prints from the same camera sit under the face
+and the price wheel while the photographs load. If a photograph fails,
+its print stays. With data saving enabled or a reported 2G connection,
+the computer breaks into a print of its parts. Animation downloads wait
+until the computer is in view or someone reaches for a control.
+One sheet covers the whole motion. Phones
+get a smaller version of that sheet and the broken pose. The other two
+sheets add frames on larger devices when the visitor reaches for a control.
 With reduced motion, it switches between stills. **Enable sound** loads the
 mechanical effects. **Mute sound** turns them off again.
 The [server](server/app.py) labels WebP images and WOFF2 fonts explicitly,

@@ -25,6 +25,21 @@
   container-type: inline-size;
 }
 .reader img { width: 100%; height: auto; }
+.reader:has(.paper-only)::before, .reader:has(.paper-only)::after {
+  content: "";
+  position: absolute;
+  inset: 9% 18% 12%;
+  background: var(--hurt);
+  border-radius: 5cqw;
+  box-shadow: 0 1.8cqw var(--glass), 1cqw 3cqw 3cqw #33250940;
+}
+.reader:has(.paper-only)::after {
+  inset: 18% 30% 42%;
+  background: #532613;
+  border: 2cqw solid #fffdf3;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3cqw var(--ink), 18cqw 0 0 -14cqw #fffdf3;
+}
 .window {
   position: absolute;
   width: 10.06%;
@@ -305,8 +320,8 @@
   .unknown { display: flex; flex-direction: column; gap: 16px; }
   #proof-choices button { grid-template-columns: 1.62em 1fr 1em 4.42em; font-size: 17px; gap: .32em; }
   .balance { width: min(95%, 330px); }
-  #dial { min-height: 44px; min-width: 44px; transform: translate(-50%,-50%); left: 67.3%; top: 74.1%; }
-  #dial:enabled:hover { transform: translate(-50%,-50%); }
+  #dial { min-height: 44px; min-width: 44px; translate: -50% -50%; left: 67.3%; top: 74.1%; }
+  #dial:enabled:hover { transform: none; }
   #dial:enabled::before { width: 8.84cqw; height: 8.84cqw; }
   #dial:enabled::after { width: .7cqw; height: 3.4cqw; left: calc(50% - .35cqw); top: calc(50% - 3.8cqw); }
   #diff { font-size: clamp(12px, 3.35vw, 15px); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 0; }

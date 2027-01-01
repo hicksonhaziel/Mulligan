@@ -23,6 +23,32 @@
     observer.observe(document.body);
   }
 
+  // Each print is a few kilobytes and uses the same camera as the
+  // photograph. The face and the price wheel stay on their glass.
+  for (const photo of document.querySelectorAll("img[data-print], .printer img")) {
+    const ink = photo.dataset.print;
+    const missing = () => photo.classList.add("paper-only");
+    const fallback = () => {
+      if (!ink) return missing();
+      photo.addEventListener("error", missing, { once: true });
+      photo.removeAttribute("sizes");
+      photo.removeAttribute("srcset");
+      photo.src = ink;
+    };
+    if (photo.complete) {
+      if (!photo.naturalWidth) fallback();
+      continue;
+    }
+    photo.addEventListener("error", fallback, { once: true });
+    if (!ink) continue;
+    photo.style.backgroundImage = `url("${ink}")`;
+    photo.classList.add("printing");
+    photo.addEventListener("load", () => {
+      photo.style.removeProperty("background-image");
+      photo.classList.remove("printing");
+    }, { once: true });
+  }
+
   function timeout() {
     if (ready || !byId("notice")) return;
     expired = true;

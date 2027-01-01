@@ -47,6 +47,9 @@ body, h1, h2, h3, h4, p, pre, figure, blockquote, dl, dd, fieldset { margin: 0; 
 body { overflow-wrap: break-word; }
 ::selection { background: #181b18; color: #ffd34a; }
 img, canvas { display: block; max-width: 100%; }
+img.printing { background: center / 100% 100% no-repeat; }
+img.printing, img[src$="-print.webp"] { image-rendering: pixelated; }
+img.paper-only { visibility: hidden; }
 svg { display: block; flex-shrink: 0; }
 .symbols { width: 0; height: 0; position: absolute; overflow: hidden; }
 a { color: inherit; text-decoration: none; }

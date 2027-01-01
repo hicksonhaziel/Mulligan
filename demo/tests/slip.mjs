@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { caption, shareable } from "../page/slip.js";
+import { caption, drawPoster, shareable } from "../page/slip.js";
 
 const result = {
   incident: "3,023 files gone", answer: "71 ms", same: "Same boot", issue: "Live session · One rewind",
@@ -42,4 +42,25 @@ test("keep the copy action when only text, only files, or neither can be shared"
     assert.equal(shareable(result, image, { share: assert.fail, canShare }), null);
   }
   assert.equal(shareable(result, image, { canShare: () => true }), null);
+});
+
+test("the full face lands in the same place for every responsive poster", () => {
+  let frame;
+  const out = {
+    canvas: { width: 144, height: 133 },
+    fillRect() {}, drawImage: (...args) => { frame = args; },
+  };
+  assert.equal(drawPoster(out, { complete: false }), false);
+  assert.equal(drawPoster(out, { complete: true, naturalWidth: 0 }), false);
+  assert.equal(frame, undefined);
+  for (const [naturalWidth, naturalHeight] of [[569, 486], [1229, 1050], [110, 94]]) {
+    const image = { complete: true, naturalWidth, naturalHeight };
+    assert.equal(drawPoster(out, image), true);
+    // Crop in the output plate, never in the source file's raw pixels.
+    assert.equal(frame.length, 5);
+    const [source, x, y, w, h] = frame;
+    assert.equal(source, image);
+    assert.equal(Math.round(x + w * .501), 71);
+    assert.equal(Math.round(y + h * .468), 54);
+  }
 });

@@ -21,19 +21,22 @@ export class Machine {
     this.loading = new Set();
     this.display = $("face");
     this.draw(0);
-    // Avoid taking bandwidth from the poster or type.
+    // A direct link from the README might never show the computer.
+    // Wait for both the poster and a view of the stage before downloading
+    // the animation. A deliberate press still calls prepare immediately.
+    const visible = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      visible.disconnect();
+      this.prepare(false);
+    });
+    const poster = $("whole");
     const prepare = () => {
-      if ($("whole").naturalWidth === 0) this.stage.classList.add("no-photo");
-      if (!constrained()) {
-        this.fetch(last);
-        if (!still.matches) this.fetch(0);
-      }
+      this.stage.classList.toggle("no-photo", poster.naturalWidth === 0);
+      visible.observe(this.stage);
     };
-    if ($("whole").complete) prepare();
-    else {
-      $("whole").addEventListener("load", prepare);
-      $("whole").addEventListener("error", prepare);
-    }
+    if (poster.complete) prepare();
+    poster.addEventListener("load", prepare);
+    poster.addEventListener("error", prepare);
     still.addEventListener("change", () => this.go(this.target));
     this.gaze();
   }
@@ -43,12 +46,18 @@ export class Machine {
     this.loading.add(n);
     const photo = new Image();
     photo.decoding = "async";
-    photo.fetchPriority = n === last ? "auto" : "low";
-    photo.src = n === last ? "studio/36.webp" : `studio/travel-${n + 1}.webp`;
+    photo.fetchPriority = typeof n === "number" && n < last ? "low" : "auto";
+    if (n === "print") photo.src = "studio/36-print.webp";
+    else if (n === last) photo.src = spare() ? "studio/36-small.webp" : "studio/36.webp";
+    else photo.src = n === 0 && spare() ? "studio/travel-small.webp" : `studio/travel-${n + 1}.webp`;
     try {
       await photo.decode();
-      if (n === last) this.images.set(n, { photo, x: 0, y: 0, w: photo.width, h: photo.height });
-      else {
+      if (n === last || n === "print") {
+        // Never replace a finished photograph with the smaller print.
+        if (n === "print" && this.images.has(last)) return;
+        this.images.set(last, { photo, x: 0, y: 0, w: photo.width, h: photo.height });
+        if (this.drawn === last) this.drawn = null;
+      } else {
         const w = photo.width / 3, h = photo.height / 4;
         sheets[n].forEach((frame, index) => {
           this.images.set(frame, { photo, x: index % 3 * w, y: Math.floor(index / 3) * h, w, h });
@@ -62,11 +71,13 @@ export class Machine {
 
   // One sheet covers the whole journey. The others fill in the gaps
   // on larger screens, after the visitor reaches for a control.
-  prepare() {
+  prepare(interactive = true) {
+    this.fetch("print");
+    if (constrained()) return;
     this.fetch(last);
-    if (still.matches || constrained()) return;
+    if (still.matches) return;
     this.fetch(0);
-    if (!spare()) {
+    if (interactive && !spare()) {
       this.fetch(1);
       this.fetch(2);
     }
