@@ -2,7 +2,7 @@ import { $, count, node, read, sound, time } from "./ui.js";
 import { Plan } from "./map.js";
 import { Print } from "./files.js";
 import { bootResult } from "./visit.js";
-import { printSlip } from "./slip.js";
+import { caption, printSlip, shareable } from "./slip.js";
 
 const tabs = [...document.querySelectorAll("[data-view]")];
 const panel = $("inspector");
@@ -19,6 +19,7 @@ export class Inspector {
     for (const tab of tabs) tab.onclick = () => this.open(tab.dataset.view);
     $("dismiss").onclick = () => panel.close();
     $("undo").onclick = press;
+    $("copy-result").onclick = () => copyResult(this.receipt, this);
     $("release").onclick = () => {
       panel.close();
       visit.end("release");
@@ -189,9 +190,7 @@ export class Inspector {
     if (!this.receipt) return;
     this.receipt = null;
     $("boot").textContent = "";
-    const link = $("save");
-    if (link.href) URL.revokeObjectURL(link.href);
-    link.removeAttribute("href");
+    clearPrint();
     tabs.find((tab) => tab.dataset.view === "receipt").disabled = true;
     if (panel.open && this.view === "receipt") this.open("terminal");
   }
@@ -210,11 +209,49 @@ export class Inspector {
     $("same").classList.toggle("unverified", !verified);
     $("boot").textContent = verified && boot ? `Boot ID · ${boot}` : "";
     tabs.find((tab) => tab.dataset.view === "receipt").disabled = false;
-    const link = $("save");
-    if (link.href) URL.revokeObjectURL(link.href);
-    link.removeAttribute("href");
+    clearPrint();
     if (panel.open && this.view === "receipt") prepareDownload(this.receipt, this);
     return stamp;
+  }
+}
+
+const privacy = $("privacy").textContent;
+let copyTimer;
+
+function clearPrint() {
+  clearTimeout(copyTimer);
+  $("copy-result").querySelector("span").textContent = "Copy result";
+  $("copy-result").hidden = false;
+  $("share-file").hidden = $("save").hidden = $("copy-by-hand").hidden = true;
+  $("copy-by-hand").textContent = "";
+  $("privacy").textContent = privacy;
+  $("share-file").onclick = null;
+  const link = $("save");
+  if (link.href) URL.revokeObjectURL(link.href);
+  link.removeAttribute("href");
+}
+
+async function copyResult(receipt, owner) {
+  const text = caption(receipt);
+  const label = $("copy-result").querySelector("span");
+  clearTimeout(copyTimer);
+  try {
+    await navigator.clipboard.writeText(text);
+    if (receipt !== owner.receipt) return;
+    $("copy-by-hand").hidden = true;
+    $("privacy").textContent = privacy;
+    label.textContent = "Copied";
+    copyTimer = setTimeout(() => { label.textContent = "Copy result"; }, 2200);
+  } catch {
+    if (receipt !== owner.receipt) return;
+    const manual = $("copy-by-hand");
+    manual.textContent = text;
+    manual.hidden = false;
+    $("privacy").textContent = "Copy the text below.";
+    if (panel.open && owner.view === "receipt") {
+      manual.focus();
+      window.getSelection()?.selectAllChildren(manual);
+    }
   }
 }
 
@@ -230,6 +267,26 @@ function prepareDownload(receipt, owner) {
       link.download = "mulligan-receipt.png";
       link.href = URL.createObjectURL(blob);
       link.hidden = false;
+
+      const data = shareable(receipt, blob);
+      // Keep the text action if the visitor has reached it during encoding.
+      const copy = $("copy-result");
+      if (!data || copy.matches(":focus, :active") || !$("copy-by-hand").hidden) return;
+      const share = $("share-file");
+      copy.hidden = true;
+      share.hidden = false;
+      // The native sheet must open directly from an explicit press.
+      share.onclick = async () => {
+        try {
+          await navigator.share(data);
+        } catch (error) {
+          if (error.name === "AbortError" || receipt !== owner.receipt) return;
+          share.hidden = true;
+          copy.hidden = false;
+          $("privacy").textContent = "Sharing unavailable. Save the image or copy the result.";
+          if (panel.open && owner.view === "receipt") copy.focus();
+        }
+      };
     });
   } catch {
     // A browser can disable canvas readback. The receipt stays readable.

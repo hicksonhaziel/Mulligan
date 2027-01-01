@@ -113,3 +113,22 @@ export function printSlip(receipt, photo) {
   label("mulligan.boxd.sh", 540, 1202, 40, true);
   return paper;
 }
+
+// Share a fixed set of receipt fields. Leave the preview address, terminal,
+// file names and boot IDs out of both the caption and the PNG.
+export function caption({ issue, incident, answer, same }) {
+  const boot = same === "Same boot" ? " on the same boot." : `. ${same}.`;
+  return `Mulligan · ${issue}\n${incident}. Linux answered in ${answer}${boot}\n` +
+    "Timed at the server. Break this computer. https://mulligan.boxd.sh/";
+}
+
+export function shareable(receipt, image, browser = navigator) {
+  try {
+    if (!browser.share || !browser.canShare) return null;
+    const files = [new File([image], "mulligan-receipt.png", { type: "image/png" })];
+    const data = { files, text: caption(receipt) };
+    return browser.canShare({ files }) && browser.canShare(data) ? data : null;
+  } catch {
+    return null;
+  }
+}

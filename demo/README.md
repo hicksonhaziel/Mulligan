@@ -75,7 +75,9 @@ Opening the [inspector](page/inspector.js) lets you use the shell, watch the
 files or read the last receipt. The terminal loads only when requested.
 The [PNG](page/slip.js) is drawn in the browser. It names the action and
 shows the measured times, released pages and boot comparison. A recording
-also carries its date. The image leaves out terminal text, paths and boot IDs.
+also carries its date. **Share PNG** opens the device’s share sheet where
+file sharing is supported. Elsewhere **Copy result** gives you the caption
+and demo link. Both the image and the text omit commands, paths and boot IDs.
 
 **Who left the sale on?** lets you undo or replay just the price in
 [a recorded session](page/shop.js). Inspect the jobs and the failure

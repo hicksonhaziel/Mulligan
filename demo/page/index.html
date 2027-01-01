@@ -55,6 +55,7 @@
   <symbol id="new" viewBox="0 0 24 24"><path d="M3 4h18v13H3zM6 21h12m-6-4v4m0-14v7m-3.5-3.5h7"/></symbol>
   <symbol id="again" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
   <symbol id="paper" viewBox="0 0 24 24"><path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2zM9 9h6m-6 5h4"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h.5"/></symbol>
   <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   <symbol id="crash" viewBox="0 0 24 24"><path d="m13 2-10 12h8l-1 8 11-13h-9z"/></symbol>
@@ -200,8 +201,13 @@
       <div class="receipt-notes">
         <h3>Keep the receipt.</h3>
         <p>The clock starts when the server sends the order. The guest reply time includes the rewind.</p>
-        <a id="save" class="key" hidden><svg aria-hidden="true"><use href="#down"/></svg>Save PNG</a>
-        <p class="small">The image leaves out commands, paths and the boot ID.</p>
+        <div class="takeaway">
+          <a id="save" class="key" hidden><svg aria-hidden="true"><use href="#down"/></svg>Save PNG</a>
+          <button type="button" class="text-button" id="share-file" hidden><svg aria-hidden="true"><use href="#share"/></svg><span>Share PNG</span></button>
+          <button type="button" class="text-button" id="copy-result"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy result</span></button>
+        </div>
+        <p class="small" id="privacy" role="status">No commands, file paths or boot ID are included.</p>
+        <p class="small" id="copy-by-hand" tabindex="-1" hidden></p>
       </div>
     </section>
   </div>
