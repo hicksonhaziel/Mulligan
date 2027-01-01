@@ -267,10 +267,10 @@ We have no bare-metal timings.
 | [Five disasters, 20 times each](evidence/phase-7/fixed/scenes.log) · delete files, drop the database, kill PostgreSQL, panic the kernel, reboot | 100/100 back, 200 full comparisons |
 
 The [older run](evidence/phase-7/README.md) covered 21,016 returns on three
-marks and 754 full comparisons. We also planted nine mistakes. Seven
-were caught before another job ran. A stale disk block got through
-to the next job. Even a full comparison leaves out disk, which has
-[separate read tests](evidence/phase-3/README.md).
+marks and 754 full comparisons. We also [planted nine mistakes](evidence/phase-7/README.md#nine-deliberate-mistakes).
+Seven were caught before another job ran. A stale disk block got through
+to the [next job](evidence/phase-7/logs/faults-scratch.log). Even a full
+comparison leaves out disk, which has [separate read tests](evidence/phase-3/README.md).
 
 **One mistake escaped the lab entirely.** We left out a flush of the
 processor's address translations. A [dedicated test](evidence/translations/README.md)
@@ -278,6 +278,28 @@ on four GitHub machines, Intel and AMD, read wrong memory in 1,000 of
 1,000 rounds without our flush and none of 2,000 with it. It exercises
 processor restore in a small guest. A [flush underneath](evidence/clean-install/README.md#the-flush-underneath)
 probably hides the mistake in the nested lab.
+
+<details>
+<summary><b>Which check caught each mistake?</b></summary>
+
+| Mistake | What caught it |
+|---|---|
+| A private page left behind | [Page ownership](evidence/phase-7/logs/faults-plain.log#L1), even when the bytes matched |
+| A kept page left dirty | [Comparing it with the mark](evidence/phase-7/logs/faults-plain.log#L2) |
+| One wrong register bit | [Reading the processor state back](evidence/phase-7/logs/faults-plain.log#L3) |
+| One wrong bit in a model-specific register | [Checking the register](evidence/phase-7/logs/faults-plain.log#L4) |
+| A disk queue one place off | [Checking the device position](evidence/phase-7/logs/faults-plain.log#L5) |
+| Clock restored wrongly, three ways | [Clock and memory checks](evidence/phase-7/logs/faults-plain.log#L7-L9) before the next job |
+| A reply from an older job | [Checking the job number](evidence/phase-7/logs/faults-other.log#L2-L3) |
+| A stale disk block | [The next job’s disk read](evidence/phase-7/logs/faults-scratch.log), outside the rewind checks |
+| No translation flush | [Nothing in the lab](evidence/phase-7/logs/faults-plain.log#L6). [All four GitHub machines](evidence/translations/README.md) showed wrong reads in the separate test. |
+
+We repeated the monitor checks on the current core
+[with](evidence/phase-7/fixed/faults-prove.log) and
+[without](evidence/phase-7/fixed/faults-plain.log) a full memory comparison.
+The same fault escaped both times.
+
+</details>
 
 ## Use it from code
 
@@ -406,8 +428,11 @@ anything outside the examples.
 [Nyx and Nyx-Net](https://arxiv.org/abs/2111.03013)
 rewind VMs in place for fuzzing. [Groundhog](https://arxiv.org/abs/2205.11458) restores
 single processes between serverless requests. [LayerCI](https://webapp.io/blog/layerci-has-rebranded-to-webapp-io/index.html)
-used memory snapshots to reuse test setup. Other hackathon entries also add in-place rewind
-to virtax, including [Rewind](https://github.com/iamrobertmoore/virtax-rewind),
+used memory snapshots to reuse test setup. [boxd checkpoints](https://boxd.sh/blog/boxd-101)
+let you take one machine back to an earlier state. The [virtax rollback example](docs/benchmarks.md)
+replaces a machine from a snapshot.
+
+Other hackathon entries also add in-place rewind to virtax, including [Rewind](https://github.com/iamrobertmoore/virtax-rewind),
 [virtax-rewind](https://github.com/0Smallcat0/virtax-rewind) and
 [another Rewind](https://github.com/BashaarJavaid/rewind). By their own pages,
 the first two work through `vx` and keep the network, which Mulligan does not,
