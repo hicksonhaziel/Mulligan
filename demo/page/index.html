@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="vendor/xterm.css">
   <link rel="stylesheet" href="inspector.css">
   <link rel="stylesheet" href="story.css">
+  <link rel="stylesheet" href="shop.css">
   <link rel="stylesheet" href="technical.css">
   <script defer src="early.js"></script>
   <script type="module" src="live.js"></script>
@@ -82,7 +83,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
       </button>
       <nav id="jump" aria-label="Sections" hidden>
-        <a href="#why">Find the cause</a>
+        <a href="#why">Find the cause</a><a href="#proof">Prove a change</a><a href="#agent">Try a repair</a>
         <a href="#how">How it works</a><a href="#measure">Measurements</a><a href="#developers">Developers</a>
       </nav>
     </div>
@@ -297,6 +298,79 @@
         </div>
         <p class="fine-print">Every trial starts at the same mark. The café accepts a total greater than zero and less than 50. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/demo/shop/receipt.py">Read the check</a></p>
       </div>
+    </div>
+  </section>
+
+  <section id="proof" class="proof wide" aria-labelledby="sale-title">
+    <div class="proof-grid">
+      <div class="case">
+        <p class="eyebrow"><img src="marks/python.svg" alt="Python" width="26" height="26">Recorded pytest run · 30 Dec 2026</p>
+        <h2 id="sale-title">Who left the<br> sale on?</h2>
+        <p class="lead">A test puts tea on sale. It passes. The next test, <code>test_receipt</code>, expects 3 and gets 2.</p>
+        <p class="lead">Mulligan finds the test that ran first, <code>test_sale</code>, and the price it left behind. Is that one change enough to break the receipt?</p>
+      </div>
+      <div class="balance">
+        <div class="reader">
+          <img loading="lazy" src="studio/tea.webp" width="1600" height="1600" alt="Cup of tea on a red countertop price reader.">
+          <div class="window" aria-hidden="true">
+            <div id="drum"><b>2</b><b>3</b></div>
+          </div>
+          <div id="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" id="dial" aria-label="Next price experiment" title="Next experiment" disabled></button>
+        </div>
+        <p class="price mono">test_shop.prices["tea"] = <strong id="price">2</strong></p>
+      </div>
+      <div class="proof-tests">
+        <div id="proof-choices" role="group" aria-label="Receipt experiments"></div>
+        <p class="proof-answer" id="observation" role="status">Put just the price back and the test passes. Start clean, set just the price to 2 and the same assertion fails again.</p>
+        <details>
+          <summary>Inspect the proof</summary>
+          <p>The pair alone tells us which test to investigate. Undo and replay test the price itself, five times in each direction. Both failures must have the same fingerprint.</p>
+          <dl id="proof-jobs" class="mono"></dl>
+          <p><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/examples/leaky-suite/test_shop.py">Read the tests</a> · <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/logs/virtax/trials.jsonl">Check the jobs</a></p>
+        </details>
+      </div>
+    </div>
+    <div class="unknown">
+      <h3>Sometimes the answer is <em>unknown.</em></h3>
+      <p>Undoing a flag rescued one test. Replaying that flag tripped a <strong>different</strong> assertion. The flag looked guilty. Mulligan refused to name it. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/causes/README.md#the-cases-that-must-fail">See that case</a></p>
+      <p>On <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/projects/README.md">20 published Python cases</a>, 11 failures reproduced. Three yielded a two-way proof. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/projects/followup.md#mdutils">A fourth</a> needed a new way to watch the working directory.</p>
+    </div>
+  </section>
+
+  <section id="agent" class="repair" aria-labelledby="agent-title">
+    <div class="wide repair-grid">
+      <div class="case">
+        <img loading="lazy" src="marks/mcp.svg" alt="Model Context Protocol" width="267" height="39" class="protocol">
+        <h2 id="agent-title">Would you<br> merge this?</h2>
+        <p class="lead">Your coding agent has a patch. Every receipt passes now. What happened to the sale?</p>
+        <p class="lead">Mulligan’s MCP server lets the agent try all three patches from the same mark and check both tests. Your checkout stays untouched.</p>
+        <div class="options" id="patches" role="group" aria-label="Compare patches">
+          <button type="button" data-edit="replace" aria-pressed="true" disabled>Charge 3</button>
+          <button type="button" data-edit="append" aria-pressed="false" disabled>Leave 4</button>
+          <button type="button" data-edit="restore" aria-pressed="false" disabled>Restore in finally</button>
+        </div>
+        <p class="fine-print">Recorded on 30 Dec 2026. A <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/examples/agent/try_shop.py">short rule</a> chose the edits. No model needed.</p>
+      </div>
+      <div class="review">
+        <div id="decision" role="status">
+          <strong id="ruling">Rejected</strong>
+          <span id="reason">Another test changed verdict.</span>
+        </div>
+        <div class="checks">
+          <div><span>Receipt</span><span class="lamps" aria-hidden="true"></span><span id="receipts">5/5 pass</span></div>
+          <div><span>Sale</span><span class="lamps" aria-hidden="true"></span><span id="sales">0/5 pass</span></div>
+        </div>
+        <header>
+          <span class="mono">test_shop.py</span>
+          <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/logs/virtax/result.jsonl">Full diffs <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </header>
+        <pre id="diff" aria-label="Patch" tabindex="0">-    prices["tea"] -= 1
++    prices["tea"] = 3
+     assert prices["tea"] == 2</pre>
+        <p class="fresh"><img src="marks/github.svg" alt="" width="20" height="20"><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md#every-order-on-github">Fresh pytest orders on GitHub</a> <strong id="orders">0/6</strong></p>
+      </div>
+      <p class="review-notes">The agent compares five edited runs to five untouched runs of the same order. Then a separate GitHub job runs every order in a fresh interpreter. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md">Follow all 96 VM returns</a></p>
     </div>
   </section>
 

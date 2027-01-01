@@ -68,6 +68,12 @@ The [PNG](page/slip.js) is drawn in the browser. It names the action and
 shows the measured times, released pages and boot comparison. A recording
 also carries its date. The image leaves out terminal text, paths and boot IDs.
 
+**Who left the sale on?** lets you undo or replay just the price in
+[a recorded session](page/shop.js). Inspect the jobs and the failure
+fingerprint. **Would you merge this?** compares three repairs by the
+same agent. It shows the verdict for each test in the order and the
+number of fresh orders that pass on GitHub.
+
 ## Read the lab results offline
 
 [The page data](page/recorded/lab.json) comes from three separate experiments.
@@ -144,5 +150,6 @@ The marks identify the projects used here. They belong to their respective
 owners and imply no endorsement. Sources include [boxd](https://boxd.sh/favicon.svg),
 [virtax](https://virtax.dev/shared/logo-sprite.svg),
 [GitHub](https://brand.github.com/foundations/logo),
-[Python](https://www.python.org/community/logos/) and
+[Python](https://www.python.org/community/logos/),
+[Model Context Protocol](https://modelcontextprotocol.io/) and
 [pytest](https://github.com/pytest-dev/pytest/blob/main/doc/en/img/pytest_logo_curves.svg).

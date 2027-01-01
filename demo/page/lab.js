@@ -1,4 +1,5 @@
 import { $, node, read } from "./ui.js";
+import { shopDemo } from "./shop.js";
 
 function recipes() {
   const samples = [...document.querySelectorAll(".recipe")];
@@ -82,13 +83,14 @@ async function evidence() {
     const retry = node("button", "Try again", "inline");
     error.setAttribute("role", "alert");
     error.append(retry);
-    $("measure").append(error);
+    $("proof-choices").append(error);
     retry.onclick = () => {
       error.remove();
       evidence();
     };
     return;
   }
+  shopDemo(data.shop);
   timings(data);
 }
 
