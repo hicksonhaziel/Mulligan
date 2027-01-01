@@ -97,12 +97,13 @@ without editing your checkout. It can explain a failure, try several edits
 from one mark and compare **every test in the order** with an unedited run.
 
 The obvious way to stop charging 2 is to charge 3. It fixes every receipt.
+Look at how often the two tests pass over five runs per edit.
 
-| Edit to the sale | Receipt passes | Sale passes | Decision |
+| Edit | Receipt | Sale | Keep? |
 |---|---:|---:|---|
-| Charge 3 | 5/5 | **0/5** | Reject |
-| Leave 4 at the end | 0/5 | 5/5 | Reject |
-| Restore the old price in `finally` | 5/5 | 5/5 | Accept for this order |
+| Charge 3 | 5/5 | **0/5** | No |
+| Leave 4 at the end | 0/5 | 5/5 | No |
+| Restore the old price in `finally` | 5/5 | 5/5 | Yes, for this order |
 
 [96 VM returns](evidence/repairs/README.md) · [Exact diffs](evidence/repairs/logs/virtax/result.jsonl) · [Every trial](evidence/repairs/logs/virtax/trials.jsonl)
 
@@ -143,8 +144,12 @@ suite with PostgreSQL, `test_explain_format_text` fails. It passes alone
 20 times. Which earlier tests does it need to fail?
 
 ```text
-test_explain_option_false  →  test_schema  →  test_explain_format_text
-opens a shared context        resets it       no default connection
+test_explain_option_false
+  ↓ opens a shared context
+test_schema
+  ↓ resets it
+test_explain_format_text
+  × no default connection
 ```
 
 [55 trials, 469 seconds](evidence/phase-6/README.md#one-failure-from-its-full-history)
@@ -238,7 +243,7 @@ before
 Time from the order to reading a small file in the guest. One processor,
 1 GiB, Alpine, in a nested lab on the [earlier core](evidence/phase-6/README.md#the-final-build-on-a-clean-install).
 
-| Measured | Median | Longest | Runs |
+| Task | Median | Max | Runs |
 |---|---:|---:|---:|
 | [Replace the machine from a saved point](evidence/phase-6/README.md#the-final-build-on-a-clean-install), virtax's own way, until a file reads back | 641 ms | 867 ms | 30 |
 | [Rewind the same machine](evidence/phase-6/README.md#the-final-build-on-a-clean-install), until the same file reads back | 23 ms | 216 ms | 30 |
@@ -290,8 +295,9 @@ with machine.mark() as mark:
     ...            # break the guest
     mark.rewind()  # and take it back
 
-with machine.run(["/bin/sh", "/job", "{test}"]) as jobs:
-    reply = jobs.request("7")  # one job, from the mark
+cmd = ["/bin/sh", "/job", "{test}"]
+with machine.run(cmd) as jobs:
+    reply = jobs.request("7")
 ```
 
 **TypeScript**
@@ -306,7 +312,10 @@ await machine.marked(async (mark) => {
   await mark.rewind(); // and take it back
 });
 
-const reply = await machine.jobs(["/bin/sh", "/job", "{test}"], (jobs) => jobs.request("7"));
+const cmd = ["/bin/sh", "/job", "{test}"];
+const reply = await machine.jobs(
+  cmd, (jobs) => jobs.request("7")
+);
 ```
 
 [Python](docs/python.md) also sorts a pytest suite's failures and explains
@@ -316,14 +325,14 @@ them. [TypeScript](docs/typescript.md) has the calls above. Both have small
 
 ## The parts
 
-| Part | Where it runs | Directory |
-|---|---|---|
-| `mulligan-host` | the server, beside virtax. Owns the job queue, the deadlines and the report | [`runner/`](runner) |
-| `mulligan-agent` | inside the machine. Runs one job per mark | [`agent/`](agent) |
-| The notebook | 4 MiB of memory that both can write and no rewind touches | [`notebook/`](notebook) |
-| `pytest-mulligan` | Python client, pytest plugin, MCP server and `why` | [`pytest-mulligan/`](pytest-mulligan) |
-| `mulligan` | TypeScript client | [`sdk/typescript/`](sdk/typescript) |
-| `virtax-vmm`, `virtax-worker` | the server. `mark`, `rewind` and the scratch disk | [our virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) |
+| Part | Responsibility |
+|---|---|
+| [`mulligan-host`](runner) | Runs beside virtax. Owns the job queue, deadlines and report |
+| [`mulligan-agent`](agent) | Runs one job per mark inside the guest |
+| [Notebook](notebook) | 4 MiB of shared memory that survives rewind |
+| [`pytest-mulligan`](pytest-mulligan) | Python client, pytest plugin, MCP server and `why` |
+| [`mulligan`](sdk/typescript) | TypeScript client |
+| [virtax fork](https://github.com/hicksonhaziel/virtax/tree/mulligan) | `virtax-vmm` and `virtax-worker` implement `mark`, `rewind` and the scratch disk |
 
 virtax's memory module is used unchanged. See the [engineering decisions](docs/decisions).
 
