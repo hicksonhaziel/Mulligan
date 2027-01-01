@@ -6,8 +6,12 @@
   position: relative;
   overflow: clip;
   isolation: isolate;
-  transition: background-color .35s ease, color .25s;
+  background-color: var(--paper);
 }
+/* Reverse the ink and paper together. Cross-fading them makes
+   the text disappear while the machine breaks apart. */
+:where(#studio) button { transition: box-shadow .15s, transform .15s; }
+:where(#studio) .key { transition: transform .16s, box-shadow .16s; }
 #studio.loading-failed :is(.controls, .utilities button, #disk-open, #physical) { visibility: hidden; }
 #studio.loading-failed .controls { display: none; }
 #studio.loading-failed #notice { margin-top: 20px; }
@@ -94,7 +98,7 @@
 #machine .gold #action { padding-inline: 34px; gap: 13px; }
 #machine .gold #action svg { width: 1.36em; }
 .notice { margin-top: 23px; max-width: 27em; font-size: 16px; line-height: 1.36; }
-.notice button { margin-left: .3em; }
+.notice button { margin-left: .3em; min-height: 44px; }
 #machine:is([data-phase=broken],[data-phase=lost]) .led { background: var(--hurt); }
 #machine:is([data-phase=working],[data-phase=queued]) .led { background: #e39c06; animation: pulse .8s infinite alternate; }
 #machine[data-phase=off] .led { background: #797b76; }
@@ -170,7 +174,7 @@
 #machine:not([data-phase=queued]) #queue-digits,
 #machine[data-phase=queued] :is(.smile, .frown) { display: none; }
 #machine[data-phase=queued] .notice { margin-block-start: .9em; }
-#machine[data-phase=queued] #next { display: block; min-height: 44px; margin-inline: 0; font-weight: 550; }
+#machine[data-phase=queued] #next { display: block; margin-inline: 0; font-weight: 550; }
 #eyes { transition: transform .18s ease-out; }
 #eyes path { transform-origin: center 2px; animation: blink 6.4s infinite; }
 @keyframes blink { 0%, 28%, 31%, 81%, 84%, 100% { transform: none; } 29.5%, 82.5% { transform: scaleY(.09); } }
@@ -259,7 +263,7 @@
   #studio { --head: clamp(60px, 9svh, 88px); --foot: 60px; }
   .brand { font-size: clamp(23px, 6.5vw, 32px); }
   .utilities { gap: clamp(4px, 2.6vw, 20px); }
-  #sound, #menu, .github { min-width: 40px; }
+  #sound, #menu, .github { min-width: 44px; }
   .github { padding: 0; border: 0; }
   .github img { width: 22px; height: 22px; }
   .github span, .github svg { display: none; }
@@ -354,10 +358,14 @@
   transition: opacity .25s;
 }
 #studio.dark {
-  background: #1b1e1d;
+  background: var(--glass);
   color: var(--paper);
   --muted: #d8d8d1;
+  animation: dim .3s ease-out;
 }
+#studio:has(#machine[data-phase=back]) { animation: light .32s ease-out; }
+@keyframes dim { from { background-color: #544d40; } }
+@keyframes light { from { background-color: #f9e5ae; } }
 #studio.dark #dots { opacity: .065; }
 #studio.dark #machine .led { border-color: var(--paper); }
 #studio.dark .github { border-color: #ffffff57; }
@@ -439,7 +447,7 @@
 }
 #result .unverified { color: var(--rust); }
 #machine[data-phase=back] .notice { display: flex; gap: 22px; margin-top: 12px; }
-#machine[data-phase=back] .notice button { margin-left: 0; min-height: 42px; }
+#machine[data-phase=back] .notice button { margin-left: 0; }
 #machine[data-phase=back] #message { display: none; }
 @keyframes issue-result {
   from { opacity: 0; transform: translateY(-.7em) rotate(-6deg); }
