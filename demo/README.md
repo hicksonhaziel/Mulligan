@@ -74,6 +74,11 @@ fingerprint. **Would you merge this?** compares three repairs by the
 same agent. It shows the verdict for each test in the order and the
 number of fresh orders that pass on GitHub.
 
+**2,099 suspects** plays the [search](page/scale.js) by trial, in the
+recorded order. Move across the field with a pointer or the arrow keys
+to read a name. Drag the slider to a particular run or jump to the pair.
+The page fetches the names as the field approaches the viewport.
+
 ## Read the lab results offline
 
 [The page data](page/recorded/lab.json) comes from three separate experiments.
@@ -151,5 +156,6 @@ owners and imply no endorsement. Sources include [boxd](https://boxd.sh/favicon.
 [virtax](https://virtax.dev/shared/logo-sprite.svg),
 [GitHub](https://brand.github.com/foundations/logo),
 [Python](https://www.python.org/community/logos/),
-[Model Context Protocol](https://modelcontextprotocol.io/) and
+[Model Context Protocol](https://modelcontextprotocol.io/),
+[PostgreSQL](https://www.postgresql.org/about/policies/trademarks/) and
 [pytest](https://github.com/pytest-dev/pytest/blob/main/doc/en/img/pytest_logo_curves.svg).

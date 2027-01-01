@@ -1,5 +1,6 @@
 import { $, node, read } from "./ui.js";
 import { shopDemo } from "./shop.js";
+import { suite } from "./scale.js";
 
 function recipes() {
   const samples = [...document.querySelectorAll(".recipe")];
@@ -92,6 +93,7 @@ async function evidence() {
   }
   shopDemo(data.shop);
   timings(data);
+  suite(data.search);
 }
 
 recipes();

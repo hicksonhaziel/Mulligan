@@ -36,6 +36,7 @@
   <link rel="stylesheet" href="inspector.css">
   <link rel="stylesheet" href="story.css">
   <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="scale.css">
   <link rel="stylesheet" href="technical.css">
   <script defer src="early.js"></script>
   <script type="module" src="live.js"></script>
@@ -84,7 +85,7 @@
       </button>
       <nav id="jump" aria-label="Sections" hidden>
         <a href="#why">Find the cause</a><a href="#proof">Prove a change</a><a href="#agent">Try a repair</a>
-        <a href="#how">How it works</a><a href="#measure">Measurements</a><a href="#developers">Developers</a>
+        <a href="#scale">Explore 2,099 tests</a><a href="#how">How it works</a><a href="#measure">Measurements</a><a href="#developers">Developers</a>
       </nav>
     </div>
   </header>
@@ -371,6 +372,68 @@
         <p class="fresh"><img src="marks/github.svg" alt="" width="20" height="20"><a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md#every-order-on-github">Fresh pytest orders on GitHub</a> <strong id="orders">0/6</strong></p>
       </div>
       <p class="review-notes">The agent compares five edited runs to five untouched runs of the same order. Then a separate GitHub job runs every order in a fresh interpreter. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/repairs/README.md">Follow all 96 VM returns</a></p>
+    </div>
+  </section>
+
+  <section class="scale" id="scale" aria-labelledby="scale-title">
+    <div class="wide">
+      <div class="scale-title">
+        <div>
+          <p class="eyebrow"><img src="marks/postgresql.png" alt="" width="34" height="34">Tortoise ORM + PostgreSQL</p>
+          <h2 id="scale-title">2,099 suspects.<br> Just two tests.</h2>
+        </div>
+        <div>
+          <p class="lead">We shuffled 2,579 tests in a database project. 29 failed. Retried from a clean mark, 13 passed, one skipped and 15 failed again.</p>
+          <p class="lead">One test failed after 2,099 others. It passed 20 times alone. Mulligan cut the list in half, again and again.</p>
+        </div>
+      </div>
+      <figure class="hunt" id="hunt" hidden>
+        <figcaption>
+          <span>Each dot is an earlier test, in run order.</span>
+          <span class="mono">Recording · 29 Dec 2026</span>
+        </figcaption>
+        <div class="scope">
+          <div class="field">
+            <canvas id="order-map" aria-label="Explore the earlier tests by position" role="slider" tabindex="0" aria-valuemin="1" aria-valuenow="1" aria-valuemax="2099"></canvas>
+            <p id="point" class="mono">Move across the dots to see the tests.</p>
+          </div>
+          <div class="tracker">
+            <div id="catalogue">
+              <p class="mono" id="nth"></p>
+              <p id="in-trial"><strong id="how-many"></strong> <span id="included">earlier tests</span></p>
+              <p class="mono" id="test-result"></p>
+            </div>
+            <p id="during"></p>
+            <div class="scrub">
+              <button type="button" id="scan-prev" aria-label="Previous search trial"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <input type="range" id="scan" min="1" max="55" value="21" aria-label="Search trial">
+              <button type="button" id="scan-next" aria-label="Next search trial"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <div class="steps">
+              <button type="button" class="key" id="play-search">Play search<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              <button type="button" class="inline" id="pair">Jump to the pair</button>
+            </div>
+          </div>
+        </div>
+      </figure>
+      <ol class="chain">
+        <li>
+          <span class="mono">01</span>
+          <div><code>test_explain_option_false</code><p>Opens the shared database context.</p></div>
+        </li>
+        <li>
+          <span class="mono">02</span>
+          <div><code>test_schema</code><p>Sets it up again underneath the first.</p></div>
+        </li>
+        <li>
+          <span class="mono">03</span>
+          <div><code>test_explain_format_text</code><p>Fails. No default connection.</p></div>
+        </li>
+      </ol>
+      <div class="cost">
+        <p>Neither earlier test broke it alone. <strong>Reverse them and it passes too.</strong> The search took <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#one-failure-from-its-full-history">55 trials and 469 seconds</a> on one machine. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/logs/suite/alone-qemu.log">Plain QEMU</a> confirmed the order without a mark.</p>
+        <p>Rewinding costs time. <a href="https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/phase-6/README.md#a-higher-limit-for-hot-pages">One shuffle</a> took 72 seconds plain, 122 with retries for failures, or 15 minutes on six machines with a rewind per test. A changed result is a clue. It takes more runs to prove a cause.</p>
+      </div>
     </div>
   </section>
 
