@@ -38,7 +38,12 @@ one column for each trial.
 [The page data](page/recorded/lab.json) comes from three separate experiments.
 [Shop](../evidence/repairs/README.md) pairs the MCP trials on virtax with
 the fresh orders on GitHub. [Search](../evidence/phase-6/README.md#one-failure-from-its-full-history)
-contains every Tortoise trial in run order. [Timing](../evidence/phase-6/README.md#the-final-build-on-a-clean-install)
+contains every Tortoise trial in run order. [The 2,099 names](page/recorded/order.json)
+come from the plain shuffled run. Positions distinguish repeated names.
+The page leaves out test parameters. The search log gives the first four IDs
+and the size of each selection. In this run every split kept a contiguous
+half. The extractor reconstructs those ranges and checks the lengths, the
+recorded IDs and both halves of each split. [Timing](../evidence/phase-6/README.md#the-final-build-on-a-clean-install)
 runs from the order until the guest file reads back, in microseconds.
 None of these numbers comes from the current visitor.
 

@@ -35,7 +35,7 @@ python() {
             uv run --no-sync ruff format --check . ../tools ../examples ../install/try ../demo &&
             uv run --no-sync mypy &&
             uv run --no-sync mypy --strict ../tools/course.py ../tools/docs.py ../tools/receipt.py ../tools/review.py &&
-            uv run --no-sync mypy --strict ../demo/server/app.py ../demo/record.py &&
+            uv run --no-sync mypy --strict ../demo/server/app.py ../demo/record.py ../demo/evidence.py &&
             uv run --no-sync python -m pytest -q -n 4 &&
             uv run --no-sync python -m pytest -q ../demo/server/tests &&
             uv run --no-sync ../examples/leaky-suite/run

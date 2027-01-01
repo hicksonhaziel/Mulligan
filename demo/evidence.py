@@ -25,16 +25,54 @@ def timing(method: str) -> list[int]:
     return [row["checked_us"] for row in rows]
 
 
-def search() -> list[dict[str, object]]:
+def history() -> tuple[list[int], list[str]]:
+    # The shuffled plain run recorded every test by name and index. The final
+    # line follows some diagnostic output from the project under test.
+    path = LAB / "suite/plain-17.json"
+    rows = json.loads(path.read_text().strip().rsplit("\n", 1)[-1])
+    assert len(rows) == 2579
+    assert sum(t["outcome"] in ("failed", "error") for t in rows) == 29
+    index = [t["index"] for t in rows]
+    end = index.index(169)
+    assert len(set(index)) == len(index) and end == 2099
+    assert rows[end]["nodeid"].endswith("::test_explain_format_text")
+    assert rows[end]["outcome"] == "failed"
+    return index[:end], [t["nodeid"].partition("[")[0] for t in rows[:end]]
+
+
+def search(index: list[int]) -> list[dict[str, object]]:
     path = LAB / "suite/explain-17-169.log"
+    previous: list[int] = []
+    left_failed = False
     jobs: list[dict[str, object]] = []
     for line in path.read_bytes().splitlines():
         if not line.startswith(b"["):
             continue
         trial, size, first_four, outcome, us = json.loads(line)
         assert trial == len(jobs) + 1 and outcome in {"passed", "failed"}
-        # Only short prefixes are complete in this recording.
-        jobs.append({"count": size, "passed": outcome == "passed", "us": us})
+        # Here every split chose a contiguous half. Only the first four IDs
+        # and the length were logged, so check the reconstruction against
+        # both those fields and the previous failure before drawing any dots.
+        start = index.index(first_four[0]) if size else 0
+        kept = index[start : start + size]
+        assert len(kept) == size and kept[:4] == first_four
+        if trial == 21:
+            assert kept == index
+            previous = kept
+        if 22 <= trial <= 43:
+            mid = len(previous) // 2
+            if trial % 2 == 0:
+                assert kept == previous[:mid]
+                left_failed = outcome == "failed"
+            else:
+                assert kept == previous[mid:]
+                if left_failed:
+                    previous = previous[:mid]
+                elif outcome == "failed":
+                    previous = kept
+        jobs.append(
+            {"start": start, "count": size, "passed": outcome == "passed", "us": us}
+        )
         if size == 2 and outcome == "failed":
             assert first_four == [182, 164]
     assert len(jobs) == 55 and jobs[20]["count"] == 2099
@@ -90,20 +128,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare without writing")
     args = parser.parse_args()
+    index, names = history()
     snapshot = {
         "shop": shop(),
-        "search": search(),
+        "search": search(index),
         "rewind": timing("rewind"),
         "replacement": timing("replacement"),
     }
-    body = json.dumps(snapshot, indent=2) + "\n"
-    if args.check:
-        if OUT.read_text() != body:
-            raise SystemExit(
-                "Page evidence changed. Inspect with python3 demo/evidence.py and git diff."
-            )
-    else:
-        OUT.write_text(body)
+    files = {
+        OUT: json.dumps(snapshot, indent=2) + "\n",
+        OUT.with_name("order.json"): json.dumps(names, indent=2) + "\n",
+    }
+    for path, body in files.items():
+        if args.check:
+            if path.read_text() != body:
+                raise SystemExit(
+                    f"{path.name} changed. Inspect with python3 demo/evidence.py and git diff."
+                )
+        else:
+            path.write_text(body)
     print("Page evidence agrees with the shop, search and timing logs.")
 
 
