@@ -60,6 +60,11 @@ export class Replay {
   rewind() {
     if (!this.events || this.press < 0) return false;
     clearTimeout(this.timer);
+    // Fast-forward the recording's clock, never its evidence. A visitor
+    // can press while files are still disappearing, but the recorded
+    // timings describe the state at the original press.
+    while (this.events && this.at < this.press) this.tell(this.events[this.at++][1]);
+    if (!this.events) return false;
     this.at = this.press + 1;
     this.press = -1;
     this.run();

@@ -223,6 +223,26 @@ test("a static copy plays all four real recordings without contacting the server
   }
 });
 
+test("an early key press keeps every file report before the recorded rewind", async () => {
+  const tape = JSON.parse(readFileSync(new URL("../page/recorded/delete.json", import.meta.url)));
+  visit = new Visit(null, (event) => events.push(event));
+  globalThis.fetch = async () => ({ ok: true, json: async () => tape });
+  await visit.run({ name: "delete" });
+  const gone = () => events.flatMap((e) => e.gone || []);
+  for (const callback of pending) {
+    pending.delete(callback);
+    callback();
+    if (gone().length >= 492) break;
+  }
+  assert.equal(gone().length, 492);
+  assert.ok(visit.rewind());
+  tick();
+  assert.equal(gone().length, 3023);
+  assert.deepEqual(gone(), tape.events.flatMap(([, event]) => event.gone || []));
+  assert.equal(events.filter((e) => e.why === "asked").length, 1);
+  assert.ok(events.findLastIndex((e) => e.gone) < events.findIndex((e) => e.kind === "rewinding"));
+});
+
 test("no date or missing result means no playback", async () => {
   visit = new Visit(null, (event) => events.push(event));
   for (const date of ["", "31 December 2026"]) {
