@@ -27,7 +27,7 @@ and compares the cause, order, edits and decisions. It then applies each
 verified diff to a temporary copy and runs plain pytest in a fresh
 interpreter for every possible order of the three tests. The summary
 shows how often each edit preserves the sale and the receipt. Download
-`shop-review` and open `shop.html` to step through the recorded returns.
+`shop-review` and open `shop.html` to read the recorded trials.
 The artifact also includes the live answers, diffs and each order's failures.
 
 The workflow needs no server or secrets. It starts no virtual machine.

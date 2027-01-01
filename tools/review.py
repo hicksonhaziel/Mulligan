@@ -203,7 +203,7 @@ def summary(
             "[Intel and AMD runs, including the ones that stopped]"
             "(https://github.com/hicksonhaziel/Mulligan/blob/main/evidence/try/README.md).",
             "",
-            "Open `shop.html` in the output directory (the `shop-review` artifact on GitHub) to step through the recording. "
+            "Open `shop.html` in the output directory (the `shop-review` artifact on GitHub) to read the recorded trials. "
             "The live answers, trials, three diffs and all 24 pytest orders are alongside it.",
         ]
     )
@@ -222,8 +222,8 @@ def main() -> None:
     subprocess.run([ROOT / "evidence/replay"], cwd=ROOT, check=True)
     receipt = [sys.executable, str(ROOT / "tools/receipt.py")]
     subprocess.run([*receipt, "--check"], check=True)
-    with (out / "shop.html").open("x") as player:
-        subprocess.run([*receipt, "--html"], check=True, stdout=player)
+    with (out / "shop.html").open("x") as page:
+        subprocess.run([*receipt, "--html"], check=True, stdout=page)
     with (process / "result.jsonl").open("x") as results:
         subprocess.run(
             [

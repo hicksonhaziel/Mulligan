@@ -23,40 +23,27 @@ The last suite call uses the original body and reproduces the failure.
 The server acknowledges close. The worker checks all RAM every tenth
 return, nine times in this run.
 
-## Replay the recording
-
-![Seven recorded trials from one mark. The sale changes the price. Undo and replay explain the failure. One proposed edit passes the receipt by breaking the sale. Restoring the price in finally passes both.](../../.github/assets/receipt.svg)
+## Read the recording
 
 Jobs 44 to 47 are the first set of four checks in the
 [trial log](logs/virtax/trials.jsonl). All four started from one mark.
 
 ![From one mark. Job 44 passes alone, 45 fails after the sale, 46 passes on undo and 47 fails on replay.](../../.github/assets/mark.svg)
 
-The first picture shows seven selected returns. The five balls are the five
-matching trials of a scene. They reach the green when the whole order
-passes and the pond when it fails. The return number is the fifth trial.
-The time runs from the first logged return. The scenes hold for reading.
-The price follows the [shop code](../../examples/leaky-suite/test_shop.py),
-the observed change and the three actual diffs. The test verdicts come
-from the server. Each long bar marks a full RAM check.
-
-To pause and inspect the records offline, run these commands from the
-repository root, then open the path printed below in a browser.
+To read these checks and the three patches offline, run these commands from
+the repository root, then open the path printed below in a browser.
 
 ```sh
-replay=$(mktemp -d)/shop.html
-python3 tools/receipt.py --html >"$replay"
-echo "$replay"
+page=$(mktemp -d)/shop.html
+python3 tools/receipt.py --html >"$page"
+echo "$page"
 ```
 
-Use the arrows to step through the scenes and P to play or pause.
-**Inspect the recorded trial** shows the matching VMM line without
-terminal colours, the test verdicts and any proposed patch. The
-[renderer](../../tools/receipt.py) checks the recording before drawing.
-Run `python3 tools/receipt.py --check` to check the SVG too. With reduced
-motion enabled the picture shows the failure as a still.
-The letters come from [National Park](https://github.com/benhoepner/National-Park),
-under the [SIL Open Font License](../../tools/glyphs.LICENSE).
+The page shows seven selected returns, each the last of five matching
+trials. Each one opens to the matching VMM line without terminal colours,
+the test verdicts and any proposed patch. The [renderer](../../tools/receipt.py)
+checks the recording before drawing. Run `python3 tools/receipt.py --check`
+to check the diagram too.
 
 ## Every order on GitHub
 
