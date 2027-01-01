@@ -302,6 +302,13 @@ async def state(request: web.Request) -> web.Response:
 
 
 async def headers(request: web.Request, response: web.StreamResponse) -> None:
+    # A minimal host may know neither type. Use the path before gzip negotiation.
+    if isinstance(response, web.FileResponse) and response.status in (200, 206):
+        suffix = Path(request.path).suffix.lower()
+        if suffix == ".webp":
+            response.content_type = "image/webp"
+        elif suffix == ".woff2":
+            response.content_type = "font/woff2"
     for name, value in HEADERS.items():
         response.headers.setdefault(name, value)
 

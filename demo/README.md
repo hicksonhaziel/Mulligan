@@ -67,6 +67,8 @@ The [machine](page/machine.js) uses two stills and three sheets of
 intermediate poses. The first sheet covers the whole motion. The other
 two add frames on larger devices when the visitor reaches for a control.
 With reduced motion, it switches between stills. Sound is off until asked.
+The [server](server/app.py) labels WebP images and WOFF2 fonts explicitly,
+even on a minimal host and when serving a precompressed copy.
 
 Opening the [inspector](page/inspector.js) lets you use the shell, watch the
 files or read the last receipt. The terminal loads only when requested.
