@@ -23,6 +23,7 @@ command.
 | `offline` | The real runner and agent on 1,010 jobs and their faults, with a process fork in place of the machine |
 | `python` | Format, lints, strict types and tests, also against the real runner |
 | `typescript` | The same for the TypeScript client |
+| `page` | The live page’s session and recording tests, with a simulated server |
 | `evidence` | Every published result again, from its raw log |
 | `docs` | Links, headings, figures and the numbers on the front page |
 | `shell` | The scripts that a user runs |

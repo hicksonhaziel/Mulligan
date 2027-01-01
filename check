@@ -4,12 +4,12 @@
 #   ./check                         all parts, about half a minute
 #   ./check rust python             only these
 #
-# Parts: rust offline python typescript evidence docs shell
+# Parts: rust offline python typescript page evidence docs shell
 # Needs Rust with the x86_64-unknown-linux-musl target, uv and Node 22.18.
 # It does not mark or rewind a machine. docs/lab.md describes those tests.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
-all=(rust offline python typescript evidence docs shell)
+all=(rust offline python typescript page evidence docs shell)
 target=x86_64-unknown-linux-musl
 export MULLIGAN_BIN=$PWD/target/$target/release
 
@@ -49,6 +49,8 @@ typescript() {
             npm run --silent check && npm run --silent build && npm test --silent
     )
 }
+
+page() { node --test demo/tests/*.mjs; }
 
 evidence() { evidence/replay; }
 

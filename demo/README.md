@@ -33,6 +33,11 @@ The search is [the one from the Python package](../docs/why.md). Each trial
 starts with a rewind and really runs its changes and the check. The page draws
 one column for each trial.
 
+`./check page` tests the [visit](page/visit.js) with a simulated socket and
+replays the four dated recordings. It checks that a delayed message cannot
+answer a later request. The [café tests](tests/trials.mjs) distinguish the
+five clean checks from the one trial with the remaining changes.
+
 ## Read the lab results offline
 
 [The page data](page/recorded/lab.json) comes from three separate experiments.
