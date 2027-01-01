@@ -79,6 +79,11 @@ recorded order. Move across the field with a pointer or the arrow keys
 to read a name. Drag the slider to a particular run or jump to the pair.
 The page fetches the names as the field approaches the viewport.
 
+**What the key puts back** is a [3D illustration](page/cutaway.js).
+Drag to turn the layers. Step through a mark, a failed run, rewind and
+verification. The yellow notebook stays outside the state that rolls
+back. Without the drawing the four steps stay visible as text.
+
 ## Read the lab results offline
 
 [The page data](page/recorded/lab.json) comes from three separate experiments.
